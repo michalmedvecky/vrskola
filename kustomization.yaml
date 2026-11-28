@@ -247,6 +247,16 @@ configMapGenerator:
       - web/dostihy/data/ukoly.json
       - web/dostihy/data/obchod.json
       - web/dostihy/data/dostihy.json
+  - name: vrskola-nasobilka   # samostatný trénink Malá násobilka na /nasobilka/ (tablet; rozpoznávání číslic a zvuky bere z /dostihy/)
+    files:
+      - web/nasobilka/index.html
+      - web/nasobilka/styl.css
+      - web/nasobilka/hra.js
+      - web/nasobilka/trenink.js
+      - web/nasobilka/psani.js
+      - web/nasobilka/grafy.js
+      - web/nasobilka/manifest.json
+      - web/nasobilka/ikona.svg
   - name: vrskola-casy   # samostatná hra Hotel Kuriózum na /casy/ (anglické časy, PC/tablet i VR na Questu)
     files:
       - web/casy/index.html

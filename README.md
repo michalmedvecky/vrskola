@@ -57,6 +57,14 @@ a jezdí s ní dostihy ve třech ligách. Číslice se píšou tužkou nebo prst
 v [`web/dostihy/README.md`](web/dostihy/README.md). V k3s jsou to ConfigMapy `vrskola-dostihy` a `vrskola-dostihy-data`,
 nginx je servíruje z `/dostihy/`.
 
+## Malá násobilka – denní trénink (tablet, `/nasobilka/`)
+
+Čistý trénink násobení a dělení do 100 ve `web/nasobilka/` (bez příběhu, bez serveru). Výsledek se píše tužkou nebo prstem
+(rozpoznávání číslic a zvuky se berou z `/dostihy/`), měří se čas každé odpovědi. Denní cíl 5 minut buduje řadu dní 🔥,
+po 10 minutách trénink sám skončí. Domovská obrazovka ukazuje srovnání se včerejškem, graf rychlosti a zvládnutých příkladů
+po dnech, kalendář řady a tabulku násobilky obarvenou podle toho, co už jde. Podrobnosti v
+[`web/nasobilka/README.md`](web/nasobilka/README.md). V k3s je to ConfigMapa `vrskola-nasobilka`, nginx ji servíruje z `/nasobilka/`.
+
 ## Hotel Kuriózum – anglické časy (PC, tablet i VR, `/casy/`)
 
 Hra na present simple × present continuous ve `web/casy/` (bez serveru). Hráč je poslíček v bláznivém hotelu

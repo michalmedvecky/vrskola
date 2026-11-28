@@ -1,0 +1,10 @@
+{
+  "name": "Malá násobilka",
+  "short_name": "Násobilka",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "background_color": "#4a90b8",
+  "theme_color": "#4a90b8",
+  "icons": [{ "src": "ikona.svg", "sizes": "any", "type": "image/svg+xml" }]
+}
