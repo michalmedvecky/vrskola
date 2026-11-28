@@ -108,7 +108,9 @@ export function obrazZTahu(tahy) {
 }
 
 // ---------- rukopis hráčky ----------
-const KLIC = 'dostihy-rukopis';
+let KLIC = 'dostihy-rukopis';
+// jiná hra (např. Malá násobilka) si může vést vlastní rukopis
+export function nastavKlicRukopisu(k) { KLIC = k; }
 const NA_CISLICI = 12;
 export function nactiRukopis() {
   try { const r = JSON.parse(localStorage.getItem(KLIC)); if (r && r.vzorky) return r; } catch { /* nic */ }
