@@ -1,0 +1,174 @@
+{
+  "predmet": "bonus",
+  "nazev": "Bonusová galaxie",
+  "temata": [
+    {
+      "id": "gatsby",
+      "nazev": "Literatura: 1. pol. 20. století",
+      "ikona": "🎷",
+      "popis": "Velký Gatsby, ztracená generace a Karel Čapek.",
+      "lekce": [
+        {
+          "nadpis": "Svět po 1. světové válce",
+          "text": "<p><b>1. světová válka</b> (1914–1918) otřásla celou Evropou. Mladí autoři, kteří ji zažili, psali o zklamání a ztrátě iluzí – říká se jim <b>ztracená generace</b>.</p><ul><li><b>Erich Maria Remarque</b> – <i>Na západní frontě klid</i> (válka očima mladého vojáka)</li><li><b>Ernest Hemingway</b> – <i>Sbohem, armádo</i>; později <i>Stařec a moře</i></li><li><b>F. Scott Fitzgerald</b> – <i>Velký Gatsby</i></li></ul>"
+        },
+        {
+          "nadpis": "Velký Gatsby (1925)",
+          "text": "<p>Amerika ve <b>20. letech</b> – <b>jazzový věk</b>: večírky, jazz, rychlá auta, prohibice (zákaz alkoholu) a obrovské zbohatnutí.</p><ul><li><b>Nick Carraway</b> – vypravěč, mladík, který se přistěhuje na Long Island vedle Gatsbyho</li><li><b>Jay Gatsby</b> – tajemný boháč, pořádá obří večírky. Doufá, že tak znovu získá svou dávnou lásku</li><li><b>Daisy Buchananová</b> – Nickova sestřenice, provdaná za bohatého a hrubého <b>Toma</b></li></ul><p>Každou noc se Gatsby dívá na <b>zelené světlo</b> na konci Daisyina mola na druhé straně zálivu – symbol jeho snu.</p>"
+        },
+        {
+          "nadpis": "Jak to dopadne (spoiler!)",
+          "text": "<p>Gatsby se s Daisy znovu setká, ale ona nakonec zůstane s Tomem. Daisy při jízdě Gatsbyho autem srazí Myrtle (Tomovu milenku). Myrtlin manžel si myslí, že řídil Gatsby, a zastřelí ho. Na pohřeb skoro nikdo z „přátel“ z večírků nepřijde.</p><p><b>O čem to je:</b> <b>americký sen</b> (ze zdola až nahoru), prázdnota bohatství, a že <b>minulost se nedá vrátit</b>.</p>"
+        },
+        {
+          "nadpis": "A u nás?",
+          "text": "<ul><li><b>Karel Čapek</b> – <i>R.U.R.</i> (1920), hra, ve které se poprvé objevilo slovo <b>robot</b> (vymyslel ho jeho bratr <b>Josef Čapek</b>); <i>Bílá nemoc</i>, <i>Válka s mloky</i></li><li><b>Jaroslav Hašek</b> – <i>Osudy dobrého vojáka Švejka</i></li><li><b>Franz Kafka</b> (pražský autor píšící německy) – <i>Proměna</i>: Řehoř Samsa se probudí jako hmyz</li><li><b>Vítězslav Nezval</b>, <b>Jaroslav Seifert</b> – poezie, poetismus (radost ze života)</li></ul>"
+        }
+      ],
+      "otazky": [
+        { "text": "Kdo napsal Velkého Gatsbyho?", "moznosti": ["F. Scott Fitzgerald", "Ernest Hemingway", "Karel Čapek"], "spravne": 0, "vysvetleni": "F. Scott Fitzgerald, 1925." },
+        { "text": "Kdo je vypravěčem Velkého Gatsbyho?", "moznosti": ["Nick Carraway", "Jay Gatsby", "Tom Buchanan"], "spravne": 0, "vysvetleni": "Příběh vypráví Gatsbyho soused Nick." },
+        { "text": "Co symbolizuje zelené světlo na konci mola?", "moznosti": ["Gatsbyho sen a touhu po Daisy", "zákaz vjezdu", "peníze z banky"], "spravne": 0, "vysvetleni": "Světlo svítí u Daisyina domu – je to Gatsbyho nedosažitelný sen." },
+        { "text": "Jak se říká 20. létům v Americe?", "moznosti": ["jazzový věk", "doba kamenná", "zlatá horečka"], "spravne": 0, "vysvetleni": "Jazz, večírky, prohibice – jazzový věk." },
+        { "text": "Ztracená generace jsou autoři, kteří…", "moznosti": ["zažili 1. světovou válku a ztratili iluze", "ztratili své rukopisy", "psali jen pro děti"], "spravne": 0, "vysvetleni": "Válka jim vzala mládí a víru v ideály." },
+        { "text": "V jakém díle se poprvé objevilo slovo robot?", "moznosti": ["R.U.R.", "Švejk", "Proměna"], "spravne": 0, "vysvetleni": "Hra Karla Čapka R.U.R. (1920). Slovo vymyslel bratr Josef." },
+        { "text": "Kdo napsal Na západní frontě klid?", "moznosti": ["Erich Maria Remarque", "F. Scott Fitzgerald", "Jaroslav Hašek"], "spravne": 0, "vysvetleni": "Remarque, román o 1. světové válce." },
+        { "text": "Proč Gatsby pořádá velké večírky?", "moznosti": ["doufá, že přilákají Daisy", "chce vyhrát volby", "slaví narozeniny"], "spravne": 0, "vysvetleni": "Chce na sebe upozornit Daisy a znovu ji získat." },
+        { "text": "Jaké je hlavní téma Velkého Gatsbyho?", "moznosti": ["americký sen a prázdnota bohatství", "cesta do vesmíru", "život na venkově"], "spravne": 0, "vysvetleni": "Gatsby má všechno kromě toho, po čem touží." },
+        { "text": "Kdo napsal Osudy dobrého vojáka Švejka?", "moznosti": ["Jaroslav Hašek", "Karel Čapek", "Franz Kafka"], "spravne": 0, "vysvetleni": "Jaroslav Hašek." }
+      ],
+      "dovednosti": [{ "id": "kviz", "nazev": "Kvíz", "typ": "teorie" }]
+    },
+    {
+      "id": "alkeny",
+      "nazev": "Chemie: alkeny",
+      "ikona": "🧪",
+      "popis": "Uhlovodíky s dvojnou vazbou.",
+      "lekce": [
+        {
+          "nadpis": "Co jsou alkeny",
+          "text": "<p><b>Alkeny</b> jsou uhlovodíky (jen C a H), které mají mezi uhlíky aspoň jednu <b>dvojnou vazbu C=C</b>. Jsou to <b>nenasycené</b> uhlovodíky.</p><p>Obecný vzorec: <b>C<sub>n</sub>H<sub>2n</sub></b> (vodíků je dvakrát víc než uhlíků).</p><p>Názvy končí na <b>-en</b>: ethen (eten), propen, buten…</p>"
+        },
+        {
+          "nadpis": "Ethen a propen",
+          "text": "<ul><li><b>Ethen</b> C<sub>2</sub>H<sub>4</sub> (H<sub>2</sub>C=CH<sub>2</sub>) – nejjednodušší alken. Je to plyn a rostliny ho vylučují: <b>urychluje zrání ovoce</b> (proto zrají banány vedle jablek rychleji). Vyrábí se z něj <b>polyethylen (PE)</b> – sáčky, fólie.</li><li><b>Propen</b> C<sub>3</sub>H<sub>6</sub> → <b>polypropylen (PP)</b> – kelímky, víčka, hračky.</li></ul>"
+        },
+        {
+          "nadpis": "Jak reagují",
+          "text": "<ul><li><b>Adice</b> – dvojná vazba se „rozpojí“ a na uhlíky se přidají další atomy. Ethen + vodík → ethan (z alkenu je alkan).</li><li><b>Důkaz dvojné vazby:</b> alken <b>odbarví bromovou vodu</b> (brom se naváže adicí).</li><li><b>Polymerace</b> – spousta malých molekul se spojí do dlouhého řetězce (z ethenu polyethylen).</li><li>Alkeny <b>hoří</b> (vzniká CO<sub>2</sub> a voda).</li></ul>"
+        }
+      ],
+      "otazky": [
+        { "text": "Jakou vazbu mají alkeny?", "moznosti": ["aspoň jednu dvojnou C=C", "jen jednoduché", "trojnou"], "spravne": 0, "vysvetleni": "Alkany mají jednoduché, alkeny dvojnou, alkyny trojnou." },
+        { "text": "Obecný vzorec alkenů je…", "moznosti": ["CₙH₂ₙ", "CₙH₂ₙ₊₂", "CₙH₂ₙ₋₂"], "spravne": 0, "vysvetleni": "CₙH₂ₙ₊₂ mají alkany, CₙH₂ₙ₋₂ alkyny." },
+        { "text": "Vzorec ethenu je…", "moznosti": ["C₂H₄", "C₂H₆", "C₂H₂"], "spravne": 0, "vysvetleni": "C₂H₆ je ethan, C₂H₂ ethyn." },
+        { "text": "Kolik vodíků má alken se 4 uhlíky (buten)?", "moznosti": ["8", "10", "6"], "spravne": 0, "vysvetleni": "2 · 4 = 8, tedy C₄H₈." },
+        { "text": "Který plyn urychluje zrání ovoce?", "moznosti": ["ethen", "methan", "kyslík"], "spravne": 0, "vysvetleni": "Ethen (ethylen) je rostlinný hormon zrání." },
+        { "text": "Z ethenu se vyrábí…", "moznosti": ["polyethylen (PE)", "sklo", "papír"], "spravne": 0, "vysvetleni": "Polymerací ethenu vzniká polyethylen." },
+        { "text": "Typická reakce alkenů, kdy se na dvojnou vazbu něco přidá, se jmenuje…", "moznosti": ["adice", "neutralizace", "fotosyntéza"], "spravne": 0, "vysvetleni": "Adice = přidání atomů na násobnou vazbu." },
+        { "text": "Čím dokážeme dvojnou vazbu?", "moznosti": ["odbarvením bromové vody", "lakmusovým papírkem", "magnetem"], "spravne": 0, "vysvetleni": "Alkeny odbarvují bromovou vodu." },
+        { "text": "Alkeny jsou uhlovodíky…", "moznosti": ["nenasycené", "nasycené", "aromatické"], "spravne": 0, "vysvetleni": "Kvůli dvojné vazbě dokážou přijmout další atomy – jsou nenasycené." },
+        { "text": "Ethen + vodík (adice) dá…", "moznosti": ["ethan", "ethyn", "vodu"], "spravne": 0, "vysvetleni": "Dvojná vazba se změní na jednoduchou – vznikne alkan ethan." }
+      ],
+      "dovednosti": [{ "id": "kviz", "nazev": "Kvíz", "typ": "teorie" }]
+    },
+    {
+      "id": "oxidy",
+      "nazev": "Přírodopis: oxidy",
+      "ikona": "💎",
+      "popis": "Minerály, ve kterých je kyslík: křemen, hematit, korund…",
+      "lekce": [
+        {
+          "nadpis": "Oxidy v mineralogii",
+          "text": "<p><b>Oxidy</b> jsou minerály složené z <b>kyslíku</b> a dalšího prvku. Patří k nim drahokamy i důležité rudy kovů. Zajímavost: i <b>led</b> (H<sub>2</sub>O) je vlastně oxid.</p>"
+        },
+        {
+          "nadpis": "Křemen SiO₂",
+          "text": "<p>Nejrozšířenější minerál zemské kůry, <b>tvrdost 7</b> (poškrábe sklo). Barevné odrůdy:</p><ul><li><b>křišťál</b> – čirý</li><li><b>ametyst</b> – fialový</li><li><b>záhněda</b> – hnědá</li><li><b>růženín</b> – růžový</li><li><b>citrín</b> – žlutý</li></ul><p>Skrytě krystalické: <b>chalcedon</b>, <b>achát</b> (pruhovaný), <b>jaspis</b>. Opál je SiO<sub>2</sub> s vodou.</p>"
+        },
+        {
+          "nadpis": "Rudy a drahokamy",
+          "text": "<ul><li><b>Hematit</b> (krevel) Fe<sub>2</sub>O<sub>3</sub> – ruda železa, <b>červený vryp</b></li><li><b>Magnetit</b> Fe<sub>3</sub>O<sub>4</sub> – ruda železa, <b>magnetický</b></li><li><b>Korund</b> Al<sub>2</sub>O<sub>3</sub> – <b>tvrdost 9</b>; odrůdy <b>rubín</b> (červený) a <b>safír</b> (modrý)</li><li><b>Kasiterit</b> (cínovec) SnO<sub>2</sub> – ruda cínu, Krušné hory</li><li><b>Uraninit</b> (smolinec) UO<sub>2</sub> – ruda uranu, Jáchymov; právě z jáchymovské rudy bylo objeveno radium</li><li><b>Pyroluzit</b> MnO<sub>2</sub> – ruda manganu</li></ul>"
+        }
+      ],
+      "otazky": [
+        { "text": "Oxidy jsou sloučeniny prvku s…", "moznosti": ["kyslíkem", "sírou", "chlorem"], "spravne": 0, "vysvetleni": "Oxid = prvek + kyslík." },
+        { "text": "Vzorec křemene je…", "moznosti": ["SiO₂", "Fe₂O₃", "Al₂O₃"], "spravne": 0, "vysvetleni": "Křemen = oxid křemičitý SiO₂." },
+        { "text": "Fialová odrůda křemene se jmenuje…", "moznosti": ["ametyst", "záhněda", "růženín"], "spravne": 0, "vysvetleni": "Záhněda je hnědá, růženín růžový." },
+        { "text": "Jakou tvrdost má křemen?", "moznosti": ["7", "3", "10"], "spravne": 0, "vysvetleni": "Křemen má tvrdost 7, poškrábe sklo." },
+        { "text": "Rubín a safír jsou odrůdy…", "moznosti": ["korundu", "křemene", "hematitu"], "spravne": 0, "vysvetleni": "Korund Al₂O₃, tvrdost 9." },
+        { "text": "Který minerál je magnetický?", "moznosti": ["magnetit", "křemen", "korund"], "spravne": 0, "vysvetleni": "Magnetit Fe₃O₄ přitahuje magnet." },
+        { "text": "Hematit je ruda…", "moznosti": ["železa", "cínu", "uranu"], "spravne": 0, "vysvetleni": "Hematit (krevel) Fe₂O₃ – červený vryp." },
+        { "text": "Ruda cínu z Krušných hor je…", "moznosti": ["kasiterit (cínovec)", "pyroluzit", "magnetit"], "spravne": 0, "vysvetleni": "Kasiterit SnO₂." },
+        { "text": "Uraninit (smolinec) se těžil hlavně v…", "moznosti": ["Jáchymově", "Kladně", "Ostravě"], "spravne": 0, "vysvetleni": "Jáchymov v Krušných horách." },
+        { "text": "Čirá odrůda křemene je…", "moznosti": ["křišťál", "citrín", "achát"], "spravne": 0, "vysvetleni": "Křišťál je průhledný jako sklo." }
+      ],
+      "dovednosti": [{ "id": "kviz", "nazev": "Kvíz", "typ": "teorie" }]
+    },
+    {
+      "id": "grafika",
+      "nazev": "Informatika: ořezy a vrstvy",
+      "ikona": "🖼️",
+      "popis": "Jak funguje ořez a vrstvy v grafickém editoru.",
+      "lekce": [
+        {
+          "nadpis": "Ořez (crop)",
+          "text": "<p><b>Ořez</b> odstraní okraje obrázku – zůstane jen vybraný obdélník. Obrázek se tím <b>zmenší</b> (má méně pixelů), ale to, co zůstalo, se nezhorší.</p><ul><li>Ořez můžeš zamknout na <b>poměr stran</b>: 1 : 1 (čtverec na profilovku), 4 : 3, 16 : 9 (širokoúhlé video). Zase ten poměr!</li><li><b>Pravidlo třetin:</b> důležitou věc dej na čáru třetin, ne doprostřed – fotka je zajímavější.</li></ul>"
+        },
+        {
+          "nadpis": "Vrstvy",
+          "text": "<p>Vrstvy jsou jako <b>průhledné fólie</b> položené na sobě. Co je na <b>horní</b> vrstvě, zakrývá to, co je pod ní.</p><ul><li><b>Pořadí vrstev</b> přetahuješ v panelu Vrstvy – horní v seznamu = navrchu v obrázku.</li><li><b>Krytí (opacity)</b> – jak moc je vrstva průhledná (0 % neviditelná, 100 % plná).</li><li><b>Oko</b> 👁 vrstvu skryje, <b>zámek</b> ji chrání před úpravou.</li><li><b>Maska vrstvy</b> – skryje část vrstvy, aniž bys ji smazal (černá skrývá, bílá ukazuje).</li></ul>"
+        },
+        {
+          "nadpis": "Ukládání",
+          "text": "<ul><li><b>PNG</b> – umí <b>průhlednost</b>, nekazí kvalitu (loga, výřezy).</li><li><b>JPG</b> – fotky, menší soubor, <b>neumí průhlednost</b>.</li><li>Vrstvy se uloží jen v „pracovním“ formátu editoru: <b>XCF</b> (GIMP), <b>PSD</b> (Photoshop, Photopea). Při exportu do PNG/JPG se vrstvy <b>sloučí</b>.</li></ul><p>Tip: <b>nedestruktivní úpravy</b> = pracuj s maskami a kopiemi vrstev, ať se můžeš kdykoli vrátit.</p>"
+        }
+      ],
+      "otazky": [
+        { "text": "Co udělá ořez obrázku?", "moznosti": ["odstraní okraje a zmenší rozměry", "zvětší rozlišení", "změní barvy"], "spravne": 0, "vysvetleni": "Ořez zachová jen vybranou část." },
+        { "text": "Která vrstva je v obrázku vidět navrchu?", "moznosti": ["ta nahoře v panelu Vrstvy", "ta dole v panelu", "ta s nejdelším názvem"], "spravne": 0, "vysvetleni": "Horní vrstva v seznamu zakrývá ty pod ní." },
+        { "text": "Krytí (opacity) 0 % znamená, že vrstva je…", "moznosti": ["úplně průhledná", "úplně plná", "smazaná"], "spravne": 0, "vysvetleni": "0 % = neviditelná, ale pořád existuje." },
+        { "text": "Který formát umí průhledné pozadí?", "moznosti": ["PNG", "JPG", "oba"], "spravne": 0, "vysvetleni": "JPG průhlednost neumí." },
+        { "text": "V jakém formátu se uloží vrstvy v GIMPu?", "moznosti": ["XCF", "JPG", "PNG"], "spravne": 0, "vysvetleni": "XCF je pracovní formát GIMPu (Photoshop: PSD)." },
+        { "text": "Maska vrstvy slouží k tomu, aby…", "moznosti": ["se část vrstvy skryla bez smazání", "se vrstva zkopírovala", "se změnila velikost plátna"], "spravne": 0, "vysvetleni": "Maska skrývá nedestruktivně – kdykoli to jde vrátit." },
+        { "text": "Na profilovou fotku se hodí ořez v poměru…", "moznosti": ["1 : 1", "16 : 9", "3 : 1"], "spravne": 0, "vysvetleni": "Profilovky bývají čtvercové." },
+        { "text": "Fotka 4 000 × 3 000 px se ořízne na poměr 16 : 9 a šířka zůstane 4 000 px. Jaká bude výška?", "moznosti": ["2 250 px", "3 000 px", "1 600 px"], "spravne": 0, "vysvetleni": "4 000 : 16 · 9 = 2 250 px. Poměr se hodí i v informatice!" },
+        { "text": "Co se stane s vrstvami při exportu do JPG?", "moznosti": ["sloučí se do jedné", "uloží se zvlášť", "smažou se všechny kromě horní"], "spravne": 0, "vysvetleni": "JPG i PNG mají jen jednu vrstvu – vše se sloučí." },
+        { "text": "Pravidlo třetin radí dát hlavní věc…", "moznosti": ["na čáru nebo průsečík třetin", "přesně doprostřed", "do rohu"], "spravne": 0, "vysvetleni": "Fotka pak působí živěji." }
+      ],
+      "dovednosti": [{ "id": "kviz", "nazev": "Kvíz", "typ": "teorie" }]
+    },
+    {
+      "id": "zavislosti",
+      "nazev": "Výchova ke zdraví: závislosti",
+      "ikona": "🛡️",
+      "popis": "Jak závislost vzniká, jak ji poznat a kde hledat pomoc.",
+      "lekce": [
+        {
+          "nadpis": "Co je závislost",
+          "text": "<p><b>Závislost</b> je stav, kdy člověk něco <b>musí</b> mít nebo dělat, i když mu to škodí, a <b>nedokáže přestat</b>.</p><ul><li><b>Látkové:</b> nikotin (cigarety i <b>vapy</b>), alkohol, drogy, některé léky, ve velkém i kofein (energetické nápoje)</li><li><b>Nelátkové:</b> hry, sociální sítě, mobil, hazard (sázení, automaty, „lootboxy“)</li></ul>"
+        },
+        {
+          "nadpis": "Jak ji poznat",
+          "text": "<ul><li><b>Bažení</b> – silná touha, myšlenky se točí kolem toho</li><li><b>Ztráta kontroly</b> – „jen jednu hru“ a jsou to tři hodiny</li><li><b>Tolerance</b> – potřebuješ čím dál víc</li><li><b>Abstinenční příznaky</b> – bez toho je ti zle, jsi podrážděný</li><li><b>Zanedbávání</b> – kamarádů, školy, spánku, koníčků</li><li>Pokračuješ, <b>i když víš, že to škodí</b></li></ul>"
+        },
+        {
+          "nadpis": "Co pomáhá",
+          "text": "<ul><li>Umět <b>říct ne</b> (klidně, bez vysvětlování: „Nechci.“)</li><li>Koníčky, pohyb, kamarádi, dost <b>spánku</b></li><li>Pravidla pro mobil (třeba žádný displej hodinu před spaním)</li><li>Mluvit s někým, komu věříš – rodiče, učitel, školní psycholog</li><li><b>Linka bezpečí 116 111</b> – zdarma, nonstop, i chat</li></ul><p><b>Projekt do školy:</b> zkus si týden zapisovat čas na mobilu – a pak vymyslet, co s ním.</p>"
+        }
+      ],
+      "otazky": [
+        { "text": "Která závislost je nelátková?", "moznosti": ["na hraní her", "na nikotinu", "na alkoholu"], "spravne": 0, "vysvetleni": "Nelátkové závislosti nejsou na chemické látce, ale na činnosti." },
+        { "text": "Tolerance znamená, že…", "moznosti": ["člověk potřebuje čím dál víc", "člověk je ke všem milý", "závislost zmizí"], "spravne": 0, "vysvetleni": "Tělo nebo mozek si zvykne a stejné množství už nestačí." },
+        { "text": "Obsahují e-cigarety (vapy) obvykle nikotin?", "moznosti": ["ano, a jsou návykové", "ne, jsou to jen vonné páry"], "spravne": 0, "vysvetleni": "Většina náplní obsahuje nikotin, který je silně návykový." },
+        { "text": "Abstinenční příznaky jsou…", "moznosti": ["potíže, když člověk látku nebo činnost nemá", "radost z úspěchu", "příznaky chřipky"], "spravne": 0, "vysvetleni": "Podrážděnost, neklid, třes – když chybí to, na čem je člověk závislý." },
+        { "text": "Telefonní číslo Linky bezpečí je…", "moznosti": ["116 111", "112", "155"], "spravne": 0, "vysvetleni": "116 111, zdarma a nonstop. 112 a 155 jsou tísňová čísla." },
+        { "text": "Který je znak možné závislosti na mobilu?", "moznosti": ["zanedbávání spánku a kamarádů kvůli mobilu", "občas si napsat se spolužákem", "poslech hudby cestou do školy"], "spravne": 0, "vysvetleni": "Problém je, když mobil vytlačuje ostatní důležité věci." },
+        { "text": "Jak nejlépe odmítnout nabídnutou cigaretu?", "moznosti": ["klidně a jasně: „Ne, díky.“", "vzít si a zahodit", "utéct"], "spravne": 0, "vysvetleni": "Asertivní odmítnutí nepotřebuje dlouhé vysvětlování." },
+        { "text": "Hazard je…", "moznosti": ["sázení peněz na náhodu", "sport", "druh hudby"], "spravne": 0, "vysvetleni": "Sázky, automaty i placené „lootboxy“ ve hrách fungují podobně." },
+        { "text": "Co pomáhá předcházet závislostem?", "moznosti": ["koníčky, pohyb a dost spánku", "být pořád sám", "nikomu nic neříkat"], "spravne": 0, "vysvetleni": "Spokojený život s kamarády a koníčky je nejlepší prevence." }
+      ],
+      "dovednosti": [{ "id": "kviz", "nazev": "Kvíz", "typ": "teorie" }]
+    }
+  ]
+}

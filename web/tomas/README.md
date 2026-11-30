@@ -1,0 +1,57 @@
+# Tomášova mise
+
+Doučovací aplikace pro osmáka, který kvůli nemoci zameškal výuku. Adresa po nasazení: `/tomas/`. Běží v prohlížeči
+na PC, tabletu i telefonu, bez serveru. Postup je jen v `localStorage` (klíč `tomas-v1`); záloha a přenos na jiné
+zařízení jdou v souhrnu pro rodiče (💾 Záloha / 📂 Načíst zálohu). Žádné zvuky.
+
+## Jak to běží
+
+Základna (domovská obrazovka) ukazuje **Dnešní misi** (doporučené téma z matematiky, Věty dne, doporučená planeta
+z češtiny), planety po předmětech s kruhovým **ukazatelem porozumění**, hodnost, ⚡ body a 🔥 řadu dní.
+
+Každá planeta (téma) má tři kroky:
+
+1. **Brief** – pár karet s výkladem (robot Kvído), mezi nimi krátké „Rozumíš?“ otázky s vysvětlením.
+2. **Trénink** – kola po 8 úlohách. Dovednosti se otevírají postupně (dokud neumí první, další chodí jen zřídka),
+   slabší dovednosti chodí častěji. Chyba = druhý pokus (u typických chyb konkrétní rada, „pasti“), pak postup
+   řešení a podobná úloha se za 2 úlohy vrátí. 💡 Nápověda ukáže první krok (úloha se počítá jen částečně).
+3. **Souboj s kometou Popletou** – od 60 % porozumění; 6 úloh bez nápovědy, smí 1 chybu. Výhra = ⭐ na planetě.
+
+**Věty dne:** 5 vět denně na celý rozbor (podmět, přísudek, předmět, přívlastek), nejdřív věty, které ještě nedělal.
+
+## Metrika porozumění
+
+Každá dovednost má skóre 0–1: napoprvé bez nápovědy `s += (1 − s) · 0,34`, s nápovědou/napodruhé `· 0,08`,
+chyba `s · 0,6`. Po 3 dnech bez procvičení klesá o 3 % denně. Porozumění tématu = 10 % za brief + 90 % průměr
+dovedností. Úrovně: Začínám, Rozumím (30 %), Umím (60 %), Mistr (85 %).
+
+## Souhrn pro rodiče
+
+Tlačítko 👪 na základně: čas (aktivní, jen když je vidět úloha nebo brief a dítě bylo do 90 s aktivní), dny,
+úspěšnost, graf 14 dní, tabulka témat (porozumění, stav, úlohy, čas, naposledy), slabé dovednosti, chycené pasti,
+záměny větných členů, posledních 10 chyb (zadání, jeho odpověď, správně), doporučení. Tisk / PDF a kopie textu.
+
+## Soubory
+
+| soubor | co dělá |
+|---|---|
+| `hra.js` | obrazovky a ovládání |
+| `jadro.js` | stav, metrika, výběr dovedností, řada dní, odznaky, souhrn pro rodiče (bez DOM) |
+| `kurz.js` | spojí data a vyrobí úlohu pro dovednost |
+| `mat.js` | 33 generátorů matematických úloh, kontrola odpovědí (čísla, poměry, volby), pasti |
+| `cj.js` | věty se značkami, kontrola rozboru, úloha „urči větný člen“ |
+| `kresby.js` | vymyšlené postavičky (robot Kvído, kometa Popleta) a prstenec |
+| `data/mat.json`, `cj.json`, `bonus.json` | témata: briefy, dovednosti, otázky |
+| `data/cermat.json` | 28 vlastních úloh ve stylu přijímaček (ne kopie testů) |
+| `data/vety.json` | věty na rozbor |
+
+**Zápis věty:** `Malý[pk] pes[po] hlasitě[pu] štěká[pr].` – `po` podmět, `pr` přísudek, `pt` předmět, `pk`/`pn`
+přívlastek shodný/neshodný, `pu` příslovečné určení (nebarví se). `{my} Jedeme[pr] na hory[pu].` = nevyjádřený
+podmět. Předložky a spojky bez značky jsou neutrální. Místo textu může být `{ "v": "...", "pozn": "vysvětlení" }`.
+
+**Dovednost** v JSONu: `gen` (generátor z `mat.js`), `geny` (náhodně z více), `zdroj: "cermat"`,
+`typ: "teorie"` (otázky tématu), `typ: "rozbor"` s `pera` a filtrem `vety: { musi, bez }` (zvláštní značky `nevyj`,
+`pr2`, `pa`), `typ: "urci"` s `moznosti`.
+
+Kontrola dat a logiky: `node nastroje/tomas-test.mjs`. Ladění v prohlížeči: `window.__tomas`, aktuální úloha
+`window.__tomasUloha`.

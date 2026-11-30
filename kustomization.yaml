@@ -276,6 +276,25 @@ configMapGenerator:
       - web/casy/data/hoste.json
       - web/casy/data/jazyk.json
       - web/casy/data/vety.json
+  - name: vrskola-tomas   # samostatná aplikace Tomášova mise na /tomas/ (doučení 8. třídy: matematika, čeština, bonusy)
+    files:
+      - web/tomas/index.html
+      - web/tomas/styl.css
+      - web/tomas/hra.js
+      - web/tomas/jadro.js
+      - web/tomas/kurz.js
+      - web/tomas/mat.js
+      - web/tomas/cj.js
+      - web/tomas/kresby.js
+      - web/tomas/manifest.json
+      - web/tomas/ikona.svg
+  - name: vrskola-tomas-data   # briefy, úlohy CERMAT, věty na rozbor a bonusové kvízy Tomášovy mise, servíruje se z /tomas/data/
+    files:
+      - web/tomas/data/mat.json
+      - web/tomas/data/cj.json
+      - web/tomas/data/bonus.json
+      - web/tomas/data/vety.json
+      - web/tomas/data/cermat.json
   - name: vrskola-nginx
     files:
       - deploy/default.conf

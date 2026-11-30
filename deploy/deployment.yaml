@@ -110,6 +110,12 @@ spec:
             - name: casy-data
               mountPath: /usr/share/nginx/casy-data
               readOnly: true
+            - name: tomas
+              mountPath: /usr/share/nginx/tomas
+              readOnly: true
+            - name: tomas-data
+              mountPath: /usr/share/nginx/tomas-data
+              readOnly: true
             - name: nginx-conf
               mountPath: /etc/nginx/conf.d
               readOnly: true
@@ -182,6 +188,12 @@ spec:
         - name: casy-data
           configMap:
             name: vrskola-casy-data
+        - name: tomas
+          configMap:
+            name: vrskola-tomas
+        - name: tomas-data
+          configMap:
+            name: vrskola-tomas-data
         - name: nginx-conf
           configMap:
             name: vrskola-nginx

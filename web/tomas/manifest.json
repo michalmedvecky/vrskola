@@ -1,0 +1,10 @@
+{
+  "name": "Tomášova mise",
+  "short_name": "Mise",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0d1030",
+  "theme_color": "#0d1030",
+  "icons": [{ "src": "ikona.svg", "sizes": "any", "type": "image/svg+xml" }]
+}
