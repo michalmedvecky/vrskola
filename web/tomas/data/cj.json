@@ -1,0 +1,245 @@
+{
+  "predmet": "cj",
+  "nazev": "Čeština",
+  "pera": {
+    "po": { "nazev": "podmět", "otazka": "Kdo? Co? (1. pád)" },
+    "pr": { "nazev": "přísudek", "otazka": "Co dělá? Co se s ním děje? Jaký je?" },
+    "pt": { "nazev": "předmět", "otazka": "pádová otázka od slovesa (2., 3., 4., 6., 7. pád)" },
+    "pa": { "nazev": "přívlastek", "otazka": "Jaký? Který? Čí? (k podstatnému jménu)" },
+    "pk": { "nazev": "přívlastek shodný", "otazka": "stojí před jménem a mění se s ním" },
+    "pn": { "nazev": "přívlastek neshodný", "otazka": "stojí za jménem a nemění se" },
+    "x": { "nazev": "jiný větný člen", "otazka": "např. příslovečné určení (kde? kdy? jak?)" }
+  },
+  "temata": [
+    {
+      "id": "skladba",
+      "nazev": "Věta a skladební dvojice",
+      "ikona": "🧩",
+      "popis": "Jak spolu slova ve větě drží. Úvod do větné skladby.",
+      "lekce": [
+        {
+          "nadpis": "Co je větná skladba",
+          "text": "<p><b>Větná skladba</b> (syntax) zkoumá, jak se slova spojují do vět. Slova ve větě nejsou jen nasypaná za sebou – <b>drží spolu ve dvojicích</b>.</p><p class='vzor'>[[Malý[pk] pes[po] štěká[pr].]]</p><p>Kdo štěká? → <b>pes</b>. Jaký pes? → <b>malý</b>. Každá taková dvojice je <b>skladební dvojice</b>.</p>"
+        },
+        {
+          "nadpis": "Řídící a závislé slovo",
+          "text": "<p>Ve skladební dvojici jedno slovo <b>řídí</b> a druhé na něm <b>závisí</b>. Od řídícího slova se ptáme na závislé:</p><ul><li><b>pes</b> → jaký? → malý (řídí <i>pes</i>)</li><li><b>čte</b> → co? → knihu (řídí <i>čte</i>)</li></ul>",
+          "otazka": { "text": "Ve dvojici „červené jablko“ je řídící slovo…", "moznosti": ["červené", "jablko"], "spravne": 1, "vysvetleni": "Ptáme se od jablka: jaké jablko? červené. Řídí tedy jablko." }
+        },
+        {
+          "nadpis": "Základní skladební dvojice",
+          "text": "<p>Nejdůležitější dvojice ve větě je <b>podmět + přísudek</b>. Říká se jí <b>základní skladební dvojice</b> – je to kostra věty.</p><p class='vzor'>[[Malý[pk] pes[po] hlasitě[pu] štěká[pr].]] → kostra: <b>pes štěká</b></p><p>Ostatní dvojice větu jen <b>rozvíjejí</b> (doplňují) – jsou to <b>rozvíjející skladební dvojice</b>.</p>",
+          "otazka": { "text": "Která dvojice je základní? „Babička peče voňavé buchty.“", "moznosti": ["babička peče", "peče buchty", "voňavé buchty"], "spravne": 0, "vysvetleni": "Kdo peče? babička – podmět a přísudek. Ostatní dvojice větu rozvíjejí." }
+        },
+        {
+          "nadpis": "Jak budeme značit",
+          "text": "<p>Ve škole se větné členy podtrhávají. V aplikaci barevnými pery:</p><p class='legenda'><span class='r-po'>podmět</span> jednou čarou &nbsp; <span class='r-pr'>přísudek</span> dvěma čarami<br><span class='r-pt'>předmět</span> čárkovaně &nbsp; <span class='r-pa'>přívlastek</span> vlnovkou</p><p>Vybereš pero a klepeš na slova. Kliknutím znovu barvu smažeš.</p>"
+        }
+      ],
+      "otazky": [
+        { "text": "Jak se jinak říká větné skladbě?", "moznosti": ["syntax", "tvarosloví", "pravopis"], "spravne": 0, "vysvetleni": "Větná skladba = syntax. Tvarosloví (morfologie) se zabývá slovními druhy a tvary slov." },
+        { "text": "Základní skladební dvojici tvoří…", "moznosti": ["podmět a přísudek", "přísudek a předmět", "podmět a přívlastek"], "spravne": 0, "vysvetleni": "Podmět a přísudek jsou kostra věty." },
+        { "text": "Ve dvojici „čte knihu“ je řídící slovo…", "moznosti": ["čte", "knihu"], "spravne": 0, "vysvetleni": "Ptáme se od slovesa: čte co? knihu." },
+        { "text": "Ve dvojici „můj bratr“ je závislé slovo…", "moznosti": ["můj", "bratr"], "spravne": 0, "vysvetleni": "Čí bratr? můj. Závislé je „můj“." },
+        { "text": "Která dvojice je základní? „Včera večer přijela teta z Prahy.“", "moznosti": ["teta přijela", "přijela večer", "teta z Prahy"], "spravne": 0, "vysvetleni": "Kdo přijel? teta. Podmět teta, přísudek přijela." },
+        { "text": "Která dvojice je rozvíjející? „Kluci hrají fotbal.“", "moznosti": ["kluci hrají", "hrají fotbal"], "spravne": 1, "vysvetleni": "Kluci hrají = základní (podmět + přísudek). Hrají co? fotbal = rozvíjející." },
+        { "text": "Skladební dvojice je…", "moznosti": ["dvojice slov, kde jedno závisí na druhém", "dvě slova vedle sebe", "dvě věty v souvětí"], "spravne": 0, "vysvetleni": "Slova nemusí stát vedle sebe, jde o to, že jedno určuje druhé." },
+        { "text": "Ve dvojici „pije rychle“ je řídící slovo…", "moznosti": ["pije", "rychle"], "spravne": 0, "vysvetleni": "Jak pije? rychle. Řídí sloveso." }
+      ],
+      "dovednosti": [
+        { "id": "teorie", "nazev": "Pojmy a dvojice", "typ": "teorie" },
+        { "id": "kostra", "nazev": "Najdi kostru věty", "typ": "rozbor", "pera": ["po", "pr"], "vety": { "bez": ["nevyj"] } }
+      ]
+    },
+    {
+      "id": "podmet",
+      "nazev": "Podmět",
+      "ikona": "👤",
+      "popis": "Kdo? Co? Vyjádřený, nevyjádřený i několikanásobný podmět.",
+      "lekce": [
+        {
+          "nadpis": "Kdo nebo co to dělá",
+          "text": "<p><b>Podmět</b> je ten, kdo (nebo co) něco dělá nebo o kom se něco říká. Ptáme se <b>Kdo? Co?</b> – je v <b>1. pádě</b>.</p><p class='vzor'>[[Maminka[po] vaří[pr].]] &nbsp; Kdo vaří? → maminka</p>"
+        },
+        {
+          "nadpis": "Trik: začni slovesem",
+          "text": "<p>Nejjistější postup: <b>najdi sloveso</b> (přísudek) a zeptej se <b>Kdo/co + sloveso?</b></p><p class='vzor'>[[Na[] louce[pu] kvetou[pr] sedmikrásky[po].]]</p><p>Co kvete? → <b>sedmikrásky</b>. Podmět <b>nemusí být na začátku</b> věty!</p>",
+          "otazka": { "text": "Co je podmět ve větě „Za domem teče potok.“?", "moznosti": ["domem", "teče", "potok"], "spravne": 2, "vysvetleni": "Co teče? potok. „Za domem“ říká kde – to není podmět." }
+        },
+        {
+          "nadpis": "Podmět není vždycky podstatné jméno",
+          "text": "<p>Podmětem může být i <b>zájmeno</b> (já, ty, on, nikdo, všichni) nebo <b>číslovka</b>.</p><p class='vzor'>[[Ty[po] jsi[pr] dnes[pu] veselý[pr].]] &nbsp; [[Nikdo[po] nevěděl[pr] odpověď[pt].]]</p>"
+        },
+        {
+          "nadpis": "Nevyjádřený podmět",
+          "text": "<p>Někdy podmět ve větě <b>vůbec není napsaný</b>, ale poznáme ho z tvaru slovesa:</p><p class='vzor'>[[{my} Jedeme[pr] na[] hory[pu].]] → kdo jede? <b>(my)</b></p><p>Takovému podmětu říkáme <b>nevyjádřený</b>. V aplikaci na to máš tlačítko <b>„podmět nevyjádřený“</b>.</p>",
+          "otazka": { "text": "Jaký je podmět ve větě „Píšu úkol.“?", "moznosti": ["úkol", "nevyjádřený (já)", "píšu"], "spravne": 1, "vysvetleni": "Kdo píše? já – ve větě to napsané není, podmět je nevyjádřený." }
+        },
+        {
+          "nadpis": "Několikanásobný podmět",
+          "text": "<p>Když dělá něco víc lidí najednou, má věta <b>několikanásobný podmět</b>:</p><p class='vzor'>[[Petr[po] a[] Jana[po] tancují[pr].]]</p><p>Označ <b>oba</b>. Spojka <i>a</i> nepatří k žádnému členu.</p>"
+        }
+      ],
+      "otazky": [
+        { "text": "Na podmět se ptáme…", "moznosti": ["Kdo? Co?", "Koho? Co?", "Jaký?"], "spravne": 0, "vysvetleni": "Podmět je v 1. pádě: kdo? co?" },
+        { "text": "V jakém pádě je podmět?", "moznosti": ["v 1. pádě", "ve 4. pádě", "v libovolném"], "spravne": 0, "vysvetleni": "Podmět je v 1. pádě." },
+        { "text": "Ve větě „Včera jsme byli v kině.“ je podmět…", "moznosti": ["včera", "nevyjádřený (my)", "kině"], "spravne": 1, "vysvetleni": "Kdo byl v kině? my – podmět je nevyjádřený." },
+        { "text": "Podmět ve větě „Psa honí kočka.“ je…", "moznosti": ["psa", "kočka", "honí"], "spravne": 1, "vysvetleni": "Kdo honí? kočka. „Psa“ je 4. pád (koho honí?), to je předmět." },
+        { "text": "Kolik podmětů má věta „Táta, máma i brácha jeli na kole.“?", "moznosti": ["jeden", "dva", "tři"], "spravne": 2, "vysvetleni": "Táta, máma, brácha – několikanásobný podmět." },
+        { "text": "Může být podmětem zájmeno?", "moznosti": ["ano (např. ty, on, nikdo)", "ne, jen podstatné jméno"], "spravne": 0, "vysvetleni": "Ano: „On přišel.“ – podmět on." },
+        { "text": "Kde ve větě stojí podmět?", "moznosti": ["vždy na začátku", "kdekoli", "vždy před slovesem"], "spravne": 1, "vysvetleni": "Čeština má volný slovosled: „Na louce kvetou sedmikrásky.“" }
+      ],
+      "dovednosti": [
+        { "id": "teorie", "nazev": "Pojmy o podmětu", "typ": "teorie" },
+        { "id": "najdi", "nazev": "Najdi podmět", "typ": "rozbor", "pera": ["po"], "vety": { "musi": ["po"] } },
+        { "id": "nevyj", "nazev": "Nevyjádřený podmět", "typ": "rozbor", "pera": ["po"], "vety": { "musi": ["nevyj"] } },
+        { "id": "urci", "nazev": "Je to podmět?", "typ": "urci", "moznosti": ["po", "pr", "x"], "vety": { "bez": ["pt"] } }
+      ]
+    },
+    {
+      "id": "prisudek",
+      "nazev": "Přísudek",
+      "ikona": "⚡",
+      "popis": "Slovesný, složený a jmenný se sponou.",
+      "lekce": [
+        {
+          "nadpis": "Co dělá podmět",
+          "text": "<p><b>Přísudek</b> říká, <b>co podmět dělá</b>, co se s ním děje nebo jaký je. Většinou je to <b>sloveso v určitém tvaru</b>.</p><p class='vzor'>[[Telefon[po] zazvonil[pr].]] &nbsp; Co telefon udělal? → zazvonil</p>"
+        },
+        {
+          "nadpis": "Přísudek z víc slov",
+          "text": "<p>Sloveso může mít <b>složený tvar</b> – pak je přísudek celý:</p><ul><li>budoucí čas: [[Děti[po] budou[pr] malovat[pr].]]</li><li>minulý čas: [[{já} Přečetl[pr] jsem[pr] zajímavou[pk] knihu[pt].]]</li></ul><p>A taky s <b>modálním slovesem</b> (musí, může, chce, smí, má, umí) – <b>slovesný přísudek složený</b>:</p><p class='vzor'>[[Brácha[po] musí[pr] uklízet[pr].]]</p>",
+          "otazka": { "text": "Co je přísudek ve větě „Zítra budu psát test.“?", "moznosti": ["budu", "budu psát", "psát test"], "spravne": 1, "vysvetleni": "„Budu psát“ je jeden slovesný tvar (budoucí čas), přísudek tvoří obě slova." }
+        },
+        {
+          "nadpis": "Jmenný přísudek se sponou",
+          "text": "<p>Když sloveso <b>být</b> spojuje podmět s jménem, je přísudek <b>jmenný se sponou</b>: spona (být) + jméno.</p><p class='vzor'>[[Pavel[po] je[pr] kuchař[pr].]] &nbsp; [[Polévka[po] byla[pr] studená[pr].]]</p><p>Obě slova jsou přísudek. Pozor: „studená“ tu <b>není přívlastek</b>, je součástí přísudku!</p>",
+          "otazka": { "text": "Ve větě „Den byl krásný.“ je slovo „krásný“…", "moznosti": ["přívlastek", "součást přísudku", "podmět"], "spravne": 1, "vysvetleni": "„Byl krásný“ je jmenný přísudek se sponou. Přívlastek by byl v „Krásný den skončil.“" }
+        }
+      ],
+      "otazky": [
+        { "text": "Přísudek je nejčastěji…", "moznosti": ["sloveso", "podstatné jméno", "přídavné jméno"], "spravne": 0, "vysvetleni": "Přísudek tvoří sloveso v určitém tvaru." },
+        { "text": "Ve větě „Vojta umí hrát šachy.“ je přísudek…", "moznosti": ["umí", "umí hrát", "hrát šachy"], "spravne": 1, "vysvetleni": "Modální sloveso umí + infinitiv hrát = slovesný přísudek složený." },
+        { "text": "Jaký je přísudek ve větě „Učitel byl nemocný.“?", "moznosti": ["slovesný", "jmenný se sponou"], "spravne": 1, "vysvetleni": "Byl (spona) + nemocný (jméno) = jmenný se sponou." },
+        { "text": "Které sloveso je modální?", "moznosti": ["muset", "běžet", "psát"], "spravne": 0, "vysvetleni": "Modální slovesa: muset, moci, chtít, smět, mít (povinnost), umět." },
+        { "text": "Ve větě „Psali jsme diktát.“ je přísudek…", "moznosti": ["psali", "psali jsme", "jsme diktát"], "spravne": 1, "vysvetleni": "Minulý čas psali jsme je jeden slovesný tvar." },
+        { "text": "Sponové sloveso je…", "moznosti": ["být", "mít", "dělat"], "spravne": 0, "vysvetleni": "Spona je sloveso být (byl, je, bude…)." },
+        { "text": "Ve větě „Tomáš bude brzy zdravý.“ je přísudek…", "moznosti": ["bude", "bude zdravý", "brzy zdravý"], "spravne": 1, "vysvetleni": "Bude (spona) + zdravý = jmenný přísudek se sponou. „Brzy“ říká kdy." }
+      ],
+      "dovednosti": [
+        { "id": "teorie", "nazev": "Druhy přísudku", "typ": "teorie" },
+        { "id": "najdi", "nazev": "Najdi přísudek", "typ": "rozbor", "pera": ["pr"], "vety": {} },
+        { "id": "slozeny", "nazev": "Přísudek z víc slov", "typ": "rozbor", "pera": ["pr"], "vety": { "musi": ["pr2"] } },
+        { "id": "dvojice", "nazev": "Podmět + přísudek", "typ": "rozbor", "pera": ["po", "pr"], "vety": {} }
+      ]
+    },
+    {
+      "id": "predmet",
+      "nazev": "Předmět",
+      "ikona": "🎁",
+      "popis": "Komu? Co? Koho? O čem? Předmět rozvíjí sloveso.",
+      "lekce": [
+        {
+          "nadpis": "Předmět rozvíjí sloveso",
+          "text": "<p><b>Předmět</b> doplňuje sloveso – říká, <b>koho nebo čeho</b> se děj týká. Ptáme se od slovesa <b>pádovou otázkou</b> (kromě 1. a 5. pádu):</p><table class='prevod'><tr><td>2. p.</td><td>koho? čeho?</td><td>bojí se <b>tmy</b></td></tr><tr><td>3. p.</td><td>komu? čemu?</td><td>pomáhá <b>sousedovi</b></td></tr><tr><td>4. p.</td><td>koho? co?</td><td>čte <b>knihu</b></td></tr><tr><td>6. p.</td><td>o kom? o čem?</td><td>mluví o <b>filmu</b></td></tr><tr><td>7. p.</td><td>s kým? čím?</td><td>hýbe <b>stolem</b></td></tr></table>"
+        },
+        {
+          "nadpis": "Víc předmětů",
+          "text": "<p>Věta může mít předmětů víc:</p><p class='vzor'>[[Eva[po] napsala[pr] babičce[pt] dopis[pt].]]</p><p>Napsala komu? → babičce (3. p.). Napsala co? → dopis (4. p.). I zájmena bývají předměty: [[Kamarád[po] mi[pt] půjčil[pr] kolo[pt].]]</p>",
+          "otazka": { "text": "Kolik předmětů má věta „Lucka dala kamarádce dárek.“?", "moznosti": ["jeden", "dva", "žádný"], "spravne": 1, "vysvetleni": "Dala komu? kamarádce. Dala co? dárek." }
+        },
+        {
+          "nadpis": "Podmět, nebo předmět?",
+          "text": "<p>Pozor na věty jako:</p><p class='vzor'>[[Psa[pt] honí[pr] kočka[po].]]</p><p>Kdo honí? → <b>kočka</b> (podmět, 1. p.). Koho honí? → <b>psa</b> (předmět, 4. p.). Rozhoduje <b>pád</b>, ne pořadí slov.</p>",
+          "otazka": { "text": "Ve větě „Mámu potěšila kytka.“ je předmět…", "moznosti": ["mámu", "kytka", "potěšila"], "spravne": 0, "vysvetleni": "Co potěšilo? kytka (podmět). Koho potěšila? mámu (předmět)." }
+        },
+        {
+          "nadpis": "Předložka k předmětu patří",
+          "text": "<p>Předmět může mít předložku: [[Kluci[po] čekají[pr] na[] autobus[pt].]] (čekají na co?). V aplikaci stačí označit podstatné jméno, předložku můžeš klidně přibarvit taky.</p>"
+        }
+      ],
+      "otazky": [
+        { "text": "Na předmět se ptáme…", "moznosti": ["pádovými otázkami kromě 1. a 5. pádu", "Kdo? Co?", "Kde? Kdy?"], "spravne": 0, "vysvetleni": "Předmět je v 2., 3., 4., 6. nebo 7. pádě." },
+        { "text": "Předmět rozvíjí…", "moznosti": ["sloveso", "podstatné jméno", "přídavné jméno"], "spravne": 0, "vysvetleni": "Ptáme se od slovesa: čte co? knihu." },
+        { "text": "Ve větě „Dědeček pomáhá sousedovi.“ je předmět…", "moznosti": ["dědeček", "sousedovi", "pomáhá"], "spravne": 1, "vysvetleni": "Pomáhá komu? sousedovi (3. pád)." },
+        { "text": "Ve větě „Auto srazilo kolo.“ víme, co je podmět…", "moznosti": ["podle slovosledu – auto", "nedá se poznat"], "spravne": 0, "vysvetleni": "Auto i kolo mají stejný tvar v 1. a 4. pádě, rozhoduje slovosled: podmět je auto." },
+        { "text": "Je „mi“ ve větě „Půjč mi tužku.“ předmět?", "moznosti": ["ano (komu?)", "ne, je to podmět"], "spravne": 0, "vysvetleni": "Půjč komu? mi – 3. pád, předmět." },
+        { "text": "Ve větě „Mluvili jsme o prázdninách.“ je předmět…", "moznosti": ["o prázdninách", "mluvili", "jsme"], "spravne": 0, "vysvetleni": "Mluvili o čem? o prázdninách (6. pád)." },
+        { "text": "V jakém pádě NIKDY není předmět?", "moznosti": ["v 1. pádě", "ve 3. pádě", "v 7. pádě"], "spravne": 0, "vysvetleni": "1. pád má podmět (a 5. pád je oslovení)." }
+      ],
+      "dovednosti": [
+        { "id": "teorie", "nazev": "Pojmy o předmětu", "typ": "teorie" },
+        { "id": "najdi", "nazev": "Najdi předmět", "typ": "rozbor", "pera": ["pt"], "vety": { "musi": ["pt"] } },
+        { "id": "urci", "nazev": "Podmět, nebo předmět?", "typ": "urci", "moznosti": ["po", "pr", "pt", "x"], "vety": { "musi": ["pt"] } },
+        { "id": "tri", "nazev": "Podmět, přísudek, předmět", "typ": "rozbor", "pera": ["po", "pr", "pt"], "vety": { "musi": ["pt"] } }
+      ]
+    },
+    {
+      "id": "privlastek",
+      "nazev": "Přívlastek",
+      "ikona": "🎨",
+      "popis": "Jaký? Který? Čí? Shodný a neshodný přívlastek.",
+      "lekce": [
+        {
+          "nadpis": "Přívlastek rozvíjí podstatné jméno",
+          "text": "<p><b>Přívlastek</b> blíž určuje <b>podstatné jméno</b>. Ptáme se <b>Jaký? Který? Čí?</b></p><p class='vzor'>[[Malý[pk] pes[po] hlasitě[pu] štěká[pr].]] &nbsp; Jaký pes? → malý</p><p>Přívlastek může mít <b>kterékoli</b> podstatné jméno ve větě – podmět, předmět i jiné.</p>"
+        },
+        {
+          "nadpis": "Přívlastek shodný",
+          "text": "<p>Stojí většinou <b>před</b> jménem a <b>shoduje se</b> s ním v rodě, čísle a pádě – mění se spolu:</p><p class='vzor'>malý pes – malého psa – malým psům</p><p>Bývá to přídavné jméno, zájmeno (můj, náš, ten) nebo řadová číslovka (první).</p><p class='vzor'>[[Náš[pk] soused[po] má[pr] nové[pk] auto[pt].]]</p>"
+        },
+        {
+          "nadpis": "Přívlastek neshodný",
+          "text": "<p>Stojí většinou <b>za</b> jménem a <b>nemění se</b>, když skloňujeme:</p><p class='vzor'>kniha pohádek – knihy pohádek – knize pohádek</p><p>Bývá to podstatné jméno, často s předložkou:</p><p class='vzor'>[[Hrnek[po] s[] kakaem[pn] je[pr] horký[pr].]] &nbsp; Jaký hrnek? → s kakaem</p>",
+          "otazka": { "text": "„dům u lesa“ – jaký je to přívlastek?", "moznosti": ["shodný", "neshodný"], "spravne": 1, "vysvetleni": "Stojí za jménem a nemění se: domu u lesa, domem u lesa." }
+        },
+        {
+          "nadpis": "Past: přívlastek, nebo přísudek?",
+          "text": "<p class='vzor'>[[Krásný[pk] den[po] skončil[pr].]] → <b>krásný</b> = přívlastek (jaký den?)</p><p class='vzor'>[[Den[po] byl[pr] krásný[pr].]] → <b>byl krásný</b> = přísudek</p><p>Když je u přídavného jména sloveso <b>být</b>, patří k přísudku.</p>",
+          "otazka": { "text": "Ve větě „Kolo bez brzd je nebezpečné.“ je přívlastek…", "moznosti": ["bez brzd", "nebezpečné", "obojí"], "spravne": 0, "vysvetleni": "Jaké kolo? bez brzd – přívlastek neshodný. „Je nebezpečné“ je přísudek." }
+        }
+      ],
+      "otazky": [
+        { "text": "Na přívlastek se ptáme…", "moznosti": ["Jaký? Který? Čí?", "Kdo? Co?", "Komu? Čemu?"], "spravne": 0, "vysvetleni": "Přívlastek určuje vlastnost podstatného jména." },
+        { "text": "Přívlastek rozvíjí…", "moznosti": ["podstatné jméno", "sloveso", "příslovce"], "spravne": 0, "vysvetleni": "Přívlastek patří k podstatnému jménu." },
+        { "text": "„moje sestra“ – „moje“ je přívlastek…", "moznosti": ["shodný", "neshodný"], "spravne": 0, "vysvetleni": "Mění se se jménem: mojí sestry, mojí sestře." },
+        { "text": "„lahev mléka“ – „mléka“ je přívlastek…", "moznosti": ["shodný", "neshodný"], "spravne": 1, "vysvetleni": "Nemění se: lahve mléka, lahví mléka." },
+        { "text": "Ve větě „Polévka byla studená.“ je „studená“…", "moznosti": ["přívlastek", "součást přísudku"], "spravne": 1, "vysvetleni": "Byla studená = jmenný přísudek se sponou." },
+        { "text": "Přívlastek shodný stojí obvykle…", "moznosti": ["před podstatným jménem", "za podstatným jménem"], "spravne": 0, "vysvetleni": "Malý pes, nové auto." },
+        { "text": "Kolik přívlastků je ve spojení „pokoj mé sestry“?", "moznosti": ["jeden", "dva"], "spravne": 1, "vysvetleni": "Čí pokoj? sestry (neshodný). Které sestry? mé (shodný – patří k sestře)." }
+      ],
+      "dovednosti": [
+        { "id": "teorie", "nazev": "Pojmy o přívlastku", "typ": "teorie" },
+        { "id": "najdi", "nazev": "Najdi přívlastky", "typ": "rozbor", "pera": ["pa"], "vety": { "musi": ["pa"] } },
+        { "id": "shoda", "nazev": "Shodný × neshodný", "typ": "rozbor", "pera": ["pk", "pn"], "vety": { "musi": ["pn"] } },
+        { "id": "urci", "nazev": "Urči větný člen", "typ": "urci", "moznosti": ["po", "pr", "pt", "pa", "x"], "vety": { "musi": ["pa"] } }
+      ]
+    },
+    {
+      "id": "rozbor",
+      "nazev": "Velký rozbor věty",
+      "ikona": "🔬",
+      "popis": "Všechno dohromady. Pár vět denně jako trénink.",
+      "lekce": [
+        {
+          "nadpis": "Postup krok za krokem",
+          "text": "<ol><li><b>Přísudek</b> – najdi sloveso v určitém tvaru (pozor na složené tvary a „být + jméno“).</li><li><b>Podmět</b> – kdo/co + přísudek? Není-li ve větě, je nevyjádřený.</li><li><b>Předměty</b> – pádové otázky od slovesa (kromě 1. pádu).</li><li><b>Přívlastky</b> – jaký? který? čí? ke každému podstatnému jménu.</li><li>Co zbude (kde? kdy? jak?), jsou <b>příslovečná určení</b> – ta přijdou na řadu příště, teď je nebarvi.</li></ol><p class='vzor'>[[Šikovná[pk] kuchařka[po] upekla[pr] čokoládový[pk] dort[pt].]]</p>"
+        },
+        {
+          "nadpis": "Pár vět denně",
+          "text": "<p>Pan učitel doporučuje <b>pár krátkých vět každý den</b>. Na základně najdeš <b>Věty dne</b> – pět vět na celý rozbor. Zabere to 5 minut a za týden uvidíš, jak to jde samo.</p>"
+        }
+      ],
+      "otazky": [
+        { "text": "Čím je nejlepší začít rozbor věty?", "moznosti": ["přísudkem", "přívlastkem", "prvním slovem"], "spravne": 0, "vysvetleni": "Od přísudku se ptáme na podmět i na předměty." },
+        { "text": "Které slovo ve větě „Ve škole začíná hodina chemie.“ je podmět?", "moznosti": ["škole", "hodina", "chemie"], "spravne": 1, "vysvetleni": "Co začíná? hodina. Chemie je přívlastek neshodný (hodina čeho?)." },
+        { "text": "Ve větě „Žáci píšou test z matematiky.“ je „z matematiky“…", "moznosti": ["předmět", "přívlastek neshodný", "podmět"], "spravne": 1, "vysvetleni": "Jaký test? z matematiky – určuje podstatné jméno test." }
+      ],
+      "dovednosti": [
+        { "id": "cely", "nazev": "Celý rozbor věty", "typ": "rozbor", "pera": ["po", "pr", "pt", "pa"], "vety": {} },
+        { "id": "urci", "nazev": "Urči větný člen", "typ": "urci", "moznosti": ["po", "pr", "pt", "pa", "x"], "vety": {} },
+        { "id": "teorie", "nazev": "Záludnosti", "typ": "teorie" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+// Kontrola Tomášovy mise: data, generátory, věty, výroba úloh, metrika a souhrn pro rodiče.
+// Spuštění: node nastroje/tomas-test.mjs
+import { readFileSync } from 'node:fs';
+import { GENERATORY, vytvor, zkontroluj, fmt, parsujCislo } from '../web/tomas/mat.js';
+import { parsujVetu, vyhovuje, zkontrolujRozbor, ocekavanePero } from '../web/tomas/cj.js';
+import { pripravKurz, vytvorUlohu } from '../web/tomas/kurz.js';
+import * as J from '../web/tomas/jadro.js';
+
+const nacti = (n) => JSON.parse(readFileSync(new URL(`../web/tomas/data/${n}.json`, import.meta.url), 'utf8'));
+const data = { mat: nacti('mat'), cj: nacti('cj'), bonus: nacti('bonus'), vety: nacti('vety'), cermat: nacti('cermat') };
+let chyb = 0;
+const chyba = (...m) => { chyb++; console.log('✘', ...m); };
+const desMista = (x) => { for (let d = 0; d < 8; d++) if (Math.abs(x * 10 ** d - Math.round(x * 10 ** d)) < 1e-6) return d; return 8; };
+
+// parsování čísel
+for (const [s, v] of [['1,5', 1.5], ['12 000', 12000], ['3/4', 0.75], ['−2', -2], ['abc', NaN], ['', NaN]]) if (!Object.is(parsujCislo(s), v) && !(Number.isNaN(v) && Number.isNaN(parsujCislo(s)))) chyba('parsujCislo', s);
+if (fmt(50000) !== '50 000' || fmt(2.5) !== '2,5') chyba('fmt');
+
+// generátory
+const pouzite = new Set();
+for (const p of [data.mat]) for (const t of p.temata) for (const d of t.dovednosti) { if (d.gen) pouzite.add(d.gen); (d.geny || []).forEach((g) => pouzite.add(g)); }
+for (const g of Object.keys(GENERATORY)) {
+  if (!pouzite.has(g)) chyba('generátor se nikde nepoužívá', g);
+  for (let i = 0; i < 400; i++) {
+    const u = vytvor(g);
+    if (!u.zadani || !u.kroky?.length) { chyba(g, 'chybí zadání/kroky'); break; }
+    if (/undefined|NaN|Infinity/.test(u.zadani + u.kroky.join(''))) { chyba(g, 'undefined/NaN v textu', u.zadani); break; }
+    const odp = u.typ === 'volba' ? u.spravne : u.typ === 'pomer' ? u.odpoved.map(String) : fmt(u.odpoved);
+    if (!zkontroluj(u, odp).ok) { chyba(g, 'správná odpověď neprošla', u.zadani, u.odpoved); break; }
+    if (u.typ === 'cislo' && (desMista(u.odpoved) > 3 || u.odpoved <= 0)) { chyba(g, 'ošklivý výsledek', u.zadani, u.odpoved); break; }
+    if (u.typ === 'pomer' && !u.odpoved.every(Number.isInteger)) { chyba(g, 'poměr není celočíselný', u.odpoved); break; }
+    if (u.typ === 'volba' && !(u.spravne >= 0 && u.spravne < u.moznosti.length)) { chyba(g, 'volba mimo'); break; }
+    for (const p of u.pasti || []) if (zkontroluj({ ...u, pasti: [] }, p.h).ok) { chyba(g, 'past = správná odpověď'); break; }
+  }
+}
+if (!pouzite.size) chyba('žádné generátory');
+
+// pevné úlohy CERMAT
+for (const u of data.cermat.ulohy) {
+  const odp = u.typ === 'volba' ? u.spravne : String(u.odpoved);
+  if (!zkontroluj(u, odp).ok) chyba('cermat', u.id, 'odpověď neprošla');
+  for (const p of u.pasti || []) if (zkontroluj({ ...u, pasti: [] }, p.h).ok) chyba('cermat', u.id, 'past = odpověď');
+  if (!u.kroky?.length) chyba('cermat', u.id, 'bez kroků');
+}
+if (new Set(data.cermat.ulohy.map((u) => u.id)).size !== data.cermat.ulohy.length) chyba('cermat: duplicitní id');
+
+// věty
+const ZNACKY = new Set(['po', 'pr', 'pt', 'pk', 'pn', 'pu']);
+const vety = data.vety.vety.map(parsujVetu);
+vety.forEach((v) => {
+  for (const w of v.slova) {
+    if (w.znacka && !ZNACKY.has(w.znacka)) chyba('neznámá značka', w.znacka, v.zapis);
+    if (!w.text) chyba('prázdné slovo', v.zapis);
+    if (/[[\]{}]/.test(w.text)) chyba('rozbitý zápis', v.zapis);
+  }
+  if (!v.znacky.has('pr')) chyba('věta bez přísudku', v.zapis);
+  if (!v.znacky.has('po') && !v.nevyj) chyba('věta bez podmětu', v.zapis);
+  if (v.znacky.has('po') && v.nevyj) chyba('podmět i nevyjádřený', v.zapis);
+  // správné obarvení musí projít kontrolou
+  for (const pera of [['po', 'pr', 'pt', 'pa'], ['pk', 'pn'], ['po']]) {
+    const barvy = v.slova.map((w) => ocekavanePero(w, pera));
+    if (!zkontrolujRozbor(v, pera, barvy, !!v.nevyj).ok) chyba('správný rozbor neprošel', v.zapis);
+  }
+  if (zkontrolujRozbor(v, ['po', 'pr'], v.slova.map(() => null), false).ok) chyba('prázdný rozbor prošel', v.zapis);
+});
+if (new Set(data.vety.vety.map((v) => (typeof v === 'string' ? v : v.v))).size !== vety.length) chyba('duplicitní věty');
+
+// kurz a výroba úloh pro všechny dovednosti
+const kurz = pripravKurz(data);
+const st = J.novyStav();
+for (const p of Object.values(kurz.predmety)) {
+  for (const t of p.temata) {
+    if (!t.lekce?.length) chyba(t.id, 'bez lekce');
+    for (const k of t.lekce) {
+      for (const m of (k.text.match(/\[\[(.+?)\]\]/g) || [])) { const v = parsujVetu(m.slice(2, -2)); if (!v.slova.length) chyba(t.id, 'věta v lekci', m); }
+      if (k.otazka && !(k.otazka.spravne < k.otazka.moznosti.length)) chyba(t.id, 'otázka v lekci mimo rozsah');
+      if (/"/.test(k.text)) chyba(t.id, 'rovné uvozovky v textu lekce', k.nadpis);
+    }
+    for (const o of t.otazky || []) if (!(o.spravne >= 0 && o.spravne < o.moznosti.length)) chyba(t.id, 'otázka mimo rozsah', o.text);
+    for (const d of t.dovednosti) {
+      if ((d.typ === 'rozbor' || d.typ === 'urci')) {
+        const n = vety.filter((v) => vyhovuje(v, d.vety || {})).length;
+        if (n < 6) chyba(t.id, d.id, `málo vět (${n})`);
+      }
+      if (d.typ === 'teorie' && (t.otazky || []).length < 3) chyba(t.id, d.id, 'málo otázek');
+      const ned = new Set();
+      for (let i = 0; i < 40; i++) {
+        const u = vytvorUlohu(kurz, t, d, { st, nedavne: ned });
+        ned.add(u.klic);
+        if (u.typ === 'volba' && !(u.spravne >= 0 && u.spravne < u.moznosti.length)) { chyba(t.id, d.id, 'volba mimo rozsah'); break; }
+        if (u.typ === 'rozbor' && !u.veta.slova.some((w) => ocekavanePero(w, u.pera)) && !(u.pera.includes('po') && u.veta.nevyj)) { chyba(t.id, d.id, 'rozbor bez cíle', u.veta.zapis); break; }
+        if (u.urci && u.moznosti[u.spravne] == null) { chyba(t.id, d.id, 'urči bez správné'); break; }
+      }
+    }
+  }
+}
+for (const pr of Object.values(J.PORADI)) for (const id of pr) if (!kurz.tema(id)) chyba('PORADI: neznámé téma', id);
+
+// metrika: správné odpovědi zvedají porozumění, chyby ho snižují
+const t = kurz.tema('pomer');
+J.tema(st, 'pomer').lekce = { kdy: J.dnes() };
+const p0 = J.porozumeni(st, t);
+for (let i = 0; i < 30; i++) for (const d of t.dovednosti) J.zapisUlohu(st, { tid: 'pomer', did: d.id, vysledek: 'ok' });
+const p1 = J.porozumeni(st, t);
+if (!(p1 > p0 && p1 >= J.ZVLADNUTO)) chyba('porozumění neroste', p0, p1);
+J.zapisUlohu(st, { tid: 'pomer', did: 'krat', vysledek: 'chyba', chyba: { zadani: 'x', odp: '1', spravne: '2' }, past: 'Pozor', zamena: [['pt', 'po']] });
+if (!(J.porozumeni(st, t) < p1)) chyba('chyba nesnižuje porozumění');
+if (J.skoreDovednosti({ s: 1, n: 5, last: '2026-01-01' }, '2026-01-20') >= 1) chyba('neklesá po pauze');
+st.dny[J.dnes()].uloh = 12;
+if (J.rada(st) < 1) chyba('řada dní');
+const nove = J.zkontrolujOdznaky(st, kurz);
+if (!nove.includes('brief')) chyba('odznak brief');
+const s = J.souhrn(st, kurz);
+const txt = J.souhrnText(s);
+if (!txt.includes('Poměr a krácení') || !s.doporuceni.length || !s.pasti.length || !s.zameny.length) chyba('souhrn pro rodiče');
+const vd = J.vetyDne(st, vety.length);
+if (vd.idx.length !== J.VET_DENNE || new Set(vd.idx).size !== J.VET_DENNE) chyba('věty dne');
+
+console.log(chyb ? `\n${chyb} chyb` : `OK – ${Object.keys(GENERATORY).length} generátorů, ${data.cermat.ulohy.length} úloh CERMAT, ${vety.length} vět, ${Object.values(kurz.predmety).reduce((a, p) => a + p.temata.length, 0)} témat`);
+process.exit(chyb ? 1 : 0);

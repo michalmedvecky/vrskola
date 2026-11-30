@@ -65,6 +65,17 @@ po 10 minutách trénink sám skončí. Domovská obrazovka ukazuje srovnání s
 po dnech, kalendář řady a tabulku násobilky obarvenou podle toho, co už jde. Podrobnosti v
 [`web/nasobilka/README.md`](web/nasobilka/README.md). V k3s je to ConfigMapa `vrskola-nasobilka`, nginx ji servíruje z `/nasobilka/`.
 
+## Tomášova mise – doučení 8. třídy (PC, tablet, `/tomas/`)
+
+Aplikace pro žáka, který zameškal výuku, ve `web/tomas/` (bez serveru, postup v `localStorage`). Vesmírná základna
+s planetami: **matematika** (poměr, rozdělení v poměru, zvětšení a zmenšení, úměrnost, měřítko mapy, procenta, úlohy ve
+stylu přijímaček CERMAT), **čeština** (větná skladba: skladební dvojice, podmět, přísudek, předmět, přívlastek, celý rozbor
+a denních 5 „Vět dne“) a lehčí **bonusová galaxie** (Velký Gatsby a literatura 1. pol. 20. stol., alkeny, oxidy,
+ořezy a vrstvy, závislosti). Každé téma: brief s kontrolními otázkami → trénink do porozumění → souboj s kometou.
+Ukazatel porozumění po tématech pro žáka a samostatný **souhrn pro rodiče** (čas, úspěšnost, kde chybuje, na co se
+chytá, doporučení, tisk a kopírování). Podrobnosti v [`web/tomas/README.md`](web/tomas/README.md). V k3s ConfigMapy
+`vrskola-tomas` a `vrskola-tomas-data`, nginx `/tomas/`.
+
 ## Hotel Kuriózum – anglické časy (PC, tablet i VR, `/casy/`)
 
 Hra na present simple × present continuous ve `web/casy/` (bez serveru). Hráč je poslíček v bláznivém hotelu
@@ -128,6 +139,7 @@ V k3s jsou to ConfigMapy `vrskola-soustavy` a `vrskola-soustavy-data`, nginx je 
 | `web/zlomky/` | hra Zlomková výprava, zlomky pro přijímačky (vlastní README) |
 | `web/zoo/` | hra Slovní zoo, slovní druhy (vlastní README) |
 | `web/soustavy/` | hra Dvojvrch, soustavy rovnic pro přijímačky (vlastní README) |
+| `web/tomas/` | Tomášova mise, doučení 8. třídy: poměr, měřítko, procenta, CERMAT, větná skladba, bonusy, souhrn pro rodiče (vlastní README) |
 | `kustomization.yaml`, `deploy/` | nasazení do k3s |
 
 Lokálně: `cd web && python3 -m http.server 8000` → http://localhost:8000/ (WebXR v headsetu potřebuje https).
