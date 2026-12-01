@@ -19,6 +19,17 @@ Každá planeta (téma) má tři kroky:
 
 **Věty dne:** 5 vět denně na celý rozbor (podmět, přísudek, předmět, přívlastek), nejdřív věty, které ještě nedělal.
 
+## Úkoly od učitelů a Velká výzva
+
+- **Úkoly** (`data/ukoly.json`): karta nahoře na základně, ukazuje se od `od` do `do`. Typy: `rucne` (vnější web, např.
+  Umíme to – Tomáš odškrtne sám, +15 ⚡), `sada` (splněno, když projde všechny otázky pevné sady, např. příklady z hodiny),
+  `tema` + `uloh` (počet úloh tréninku v tématu, bez pevných sad). Stav vidí i rodiče.
+- **Pevné sady:** `data/cermat.json` a `data/finance.json` (příklady od paní učitelky). Sada s `vporadi: true` jde
+  v pořadí, úlohy mohou mít `kontext` (společné zadání z `kontexty`) a `tolerance` (zaokrouhlení).
+- **Velká výzva** (`data/vyzva.json`): odměna od rodičů, když jsou všechna témata vybraných předmětů **najednou** nad
+  prahem (teď matematika + čeština nad 90 % → balíček Pokémon karet od táty). Na základně je ukazatel s čipy témat,
+  na planetě „do výzvy chybí X %“, po kole posun. Při splnění oslava a datum se zapíše natrvalo (`st.vyzva`).
+
 ## Metrika porozumění
 
 Každá dovednost má skóre 0–1: napoprvé bez nápovědy `s += (1 − s) · 0,34`, s nápovědou/napodruhé `· 0,08`,
@@ -38,11 +49,13 @@ záměny větných členů, posledních 10 chyb (zadání, jeho odpověď, sprá
 | `hra.js` | obrazovky a ovládání |
 | `jadro.js` | stav, metrika, výběr dovedností, řada dní, odznaky, souhrn pro rodiče (bez DOM) |
 | `kurz.js` | spojí data a vyrobí úlohu pro dovednost |
-| `mat.js` | 33 generátorů matematických úloh, kontrola odpovědí (čísla, poměry, volby), pasti |
+| `mat.js` | 41 generátorů matematických úloh, kontrola odpovědí (čísla, poměry, volby), pasti |
 | `cj.js` | věty se značkami, kontrola rozboru, úloha „urči větný člen“ |
 | `kresby.js` | vymyšlené postavičky (robot Kvído, kometa Popleta) a prstenec |
 | `data/mat.json`, `cj.json`, `bonus.json` | témata: briefy, dovednosti, otázky |
 | `data/cermat.json` | 28 vlastních úloh ve stylu přijímaček (ne kopie testů) |
+| `data/finance.json` | příklady od paní učitelky (Vánoční nákupy), týden finanční gramotnosti |
+| `data/ukoly.json`, `data/vyzva.json` | úkoly od učitelů, Velká výzva s odměnou |
 | `data/vety.json` | věty na rozbor |
 
 **Zápis věty:** `Malý[pk] pes[po] hlasitě[pu] štěká[pr].` – `po` podmět, `pr` přísudek, `pt` předmět, `pk`/`pn`

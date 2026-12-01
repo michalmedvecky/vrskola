@@ -61,6 +61,32 @@ h2 small, .galaxie h2 small { color: var(--tlumeny); font-weight: 400; font-size
 .mise-ukol.hotovo { opacity: .7; }
 .mise-ukol.hotovo .mu-stav { color: var(--ok); }
 
+/* úkoly od učitelky a velká výzva */
+.ukoly { margin-top: 14px; background: #2a2a1c; border: 2px solid #c9a227; border-radius: 20px; padding: 4px 14px 12px; }
+.ukoly h2 { font-size: 1.05em; color: #ffd34d; }
+.ukoly.splneno { opacity: .75; border-color: #5fe08a; }
+.ukol { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; background: #ffffff0d; border: 1px solid #ffffff18; border-radius: 12px; padding: 8px 10px; margin-top: 6px; }
+.ukol > span:nth-child(2) { flex: 1; }
+.ukol small { display: block; color: var(--tlumeny); font-size: .8em; }
+.ukol a { color: #ffd34d; }
+.ukol.hotovo { opacity: .65; }
+.ukol-check { font-size: 1.4em; background: none; border: none; padding: 0; min-width: 40px; min-height: 40px; }
+.vyzva { display: flex; gap: 12px; align-items: flex-start; margin-top: 14px; background: linear-gradient(135deg, #3b1d5e, #5a1f4a); border: 2px solid #ff8de1; border-radius: 20px; padding: 12px 14px; }
+.vyzva.splneno { border-color: var(--zlata); background: linear-gradient(135deg, #4d3a0f, #5a1f4a); }
+.vyzva small { display: block; color: #e8d0ff; font-size: .8em; margin-top: 4px; }
+.vyzva-ikona { font-size: 40px; line-height: 1; animation: vznas 2.4s ease-in-out infinite; }
+.vyzva-text { flex: 1; min-width: 0; }
+.vyzva-bar { position: relative; height: 22px; background: #ffffff1c; border-radius: 11px; overflow: hidden; margin: 8px 0 6px; }
+.vyzva-bar i { position: absolute; inset: 0 auto 0 0; background: linear-gradient(90deg, #ff8de1, var(--zlata)); border-radius: 11px; }
+.vyzva-bar span { position: relative; display: block; text-align: center; font-size: .8em; font-weight: 800; line-height: 22px; text-shadow: 0 1px 3px #000; }
+.vyzva-chipy { display: flex; flex-wrap: wrap; gap: 4px; }
+.chip { background: #ffffff14; border: 1px solid #ffffff22; border-radius: 999px; padding: 2px 8px; font-size: .78em; min-height: 30px; }
+.chip.blizko { border-color: var(--modra); }
+.chip.ok { background: #5fe08a33; border-color: var(--ok); }
+.th-vyzva { color: #ffb8ee; }
+.kontext { background: #0d1030aa; border-radius: 14px; padding: 10px 14px; margin: 8px 0 12px; font-size: .92em; border-left: 3px solid var(--zlata); }
+.kontext p { margin: .4em 0; }
+
 /* galaxie a planety */
 .galaxie { margin-top: 18px; }
 .galaxie h2 { font-size: 1.15em; padding-left: 4px; }

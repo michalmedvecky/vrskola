@@ -69,11 +69,11 @@ po dnech, kalendář řady a tabulku násobilky obarvenou podle toho, co už jde
 
 Aplikace pro žáka, který zameškal výuku, ve `web/tomas/` (bez serveru, postup v `localStorage`). Vesmírná základna
 s planetami: **matematika** (poměr, rozdělení v poměru, zvětšení a zmenšení, úměrnost, měřítko mapy, procenta, úlohy ve
-stylu přijímaček CERMAT), **čeština** (větná skladba: skladební dvojice, podmět, přísudek, předmět, přívlastek, celý rozbor
+stylu přijímaček CERMAT, finanční gramotnost: slevy, inflace, půjčky), **čeština** (větná skladba: skladební dvojice, podmět, přísudek, předmět, přívlastek, celý rozbor
 a denních 5 „Vět dne“) a lehčí **bonusová galaxie** (Velký Gatsby a literatura 1. pol. 20. stol., alkeny, oxidy,
 ořezy a vrstvy, závislosti). Každé téma: brief s kontrolními otázkami → trénink do porozumění → souboj s kometou.
 Ukazatel porozumění po tématech pro žáka a samostatný **souhrn pro rodiče** (čas, úspěšnost, kde chybuje, na co se
-chytá, doporučení, tisk a kopírování). Podrobnosti v [`web/tomas/README.md`](web/tomas/README.md). V k3s ConfigMapy
+chytá, doporučení, tisk a kopírování). Nahoře úkoly od učitelů a Velká výzva s odměnou od rodičů. Podrobnosti v [`web/tomas/README.md`](web/tomas/README.md). V k3s ConfigMapy
 `vrskola-tomas` a `vrskola-tomas-data`, nginx `/tomas/`.
 
 ## Hotel Kuriózum – anglické časy (PC, tablet i VR, `/casy/`)

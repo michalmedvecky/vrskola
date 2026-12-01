@@ -53,7 +53,7 @@ export function zkontroluj(u, odp) {
   if (u.typ === 'cislo') {
     const x = typeof odp === 'number' ? odp : parsujCislo(odp);
     if (Number.isNaN(x)) return { ok: false, neplatne: true };
-    if (stejne(x, u.odpoved)) return { ok: true };
+    if (stejne(x, u.odpoved) || (u.tolerance && Math.abs(x - u.odpoved) <= u.tolerance + 1e-9)) return { ok: true };
     return { ok: false, past: (u.pasti || []).find((p) => stejne(x, p.h)) || null };
   }
   if (u.typ === 'pomer') {
@@ -459,6 +459,90 @@ G['proc-zpetne'] = () => opakuj(() => {
     pasti: [{ h: naiv, msg: `Tohle je častá past! ${p} % se počítá z původní ceny, ne z té nové. Nová cena je ${100 + (nahoru ? p : -p)} % původní.` }],
     kroky: [`Nová cena = ${100 + (nahoru ? p : -p)} % původní.`, `1 % = ${fmt(v)} : ${100 + (nahoru ? p : -p)} = ${fmt(z / 100)} Kč`, `100 % = ${b(fmt(z))} Kč`] };
 });
+
+
+// --- Finanční gramotnost: slevy, inflace, půjčky ---
+const ZBOZI = [['bunda', 'bundu'], ['sluchátka', 'sluchátka'], ['kolo', 'kolo'], ['mobil', 'mobil'], ['lyže', 'lyže'], ['herní konzole', 'herní konzoli'], ['tenisky', 'tenisky']];
+const pct = (x) => fmt(x) + ' %';
+G['fin-postupna'] = () => opakuj(() => {
+  const P = nah(10, 60) * 100, p = vyber([10, 15, 20, 25, 30, 40]), q = vyber([5, 10, 15, 20]), [, akuz] = vyber(ZBOZI);
+  const mezi = P * (100 - p) / 100, v = mezi * (100 - q) / 100;
+  if (desMista(v) > 2) return null;
+  return { typ: 'cislo', zadani: `Eliška chce koupit ${akuz} za ${fmt(P)} Kč. Obchod dává vánoční slevu ${p} % a se zákaznickou kartou dalších ${q} % <b>z již zlevněné ceny</b>. ${b('Kolik zaplatí?')}`, odpoved: v, jednotka: 'Kč',
+    pasti: [{ h: P * (100 - p - q) / 100, msg: `Slevy se tu nesčítají! Druhá sleva ${q} % se počítá z už zlevněné ceny, ne z původní.` }, { h: P * (100 - p) / 100, msg: 'To je cena jen po první slevě. Ještě zákaznická sleva.' }],
+    kroky: [`Po vánoční slevě: ${fmt(P)} · ${fmt((100 - p) / 100)} = ${fmt(mezi)} Kč`, `Po zákaznické slevě: ${fmt(mezi)} · ${fmt((100 - q) / 100)} = ${b(fmt(v))} Kč`] };
+});
+G['fin-zdrazeni-sleva'] = () => opakuj(() => {
+  const P = nah(10, 50) * 100, p = vyber([10, 15, 20, 25]), q = vyber([20, 25, 30, 40]);
+  const mezi = P * (100 + p) / 100, v = mezi * (100 - q) / 100;
+  if (desMista(v) > 2 || desMista(mezi) > 2) return null;
+  return { typ: 'cislo', zadani: `${vyber(['Sluchátka stála', 'Bunda stála', 'Kolo stálo', 'Mobil stál', 'Herní konzole stála'])} v říjnu ${fmt(P)} Kč. V listopadu obchod cenu zvýšil o ${p} % a v prosinci dal slevu ${q} % z aktuální ceny. ${b('Kolik to stojí v prosinci?')}`,
+    odpoved: v, jednotka: 'Kč',
+    pasti: [{ h: P * (100 + p - q) / 100, msg: 'Procenta se nedají jen odečíst. Sleva se počítá ze ZDRAŽENÉ ceny.' }, { h: P * (100 - q) / 100, msg: 'Zapomněl jsi na listopadové zdražení.' }],
+    kroky: [`Po zdražení: ${fmt(P)} · ${fmt((100 + p) / 100)} = ${fmt(mezi)} Kč`, `Po slevě: ${fmt(mezi)} · ${fmt((100 - q) / 100)} = ${b(fmt(v))} Kč`] };
+});
+G['fin-celkova'] = () => {
+  const p = vyber([10, 20, 25, 30, 40, 50]), q = vyber([10, 20, 25, 50]), c = 100 - (100 - p) * (100 - q) / 100;
+  return { typ: 'cislo', zadani: `Obchod láká: „Sleva ${p} % a se zákaznickou kartou dalších ${q} % ze zlevněné ceny.“ ${b('O kolik procent je to celkem levnější než původní cena?')}`, odpoved: c, jednotka: '%',
+    pasti: [{ h: p + q, msg: `${p} % + ${q} % není celková sleva – druhá sleva se počítá z menší částky. Zkus to na ceně 100 Kč.` }],
+    kroky: ['Zkus to na ceně 100 Kč.', `Po první slevě: ${fmt(100 - p)} Kč. Po druhé: ${fmt(100 - p)} · ${fmt((100 - q) / 100)} = ${fmt(100 - c)} Kč.`, `Celkem levnější o 100 − ${fmt(100 - c)} = ${b(pct(c))}.`] };
+};
+G['fin-porovnej'] = () => opakuj(() => {
+  const P1 = nah(20, 40) * 100, P2 = nah(20, 40) * 100, p = vyber([20, 25, 30, 35]), q = vyber([10, 15, 20, 25]), V = vyber([100, 200, 300, 500]);
+  const a = P1 * (100 - p) / 100, c = P2 * (100 - q) / 100 - V;
+  if (desMista(a) > 2 || desMista(c) > 2 || Math.abs(a - c) < 1 || c <= 0) return null;
+  const ptam = Math.random() < 0.5 ? 'rozdil' : 'levnejsi';
+  return { typ: 'cislo', zadani: `Sluchátka: <b>obchod A</b> – cena ${fmt(P1)} Kč, sleva ${p} %. <b>Obchod B</b> – cena ${fmt(P2)} Kč, sleva ${q} % a navíc poukaz na ${V} Kč (odečte se po slevě). ${b(ptam === 'rozdil' ? 'O kolik korun je výhodnější nabídka levnější?' : 'Kolik zaplatíš ve výhodnějším obchodě?')}`,
+    odpoved: ptam === 'rozdil' ? zaokr(Math.abs(a - c), 6) : Math.min(a, c), jednotka: 'Kč',
+    pasti: ptam === 'rozdil' ? [] : [{ h: Math.max(a, c), msg: 'To je ten dražší obchod.' }],
+    kroky: [`A: ${fmt(P1)} · ${fmt((100 - p) / 100)} = ${fmt(a)} Kč`, `B: ${fmt(P2)} · ${fmt((100 - q) / 100)} − ${V} = ${fmt(c)} Kč`, ptam === 'rozdil' ? `Rozdíl: ${b(fmt(Math.abs(a - c)))} Kč (výhodnější je ${a < c ? 'A' : 'B'}).` : `Výhodnější je ${a < c ? 'A' : 'B'}: ${b(fmt(Math.min(a, c)))} Kč.`] };
+});
+G['fin-inflace'] = () => {
+  if (Math.random() < 0.3) {
+    const w = vyber([2, 3, 5, 7, 10]), p = vyber([2, 3, 5, 7, 10]);
+    return { typ: 'volba', zadani: `Mamince vzrostl plat o ${w} %, ceny (inflace) vzrostly o ${p} %. Může si za plat koupit…`, moznosti: ['víc než loni', 'méně než loni', 'zhruba stejně'], spravne: w > p ? 0 : w < p ? 1 : 2,
+      kroky: [w === p ? 'Plat i ceny vzrostly stejně – koupí si zhruba stejně.' : `Plat roste ${w > p ? 'rychleji' : 'pomaleji'} než ceny, takže si koupí ${w > p ? 'víc' : 'méně'}. Rozhoduje „reálná mzda“.`] };
+  }
+  return opakuj(() => {
+    const X = nah(1, 50) * 100, p = vyber([2, 3, 4, 5, 8, 10, 15]), n = vyber([1, 1, 2]), v = X * ((100 + p) / 100) ** n;
+    if (desMista(zaokr(v, 6)) > 2) return null;
+    return { typ: 'cislo', zadani: `Nákup potravin stojí ${fmt(X)} Kč. Inflace je ${p} % ročně. ${b(`Kolik bude stejný nákup stát za ${n === 1 ? 'rok' : '2 roky'}?`)}`, odpoved: zaokr(v, 6), jednotka: 'Kč',
+      pasti: n === 2 ? [{ h: X * (100 + 2 * p) / 100, msg: 'Inflace se „nabaluje“: druhý rok se zdražuje už ze zdražené ceny.' }] : [{ h: X * p / 100, msg: 'To je jen o kolik se zdraží. Kolik bude nákup stát celkem?' }],
+      kroky: n === 1 ? [`${fmt(X)} · ${fmt((100 + p) / 100)} = ${b(fmt(v))} Kč`] : [`Po 1. roce: ${fmt(X)} · ${fmt((100 + p) / 100)} = ${fmt(X * (100 + p) / 100)} Kč`, `Po 2. roce: ${fmt(X * (100 + p) / 100)} · ${fmt((100 + p) / 100)} = ${b(fmt(v))} Kč`] };
+  });
+};
+G['fin-pujcka'] = () => opakuj(() => {
+  const J = nah(5, 50) * 1000, r = vyber([5, 8, 10, 12, 15, 20]), m = vyber([12, 12, 6, 24]), u = J * r / 100 * m / 12;
+  if (desMista(u) > 2) return null;
+  const doba = m === 12 ? '1 rok' : m === 24 ? '2 roky' : 'půl roku';
+  return { typ: 'cislo', zadani: `Pan Novák si půjčí ${fmt(J)} Kč s úrokem ${r} % ročně (jednoduché úročení, úrok se platí jen z půjčené částky). ${b(`Kolik celkem vrátí po ${doba.replace('1 rok', '1 roce').replace('2 roky', '2 letech').replace('půl roku', 'půl roce')}?`)}`,
+    odpoved: J + u, jednotka: 'Kč', pasti: [{ h: u, msg: 'To je jen úrok. Vrátit musí i půjčenou částku.' }, ...(m !== 12 ? [{ h: J * (100 + r) / 100, msg: `Úrok ${r} % je za celý rok, ale půjčka trvá ${doba}.` }] : [])],
+    kroky: [`Úrok za rok: ${r} % z ${fmt(J)} = ${fmt(J * r / 100)} Kč.`, m === 12 ? 'Půjčka trvá přesně rok.' : `Za ${doba}: ${fmt(J * r / 100)} · ${fmt(m / 12)} = ${fmt(u)} Kč.`, `Vrátí ${fmt(J)} + ${fmt(u)} = ${b(fmt(J + u))} Kč.`] };
+});
+G['fin-splatky'] = () => opakuj(() => {
+  const C = nah(5, 30) * 1000, n = vyber([10, 12, 20, 24]), x = vyber([10, 15, 20, 25, 30, 40]), cel = C * (100 + x) / 100, s = cel / n;
+  if (!jeCele(s)) return null;
+  const ptam = Math.random() < 0.5 ? 'kc' : 'proc';
+  return { typ: 'cislo', zadani: `Televize stojí ${fmt(C)} Kč. Obchod nabízí „výhodné splátky“: ${n} měsíčních splátek po ${fmt(s)} Kč. ${b(ptam === 'kc' ? 'O kolik korun víc zaplatíš na splátky (přeplatek)?' : 'O kolik procent víc zaplatíš na splátky?')}`,
+    odpoved: ptam === 'kc' ? cel - C : x, jednotka: ptam === 'kc' ? 'Kč' : '%', pasti: ptam === 'kc' ? [{ h: cel, msg: 'To je celková částka. Přeplatek je jen to, co zaplatíš navíc.' }] : [{ h: zaokr((cel - C) / cel * 100, 6), msg: 'Procenta přeplatku se počítají z ceny televize, ne z celkové částky.' }],
+    kroky: [`Celkem zaplatíš ${n} · ${fmt(s)} = ${fmt(cel)} Kč.`, `Přeplatek: ${fmt(cel)} − ${fmt(C)} = ${fmt(cel - C)} Kč.`, ptam === 'kc' ? `Přeplatek je ${b(fmt(cel - C))} Kč.` : `${fmt(cel - C)} : ${fmt(C)} = ${fmt(x / 100)} = ${b(x + ' %')}`] };
+});
+
+// Rozhodovačka: tvrzení ANO / NE (jako na Umíme to).
+const ROZHODNI = [
+  () => { const p = vyber([10, 20, 25, 50, 15, 30]), z = nah(2, 30) * 20, v = z * p / 100, ok = Math.random() < 0.5, uk = ok ? v : vyber([v * 2, v / 2, v + 10, z - v].filter((x) => x !== v && x > 0)); return [`${p} % z ${fmt(z)} je ${fmt(uk)}.`, ok, `${p} % z ${fmt(z)} = ${fmt(z)} · ${fmt(p / 100)} = ${fmt(v)}.`]; },
+  () => { const p = vyber([10, 20, 25, 50]); return [`Když cenu zvýšíme o ${p} % a pak snížíme o ${p} %, bude stejná jako na začátku.`, false, `Ze 100 Kč: 100 → ${100 + p} → ${fmt((100 + p) * (100 - p) / 100)} Kč. Druhá změna se počítá z jiného základu.`]; },
+  () => { const p = vyber([20, 30, 40]), q = vyber([10, 20]); return [`Sleva ${p} % a pak dalších ${q} % ze zlevněné ceny je celkem sleva ${p + q} %.`, false, `Ze 100 Kč zbude ${fmt((100 - p) * (100 - q) / 100)} Kč, sleva je ${fmt(100 - (100 - p) * (100 - q) / 100)} %.`]; },
+  () => [vyber(['Zvýšení o 100 % znamená dvojnásobek.', 'Když cena klesne o 50 % a pak stoupne o 100 %, je zase původní.', 'Snížení ceny o 100 % znamená, že je zadarmo.']), true, 'Stačí to zkusit na čísle 100.'],
+  () => { const a = nah(2, 20) * 50, p = vyber([10, 20, 25, 50]), c = a * (100 + p) / 100, spatne = zaokr((c - a) / c * 100, 2); const ok = Math.random() < 0.5 || !jeCele(spatne); return [`Zdražení z ${fmt(a)} Kč na ${fmt(c)} Kč je zdražení o ${ok ? p : fmt(spatne)} %.`, ok, `Rozdíl ${fmt(c - a)} Kč se dělí PŮVODNÍ cenou: ${fmt(c - a)} : ${fmt(a)} = ${p} %.`]; },
+  () => { const p = vyber([10, 20, 25, 40]), c = nah(2, 20) * 100, v = c / (100 - p) * 100; if (!jeCele(v)) return null; const ok = Math.random() < 0.5; return [`Po slevě ${p} % stojí hra ${fmt(c)} Kč, takže původně stála ${fmt(ok ? v : c * (100 + p) / 100)} Kč.`, ok || v === c * (100 + p) / 100, `Cena po slevě je ${100 - p} % původní: ${fmt(c)} : ${fmt((100 - p) / 100)} = ${fmt(v)} Kč.`]; },
+  () => { const w = vyber([3, 5, 8]), p = w + vyber([1, 2, 3]); return [`Plat vzrostl o ${w} %, inflace byla ${p} %. Za plat si teď koupíme víc.`, false, 'Ceny rostly rychleji než plat, takže si koupíme méně.']; },
+  () => { const J = nah(1, 10) * 10000, r = vyber([10, 20]), ok = Math.random() < 0.5, spatne = vyber([J * r / 100, J * (100 + 2 * r) / 100, J + r * 100]); return [`Půjčka ${fmt(J)} Kč s úrokem ${r} % ročně: po roce vrátím celkem ${fmt(ok ? J * (100 + r) / 100 : spatne)} Kč.`, ok, `${fmt(J)} + ${r} % z ${fmt(J)} = ${fmt(J * (100 + r) / 100)} Kč.`]; },
+];
+G['proc-rozhodni'] = () => {
+  const [t, ok, vys] = opakuj(() => vyber(ROZHODNI)());
+  return { typ: 'volba', zadani: `<span class="mala">Rozhodovačka – platí to?</span><br>${t}`, moznosti: ['ANO, platí', 'NE, neplatí'], spravne: ok ? 0 : 1, kroky: [vys] };
+};
 
 export const GENERATORY = G;
 export function vytvor(gen) {

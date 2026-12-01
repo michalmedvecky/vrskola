@@ -7,7 +7,7 @@ import { pripravKurz, vytvorUlohu } from '../web/tomas/kurz.js';
 import * as J from '../web/tomas/jadro.js';
 
 const nacti = (n) => JSON.parse(readFileSync(new URL(`../web/tomas/data/${n}.json`, import.meta.url), 'utf8'));
-const data = { mat: nacti('mat'), cj: nacti('cj'), bonus: nacti('bonus'), vety: nacti('vety'), cermat: nacti('cermat') };
+const data = { mat: nacti('mat'), cj: nacti('cj'), bonus: nacti('bonus'), vety: nacti('vety'), cermat: nacti('cermat'), finance: nacti('finance'), ukoly: nacti('ukoly'), vyzva: nacti('vyzva') };
 let chyb = 0;
 const chyba = (...m) => { chyb++; console.log('✘', ...m); };
 const desMista = (x) => { for (let d = 0; d < 8; d++) if (Math.abs(x * 10 ** d - Math.round(x * 10 ** d)) < 1e-6) return d; return 8; };
@@ -41,6 +41,12 @@ for (const u of data.cermat.ulohy) {
   if (!zkontroluj(u, odp).ok) chyba('cermat', u.id, 'odpověď neprošla');
   for (const p of u.pasti || []) if (zkontroluj({ ...u, pasti: [] }, p.h).ok) chyba('cermat', u.id, 'past = odpověď');
   if (!u.kroky?.length) chyba('cermat', u.id, 'bez kroků');
+}
+for (const u of data.finance.ulohy) {
+  const odp = u.typ === 'volba' ? u.spravne : String(u.odpoved);
+  if (!zkontroluj(u, odp).ok) chyba('finance', u.id, 'odpověď neprošla');
+  for (const p of u.pasti || []) if (zkontroluj({ ...u, pasti: [] }, p.h).ok) chyba('finance', u.id, 'past = odpověď', p.h);
+  if (!data.finance.kontexty[u.kontext]) chyba('finance', u.id, 'chybí kontext');
 }
 if (new Set(data.cermat.ulohy.map((u) => u.id)).size !== data.cermat.ulohy.length) chyba('cermat: duplicitní id');
 
@@ -113,6 +119,17 @@ if (!nove.includes('brief')) chyba('odznak brief');
 const s = J.souhrn(st, kurz);
 const txt = J.souhrnText(s);
 if (!txt.includes('Poměr a krácení') || !s.doporuceni.length || !s.pasti.length || !s.zameny.length) chyba('souhrn pro rodiče');
+// úkoly a výzva
+const uk = J.ukoly(st, kurz, '2026-12-02');
+if (uk.length !== data.ukoly.ukoly.length) chyba('úkoly – aktivní');
+for (const u of data.ukoly.ukoly) { if (u.sada && !kurz.sady[u.sada]) chyba('úkol: neznámá sada', u.id); if (u.tema && !kurz.tema(u.tema)) chyba('úkol: neznámé téma', u.id); }
+if (J.ukoly(st, kurz, '2027-02-01').length) chyba('úkoly – po termínu');
+const vz = J.stavVyzvy(st, kurz);
+if (!vz || vz.celkem !== data.mat.temata.length + data.cj.temata.length || vz.splneno) chyba('výzva – stav');
+const st2 = J.novyStav();
+for (const p of data.vyzva.predmety) for (const tt of kurz.predmety[p].temata) { J.tema(st2, tt.id).lekce = { kdy: J.dnes() }; for (let i = 0; i < 12; i++) for (const d of tt.dovednosti) J.zapisUlohu(st2, { tid: tt.id, did: d.id, vysledek: 'ok' }); }
+if (!J.zkontrolujVyzvu(st2, kurz) || J.zkontrolujVyzvu(st2, kurz) || !st2.vyzva.splneno) chyba('výzva – splnění');
+if (!J.souhrnText(J.souhrn(st2, kurz)).includes('SPLNĚNO')) chyba('výzva v souhrnu');
 const vd = J.vetyDne(st, vety.length);
 if (vd.idx.length !== J.VET_DENNE || new Set(vd.idx).size !== J.VET_DENNE) chyba('věty dne');
 

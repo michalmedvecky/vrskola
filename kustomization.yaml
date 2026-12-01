@@ -295,6 +295,9 @@ configMapGenerator:
       - web/tomas/data/bonus.json
       - web/tomas/data/vety.json
       - web/tomas/data/cermat.json
+      - web/tomas/data/finance.json
+      - web/tomas/data/ukoly.json
+      - web/tomas/data/vyzva.json
   - name: vrskola-nginx
     files:
       - deploy/default.conf
