@@ -11,17 +11,44 @@
         {
           "nadpis": "Co je poměr?",
           "text": "<p>Poměr říká, <b>kolik dílů</b> čeho je. Když na palačinkové těsto dáš 2 hrnky mouky a 3 hrnky mléka, je poměr mouky a mléka <b>2 : 3</b> (čteme „dva ku třem“).</p><div class='dily'><span class='d a'>mouka</span><span class='d a'>mouka</span><span class='d b'>mléko</span><span class='d b'>mléko</span><span class='d b'>mléko</span></div><p><b>Pořadí je důležité!</b> Mléka a mouky je 3 : 2, to je něco jiného.</p>",
-          "otazka": { "text": "Ve třídě je 10 kluků a 15 holek. Jaký je poměr holek ke klukům?", "moznosti": ["15 : 10", "10 : 15", "25 : 10"], "spravne": 0, "vysvetleni": "Holky jsou ve větě první, takže jejich počet píšeme první: 15 : 10 (a to se dá ještě zkrátit na 3 : 2)." }
+          "otazka": {
+            "text": "Ve třídě je 10 kluků a 15 holek. Jaký je poměr holek ke klukům?",
+            "moznosti": [
+              "15 : 10",
+              "10 : 15",
+              "25 : 10"
+            ],
+            "spravne": 0,
+            "vysvetleni": "Holky jsou ve větě první, takže jejich počet píšeme první: 15 : 10 (a to se dá ještě zkrátit na 3 : 2)."
+          }
         },
         {
           "nadpis": "Krácení a rozšiřování",
           "text": "<p>S poměrem se zachází jako se zlomkem: <b>obě čísla</b> můžeš vydělit (zkrátit) nebo vynásobit (rozšířit) <b>stejným číslem</b>. Poměr se tím nezmění.</p><p class='vzor'>12 : 18 = 6 : 9 = <b>2 : 3</b> &nbsp;(děleno 2, pak 3, nebo rovnou 6)</p><p><b>Základní tvar</b> = celá čísla, která už nejdou dál krátit. V testu se skoro vždycky chce základní tvar.</p>",
-          "otazka": { "text": "Jaký je základní tvar poměru 24 : 36?", "moznosti": ["4 : 6", "2 : 3", "12 : 18"], "spravne": 1, "vysvetleni": "Největší společný dělitel je 12: 24 : 12 = 2, 36 : 12 = 3. Tvary 4 : 6 a 12 : 18 jdou ještě zkrátit." }
+          "otazka": {
+            "text": "Jaký je základní tvar poměru 24 : 36?",
+            "moznosti": [
+              "4 : 6",
+              "2 : 3",
+              "12 : 18"
+            ],
+            "spravne": 1,
+            "vysvetleni": "Největší společný dělitel je 12: 24 : 12 = 2, 36 : 12 = 3. Tvary 4 : 6 a 12 : 18 jdou ještě zkrátit."
+          }
         },
         {
           "nadpis": "Pozor na jednotky!",
           "text": "<p>Než začneš krátit, musí být obě veličiny <b>ve stejných jednotkách</b>.</p><p class='vzor'>50 cm : 2 m &nbsp;→&nbsp; 50 cm : 200 cm &nbsp;→&nbsp; <b>1 : 4</b></p><p>Kdo by počítal 50 : 2 = 25 : 1, má to úplně obráceně. Stejně tak 30 min : 2 h = 30 : 120 = 1 : 4.</p>",
-          "otazka": { "text": "Poměr 300 g : 1,5 kg v základním tvaru je…", "moznosti": ["200 : 1", "1 : 5", "2 : 1"], "spravne": 1, "vysvetleni": "1,5 kg = 1 500 g. 300 : 1 500 = 1 : 5." }
+          "otazka": {
+            "text": "Poměr 300 g : 1,5 kg v základním tvaru je…",
+            "moznosti": [
+              "200 : 1",
+              "1 : 5",
+              "2 : 1"
+            ],
+            "spravne": 1,
+            "vysvetleni": "1,5 kg = 1 500 g. 300 : 1 500 = 1 : 5."
+          }
         },
         {
           "nadpis": "Desetinná čísla a zlomky",
@@ -30,7 +57,16 @@
         {
           "nadpis": "Poměr a celek",
           "text": "<p>Poměr kluků a holek 2 : 3 znamená, že třída má <b>2 + 3 = 5 dílů</b>. Kluci jsou tedy <b>2/5</b> třídy, holky <b>3/5</b>.</p><p>To se hodí do další kapitoly – dělení celku v poměru.</p>",
-          "otazka": { "text": "Kluků a holek je v poměru 3 : 5. Jaká část třídy jsou kluci?", "moznosti": ["3/5", "3/8", "5/8"], "spravne": 1, "vysvetleni": "Dílů je celkem 3 + 5 = 8, kluci mají 3 z nich, tedy 3/8." }
+          "otazka": {
+            "text": "Kluků a holek je v poměru 3 : 5. Jaká část třídy jsou kluci?",
+            "moznosti": [
+              "3/5",
+              "3/8",
+              "5/8"
+            ],
+            "spravne": 1,
+            "vysvetleni": "Dílů je celkem 3 + 5 = 8, kluci mají 3 z nich, tedy 3/8."
+          }
         },
         {
           "nadpis": "Postupný poměr a : b : c",
@@ -38,11 +74,31 @@
         }
       ],
       "dovednosti": [
-        { "id": "krat", "nazev": "Krácení poměru", "gen": "pomer-krat" },
-        { "id": "trida", "nazev": "Poměr ze slovní situace", "gen": "pomer-trida" },
-        { "id": "jednotky", "nazev": "Poměr s jednotkami", "gen": "pomer-jednotky" },
-        { "id": "desetinne", "nazev": "Desetinná čísla a zlomky", "gen": "pomer-desetinne" },
-        { "id": "postupny", "nazev": "Postupný poměr", "gen": "pomer-postupny" }
+        {
+          "id": "krat",
+          "nazev": "Krácení poměru",
+          "gen": "pomer-krat"
+        },
+        {
+          "id": "trida",
+          "nazev": "Poměr ze slovní situace",
+          "gen": "pomer-trida"
+        },
+        {
+          "id": "jednotky",
+          "nazev": "Poměr s jednotkami",
+          "gen": "pomer-jednotky"
+        },
+        {
+          "id": "desetinne",
+          "nazev": "Desetinná čísla a zlomky",
+          "gen": "pomer-desetinne"
+        },
+        {
+          "id": "postupny",
+          "nazev": "Postupný poměr",
+          "gen": "pomer-postupny"
+        }
       ]
     },
     {
@@ -54,7 +110,16 @@
         {
           "nadpis": "Recept na dělení v poměru",
           "text": "<p>Rozděl 450 Kč v poměru 4 : 5.</p><ol><li><b>Spočítej díly:</b> 4 + 5 = 9 dílů.</li><li><b>Jeden díl:</b> 450 : 9 = 50 Kč.</li><li><b>Části:</b> 4 · 50 = <b>200 Kč</b> a 5 · 50 = <b>250 Kč</b>.</li><li><b>Kontrola:</b> 200 + 250 = 450 ✔</li></ol><div class='dily'><span class='d a'>50</span><span class='d a'>50</span><span class='d a'>50</span><span class='d a'>50</span><span class='d b'>50</span><span class='d b'>50</span><span class='d b'>50</span><span class='d b'>50</span><span class='d b'>50</span></div>",
-          "otazka": { "text": "Rozděl 60 v poměru 1 : 2. Kolik je větší část?", "moznosti": ["30", "40", "20"], "spravne": 1, "vysvetleni": "Dílů je 3, jeden díl je 20, větší část má 2 díly = 40." }
+          "otazka": {
+            "text": "Rozděl 60 v poměru 1 : 2. Kolik je větší část?",
+            "moznosti": [
+              "30",
+              "40",
+              "20"
+            ],
+            "spravne": 1,
+            "vysvetleni": "Dílů je 3, jeden díl je 20, větší část má 2 díly = 40."
+          }
         },
         {
           "nadpis": "Známe jen jednu část",
@@ -63,7 +128,16 @@
         {
           "nadpis": "Známe rozdíl",
           "text": "<p>Dvě třídy sbíraly papír v poměru 3 : 7. Druhá nasbírala o 60 kg víc. Kolik dohromady?</p><p>Rozdíl je 7 − 3 = <b>4 díly = 60 kg</b>, 1 díl = 15 kg, dohromady 10 dílů = <b>150 kg</b>.</p><div class='dily'><span class='d a'>15</span><span class='d a'>15</span><span class='d a'>15</span></div><div class='dily'><span class='d b'>15</span><span class='d b'>15</span><span class='d b'>15</span><span class='d c'>15</span><span class='d c'>15</span><span class='d c'>15</span><span class='d c'>15</span></div><p class='mala'>Zvýrazněné díly navíc = ten rozdíl 60 kg.</p>",
-          "otazka": { "text": "Poměr 2 : 5, rozdíl částí je 18. Kolik je jeden díl?", "moznosti": ["6", "9", "18/7"], "spravne": 0, "vysvetleni": "Rozdíl jsou 5 − 2 = 3 díly = 18, takže 1 díl = 6." }
+          "otazka": {
+            "text": "Poměr 2 : 5, rozdíl částí je 18. Kolik je jeden díl?",
+            "moznosti": [
+              "6",
+              "9",
+              "18/7"
+            ],
+            "spravne": 0,
+            "vysvetleni": "Rozdíl jsou 5 − 2 = 3 díly = 18, takže 1 díl = 6."
+          }
         },
         {
           "nadpis": "Tři a víc částí",
@@ -71,10 +145,26 @@
         }
       ],
       "dovednosti": [
-        { "id": "dva", "nazev": "Rozdělení na dvě části", "gen": "rozdel-dva" },
-        { "id": "cast", "nazev": "Známe jednu část", "gen": "rozdel-cast" },
-        { "id": "rozdil", "nazev": "Známe rozdíl", "gen": "rozdel-rozdil" },
-        { "id": "tri", "nazev": "Tři části", "gen": "rozdel-tri" }
+        {
+          "id": "dva",
+          "nazev": "Rozdělení na dvě části",
+          "gen": "rozdel-dva"
+        },
+        {
+          "id": "cast",
+          "nazev": "Známe jednu část",
+          "gen": "rozdel-cast"
+        },
+        {
+          "id": "rozdil",
+          "nazev": "Známe rozdíl",
+          "gen": "rozdel-rozdil"
+        },
+        {
+          "id": "tri",
+          "nazev": "Tři části",
+          "gen": "rozdel-tri"
+        }
       ]
     },
     {
@@ -86,7 +176,16 @@
         {
           "nadpis": "Změna v daném poměru",
           "text": "<p>„Zvětši 40 v poměru 5 : 4“ znamená: <b>nové : staré = 5 : 4</b>.</p><p class='vzor'>nové = staré · <span class='zl'><span>5</span><span>4</span></span> = 40 : 4 · 5 = <b>50</b></p><ul><li>První číslo <b>větší</b> než druhé (5 : 4) → <b>zvětšení</b>.</li><li>První číslo <b>menší</b> (3 : 4) → <b>zmenšení</b>.</li></ul>",
-          "otazka": { "text": "Zmenši 60 v poměru 2 : 3.", "moznosti": ["90", "40", "20"], "spravne": 1, "vysvetleni": "60 · 2/3 = 60 : 3 · 2 = 40. Vyšlo méně – sedí to se zmenšením." }
+          "otazka": {
+            "text": "Zmenši 60 v poměru 2 : 3.",
+            "moznosti": [
+              "90",
+              "40",
+              "20"
+            ],
+            "spravne": 1,
+            "vysvetleni": "60 · 2/3 = 60 : 3 · 2 = 40. Vyšlo méně – sedí to se zmenšením."
+          }
         },
         {
           "nadpis": "Kontrola selským rozumem",
@@ -95,7 +194,16 @@
         {
           "nadpis": "V jakém poměru se to změnilo?",
           "text": "<p>Cena se změnila z 80 Kč na 100 Kč. Poměr změny = <b>nová : původní</b> = 100 : 80 = <b>5 : 4</b>.</p>",
-          "otazka": { "text": "Výška stromku se změnila z 30 cm na 45 cm. V jakém poměru se zvětšila?", "moznosti": ["2 : 3", "3 : 2", "15 : 1"], "spravne": 1, "vysvetleni": "nová : původní = 45 : 30 = 3 : 2." }
+          "otazka": {
+            "text": "Výška stromku se změnila z 30 cm na 45 cm. V jakém poměru se zvětšila?",
+            "moznosti": [
+              "2 : 3",
+              "3 : 2",
+              "15 : 1"
+            ],
+            "spravne": 1,
+            "vysvetleni": "nová : původní = 45 : 30 = 3 : 2."
+          }
         },
         {
           "nadpis": "Zpátky k původní hodnotě",
@@ -107,12 +215,36 @@
         }
       ],
       "dovednosti": [
-        { "id": "pomer", "nazev": "Zvětši / zmenši číslo", "gen": "zmena-pomer" },
-        { "id": "volba", "nazev": "Poznat zvětšení a zmenšení", "gen": "zmena-volba" },
-        { "id": "slovni", "nazev": "Slovní úlohy na změnu", "gen": "zmena-slovni" },
-        { "id": "jaky", "nazev": "Najdi poměr změny", "gen": "zmena-jaky" },
-        { "id": "puvodni", "nazev": "Původní hodnota", "gen": "zmena-puvodni" },
-        { "id": "dvakrat", "nazev": "Dvě změny za sebou", "gen": "zmena-dvakrat" }
+        {
+          "id": "pomer",
+          "nazev": "Zvětši / zmenši číslo",
+          "gen": "zmena-pomer"
+        },
+        {
+          "id": "volba",
+          "nazev": "Poznat zvětšení a zmenšení",
+          "gen": "zmena-volba"
+        },
+        {
+          "id": "slovni",
+          "nazev": "Slovní úlohy na změnu",
+          "gen": "zmena-slovni"
+        },
+        {
+          "id": "jaky",
+          "nazev": "Najdi poměr změny",
+          "gen": "zmena-jaky"
+        },
+        {
+          "id": "puvodni",
+          "nazev": "Původní hodnota",
+          "gen": "zmena-puvodni"
+        },
+        {
+          "id": "dvakrat",
+          "nazev": "Dvě změny za sebou",
+          "gen": "zmena-dvakrat"
+        }
       ]
     },
     {
@@ -132,7 +264,16 @@
         {
           "nadpis": "Nepřímá úměrnost",
           "text": "<p><b>Kolikrát víc jednoho, tolikrát méně druhého.</b> 2 bagry vykopou jámu za 6 dní, 4 bagry za 3 dny.</p><p>Trik: <b>součin je stálý</b> – celá práce = 2 · 6 = 12 „bagr-dní“. 3 bagry: 12 : 3 = <b>4 dny</b>.</p>",
-          "otazka": { "text": "4 pumpy vyčerpají bazén za 6 hodin. Za jak dlouho 8 pump?", "moznosti": ["12 hodin", "3 hodiny", "2 hodiny"], "spravne": 1, "vysvetleni": "Dvakrát víc pump → dvakrát kratší čas: 6 : 2 = 3 hodiny." }
+          "otazka": {
+            "text": "4 pumpy vyčerpají bazén za 6 hodin. Za jak dlouho 8 pump?",
+            "moznosti": [
+              "12 hodin",
+              "3 hodiny",
+              "2 hodiny"
+            ],
+            "spravne": 1,
+            "vysvetleni": "Dvakrát víc pump → dvakrát kratší čas: 6 : 2 = 3 hodiny."
+          }
         },
         {
           "nadpis": "Jak to poznat?",
@@ -140,10 +281,26 @@
         }
       ],
       "dovednosti": [
-        { "id": "x", "nazev": "Úměra s neznámou", "gen": "umera-x" },
-        { "id": "volba", "nazev": "Přímá, nebo nepřímá?", "gen": "umera-volba" },
-        { "id": "prima", "nazev": "Přímá úměrnost", "gen": "umera-prima" },
-        { "id": "neprima", "nazev": "Nepřímá úměrnost", "gen": "umera-neprima" }
+        {
+          "id": "x",
+          "nazev": "Úměra s neznámou",
+          "gen": "umera-x"
+        },
+        {
+          "id": "volba",
+          "nazev": "Přímá, nebo nepřímá?",
+          "gen": "umera-volba"
+        },
+        {
+          "id": "prima",
+          "nazev": "Přímá úměrnost",
+          "gen": "umera-prima"
+        },
+        {
+          "id": "neprima",
+          "nazev": "Nepřímá úměrnost",
+          "gen": "umera-neprima"
+        }
       ]
     },
     {
@@ -155,12 +312,30 @@
         {
           "nadpis": "Co znamená 1 : 50 000",
           "text": "<p><b>1 cm na mapě = 50 000 cm ve skutečnosti.</b> Mapa je všechno 50 000× zmenšené.</p><p>50 000 cm = 500 m = 0,5 km. Takže 4 cm na mapě = 4 · 0,5 = <b>2 km</b>.</p><p><b>Trik:</b> vyděl měřítko 100 000 a máš, kolik km je 1 cm (1 : 50 000 → 0,5 km).</p>",
-          "otazka": { "text": "Mapa 1 : 100 000. Kolik km je ve skutečnosti 1 cm?", "moznosti": ["1 km", "10 km", "100 m"], "spravne": 0, "vysvetleni": "100 000 cm = 1 000 m = 1 km." }
+          "otazka": {
+            "text": "Mapa 1 : 100 000. Kolik km je ve skutečnosti 1 cm?",
+            "moznosti": [
+              "1 km",
+              "10 km",
+              "100 m"
+            ],
+            "spravne": 0,
+            "vysvetleni": "100 000 cm = 1 000 m = 1 km."
+          }
         },
         {
           "nadpis": "Převody délek",
           "text": "<table class='prevod'><tr><td>1 km</td><td>= 1 000 m</td></tr><tr><td>1 m</td><td>= 10 dm = 100 cm</td></tr><tr><td>1 cm</td><td>= 10 mm</td></tr><tr><td><b>1 km</b></td><td><b>= 100 000 cm</b></td></tr></table><p>Z km na cm: posuň čárku o <b>5 míst doprava</b>. Z cm na km o 5 doleva.</p>",
-          "otazka": { "text": "Kolik cm je 2,5 km?", "moznosti": ["2 500 cm", "250 000 cm", "25 000 cm"], "spravne": 1, "vysvetleni": "2,5 · 100 000 = 250 000 cm." }
+          "otazka": {
+            "text": "Kolik cm je 2,5 km?",
+            "moznosti": [
+              "2 500 cm",
+              "250 000 cm",
+              "25 000 cm"
+            ],
+            "spravne": 1,
+            "vysvetleni": "2,5 · 100 000 = 250 000 cm."
+          }
         },
         {
           "nadpis": "Tam a zpátky",
@@ -173,17 +348,54 @@
         {
           "nadpis": "Velká a malá mapa",
           "text": "<p>Mapa 1 : 10 000 je <b>podrobnější</b> (věci jsou na ní větší) než 1 : 100 000. Čím menší číslo za dvojtečkou, tím větší obrázek.</p><p><b>Pozor na plochy:</b> v měřítku 1 : 100 je 1 cm² na plánu 100 · 100 = 10 000 cm² = 1 m². Nejjistější je převést nejdřív <b>strany</b>, pak teprve násobit.</p>",
-          "otazka": { "text": "Na plánu 1 : 100 má pokoj 4 cm × 3 cm. Kolik m² má ve skutečnosti?", "moznosti": ["12 m²", "1,2 m²", "1 200 m²"], "spravne": 0, "vysvetleni": "Strany: 4 m a 3 m. Obsah 4 · 3 = 12 m²." }
+          "otazka": {
+            "text": "Na plánu 1 : 100 má pokoj 4 cm × 3 cm. Kolik m² má ve skutečnosti?",
+            "moznosti": [
+              "12 m²",
+              "1,2 m²",
+              "1 200 m²"
+            ],
+            "spravne": 0,
+            "vysvetleni": "Strany: 4 m a 3 m. Obsah 4 · 3 = 12 m²."
+          }
         }
       ],
       "dovednosti": [
-        { "id": "prevod", "nazev": "Převody jednotek", "gen": "meritko-prevod" },
-        { "id": "skutecnost", "nazev": "Z mapy do skutečnosti", "gen": "meritko-skutecnost" },
-        { "id": "mapa", "nazev": "Ze skutečnosti na mapu", "gen": "meritko-mapa" },
-        { "id": "urci", "nazev": "Urči měřítko", "gen": "meritko-urci" },
-        { "id": "dve", "nazev": "Dvě různé mapy", "gen": "meritko-dve-mapy" },
-        { "id": "cas", "nazev": "Mapa a čas cesty", "gen": "meritko-cas" },
-        { "id": "plocha", "nazev": "Plochy na plánu", "gen": "meritko-plocha" }
+        {
+          "id": "prevod",
+          "nazev": "Převody jednotek",
+          "gen": "meritko-prevod"
+        },
+        {
+          "id": "skutecnost",
+          "nazev": "Z mapy do skutečnosti",
+          "gen": "meritko-skutecnost"
+        },
+        {
+          "id": "mapa",
+          "nazev": "Ze skutečnosti na mapu",
+          "gen": "meritko-mapa"
+        },
+        {
+          "id": "urci",
+          "nazev": "Urči měřítko",
+          "gen": "meritko-urci"
+        },
+        {
+          "id": "dve",
+          "nazev": "Dvě různé mapy",
+          "gen": "meritko-dve-mapy"
+        },
+        {
+          "id": "cas",
+          "nazev": "Mapa a čas cesty",
+          "gen": "meritko-cas"
+        },
+        {
+          "id": "plocha",
+          "nazev": "Plochy na plánu",
+          "gen": "meritko-plocha"
+        }
       ]
     },
     {
@@ -199,7 +411,16 @@
         {
           "nadpis": "Tři typy úloh",
           "text": "<ul><li><b>Část:</b> Kolik je 20 % z 350? → 350 · 0,2 = 70</li><li><b>Počet procent:</b> Kolik % je 18 z 72? → 18 : 72 = 0,25 = <b>25 %</b></li><li><b>Celek:</b> 12 % je 30, kolik je celek? → 1 % = 2,5 → 100 % = <b>250</b></li></ul>",
-          "otazka": { "text": "30 % z neznámého čísla je 60. Jaké je číslo?", "moznosti": ["18", "200", "90"], "spravne": 1, "vysvetleni": "1 % = 60 : 30 = 2, 100 % = 200." }
+          "otazka": {
+            "text": "30 % z neznámého čísla je 60. Jaké je číslo?",
+            "moznosti": [
+              "18",
+              "200",
+              "90"
+            ],
+            "spravne": 1,
+            "vysvetleni": "1 % = 60 : 30 = 2, 100 % = 200."
+          }
         },
         {
           "nadpis": "Zdražení a zlevnění",
@@ -208,7 +429,16 @@
         {
           "nadpis": "Dvě oblíbené pasti",
           "text": "<p><b>1. Zpětný výpočet.</b> Po slevě 20 % stojí tablet 1 600 Kč. Původní cena <b>není</b> 1 600 + 20 %! Nová cena je 80 % původní: 1 600 : 0,8 = <b>2 000 Kč</b>.</p><p><b>2. Dvě změny.</b> Zdražení o 10 % a pak zlevnění o 10 % <b>nevrátí</b> původní cenu: 100 → 110 → 99. Druhá změna se počítá z nové ceny.</p>",
-          "otazka": { "text": "Bunda po slevě 50 % stojí 900 Kč. Kolik stála původně?", "moznosti": ["1 350 Kč", "1 800 Kč", "450 Kč"], "spravne": 1, "vysvetleni": "900 Kč je 50 % = polovina původní ceny, takže původně 1 800 Kč." }
+          "otazka": {
+            "text": "Bunda po slevě 50 % stojí 900 Kč. Kolik stála původně?",
+            "moznosti": [
+              "1 350 Kč",
+              "1 800 Kč",
+              "450 Kč"
+            ],
+            "spravne": 1,
+            "vysvetleni": "900 Kč je 50 % = polovina původní ceny, takže původně 1 800 Kč."
+          }
         },
         {
           "nadpis": "Procenta a poměr",
@@ -216,13 +446,147 @@
         }
       ],
       "dovednosti": [
-        { "id": "z", "nazev": "Procento z čísla", "gen": "proc-z" },
-        { "id": "kolik", "nazev": "Kolik je to procent", "gen": "proc-kolik" },
-        { "id": "zaklad", "nazev": "Hledání celku", "gen": "proc-zaklad" },
-        { "id": "zmena", "nazev": "Sleva a zdražení", "gen": "proc-zmena" },
-        { "id": "okolik", "nazev": "O kolik procent", "gen": "proc-okolik" },
-        { "id": "zpetne", "nazev": "Původní cena (past!)", "gen": "proc-zpetne" },
-        { "id": "postupna", "nazev": "Dvě změny po sobě", "gen": "proc-postupna" }
+        {
+          "id": "z",
+          "nazev": "Procento z čísla",
+          "gen": "proc-z"
+        },
+        {
+          "id": "kolik",
+          "nazev": "Kolik je to procent",
+          "gen": "proc-kolik"
+        },
+        {
+          "id": "zaklad",
+          "nazev": "Hledání celku",
+          "gen": "proc-zaklad"
+        },
+        {
+          "id": "zmena",
+          "nazev": "Sleva a zdražení",
+          "gen": "proc-zmena"
+        },
+        {
+          "id": "okolik",
+          "nazev": "O kolik procent",
+          "gen": "proc-okolik"
+        },
+        {
+          "id": "zpetne",
+          "nazev": "Původní cena (past!)",
+          "gen": "proc-zpetne"
+        },
+        {
+          "id": "postupna",
+          "nazev": "Dvě změny po sobě",
+          "gen": "proc-postupna"
+        },
+        {
+          "id": "rozhodni",
+          "nazev": "Rozhodovačka ANO/NE",
+          "gen": "proc-rozhodni"
+        }
+      ]
+    },
+    {
+      "id": "finance",
+      "nazev": "Finanční gramotnost",
+      "ikona": "💰",
+      "popis": "Slevy, zdražení, inflace a půjčky. Týden finanční gramotnosti.",
+      "lekce": [
+        {
+          "nadpis": "Slevy za sebou se nesčítají",
+          "text": "<p>Obchod láká: „Sleva 30 % a se zákaznickou kartou dalších 10 %.“ To <b>není</b> 40 %!</p><p class='vzor'>100 Kč → po 30 % zbude <b>70 Kč</b> → dalších 10 % ze 70 Kč → zbude <b>63 Kč</b></p><p>Celková sleva je <b>37 %</b>. Druhá sleva se počítá z menší, už zlevněné ceny.</p><p><b>Trik:</b> každou změnu převeď na násobení: sleva 30 % = ·0,7, sleva 10 % = ·0,9, zdražení 15 % = ·1,15. Pak násob za sebou.</p>",
+          "otazka": {
+            "text": "Cena 1 000 Kč, nejdřív sleva 20 %, pak dalších 10 % ze zlevněné ceny. Kolik zaplatíš?",
+            "moznosti": [
+              "700 Kč",
+              "720 Kč",
+              "780 Kč"
+            ],
+            "spravne": 1,
+            "vysvetleni": "1 000 · 0,8 = 800, 800 · 0,9 = 720 Kč. Sečtené slevy (30 %) by daly 700 Kč – to je chyba."
+          }
+        },
+        {
+          "nadpis": "Pozor na podmínky v akci",
+          "text": "<ul><li><b>Zdražení před slevou:</b> když obchod v listopadu zdraží o 15 % a pak dá slevu 30 %, počítá se sleva ze zdražené ceny.</li><li><b>Poukaz</b> (např. 200 Kč) se odečítá v korunách, obvykle až po slevě. Hlídej podmínky typu „při nákupu nad 2 000 Kč“.</li><li><b>„Jen jedna sleva“</b> – vyber si tu výhodnější.</li><li><b>„Slevy se sčítají“</b> – tehdy (a jen tehdy) se procenta opravdu sečtou a počítají z původní ceny.</li></ul><p>Při porovnávání obchodů spočítej <b>konečnou cenu v korunách</b>. Nejvyšší procento slevy nemusí znamenat nejnižší cenu!</p>",
+          "otazka": {
+            "text": "Obchod X: 2 000 Kč se slevou 40 %. Obchod Y: 1 500 Kč se slevou 20 %. Kde je to levnější?",
+            "moznosti": [
+              "X (1 200 Kč)",
+              "Y (1 200 Kč)",
+              "stejně – obojí 1 200 Kč"
+            ],
+            "spravne": 2,
+            "vysvetleni": "2 000 · 0,6 = 1 200 a 1 500 · 0,8 = 1 200. Vyšší procento slevy nic nezaručuje."
+          }
+        },
+        {
+          "nadpis": "Inflace",
+          "text": "<p><b>Inflace</b> = růst cen. Když je inflace 10 %, stojí za rok nákup za 1 000 Kč <b>1 100 Kč</b>. Peníze ležící doma tak „ztrácejí hodnotu“.</p><p>Za 2 roky se inflace nabaluje: 1 000 · 1,1 · 1,1 = <b>1 210 Kč</b> (ne 1 200).</p><p>Když plat roste <b>pomaleji</b> než ceny, koupíš si za něj <b>méně</b> (reálná mzda klesá).</p>"
+        },
+        {
+          "nadpis": "Půjčky a splátky",
+          "text": "<p>Kdo si půjčí, vrací <b>půjčenou částku + úrok</b>.</p><p class='vzor'>20 000 Kč na rok s úrokem 10 % → vrátíš 20 000 + 2 000 = <b>22 000 Kč</b></p><p>U nákupu na splátky spočítej, kolik zaplatíš celkem: 12 splátek po 1 100 Kč = 13 200 Kč. Když věc stojí 12 000 Kč, je <b>přeplatek</b> 1 200 Kč = <b>10 %</b> (z ceny věci).</p><p>Banky musí uvádět <b>RPSN</b> – roční procentní sazbu nákladů, včetně poplatků. Čím nižší, tím levnější půjčka.</p>",
+          "otazka": {
+            "text": "Telefon za 10 000 Kč, nebo 10 splátek po 1 150 Kč. Jaký je přeplatek?",
+            "moznosti": [
+              "1 150 Kč",
+              "1 500 Kč",
+              "15 %"
+            ],
+            "spravne": 1,
+            "vysvetleni": "10 · 1 150 = 11 500 Kč, přeplatek 1 500 Kč (= 15 %). 11 500 Kč je celková částka, přeplatek je jen to, co zaplatíš navíc."
+          }
+        }
+      ],
+      "dovednosti": [
+        {
+          "id": "postupna",
+          "nazev": "Dvě slevy za sebou",
+          "gen": "fin-postupna"
+        },
+        {
+          "id": "celkova",
+          "nazev": "Celková sleva v %",
+          "gen": "fin-celkova"
+        },
+        {
+          "id": "zdrazeni",
+          "nazev": "Zdražení a pak sleva",
+          "gen": "fin-zdrazeni-sleva"
+        },
+        {
+          "id": "porovnej",
+          "nazev": "Porovnání obchodů",
+          "gen": "fin-porovnej"
+        },
+        {
+          "id": "rozhodni",
+          "nazev": "Rozhodovačka ANO/NE",
+          "gen": "proc-rozhodni"
+        },
+        {
+          "id": "inflace",
+          "nazev": "Inflace",
+          "gen": "fin-inflace"
+        },
+        {
+          "id": "pujcka",
+          "nazev": "Půjčka s úrokem",
+          "gen": "fin-pujcka"
+        },
+        {
+          "id": "splatky",
+          "nazev": "Splátky a přeplatek",
+          "gen": "fin-splatky"
+        },
+        {
+          "id": "ucitelka",
+          "nazev": "Příklady od paní učitelky",
+          "zdroj": "finance"
+        }
       ]
     },
     {
@@ -238,12 +602,40 @@
         {
           "nadpis": "Úloha na rozehřátí",
           "text": "<p>Úhly trojúhelníku jsou v poměru 2 : 3 : 4. Jak velký je největší?</p><p>Součet úhlů je vždy <b>180°</b>. Dílů je 9, 1 díl = 20°, největší úhel = 4 · 20° = <b>80°</b>.</p><p>Všimni si: v úloze nebylo napsané 180 – to musíš vědět sám. Takové „skryté“ informace jsou v přijímačkách časté.</p>",
-          "otazka": { "text": "Obdélník má strany v poměru 3 : 1 a obvod 40 cm. Jak dlouhá je delší strana?", "moznosti": ["30 cm", "15 cm", "10 cm"], "spravne": 1, "vysvetleni": "Obvod = 2 · (a + b) = 40, takže a + b = 20. Dílů jsou 4, 1 díl = 5 cm, delší strana = 15 cm." }
+          "otazka": {
+            "text": "Obdélník má strany v poměru 3 : 1 a obvod 40 cm. Jak dlouhá je delší strana?",
+            "moznosti": [
+              "30 cm",
+              "15 cm",
+              "10 cm"
+            ],
+            "spravne": 1,
+            "vysvetleni": "Obvod = 2 · (a + b) = 40, takže a + b = 20. Dílů jsou 4, 1 díl = 5 cm, delší strana = 15 cm."
+          }
         }
       ],
       "dovednosti": [
-        { "id": "cermat", "nazev": "Úlohy ve stylu CERMAT", "zdroj": "cermat" },
-        { "id": "mix", "nazev": "Mix všech témat", "geny": ["rozdel-tri", "zmena-puvodni", "meritko-skutecnost", "proc-zpetne", "proc-postupna", "umera-neprima", "pomer-postupny", "meritko-plocha", "proc-okolik", "rozdel-rozdil"] }
+        {
+          "id": "cermat",
+          "nazev": "Úlohy ve stylu CERMAT",
+          "zdroj": "cermat"
+        },
+        {
+          "id": "mix",
+          "nazev": "Mix všech témat",
+          "geny": [
+            "rozdel-tri",
+            "zmena-puvodni",
+            "meritko-skutecnost",
+            "proc-zpetne",
+            "proc-postupna",
+            "umera-neprima",
+            "pomer-postupny",
+            "meritko-plocha",
+            "proc-okolik",
+            "rozdel-rozdil"
+          ]
+        }
       ]
     }
   ]

@@ -1,0 +1,10 @@
+{
+  "popis": "Úkoly od učitelů na nejbližší dny. rucne = Tomáš odškrtne sám (vnější web), sada = splní se vyřešením všech úloh sady, tema+uloh = splní se počtem úloh v tématu. od/do = kdy se ukazuje.",
+  "nadpis": "Úkoly od paní učitelky – týden finanční gramotnosti",
+  "ukoly": [
+    { "id": "umime-stredni-2026-12-01", "od": "2026-12-01", "do": "2026-12-07", "text": "Umíme to: rozhodovačka <b>středně těžká</b> – 9. třída, procenta a slovní úlohy", "odkaz": "https://www.umimematiku.cz", "rucne": true },
+    { "id": "umime-tezka-2026-12-01", "od": "2026-12-01", "do": "2026-12-07", "text": "Umíme to: rozhodovačka <b>těžká</b> – 9. třída, procenta a slovní úlohy", "odkaz": "https://www.umimematiku.cz", "rucne": true },
+    { "id": "vanoce-2026-12-01", "od": "2026-12-01", "do": "2026-12-07", "text": "Příklady z hodiny: <b>Vánoční nákupy</b> (2 úlohy, 17 otázek)", "sada": "finance", "tema": "finance", "dovednost": "ucitelka" },
+    { "id": "finance-trenink-2026-12-01", "od": "2026-12-01", "do": "2026-12-07", "text": "Trénink <b>Finanční gramotnost</b> – slevy, inflace, půjčky (aspoň 2 kola)", "tema": "finance", "uloh": 16 }
+  ]
+}

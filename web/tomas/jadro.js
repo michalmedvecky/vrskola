@@ -13,7 +13,7 @@ const denMinus = (s, n) => { const d = new Date(s + 'T12:00:00'); d.setDate(d.ge
 const dnyMezi = (a, b) => Math.round((new Date(b + 'T12:00:00') - new Date(a + 'T12:00:00')) / 864e5);
 
 export function novyStav() {
-  return { verze: 1, xp: 0, temata: {}, dny: {}, chyby: [], pasti: {}, zameny: {}, odznaky: {}, vety: {}, vetyDne: null, pevne: {}, zalozeno: dnes() };
+  return { verze: 1, xp: 0, temata: {}, dny: {}, chyby: [], pasti: {}, zameny: {}, odznaky: {}, vety: {}, vetyDne: null, pevne: {}, ukoly: {}, vyzva: null, zalozeno: dnes() };
 }
 export function nacti(uloziste) {
   try { const s = JSON.parse(uloziste.getItem(KLIC)); if (s && s.verze === 1) return { ...novyStav(), ...s }; } catch (e) { /* prázdné nebo poškozené */ }
@@ -176,8 +176,45 @@ export function zkontrolujOdznaky(st, kurz, udalost = {}) {
   return nove;
 }
 
+// ---------- Velká výzva (odměna od rodičů) ----------
+// Splněno, když jsou všechna témata vybraných předmětů najednou nad prahem. Pak se zapíše datum a už se neodebere.
+export function stavVyzvy(st, kurz, kdy = dnes()) {
+  const v = kurz.vyzva;
+  if (!v) return null;
+  const temata = v.predmety.flatMap((p) => kurz.predmety[p].temata).map((t) => ({ id: t.id, nazev: t.nazev, ikona: t.ikona, p: porozumeni(st, t, kdy) }));
+  const nad = temata.filter((t) => t.p >= v.prah).length;
+  const chybi = temata.filter((t) => t.p < v.prah).sort((a, b) => b.p - a.p);
+  const prumer = Math.round(temata.reduce((a, t) => a + Math.min(t.p, v.prah), 0) / temata.length / v.prah * 100);
+  return { ...v, temata, nad, celkem: temata.length, chybi, prumer, splneno: st.vyzva?.splneno || null, hotovoTed: nad === temata.length };
+}
+// Vrací true, když byla výzva právě teď splněna (poprvé).
+export function zkontrolujVyzvu(st, kurz) {
+  const s = stavVyzvy(st, kurz);
+  if (!s || st.vyzva?.splneno || !s.hotovoTed) return false;
+  st.vyzva = { splneno: dnes() };
+  return true;
+}
+
+// ---------- úkoly od učitelů ----------
+export function ukoly(st, kurz, kdy = dnes()) {
+  return (kurz.ukoly.ukoly || []).filter((u) => (!u.od || u.od <= kdy) && (!u.do || u.do >= kdy)).map((u) => {
+    let hotovo = false, postup = '';
+    if (u.rucne) hotovo = !!st.ukoly?.[u.id];
+    else if (u.sada) {
+      const ul = kurz.sady[u.sada].ulohy, n = ul.filter((x) => st.pevne?.[x.id]?.n).length;
+      hotovo = n >= ul.length; postup = `${n}/${ul.length}`;
+    } else if (u.tema) {
+      // Počítají se jen generované úlohy tréninku, ne pevné sady (ty má vlastní úkol).
+      const t = kurz.tema(u.tema), dov = st.temata[u.tema]?.dov || {};
+      const n = t.dovednosti.filter((d) => !d.zdroj).reduce((a, d) => a + (dov[d.id]?.n || 0), 0);
+      hotovo = n >= u.uloh; postup = `${Math.min(n, u.uloh)}/${u.uloh}`;
+    }
+    return { ...u, hotovo, postup, kdy: st.ukoly?.[u.id] || null };
+  });
+}
+
 // ---------- doporučení ----------
-export const PORADI = { mat: ['pomer', 'rozdel', 'zvetseni', 'meritko', 'procenta', 'umernost', 'prijimacky'], cj: ['skladba', 'podmet', 'prisudek', 'predmet', 'privlastek', 'rozbor'] };
+export const PORADI = { mat: ['pomer', 'rozdel', 'zvetseni', 'meritko', 'procenta', 'finance', 'umernost', 'prijimacky'], cj: ['skladba', 'podmet', 'prisudek', 'predmet', 'privlastek', 'rozbor'] };
 export function doporuceneTema(st, kurz, predmet) {
   for (const id of PORADI[predmet]) { const t = kurz.tema(id); if (t && porozumeni(st, t) < 80) return t; }
   // Vše umí: nejslabší (nebo nejdéle neprocvičované).
@@ -215,7 +252,7 @@ export function souhrn(st, kurz, kdy = dnes()) {
   slabe.sort((a, b) => a.s - b.s);
   const pasti = Object.entries(st.pasti).map(([k, n]) => { const [tid, msg] = [k.slice(0, k.indexOf('|')), k.slice(k.indexOf('|') + 1)]; return { tema: kurz.tema(tid)?.nazev || tid, msg, n }; }).sort((a, b) => b.n - a.n).slice(0, 6);
   const zameny = Object.entries(st.zameny).filter(([k]) => k.split('>')[0] !== k.split('>')[1]).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([k, n]) => ({ text: popisZameny(k), n }));
-  return { kdy, celkem, dny14, predmety, slabe: slabe.slice(0, 6), pasti, zameny, chyby: st.chyby.slice(0, 10), rada: rada(st, kdy), doporuceni: doporuceni(st, kurz, predmety, slabe, kdy) };
+  return { kdy, celkem, dny14, predmety, slabe: slabe.slice(0, 6), pasti, zameny, chyby: st.chyby.slice(0, 10), rada: rada(st, kdy), ukoly: ukoly(st, kurz, kdy), vyzva: stavVyzvy(st, kurz, kdy), doporuceni: doporuceni(st, kurz, predmety, slabe, kdy) };
 }
 
 function doporuceni(st, kurz, predmety, slabe, kdy) {
@@ -223,6 +260,8 @@ function doporuceni(st, kurz, predmety, slabe, kdy) {
   const tm = (id) => predmety.flatMap((p) => p.temata).find((t) => t.id === id);
   const dny7 = [...Array(7).keys()].filter((i) => denAktivni(st.dny[denMinus(kdy, i)])).length;
   if (!Object.keys(st.temata).length) return ['Zatím nezačal. Doporučujeme začít briefem „Poměr a krácení“ a „Věta a skladební dvojice“ – každý zabere asi 5 minut.'];
+  const neh = ukoly(st, kurz, kdy).filter((u) => !u.hotovo);
+  if (neh.length) r.push(`Úkoly od učitelky zatím nesplněné: ${neh.map((u) => u.text.replace(/<[^>]+>/g, '')).join('; ')}.`);
   if (dny7 < 3) r.push(`Za posledních 7 dní trénoval ${dny7}× – ideální je krátce (10–15 minut) každý den.`);
   for (const id of ['pomer', 'rozdel', 'zvetseni', 'meritko']) {
     const t = tm(id);
@@ -255,6 +294,8 @@ export function souhrnText(s, jmeno = 'Tomáš') {
   if (s.slabe.length) { radky.push('Kde chybuje:'); for (const x of s.slabe) radky.push(`- ${x.dovednost} (${x.tema}): ${x.uspesnost} % správně z ${x.n}`); radky.push(''); }
   if (s.pasti.length) { radky.push('Typické chyby:'); for (const x of s.pasti) radky.push(`- ${x.msg} (${x.n}×)`); radky.push(''); }
   if (s.zameny.length) { radky.push('Větná skladba – záměny:'); for (const x of s.zameny) radky.push(`- ${x.text} (${x.n}×)`); radky.push(''); }
+  if (s.ukoly.length) { radky.push('Úkoly od učitelky:'); for (const u of s.ukoly) radky.push(`- [${u.hotovo ? 'x' : ' '}] ${u.text.replace(/<[^>]+>/g, '')}${u.postup ? ` (${u.postup})` : ''}`); radky.push(''); }
+  if (s.vyzva) { radky.push(`${s.vyzva.nazev} (${s.vyzva.odmena}): ${s.vyzva.splneno ? `SPLNĚNO ${s.vyzva.splneno}` : `${s.vyzva.nad}/${s.vyzva.celkem} témat nad ${s.vyzva.prah} %`}`); radky.push(''); }
   radky.push('Doporučení:'); for (const x of s.doporuceni) radky.push(`- ${x}`);
   return radky.join('\n');
 }

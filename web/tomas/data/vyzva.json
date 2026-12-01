@@ -1,0 +1,8 @@
+{
+  "popis": "Velká výzva: odměna od rodičů za všechna témata vybraných předmětů nad prahem porozumění (najednou).",
+  "nazev": "Velká výzva",
+  "odmena": "balíček Pokémon karet",
+  "od": "táta",
+  "prah": 90,
+  "predmety": ["mat", "cj"]
+}

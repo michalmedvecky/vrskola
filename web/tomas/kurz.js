@@ -2,13 +2,15 @@
 import { vytvor as vytvorMat, zamichej, vyber } from './mat.js';
 import { parsujVetu, vyhovuje, vyberSlovoKUrceni, clenSlova, popisVety } from './cj.js';
 
-export function pripravKurz({ mat, cj, bonus, vety, cermat }) {
+export function pripravKurz({ mat, cj, bonus, vety, cermat, finance, ukoly, vyzva }) {
   const predmety = { mat, cj, bonus };
   const mapa = {};
   for (const p of Object.values(predmety)) for (const t of p.temata) { t.predmet = p.predmet; mapa[t.id] = t; }
   return {
     predmety, pera: cj.pera, nazvyPer: Object.fromEntries(Object.entries(cj.pera).map(([k, v]) => [k, v.nazev])),
     vety: vety.vety.map(parsujVetu), cermat: cermat.ulohy,
+    sady: { cermat: { ulohy: cermat.ulohy }, finance: finance || { ulohy: [] } },
+    ukoly: ukoly || { ukoly: [] }, vyzva: vyzva || null,
     tema: (id) => mapa[id],
   };
 }
@@ -39,15 +41,17 @@ export function vytvorUlohu(kurz, t, dov, ctx = {}) {
   let u;
   if (dov.gen) u = vytvorMat(dov.gen);
   else if (dov.geny) u = vytvorMat(vyber(dov.geny));
-  else if (dov.zdroj === 'cermat') {
-    const st = ctx.st, pevne = (st && st.pevne) || {};
-    // Nejdřív neřešené, pak ty s chybou, nakonec vyřešené.
+  else if (dov.zdroj) {
+    const sada = kurz.sady[dov.zdroj], st = ctx.st, pevne = (st && st.pevne) || {};
+    // Nejdřív neřešené, pak ty s chybou, nakonec vyřešené (u sady „vporadi“ v pořadí ze souboru).
     const skore = (x) => { const p = pevne[x.id]; return !p ? 0 : p.ok >= p.n ? 2 + p.ok : 1; };
-    let pool = kurz.cermat.filter((x) => !nedavne || !nedavne.has(x.id));
-    if (!pool.length) pool = kurz.cermat;
+    let pool = sada.ulohy.filter((x) => !nedavne || !nedavne.has(x.id));
+    if (!pool.length) pool = sada.ulohy;
     const min = Math.min(...pool.map(skore));
-    const c = vyber(pool.filter((x) => skore(x) === min));
+    const kand = pool.filter((x) => skore(x) === min);
+    const c = ctx.uloha ? sada.ulohy.find((x) => x.id === ctx.uloha) : sada.vporadi ? kand[0] : vyber(kand);
     u = { ...c, kroky: [...c.kroky], pevne: c.id, klic: c.id };
+    if (c.kontext && sada.kontexty) u.kontextHTML = sada.kontexty[c.kontext];
     if (u.typ === 'volba') { const tt = teorie({ text: u.zadani, moznosti: u.moznosti, spravne: u.spravne }); u.moznosti = tt.moznosti; u.spravne = tt.spravne; }
   } else if (dov.typ === 'teorie') {
     u = teorie(vyberNove(t.otazky, (o) => o.text, nedavne));
