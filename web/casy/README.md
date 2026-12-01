@@ -19,6 +19,11 @@ bats.“ Přednost dostávají hosté, kteří ještě kartičku nedali. Za spr�
 (6 vzácných kartiček). Spropitné 🪙, série 🔥 a hodnosti (Poslíček → Majitel hotelu) jako ve Slovní zoo.
 V hotelu na mapě se rozsvěcují okna hostů, které už má hráč v albu.
 
+**Obchůdek** 🛍️ (`obchod.json`): za spropitné se kupuje vybavení **hotelové haly** (palma, akvárium, fontána, klavír,
+raketový výtah, zlatá socha poslíčka…; ukáže se na mapě pod hotelem a ve VR na podstavcích) a **doplňky pro hosty**
+(kytička, brýle, cylindr, koruna…). Koupený doplněk si v šatníku na kartičce hosta obleče kterýkoli host z alba a nosí
+ho pak všude (okna hotelu, služba, album, VR). Hodnost se počítá z celkem vydělaného spropitného, utrácení ji nesníží.
+
 ## Patra
 
 | patro | téma | dovednosti (gen) | inspektor |
@@ -70,6 +75,7 @@ pravidla v `ulohy.js` (`tvarS`, `tvarIng`, seznam `zdvoj` a `vyjimky` v `jazyk.j
 | `patra.json` | patra v pořadí: hosté, lekce (`**tučně**`, `__zvýraznění__`, `*kurzíva*`), inspektor, dovednosti |
 | `hoste.json` | hosté (`zvyky` = Kniha hostů, `ted` = klíčová dírka; fráze začíná slovesem, `{pos}` = his/her…) a tajní hosté |
 | `jazyk.json` | časy, signální slova, zdvojování, výjimky, líná slovesa, podměty, slovesa pro pravopis |
+| `obchod.json` | obchůdek: vybavení haly a doplňky pro hosty (cena, ikona, `kde` = hlava / oci / bok) |
 | `vety.json` | ručně psané věty po skupinách: `pre[správně\|špatně]post` + `pozn` |
 
 **Další časy** (past simple, going to, present perfect…) jdou přidat jako další patra: nová skupina vět ve `vety.json`

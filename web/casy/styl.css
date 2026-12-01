@@ -283,3 +283,32 @@ body.vr #app { position: fixed; left: 0; top: 0; width: var(--vrw); height: var(
 .vr-koren { width: 100%; height: 100%; overflow: hidden; color: var(--hneda); font-family: "Nunito", "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
   background: linear-gradient(180deg, var(--vino2) 0%, var(--vino) 60%, #4d0f24 100%); }
 .vr-koren #app { position: static !important; height: 100% !important; overflow: hidden !important; }
+
+/* ---------- obchůdek, hala a doplňky hostů ---------- */
+.oblek { position: relative; display: inline-block; line-height: 1; }
+.doplnek { position: absolute; font-style: normal; pointer-events: none; }
+.doplnek.kde-hlava { left: 50%; top: -0.42em; transform: translateX(-50%) rotate(-8deg); font-size: .62em; }
+.doplnek.kde-oci { left: 50%; top: .2em; transform: translateX(-50%); font-size: .5em; }
+.doplnek.kde-bok { right: -0.25em; bottom: -0.05em; font-size: .45em; }
+.okno .oblek { font-size: 24px; }
+.zalozky { display: flex; gap: 10px; flex-wrap: wrap; margin: 8px 0 12px; }
+.zbozi-seznam { display: flex; flex-direction: column; gap: 8px; }
+.zbozi { display: flex; align-items: center; gap: 12px; background: #fff; border-radius: 14px; padding: 8px 12px; }
+.zbozi.koupeno { background: #e5f7ea; }
+.zbozi.prave { box-shadow: 0 0 0 3px var(--zlata), 0 0 18px #ffd35a; }
+.zb-ik { font-size: 40px; width: 52px; text-align: center; flex: none; }
+.zb-text { flex: 1; display: flex; flex-direction: column; }
+.zb-text b { font-size: 18px; }
+.zb-text small { opacity: .7; font-size: 14px; }
+.zb-mam { font-weight: 800; color: var(--zelena); white-space: nowrap; }
+.hala-hlava { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.hala-hlava h2 { margin: 0; }
+.hala-podlaha { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; padding: 10px; border-radius: 14px; background: repeating-conic-gradient(#3b2a22 0 25%, #e9dcc4 0 50%) 0 0 / 28px 28px; }
+.hala-vec { font-size: 40px; background: #fff8; border-radius: 12px; padding: 2px 6px; }
+.hala-vec.volno { opacity: .35; width: 52px; text-align: center; }
+.hala-hoste { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.hala-host { border: none; background: #fff; border-radius: 50%; width: 52px; height: 52px; font-size: 32px; box-shadow: 0 3px 0 #d8c6a4; display: grid; place-items: center; }
+.satnik { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.satnik-tl { border: none; background: #fff7e6; border-radius: 12px; font-size: 28px; width: 50px; height: 50px; box-shadow: 0 3px 0 #d8c6a4; }
+.satnik-tl.vybrano { background: #ffe08a; box-shadow: 0 0 0 3px var(--zlata); }
+.satnik-prazdny { margin-top: 12px; }

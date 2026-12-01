@@ -36,14 +36,14 @@ const zrus = () => { clearTimeout(casovac); casovac = null; };
 export async function start() {
   const j = (u) => fetch(u, { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error(u); return r.json(); });
   try {
-    const [kurz, patra, hoste, jazyk, vety] = await Promise.all(['kurz', 'patra', 'hoste', 'jazyk', 'vety'].map((n) => j(`data/${n}.json`)));
+    const [kurz, patra, hoste, jazyk, vety, obchod] = await Promise.all(['kurz', 'patra', 'hoste', 'jazyk', 'vety', 'obchod'].map((n) => j(`data/${n}.json`)));
     DATA = pripravData({ jazyk, hoste, vety });
     const temata = patra.patra.map((t) => {
       t.polozky.forEach((p) => { p.gid = `${t.id}:${p.id}`; p.serie = p.serie || 3; POL[p.gid] = { tema: t, p }; });
       return { ...t, strazce: t.inspektor };
     });
     for (const [k, [gen, param]] of Object.entries(ZAV)) POL[`zav:${k}`] = { tema: null, p: { gid: `zav:${k}`, gen, param, nazev: kurz.zaverecna.nazev, serie: 1 } };
-    K = { ...kurz, temata };
+    K = { ...kurz, temata, obchod };
   } catch (e) {
     app().innerHTML = `<div class="karta chyba-nacteni">Nepodařilo se otevřít hotel (${esc(e.message)}). Zkus stránku obnovit.</div>`;
     return;
@@ -72,8 +72,9 @@ const indexAkt = () => { const a = aktualni(); return a ? K.temata.indexOf(a) : 
 const vsichniHoste = () => K.temata.flatMap((t) => t.hoste);
 function hodnost() {
   let h = K.hodnosti[0];
-  for (const x of K.hodnosti) if (postup.P.mince >= x.od) h = x;
-  return { ...h, dalsi: K.hodnosti.find((x) => x.od > postup.P.mince) };
+  const v = postup.vydelano();
+  for (const x of K.hodnosti) if (v >= x.od) h = x;
+  return { ...h, dalsi: K.hodnosti.find((x) => x.od > v), vydelano: v };
 }
 function dalsiKrok() {
   const t = aktualni();
@@ -97,7 +98,7 @@ function klik(e) {
 }
 export function akce(a) {
   const [co, arg] = a.split(/:(.*)/s);
-  if (!['tahak', 'karta', 'zavri'].includes(co)) prekryv = null;
+  if (!['tahak', 'karta', 'zavri', 'oblec'].includes(co)) prekryv = null;
   switch (co) {
     case 'mapa': zrus(); jdi({ obr: 'mapa' }); break;
     case 'pokracuj': akce(dalsiKrok().akce); break;
@@ -113,6 +114,9 @@ export function akce(a) {
     case 'napoveda': ukazNapovedu(); break;
     case 'dalsi': dalsiUloha(); break;
     case 'album': jdi({ obr: 'album' }); break;
+    case 'obchod': jdi({ obr: 'obchod', zalozka: arg || S.zalozka || 'hala' }); break;
+    case 'koupit': koupit(arg); break;
+    case 'oblec': { const [h, d] = arg.split(':'); if (d) postup.P.oblek[h] = d; else delete postup.P.oblek[h]; postup.uloz(); zvuk.klik(); render(); break; }
     case 'karta': prekryv = { karta: arg }; render(); break;
     case 'tahak': prekryv = prekryv === 'tahak' ? null : 'tahak'; render(); break;
     case 'zavri': prekryv = null; render(); break;
@@ -336,6 +340,24 @@ function souhrn(x) {
   render();
 }
 
+// ---------- obchůdek ----------
+const vecObchodu = (id) => K.obchod.hala.find((x) => x.id === id) || K.obchod.doplnky.find((x) => x.id === id);
+function koupit(id) {
+  const v = vecObchodu(id);
+  if (!v || !postup.kup(id, v.cena)) { zvuk.spatne(); return; }
+  zvuk.vyhra();
+  S.koupeno = id;
+  render();
+}
+// Ikona hosta i s doplňkem, který má na sobě (klobouk na hlavě, brýle na očích, kytička u boku).
+function ikonaHosta(h) {
+  const d = K.obchod.doplnky.find((x) => x.id === postup.P.oblek[h.id]);
+  if (!d || !postup.maKartu(h.id)) return h.ikona;
+  return `<span class="oblek">${h.ikona}<i class="doplnek kde-${d.kde}">${d.ikona}</i></span>`;
+}
+export const doplnekHosta = (id) => (postup.maKartu(id) && K.obchod.doplnky.find((x) => x.id === postup.P.oblek[id])) || null;
+export const halaVeci = () => K.obchod.hala.filter((x) => postup.P.koupeno.includes(x.id));
+
 // ---------- klávesnice počítače: 1–4 = možnost, Enter = další ----------
 function klavesa(e) {
   if (e.ctrlKey || e.metaKey || e.altKey) return;
@@ -365,7 +387,7 @@ export function render() {
   const o = S.obr;
   el.className = 'obr-' + o;
   el.innerHTML = (o === 'mapa' ? rMapa() : o === 'patro' ? rPatro() : o === 'lekce' ? rLekce() : o === 'uloha' ? rUloha()
-    : o === 'souhrn' ? rSouhrn() : o === 'album' ? rAlbum() : o === 'nastaveni' ? rNastaveni() : o === 'smazat' ? rSmazat() : '')
+    : o === 'souhrn' ? rSouhrn() : o === 'album' ? rAlbum() : o === 'obchod' ? rObchod() : o === 'nastaveni' ? rNastaveni() : o === 'smazat' ? rSmazat() : '')
     + (prekryv === 'tahak' ? rTahak() : prekryv?.karta ? rKarta(prekryv.karta) : '');
   if (o === 'uloha') document.querySelector('.zprava')?.scrollIntoView?.({ block: 'nearest' });
   oznam();
@@ -374,14 +396,14 @@ export function render() {
 function hlavicka(levy) {
   const h = hodnost(), nKaret = postup.P.album.length + postup.P.tajni.length;
   return `<header class="hlava">${levy || `<div class="logo">🛎️ ${K.nazev}</div>`}
-    <div class="hlava-vpravo"><span class="mince" title="Spropitné">🪙 ${postup.P.mince}</span><span class="hodnost">${h.nazev}</span>${tl('album', `🗂️ <small>${nKaret}</small>`, 'male', 'title="Album hostů"')}${tl('tahak', '📖', 'male kulate', 'aria-label="Tahák" title="Tahák: pravidla obou časů"')}${veVR ? tl('vr-konec', 'Opustit VR', 'male') : vrMozne ? tl('vr', '🥽 Do VR', 'male hlavni') : ''}${tl('nastaveni', '⚙️', 'male kulate', 'aria-label="Nastavení"')}</div></header>`;
+    <div class="hlava-vpravo"><span class="mince" title="Spropitné">🪙 ${postup.P.mince}</span><span class="hodnost">${h.nazev}</span>${tl('obchod', '🛍️', 'male kulate', 'aria-label="Obchůdek" title="Obchůdek"')}${tl('album', `🗂️ <small>${nKaret}</small>`, 'male', 'title="Album hostů"')}${tl('tahak', '📖', 'male kulate', 'aria-label="Tahák" title="Tahák: pravidla obou časů"')}${veVR ? tl('vr-konec', 'Opustit VR', 'male') : vrMozne ? tl('vr', '🥽 Do VR', 'male hlavni') : ''}${tl('nastaveni', '⚙️', 'male kulate', 'aria-label="Nastavení"')}</div></header>`;
 }
 
 // Hotel: patra odspodu nahoru, v každém okna s hosty (rozsvícená = host je v albu).
 function okna(t, od) {
   return t.hoste.map((id) => {
     const h = DATA.H[id], ma = postup.maKartu(id);
-    return `<span class="okno ${ma ? 'sviti' : ''} ${od ? '' : 'zavrene'}" title="${od ? esc(h.jmeno) : ''}">${ma ? h.ikona : od ? '<span class="zaves"></span>' : ''}</span>`;
+    return `<span class="okno ${ma ? 'sviti' : ''} ${od ? '' : 'zavrene'}" title="${od ? esc(h.jmeno) : ''}">${ma ? ikonaHosta(h) : od ? '<span class="zaves"></span>' : ''}</span>`;
   }).join('');
 }
 function rFasada(maly) {
@@ -414,9 +436,10 @@ function rMapa() {
       <h1>🛎️ ${K.nazev}</h1>
       <p>${K.podtitul}. Obsluhuj hosty, sbírej jejich kartičky a dostaň se až na střechu k Velké inspekci.</p>
       ${tl('pokracuj', d.text + ' ▶', 'hlavni velke blika')}
-      <div class="statistika">${h.dalsi ? `Do hodnosti <b>${h.dalsi.nazev}</b> chybí ${h.dalsi.od - postup.P.mince} 🪙` : 'Nejvyšší hodnost! 🎖️'} · 🗂️ ${postup.P.album.length}/${vsichniHoste().length} hostů${postup.P.tajni.length ? ` · 🛎️ tajní ${postup.P.tajni.length}/${DATA.tajni.length}` : ''}${slaba ? ` · 🩹 slabých míst: ${slaba}` : ''}</div>
+      <div class="statistika">${h.dalsi ? `Do hodnosti <b>${h.dalsi.nazev}</b> chybí ${h.dalsi.od - h.vydelano} 🪙` : 'Nejvyšší hodnost! 🎖️'} · 🗂️ ${postup.P.album.length}/${vsichniHoste().length} hostů${postup.P.tajni.length ? ` · 🛎️ tajní ${postup.P.tajni.length}/${DATA.tajni.length}` : ''}${slaba ? ` · 🩹 slabých míst: ${slaba}` : ''}</div>
     </section>
     ${rFasada(false)}
+    ${rHala()}
     ${kurzHotov() ? `<section class="karta hotovo-kurz">🎓 <b>Hotel má pět hvězdiček a ty oba časy umíš!</b> Udržovací služba ti je občas připomene. ${tl('udrzba', '🔁 Udržovací služba', 'hlavni')}</section>` : ''}
   </main>`;
 }
@@ -429,7 +452,7 @@ function rPatro() {
   }).join('');
   const hoste = t.hoste.map((id) => {
     const h = DATA.H[id], ma = postup.maKartu(id);
-    return `<button class="host-dlazdice ${ma ? 'ma' : ''}" ${ma ? `data-a="karta:${id}"` : 'disabled'} style="--b:${h.barva}"><span class="hd-ik">${h.ikona}</span><b>${esc(h.kratke)}</b><small>pokoj ${h.pokoj}</small>${srdicka(id)}</button>`;
+    return `<button class="host-dlazdice ${ma ? 'ma' : ''}" ${ma ? `data-a="karta:${id}"` : 'disabled'} style="--b:${h.barva}"><span class="hd-ik">${ikonaHosta(h)}</span><b>${esc(h.kratke)}</b><small>pokoj ${h.pokoj}</small>${srdicka(id)}</button>`;
   }).join('');
   return `${hlavicka(tl('mapa', '◀ Hotel', 'male'))}
   <main class="patro-detail">
@@ -503,7 +526,7 @@ function rUloha() {
   }
   const p = POL[S.gid].p, lvl = uroven();
   const h = u.host && DATA.H[u.host];
-  const host = h && !souboj() ? `<div class="host-pruh" style="--b:${h.barva}"><span class="hp-ik ${S.zprava?.typ === 'ok' ? 'skace' : ''}">${h.ikona}</span><span class="hp-jm">${esc(h.jmeno)} <small>· pokoj ${h.pokoj}</small></span>${srdicka(h.id)}</div>` : '';
+  const host = h && !souboj() ? `<div class="host-pruh" style="--b:${h.barva}"><span class="hp-ik ${S.zprava?.typ === 'ok' ? 'skace' : ''}">${ikonaHosta(h)}</span><span class="hp-jm">${esc(h.jmeno)} <small>· pokoj ${h.pokoj}</small></span>${srdicka(h.id)}</div>` : '';
   const nap = !souboj() && S.stav === 'ceka' && lvl === 2 && u.rada
     ? tl('napoveda', '💡', 'male kulate napoveda-tl', 'title="Ukázat nápovědu (úloha se pak nepočítá do zvládnutí)" aria-label="Nápověda"') : '';
   const zadani = S.stav !== 'ceka' && u.hotovo ? u.hotovo : u.zadani;
@@ -571,7 +594,7 @@ function rAlbum() {
   const dlazdice = (h) => {
     const ma = postup.maKartu(h.id);
     return ma
-      ? `<button class="album-karta" data-a="karta:${h.id}" style="--b:${h.barva}"><span class="ak-ik">${h.ikona}</span><b>${esc(h.kratke)}</b><small>pokoj ${h.pokoj}</small></button>`
+      ? `<button class="album-karta" data-a="karta:${h.id}" style="--b:${h.barva}"><span class="ak-ik">${ikonaHosta(h)}</span><b>${esc(h.kratke)}</b><small>pokoj ${h.pokoj}</small></button>`
       : `<div class="album-karta prazdna"><span class="ak-ik">🚪</span><b>${h.tajny ? '???' : `Pokoj ${h.pokoj}`}</b>${h.tajny ? '<small>tajný host</small>' : srdicka(h.id)}</div>`;
   };
   const patra = K.temata.map((t) => `<h2>${t.ikona} ${esc(t.nazev)}</h2><div class="album-mrizka">${t.hoste.map((id) => dlazdice(DATA.H[id])).join('')}</div>`).join('');
@@ -591,12 +614,55 @@ function rKarta(id) {
   if (!h || !postup.maKartu(id)) return '';
   const k = kartaHosta(h);
   return `<div class="tahak-pozadi" data-a="zavri"></div><section class="karta-hosta ${h.tajny ? 'tajna' : ''}" style="--b:${h.barva}">
-    <div class="kh-hlava"><span class="kh-ik">${h.ikona}</span><div><h2>${esc(h.jmeno)}</h2><small>${h.tajny ? '🛎️ tajný host' : `pokoj ${h.pokoj}`}</small></div>${tl('zavri', '✕', 'male kulate', 'aria-label="Zavřít"')}</div>
+    <div class="kh-hlava"><span class="kh-ik">${ikonaHosta(h)}</span><div><h2>${esc(h.jmeno)}</h2><small>${h.tajny ? '🛎️ tajný host' : `pokoj ${h.pokoj}`}</small></div>${tl('zavri', '✕', 'male kulate', 'aria-label="Zavřít"')}</div>
     <p class="kh-popis">${esc(h.popis)}</p>
     <div class="kh-oddil">📖 <b>Every day…</b></div>
     ${k.zvyky.map((z) => `<div class="kh-veta"><span>${z.ik}</span> ${z.html}</div>`).join('')}
     <div class="kh-oddil">🔑 <b>Right now…</b></div>
     <div class="kh-veta ted"><span>${k.ted.ik}</span> ${k.ted.html}</div>
+    ${rSatnik(h)}
+  </section>`;
+}
+
+// Šatník na kartičce hosta: koupené doplňky, které si host může obléct.
+function rSatnik(h) {
+  const mam = K.obchod.doplnky.filter((d) => postup.P.koupeno.includes(d.id));
+  const ma = postup.P.oblek[h.id];
+  if (!mam.length) return `<p class="mala satnik-prazdny">🛍️ V obchůdku můžeš za spropitné koupit klobouky a jiné doplňky, které si hosté obléknou. ${tl('obchod:doplnky', 'Do obchůdku', 'male')}</p>`;
+  return `<div class="kh-oddil">👗 <b>Šatník</b> <small>(klepni a ${esc(h.kratke)} si to oblékne)</small></div>
+    <div class="satnik">${mam.map((d) => `<button class="satnik-tl ${ma === d.id ? 'vybrano' : ''}" data-a="oblec:${h.id}:${ma === d.id ? '' : d.id}" title="${esc(d.nazev)}">${d.ikona}</button>`).join('')}${ma ? `<button class="satnik-tl" data-a="oblec:${h.id}:" title="Sundat">✖️</button>` : ''}</div>`;
+}
+
+function rObchod() {
+  const z = S.zalozka === 'doplnky' ? 'doplnky' : 'hala';
+  const veci = K.obchod[z];
+  const polozky = veci.map((v) => {
+    const ma = postup.P.koupeno.includes(v.id), stacit = postup.P.mince >= v.cena;
+    return `<div class="zbozi ${ma ? 'koupeno' : ''} ${S.koupeno === v.id ? 'prave' : ''}"><span class="zb-ik">${v.ikona}</span><div class="zb-text"><b>${esc(v.nazev)}</b>${v.popis ? `<small>${esc(v.popis)}</small>` : ''}</div>
+      ${ma ? '<span class="zb-mam">✓ máš</span>' : tl(`koupit:${v.id}`, `${v.cena} 🪙`, stacit ? 'hlavni male' : 'male', stacit ? '' : 'disabled title="Ještě nemáš dost spropitného"')}</div>`;
+  }).join('');
+  const posledni = S.koupeno && vecObchodu(S.koupeno);
+  const hlaska = posledni ? (K.obchod.doplnky.includes(posledni)
+    ? `🎉 Koupeno: ${posledni.ikona} ${esc(posledni.nazev)}! Otevři kartičku hosta v albu a obleč mu to.`
+    : `🎉 ${posledni.ikona} ${esc(posledni.nazev)} už stojí v hotelové hale!`) : '';
+  return `${hlavicka(tl('mapa', '◀ Hotel', 'male'))}
+  <main class="obchod"><section class="karta">
+    <h1>🛍️ Obchůdek <small>máš ${postup.P.mince} 🪙</small></h1>
+    <p class="mala">Spropitné dostáváš za správné odpovědi (série 🔥 ho násobí, inspektoři dávají bonus). Utrácení ti hodnost nesníží.</p>
+    <div class="zalozky">${tl('obchod:hala', '🏨 Do hotelové haly', z === 'hala' ? 'hlavni male' : 'male')}${tl('obchod:doplnky', '🎩 Doplňky pro hosty', z === 'doplnky' ? 'hlavni male' : 'male')}</div>
+    ${hlaska ? `<div class="zprava ok">${hlaska}${K.obchod.doplnky.includes(posledni) ? ' ' + tl('album', '🗂️ Album', 'male') : ''}</div>` : ''}
+    <div class="zbozi-seznam">${polozky}</div>
+  </section></main>`;
+}
+
+// Hotelová hala na mapě: koupené vybavení a hosté z alba.
+function rHala() {
+  const veci = halaVeci(), hoste = [...postup.P.album, ...postup.P.tajni].map((id) => DATA.H[id]);
+  const prazdne = K.obchod.hala.length - veci.length;
+  return `<section class="karta hala">
+    <div class="hala-hlava"><h2>🏨 Hotelová hala</h2>${tl('obchod', '🛍️ Obchůdek', 'male hlavni')}</div>
+    <div class="hala-podlaha">${veci.map((v) => `<span class="hala-vec" title="${esc(v.nazev)}">${v.ikona}</span>`).join('')}${'<span class="hala-vec volno">·</span>'.repeat(Math.min(prazdne, 4))}</div>
+    ${hoste.length ? `<div class="hala-hoste">${hoste.map((h) => `<button class="hala-host" data-a="karta:${h.id}" title="${esc(h.jmeno)}">${ikonaHosta(h)}</button>`).join('')}</div>` : '<p class="mala">Hosté, kteří ti dají kartičku, se sem přijdou ukázat.</p>'}
   </section>`;
 }
 

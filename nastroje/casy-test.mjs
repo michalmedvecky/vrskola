@@ -67,6 +67,14 @@ for (const t of json.patra.patra) {
 }
 ocekavej(pouzite.size === hoste.length, 'každý host patří do jednoho patra');
 
+// obchůdek
+const obchod = nacti('obchod'), idObchodu = new Set();
+for (const v of [...obchod.hala, ...obchod.doplnky]) {
+  ocekavej(!idObchodu.has(v.id), `obchod: věc dvakrát ${v.id}`); idObchodu.add(v.id);
+  ocekavej(v.ikona && v.nazev && v.cena > 0, `obchod: ${v.id} bez ikony/názvu/ceny`);
+}
+for (const d of obchod.doplnky) ocekavej(['hlava', 'oci', 'bok'].includes(d.kde), `obchod: doplněk ${d.id} bez kde`);
+
 // generátory
 const zkus = (gen, param, ctx, kde) => {
   for (let i = 0; i < 300; i++) {

@@ -2,7 +2,7 @@
 const KLIC = 'casy-v1';
 const novy = () => ({
   verze: 1, polozky: {}, temata: {}, zaverecna: { splnena: false, pokusy: 0, nejlepsi: null },
-  mince: 0, nejdelsiSerie: 0, odpovedi: 0, chyby: [], srdce: {}, album: [], tajni: [], nast: { zvuk: true },
+  mince: 0, nejdelsiSerie: 0, odpovedi: 0, chyby: [], srdce: {}, album: [], tajni: [], koupeno: [], oblek: {}, utraceno: 0, nast: { zvuk: true },
 });
 export let P = nacti();
 function nacti() {
@@ -38,3 +38,11 @@ export function srdicko(host, potreba) {
   uloz();
   return false;
 }
+
+// Obchůdek: koupí věc za spropitné (hodnost se počítá z celkem vydělaného, takže utrácení ji nesníží).
+export function kup(id, cena) {
+  if (P.koupeno.includes(id) || P.mince < cena) return false;
+  P.mince -= cena; P.utraceno += cena; P.koupeno.push(id); uloz();
+  return true;
+}
+export const vydelano = () => P.mince + P.utraceno;
