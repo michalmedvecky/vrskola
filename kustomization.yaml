@@ -276,6 +276,7 @@ configMapGenerator:
       - web/casy/data/hoste.json
       - web/casy/data/jazyk.json
       - web/casy/data/vety.json
+      - web/casy/data/obchod.json
   - name: vrskola-tomas   # samostatná aplikace Tomášova mise na /tomas/ (doučení 8. třídy: matematika, čeština, bonusy)
     files:
       - web/tomas/index.html

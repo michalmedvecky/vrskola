@@ -5,7 +5,7 @@
 // → canvas → textura), klik paprskem jde přes document.elementFromPoint na skutečné prvky stránky.
 // Při kontrole stojí vedle panelu inspektor jako 3D příšera: správná odpověď = do příšery letí razítko.
 import * as THREE from '../three.module.min.js';
-import { akce, poslouchej, stav, nastavVR, data } from './hra.js';
+import { akce, poslouchej, stav, nastavVR, data, doplnekHosta, halaVeci } from './hra.js';
 import * as postup from './postup.js';
 import { zvuk } from './zvuk.js';
 
@@ -131,11 +131,44 @@ function postavHalu() {
   });
 }
 
+// Host i s doplňkem (klobouk nad hlavou, brýle přes oči, kytička u boku) na jedné průhledné textuře.
+function texturaHosta(h) {
+  const d = doplnekHosta(h.id);
+  if (!d) return textura(h.ikona);
+  const c = document.createElement('canvas'); c.width = c.height = 256;
+  const g = c.getContext('2d');
+  const font = (px) => `900 ${px}px "Noto Color Emoji", "Apple Color Emoji", "Segoe UI Emoji", system-ui, sans-serif`;
+  g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.font = font(170); g.fillText(h.ikona, 128, 150);
+  const [x, y, px] = d.kde === 'hlava' ? [128, 52, 100] : d.kde === 'oci' ? [128, 128, 80] : [205, 205, 70];
+  g.font = font(px); g.fillText(d.ikona, x, y);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+// Vybavení haly z obchůdku: emoji na podstavcích po obvodu haly.
+let halaSkupina = null, halaKlic = '';
+const HALA_MISTA = [[-1.8, -2.8], [1.8, -2.8], [-3.6, -1.2], [3.6, -1.2], [-3.8, 1.2], [3.8, 1.2], [-2.6, -4.6], [2.6, -4.6], [-4.8, -3.4], [4.8, -3.4], [0, -5.6]];
+function postavHalu2() {
+  const veci = halaVeci(), klic = veci.map((v) => v.id).join(',');
+  if (klic === halaKlic) return;
+  halaKlic = klic;
+  if (halaSkupina) scene.remove(halaSkupina);
+  halaSkupina = new THREE.Group();
+  veci.forEach((v, i) => {
+    const [x, z] = HALA_MISTA[i % HALA_MISTA.length];
+    const podstavec = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.4, 0.3, 20), new THREE.MeshStandardMaterial({ color: 0xc9a66b, metalness: 0.4, roughness: 0.4 }));
+    podstavec.position.set(x, 0.15, z); halaSkupina.add(podstavec);
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: textura(v.ikona), transparent: true, alphaTest: 0.05 }));
+    m.position.set(x, 0.85, z); m.userData.vec = true; halaSkupina.add(m);
+  });
+  scene.add(halaSkupina);
+}
+
 // Hosté z alba stojí kolem hráče (emoji na plochách otočených k hráči).
 let hosteSkupina = null, hosteKlic = '';
 function postavHosty() {
   const ids = [...postup.P.album, ...postup.P.tajni];
-  const klic = ids.join(',');
+  const klic = ids.map((id) => id + ':' + (postup.P.oblek[id] || '')).join(',');
   if (klic === hosteKlic) return;
   hosteKlic = klic;
   if (hosteSkupina) scene.remove(hosteSkupina);
@@ -143,7 +176,7 @@ function postavHosty() {
   const D = data();
   ids.forEach((id, i) => {
     const h = D.H[id]; if (!h) return;
-    const m = new THREE.Mesh(new THREE.PlaneGeometry(0.75, 0.75), new THREE.MeshBasicMaterial({ map: textura(h.ikona), transparent: true, alphaTest: 0.05 }));
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(0.75, 0.75), new THREE.MeshBasicMaterial({ map: texturaHosta(h), transparent: true, alphaTest: 0.05 }));
     // dva oblouky: vlevo a vpravo od recepce
     const strana = i % 2 ? 1 : -1, k = Math.floor(i / 2);
     const a = 0.75 + k * 0.2, r = 3 + (k % 3) * 0.7;
@@ -154,6 +187,7 @@ function postavHosty() {
   scene.add(hosteSkupina);
 }
 function animujHosty(t) {
+  halaSkupina?.children.forEach((m) => { if (m.userData.vec) m.lookAt(camera.position.x, m.position.y, camera.position.z); });
   if (!hosteSkupina) return;
   hosteSkupina.children.forEach((m) => {
     m.lookAt(camera.position.x, m.position.y, camera.position.z);
@@ -378,6 +412,7 @@ function animujEfekty(dt) {
 function zmenaHry(S) {
   prekresliStranku();
   postavHosty();
+  postavHalu2();
   nastavKlavesnici(S);
   const souboj = (S.obr === 'uloha' && (S.druh === 'strazce' || S.druh === 'zaverecna')) || (S.obr === 'souhrn' && S.souboj);
   const spec = S.obr === 'souhrn' ? S.prev?.strazce : S.strazce;

@@ -1,0 +1,26 @@
+{
+  "_popis": "Obchůdek za spropitné. hala = vybavení hotelové haly (ukáže se na mapě pod hotelem a ve VR), doplnky = co si můžou hosté z alba obléct (koupený doplněk jde dát libovolnému počtu hostů). Pořadí = pořadí v obchodě, cena v 🪙. kde = kam se doplněk nasadí (hlava, oci, bok).",
+  "hala": [
+    { "id": "palma", "nazev": "Palma v květináči", "ikona": "🪴", "cena": 25, "popis": "Mr. Frost se k ní chodí schovávat do stínu." },
+    { "id": "pohovka", "nazev": "Měkká pohovka", "ikona": "🛋️", "cena": 40, "popis": "Speedy na ní trénuje na olympiádu (spí)." },
+    { "id": "hodiny", "nazev": "Velké hodiny", "ikona": "🕰️", "cena": 60, "popis": "Ukazují, co je teď a co je every day." },
+    { "id": "obraz", "nazev": "Obraz ředitele", "ikona": "🖼️", "cena": 80, "popis": "Na obraze je… kočka Duchess. Kdo jiný." },
+    { "id": "akvarium", "nazev": "Akvárium", "ikona": "🐠", "cena": 110, "popis": "Doctor Fin se mu raději vyhýbá." },
+    { "id": "jukebox", "nazev": "Hrací automat", "ikona": "📻", "cena": 140, "popis": "Granny Rocket si na něm pouští rock." },
+    { "id": "fontana", "nazev": "Fontána", "ikona": "⛲", "cena": 180, "popis": "Zork v ní plave, i když nemá." },
+    { "id": "klavir", "nazev": "Klavír", "ikona": "🎹", "cena": 230, "popis": "Rex na něm cvičí krátkýma rukama." },
+    { "id": "pav", "nazev": "Živý páv", "ikona": "🦚", "cena": 280, "popis": "Polly na něj žárlí a opakuje po něm." },
+    { "id": "raketa", "nazev": "Raketový výtah", "ikona": "🚀", "cena": 400, "popis": "Do 4. patra za 2 sekundy." },
+    { "id": "socha", "nazev": "Zlatá socha poslíčka", "ikona": "🗽", "cena": 600, "popis": "Tvoje socha. Zasloužíš si ji." }
+  ],
+  "doplnky": [
+    { "id": "kvetina", "nazev": "Kytička", "ikona": "🌸", "cena": 20, "kde": "bok" },
+    { "id": "masle", "nazev": "Mašle", "ikona": "🎀", "cena": 30, "kde": "bok" },
+    { "id": "ksiltovka", "nazev": "Kšiltovka", "ikona": "🧢", "cena": 35, "kde": "hlava" },
+    { "id": "bryle", "nazev": "Sluneční brýle", "ikona": "🕶️", "cena": 45, "kde": "oci" },
+    { "id": "klobouk", "nazev": "Slaměný klobouk", "ikona": "👒", "cena": 55, "kde": "hlava" },
+    { "id": "cylindr", "nazev": "Cylindr", "ikona": "🎩", "cena": 70, "kde": "hlava" },
+    { "id": "promoce", "nazev": "Profesorská čepice", "ikona": "🎓", "cena": 90, "kde": "hlava" },
+    { "id": "koruna", "nazev": "Koruna", "ikona": "👑", "cena": 150, "kde": "hlava" }
+  ]
+}
