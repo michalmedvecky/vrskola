@@ -101,7 +101,7 @@ function ukolyHTML() {
     ${uk.map((u) => {
       const ikona = u.hotovo ? '✅' : '⬜';
       if (u.rucne) return `<div class="ukol ${u.hotovo ? 'hotovo' : ''}"><button class="ukol-check" data-ukol="${u.id}" title="Odškrtni, až to bude hotové">${ikona}</button><span>${u.text}${u.odkaz ? ` <a href="${u.odkaz}" target="_blank" rel="noopener">otevřít ↗</a>` : ''}<small>${u.pozn || 'tohle je na webu Umíme to – odškrtni sám, až to doděláš'}</small></span></div>`;
-      return `<button class="ukol ${u.hotovo ? 'hotovo' : ''}" ${u.sada ? `data-akce="sada" data-sada="${u.sada}" data-tema="${u.tema}" data-dov="${u.dovednost}"` : `data-akce="trenink" data-tema="${u.tema}"`}><span class="ukol-check">${ikona}</span><span>${u.text}${u.postup ? `<small>${u.postup}</small>` : ''}</span><span class="mu-stav">▶</span></button>`;
+      return `<button class="ukol ${u.hotovo ? 'hotovo' : ''}" ${u.list ? `data-akce="list" data-list="${u.list}"` : u.sada ? `data-akce="sada" data-sada="${u.sada}" data-tema="${u.tema}" data-dov="${u.dovednost}"` : `data-akce="trenink" data-tema="${u.tema}"`}><span class="ukol-check">${ikona}</span><span>${u.text}${u.postup ? `<small>${u.postup}</small>` : ''}</span><span class="mu-stav">▶</span></button>`;
     }).join('')}</section>`;
 }
 
@@ -172,7 +172,7 @@ function domu() {
   </section>
   <section class="galaxie mat"><h2>Matematika <small>${prumer('mat')} %</small></h2><div class="planety">${kurz.predmety.mat.temata.map(planeta).join('')}</div></section>
   <section class="galaxie cj"><h2>Čeština <small>${prumer('cj')} %</small></h2><div class="planety">${kurz.predmety.cj.temata.map(planeta).join('')}</div></section>
-  <section class="galaxie bonus"><h2>Bonusová galaxie <small>ostatní předměty, 📝 = brzy test</small></h2><div class="planety">${kurz.predmety.bonus.temata.map(planeta).join('')}</div></section>
+  <section class="galaxie bonus"><h2>Bonusová galaxie <small>další kapitoly a ostatní předměty, 📝 = brzy test</small></h2><div class="planety">${kurz.predmety.bonus.temata.map(planeta).join('')}</div></section>
   <footer class="paticka">
     <button class="tl" data-akce="odznaky">🏅 Odznaky (${Object.keys(st.odznaky).length}/${Object.keys(J.ODZNAKY).length})</button>
     <button class="tl" data-akce="rodice">👪 Pro rodiče</button>
@@ -186,6 +186,7 @@ function domu() {
     else if (a === 'vety') vetyDne();
     else if (a === 'odznaky') odznaky();
     else if (a === 'rodice') rodice();
+    else if (a === 'list') pracovniList(e.currentTarget.dataset.list);
     else if (a === 'sada') { const d = e.currentTarget.dataset; const t = kurz.tema(d.tema); if (!st.temata[d.tema]?.lekce) brief(t); else sadaUloh(d.sada, d.tema, d.dov); }
   });
 }
@@ -573,6 +574,43 @@ function vetyDne() {
   hookZpet(domu);
 }
 
+// ---------- pracovní list ----------
+function pracovniList(id, zpet = domu) {
+  aktivniTema = null;
+  const L = kurz.ukoly.listy[id];
+  const ul = (st.listy[id] = st.listy[id] || { odpovedi: {}, upraveno: null });
+  const pocty = () => J.stavListu(st, L);
+  const sekceStav = (s, ss) => (s.min ? `${Math.min(ss.vyplneno, s.min)}/${s.min}${ss.vyplneno >= s.min ? ' ✔' : ''}` : `${ss.vyplneno}/${ss.celkem}`);
+  const attr = (t) => esc(t).replace(/"/g, '&quot;');
+  const s0 = pocty();
+  h(`<div class="horni tisk-skryt"><button class="zpet" data-akce="zpet">← Zpět</button><div class="combo">📝 Pracovní list</div></div>
+  <section class="list">
+    <h1>${esc(L.nazev)}</h1>
+    <p class="mala">${JMENO}${L.od ? ` · zadala ${esc(L.od)}` : ''}</p>
+    <p class="tisk-skryt">${L.uvod}</p>
+    ${L.videa?.length ? `<div class="list-videa tisk-skryt">${L.videa.map((v, i) => `<a class="tl" href="${v.url}" target="_blank" rel="noopener">▶ ${esc(v.nazev || 'Video ' + (i + 1))} ↗</a>`).join('')}</div>` : ''}
+    ${L.sekce.map((s, si) => `<div class="list-sekce" data-sekce="${s.id}"><h2>${esc(s.nadpis)} <small class="list-pocet">${sekceStav(s, s0.sekce[si])}</small></h2>${s.pozn ? `<p class="mala">${esc(s.pozn)}</p>` : ''}
+      ${s.polozky.map((q, j) => `<label class="list-q"><span>${s.radek ? '' : `<b>${j + 1}.</b> `}${esc(q.text)}</span>${s.radek ? `<input type="text" data-q="${q.id}" maxlength="300" value="${attr(ul.odpovedi[q.id] || '')}">` : `<textarea data-q="${q.id}" rows="3" maxlength="2000">${esc(ul.odpovedi[q.id] || '')}</textarea>`}<div class="list-tisk">${esc(ul.odpovedi[q.id] || '')}</div></label>`).join('')}</div>`).join('')}
+    <div class="dole tisk-skryt"><button class="tl" data-akce="tisk">🖨️ Vytisknout pro paní učitelku</button><button class="tl hlavni" data-akce="zpet">Hotovo</button></div>
+    <p class="mala tisk-skryt" id="list-info">${s0.hotovo ? '✔ Minimum je splněné.' : `Do splnění: ${s0.postup}`}</p>
+  </section>`);
+  let bylo = s0.hotovo, casovac = null;
+  const prepocti = () => {
+    const s = pocty();
+    L.sekce.forEach((sek, si) => { $(`[data-sekce="${sek.id}"] .list-pocet`).textContent = sekceStav(sek, s.sekce[si]); });
+    $('#list-info').textContent = s.hotovo ? '✔ Minimum je splněné.' : `Do splnění: ${s.postup}`;
+    if (s.hotovo && !bylo) { bylo = true; J.pridejXP(st, 40); uloz(); konfety(40); bublina('+40 ⚡'); }
+  };
+  $$('[data-q]').forEach((el) => el.addEventListener('input', () => {
+    ul.odpovedi[el.dataset.q] = el.value; ul.upraveno = J.dnes(); el.parentElement.querySelector('.list-tisk').textContent = el.value;
+    clearTimeout(casovac); casovac = setTimeout(() => { uloz(); prepocti(); }, 400);
+  }));
+  const odejdi = () => { clearTimeout(casovac); uloz(); zpet(); };
+  na('[data-akce="zpet"]', odejdi);
+  na('[data-akce="tisk"]', () => { uloz(); document.body.classList.add('tisk-list'); window.print(); document.body.classList.toggle('tisk-list', false); });
+  hookZpet(odejdi);
+}
+
 // ---------- odznaky ----------
 function odznaky() {
   aktivniTema = null;
@@ -604,6 +642,7 @@ function rodice() {
     <p class="mala">Výška = čas, plný sloupec = den, kdy splnil denní minimum (10 úloh nebo Věty dne).</p>
     ${s.vyzva ? `<h2>🎴 ${esc(s.vyzva.nazev)}: ${esc(s.vyzva.odmena)}</h2><p>${s.vyzva.splneno ? `<b>Splněno ${datum(s.vyzva.splneno)}</b> – všechna témata byla najednou nad ${s.vyzva.prah} %. Teď je řada na ${s.vyzva.od === 'táta' ? 'tátovi' : esc(s.vyzva.od)} 🙂` : `Nad ${s.vyzva.prah} % je <b>${s.vyzva.nad} z ${s.vyzva.celkem}</b> témat matematiky a češtiny. Nejblíž: ${s.vyzva.chybi.slice(0, 3).map((x) => `${esc(x.nazev)} ${x.p} %`).join(', ')}.`}</p><p class="mala">Tomáš ji vidí na základně. Podmínka se mění v souboru <code>data/vyzva.json</code>.</p>` : ''}
     ${s.ukoly.length ? `<h2>📌 Úkoly od učitelky</h2><ul class="ukoly-rodice">${s.ukoly.map((u) => `<li>${u.hotovo ? '✅' : '⬜'} ${u.text}${u.postup ? ` <small>(${u.postup})</small>` : ''}${u.rucne ? ' <small>– odškrtává Tomáš sám</small>' : ''}</li>`).join('')}</ul>` : ''}
+    ${Object.values(kurz.ukoly.listy || {}).filter((L) => st.listy[L.id]?.upraveno).map((L) => { const s = J.stavListu(st, L); return `<h2>📝 ${esc(L.nazev)}</h2><p>${s.sekce.map((x) => `${esc(x.nadpis.split(':')[0])}: ${x.vyplneno}/${x.celkem}`).join(' · ')} · naposledy ${datum(s.upraveno)} <button class="tl tisk-skryt" data-akce="list" data-list="${L.id}">Otevřít</button></p>`; }).join('')}
     <h2>Doporučení</h2><ul class="doporuceni">${s.doporuceni.map((d) => `<li>${esc(d)}</li>`).join('')}</ul>
     ${s.predmety.map((p) => `<h2>${esc(p.nazev)}</h2><table class="tab-temata"><thead><tr><th>Téma</th><th>Porozumění</th><th>Stav</th><th>Úlohy</th><th>Čas</th><th>Naposledy</th></tr></thead><tbody>
       ${p.temata.map((t) => `<tr><td>${t.ikona} ${esc(t.nazev)}</td><td><div class="dov-bar"><i style="width:${t.porozumeni}%" class="u-${J.uroven(t.porozumeni).id}"></i></div>${t.porozumeni} %</td><td>${J.STAV_TEXT[t.stav]}</td><td>${t.uloh ? `${t.uloh} (${t.uspesnost} %)` : '–'}</td><td>${t.cas ? J.minuty(t.cas) : '–'}</td><td>${datum(t.posledni)}</td></tr>`).join('')}
@@ -628,6 +667,7 @@ function rodice() {
   na('[data-akce]', async (e) => {
     const a = e.currentTarget.dataset.akce;
     if (a === 'domu') domu();
+    else if (a === 'list') pracovniList(e.currentTarget.dataset.list, rodice);
     else if (a === 'tisk') window.print();
     else if (a === 'kopie') { try { await navigator.clipboard.writeText(J.souhrnText(s, JMENO)); info('Zkopírováno – můžete vložit do e-mailu nebo zprávy.'); } catch (err) { info('Kopírování se nepovedlo, použijte tisk.'); } }
     else if (a === 'export') {
@@ -660,7 +700,7 @@ async function start() {
   st = J.nacti(localStorage);
   document.getElementById('nacitani')?.remove();
   // Ladění a testy: window.__tomas.
-  window.__tomas = { get st() { return st; }, kurz, J, domu, sadaUloh, obrazovkaTematu, trenink, kontrola, vetyDne, rodice, brief, uloz };
+  window.__tomas = { get st() { return st; }, kurz, J, domu, sadaUloh, obrazovkaTematu, trenink, kontrola, vetyDne, rodice, brief, uloz, pracovniList };
   domu();
 }
 start().catch((e) => { document.getElementById('nacitani').textContent = 'Nepodařilo se načíst data: ' + e.message; });

@@ -3,6 +3,291 @@
   "nazev": "Bonusová galaxie",
   "temata": [
     {
+      "id": "pujcky",
+      "nazev": "Matika: půjčky v praxi",
+      "ikona": "🏦",
+      "popis": "Bankovní a nebankovní půjčky, RPSN, splátky, dluhová past. Nejdřív videa a pracovní list, tady se zkontroluj.",
+      "lekce": [
+        {
+          "nadpis": "Nejdřív videa a pracovní list",
+          "text": "<p>Paní učitelka chce, aby sis nejdřív pustil <b>videa o půjčkách</b> a vyplnil <b>pracovní list</b> (najdeš ho v úkolech na základně). Piš ho <b>vlastními slovy</b>, podle toho, co jsi viděl.</p><p>Tahle planeta je až potom: shrne, co ve videích bylo, a kvízem ověří, že tomu rozumíš.</p>"
+        },
+        {
+          "nadpis": "Banka, nebo nebankovní společnost?",
+          "text": "<ul><li><b>Banka</b> je pod přísným dohledem <b>České národní banky (ČNB)</b>. Než půjčí, pečlivě prověří tvoje příjmy a registry dlužníků. Půjčka bývá <b>levnější</b>, ale vyřízení trvá déle.</li><li><b>Nebankovní společnost</b> půjčuje peníze, ale není banka. Od roku 2016 i ona potřebuje <b>povolení od ČNB</b>. Láká na <b>rychlost a jednoduchost</b> („peníze do 15 minut“), ale bývá <b>dražší</b>: vyšší úrok, víc poplatků a tvrdší pokuty.</li></ul><p>Půjčku od někoho bez povolení ČNB si nikdy neber. Seznam povolených poskytovatelů je na webu ČNB.</p>",
+          "otazka": {
+            "text": "Kdo dohlíží na banky v Česku?",
+            "moznosti": [
+              "Česká národní banka",
+              "Ministerstvo školství",
+              "nikdo"
+            ],
+            "spravne": 0,
+            "vysvetleni": "ČNB dohlíží na banky i nebankovní poskytovatele úvěrů."
+          }
+        },
+        {
+          "nadpis": "Jistina, úrok, úroková sazba",
+          "text": "<ul><li><b>Jistina</b> = kolik si půjčíš.</li><li><b>Úrok</b> = kolik zaplatíš navíc za to, že ti někdo půjčil (v korunách).</li><li><b>Úroková sazba</b> = úrok v procentech, obvykle <b>za rok</b> (p. a. = per annum).</li></ul><p class='vzor'>iPhone Duo za 25 000 Kč na půjčku, sazba 12 % ročně<br>úrok za rok: 25 000 · 0,12 = <b>3 000 Kč</b> → vrátíš 28 000 Kč</p><p>(Ve skutečnosti se úrok počítá ze zbývající jistiny, ale princip je stejný.)</p>",
+          "otazka": {
+            "text": "Jistina je…",
+            "moznosti": [
+              "úrok v procentech",
+              "půjčená částka",
+              "měsíční splátka"
+            ],
+            "spravne": 1,
+            "vysvetleni": "Jistina = kolik si půjčíš."
+          }
+        },
+        {
+          "nadpis": "RPSN – to hlavní číslo",
+          "text": "<p><b>RPSN</b> = <b>roční procentní sazba nákladů</b>. Na rozdíl od úrokové sazby zahrnuje <b>i všechny poplatky</b> (za sjednání, za vedení úvěru, povinné pojištění…).</p><p>Proto se půjčky <b>porovnávají podle RPSN</b>. Úrok může být nízký, ale poplatky ho zdraží. Každá reklama na půjčku musí RPSN uvádět.</p><p class='vzor'>Půjčka A: úrok 9 %, RPSN 10 %<br>Půjčka B: úrok 7 %, RPSN 19 % → B je <b>dražší</b>, i když má nižší úrok</p>",
+          "otazka": {
+            "text": "Podle čeho nejlépe porovnáš dvě půjčky?",
+            "moznosti": [
+              "podle RPSN",
+              "podle výše splátky",
+              "podle reklamy"
+            ],
+            "spravne": 0,
+            "vysvetleni": "RPSN zahrnuje úrok i poplatky."
+          }
+        },
+        {
+          "nadpis": "Nízká splátka neznamená výhodnou půjčku",
+          "text": "<p>Delší doba splácení = nižší měsíční splátka, ale <b>zaplatíš celkem víc</b>.</p><p class='vzor'>iPhone Duo za 24 000 Kč na splátky<br>A: 12 splátek po 2 200 Kč = <b>26 400 Kč</b><br>B: 36 splátek po 900 Kč = <b>32 400 Kč</b></p><p>Splátka B vypadá líp, ale stojí o <b>6 000 Kč víc</b>. Vždycky si spočítej <b>celkovou částku</b> (splátka · počet splátek).</p><p><b>Další poplatky:</b> za sjednání úvěru, za vedení účtu, pojištění schopnosti splácet, poplatek za předčasné splacení, upomínky a pokuty za pozdní splátku.</p>",
+          "otazka": {
+            "text": "Co musíš spočítat, abys poznal, kolik tě půjčka opravdu stojí?",
+            "moznosti": [
+              "jen měsíční splátku",
+              "celkovou částku = splátka · počet splátek",
+              "jen úrokovou sazbu"
+            ],
+            "spravne": 1,
+            "vysvetleni": "Celková zaplacená částka minus půjčka = kolik tě půjčka stojí."
+          }
+        },
+        {
+          "nadpis": "Když člověk přestane splácet",
+          "text": "<ol><li><b>Upomínky a sankce</b> – smluvní pokuty a úrok z prodlení, dluh roste.</li><li><b>Zápis do registru dlužníků</b> – další půjčku dostane těžko, nebo jen drahou.</li><li><b>Zesplatnění</b> – věřitel může chtít zaplatit celý zbytek najednou.</li><li><b>Soud a exekuce</b> – exekutor může srazit část mzdy nebo zabavit majetek. Náklady exekuce zaplatí dlužník.</li></ol><p><b>Dluhová past</b> (spirála): člověk si vezme novou půjčku, aby splatil starou. Dluhy a poplatky rostou rychleji, než je stíhá splácet. Krajní řešení je <b>oddlužení</b> (osobní bankrot), které trvá roky.</p>",
+          "otazka": {
+            "text": "Půjčka na splacení jiné půjčky často vede do…",
+            "moznosti": [
+              "dluhové pasti",
+              "bohatství",
+              "nižších poplatků"
+            ],
+            "spravne": 0,
+            "vysvetleni": "Dluh se jen přesune a ještě vzroste."
+          }
+        },
+        {
+          "nadpis": "Než něco podepíšeš",
+          "text": "<ul><li>Kdo půjčuje a má <b>povolení ČNB</b>?</li><li>Jaké je <b>RPSN</b> a kolik zaplatím <b>celkem</b>?</li><li>Kolik je splátek, jak jsou vysoké a jak dlouho budu splácet?</li><li>Jaké jsou <b>poplatky a sankce</b>? Můžu splatit dřív?</li><li>Přečíst <b>celou smlouvu</b> včetně drobného písma a nepodepisovat pod tlakem.</li><li>Od smlouvy o spotřebitelském úvěru se dá do <b>14 dnů</b> odstoupit.</li></ul><p><b>Jak se zadlužení vyhnout:</b> mít rozpočet, šetřit si dopředu, mít <b>finanční rezervu</b> na nečekané výdaje a nekupovat na dluh věci, které rychle ztratí hodnotu.</p><p>Na otázky v pracovním listu, kde se ptají na <b>tvůj názor</b> (na co by sis půjčil, rada kamarádovi), odpověz po svém.</p>",
+          "otazka": {
+            "text": "Do kolika dnů můžeš odstoupit od smlouvy o spotřebitelském úvěru?",
+            "moznosti": [
+              "3",
+              "14",
+              "60"
+            ],
+            "spravne": 1,
+            "vysvetleni": "Zákon dává 14 dní na odstoupení."
+          }
+        }
+      ],
+      "otazky": [
+        {
+          "text": "Co je jistina?",
+          "moznosti": [
+            "částka, kterou si půjčíš",
+            "pokuta za pozdní splátku",
+            "poplatek za sjednání"
+          ],
+          "spravne": 0,
+          "vysvetleni": "Jistina = půjčené peníze."
+        },
+        {
+          "text": "Co je úrok?",
+          "moznosti": [
+            "cena za půjčení peněz, kterou zaplatíš navíc",
+            "půjčená částka",
+            "zápis v registru dlužníků"
+          ],
+          "spravne": 0,
+          "vysvetleni": "Úrok platíš navíc k jistině."
+        },
+        {
+          "text": "Úroková sazba 10 % p. a. znamená…",
+          "moznosti": [
+            "10 % za rok",
+            "10 % za měsíc",
+            "10 % za celou dobu"
+          ],
+          "spravne": 0,
+          "vysvetleni": "p. a. = per annum = ročně."
+        },
+        {
+          "text": "Co zahrnuje RPSN navíc oproti úrokové sazbě?",
+          "moznosti": [
+            "všechny poplatky spojené s půjčkou",
+            "nic, je to totéž",
+            "jen pojištění auta"
+          ],
+          "spravne": 0,
+          "vysvetleni": "RPSN = úrok + poplatky v jednom čísle."
+        },
+        {
+          "text": "Půjčka A má úrok 6 % a RPSN 18 %, půjčka B úrok 8 % a RPSN 9 %. Která je levnější?",
+          "moznosti": [
+            "B",
+            "A",
+            "jsou stejné"
+          ],
+          "spravne": 0,
+          "vysvetleni": "Rozhoduje RPSN. A má nízký úrok, ale vysoké poplatky."
+        },
+        {
+          "text": "iPhone Duo za 24 000 Kč: 12 splátek po 2 200 Kč, nebo 36 splátek po 900 Kč. Která varianta je celkově levnější?",
+          "moznosti": [
+            "12 splátek po 2 200 Kč",
+            "36 splátek po 900 Kč",
+            "obě stojí stejně"
+          ],
+          "spravne": 0,
+          "vysvetleni": "12 · 2 200 = 26 400 Kč, 36 · 900 = 32 400 Kč."
+        },
+        {
+          "text": "Nižší měsíční splátka obvykle znamená…",
+          "moznosti": [
+            "delší splácení a víc zaplaceno celkem",
+            "vždy levnější půjčku",
+            "nižší RPSN"
+          ],
+          "spravne": 0,
+          "vysvetleni": "Splátka klesne, ale platíš déle."
+        },
+        {
+          "text": "Čím se typicky liší nebankovní půjčka od bankovní?",
+          "moznosti": [
+            "bývá rychlejší, ale dražší",
+            "bývá vždy levnější",
+            "nemusí se splácet"
+          ],
+          "spravne": 0,
+          "vysvetleni": "Nebankovky lákají na rychlost, ale mají vyšší náklady."
+        },
+        {
+          "text": "Co se může stát, když dlouho nesplácíš?",
+          "moznosti": [
+            "exekuce",
+            "dostaneš slevu",
+            "dluh zmizí"
+          ],
+          "spravne": 0,
+          "vysvetleni": "Po upomínkách a soudu může přijít exekutor."
+        },
+        {
+          "text": "Registr dlužníků je…",
+          "moznosti": [
+            "databáze lidí, kteří nesplácí, kterou si věřitelé prověřují",
+            "seznam bank v Česku",
+            "spořicí účet"
+          ],
+          "spravne": 0,
+          "vysvetleni": "Kdo je v registru, další půjčku dostane těžko."
+        },
+        {
+          "text": "Dluhová past vzniká hlavně tak, že…",
+          "moznosti": [
+            "si člověk bere nové půjčky na splacení starých",
+            "si člověk spoří",
+            "splácí včas"
+          ],
+          "spravne": 0,
+          "vysvetleni": "Dluhy se nabalují."
+        },
+        {
+          "text": "Proč některé firmy nabízejí první půjčku zdarma?",
+          "moznosti": [
+            "aby získaly zákazníka, který si pak vezme další, už placenou",
+            "protože jsou charita",
+            "protože to nařizuje zákon"
+          ],
+          "spravne": 0,
+          "vysvetleni": "První půjčka je návnada."
+        },
+        {
+          "text": "Proč reklamy zdůrazňují rychlost a nízkou splátku?",
+          "moznosti": [
+            "aby člověk nepřemýšlel o celkové ceně",
+            "protože je to nejdůležitější údaj",
+            "protože RPSN je tajné"
+          ],
+          "spravne": 0,
+          "vysvetleni": "Rychlé rozhodnutí bez počítání je pro poskytovatele výhodné."
+        },
+        {
+          "text": "Který údaj musí být v každé reklamě na spotřebitelský úvěr?",
+          "moznosti": [
+            "RPSN",
+            "telefon na ředitele",
+            "počet poboček"
+          ],
+          "spravne": 0,
+          "vysvetleni": "RPSN je povinný údaj."
+        },
+        {
+          "text": "Na co dává největší smysl si půjčit?",
+          "moznosti": [
+            "na bydlení, které má dlouhodobou hodnotu",
+            "na dovolenou",
+            "na vánoční dárky"
+          ],
+          "spravne": 0,
+          "vysvetleni": "Půjčka na věc, která vydrží a má hodnotu, dává větší smysl než na spotřebu."
+        },
+        {
+          "text": "Co nejlépe chrání před zadlužením?",
+          "moznosti": [
+            "finanční rezerva a rozpočet",
+            "více kreditních karet",
+            "půjčka u více firem"
+          ],
+          "spravne": 0,
+          "vysvetleni": "Kdo má rezervu, nemusí si půjčovat na nečekané výdaje."
+        },
+        {
+          "text": "Kde ověříš, že poskytovatel půjčky smí legálně půjčovat?",
+          "moznosti": [
+            "v seznamu na webu ČNB",
+            "v reklamě",
+            "na sociálních sítích"
+          ],
+          "spravne": 0,
+          "vysvetleni": "ČNB vede seznam poskytovatelů s povolením."
+        },
+        {
+          "text": "Půjčíš si 10 000 Kč na rok s úrokem 15 % (bez poplatků). Kolik vrátíš?",
+          "moznosti": [
+            "11 500 Kč",
+            "10 150 Kč",
+            "15 000 Kč"
+          ],
+          "spravne": 0,
+          "vysvetleni": "10 000 + 15 % z 10 000 = 11 500 Kč."
+        }
+      ],
+      "dovednosti": [
+        {
+          "id": "kviz",
+          "nazev": "Kvíz",
+          "typ": "teorie"
+        }
+      ]
+    },
+    {
       "id": "chemie-test",
       "nazev": "Chemie: opakování na test",
       "ikona": "🪙",

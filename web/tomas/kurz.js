@@ -5,6 +5,10 @@ import { parsujVetu, vyhovuje, vyberSlovoKUrceni, clenSlova, popisVety } from '.
 export function pripravKurz({ mat, cj, bonus, vety, cermat, finance, ukoly, vyzva }) {
   const predmety = { mat, cj, bonus };
   const mapa = {};
+  for (const [id, l] of Object.entries(ukoly?.listy || {})) {
+    l.id = id;
+    for (const s of l.sekce) s.polozky = s.otazky.map((text, j) => ({ id: `${s.id}-${j + 1}`, text }));
+  }
   for (const p of Object.values(predmety)) for (const t of p.temata) { t.predmet = p.predmet; mapa[t.id] = t; }
   return {
     predmety, pera: cj.pera, nazvyPer: Object.fromEntries(Object.entries(cj.pera).map(([k, v]) => [k, v.nazev])),
