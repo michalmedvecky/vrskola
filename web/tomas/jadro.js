@@ -13,7 +13,7 @@ const denMinus = (s, n) => { const d = new Date(s + 'T12:00:00'); d.setDate(d.ge
 const dnyMezi = (a, b) => Math.round((new Date(b + 'T12:00:00') - new Date(a + 'T12:00:00')) / 864e5);
 
 export function novyStav() {
-  return { verze: 1, xp: 0, temata: {}, dny: {}, chyby: [], pasti: {}, zameny: {}, odznaky: {}, vety: {}, vetyDne: null, pevne: {}, ukoly: {}, vyzva: null, zalozeno: dnes() };
+  return { verze: 1, xp: 0, temata: {}, dny: {}, chyby: [], pasti: {}, zameny: {}, odznaky: {}, vety: {}, vetyDne: null, pevne: {}, ukoly: {}, listy: {}, vyzva: null, zalozeno: dnes() };
 }
 export function nacti(uloziste) {
   try { const s = JSON.parse(uloziste.getItem(KLIC)); if (s && s.verze === 1) return { ...novyStav(), ...s }; } catch (e) { /* prázdné nebo poškozené */ }
@@ -203,6 +203,9 @@ export function ukoly(st, kurz, kdy = dnes()) {
     else if (u.sada) {
       const ul = kurz.sady[u.sada].ulohy, n = ul.filter((x) => st.pevne?.[x.id]?.n).length;
       hotovo = n >= ul.length; postup = `${n}/${ul.length}`;
+    } else if (u.list) {
+      const s = stavListu(st, kurz.ukoly.listy[u.list]);
+      hotovo = s.hotovo; postup = s.postup;
     } else if (u.tema) {
       // Počítají se jen generované úlohy tréninku, ne pevné sady (ty má vlastní úkol).
       const t = kurz.tema(u.tema), dov = st.temata[u.tema]?.dov || {};
@@ -211,6 +214,15 @@ export function ukoly(st, kurz, kdy = dnes()) {
     }
     return { ...u, hotovo, postup, kdy: st.ukoly?.[u.id] || null };
   });
+}
+
+// Pracovní list: kolik je vyplněno v každé sekci a jestli je splněno minimum.
+export const vyplneno = (text) => String(text || '').trim().length >= 3;
+export function stavListu(st, list) {
+  const odp = st.listy?.[list.id]?.odpovedi || {};
+  const sekce = list.sekce.map((s) => ({ id: s.id, nadpis: s.nadpis, min: s.min || 0, celkem: s.polozky.length, vyplneno: s.polozky.filter((q) => vyplneno(odp[q.id])).length }));
+  const povinne = sekce.filter((s) => s.min);
+  return { sekce, hotovo: povinne.every((s) => s.vyplneno >= s.min), postup: povinne.map((s) => `${Math.min(s.vyplneno, s.min)}/${s.min}`).join(' · '), upraveno: st.listy?.[list.id]?.upraveno || null };
 }
 
 // ---------- doporučení ----------

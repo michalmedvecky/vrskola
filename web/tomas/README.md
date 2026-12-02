@@ -23,7 +23,14 @@ Každá planeta (téma) má tři kroky:
 
 - **Úkoly** (`data/ukoly.json`): karta nahoře na základně, ukazuje se od `od` do `do`. Typy: `rucne` (vnější web, např.
   Umíme to – Tomáš odškrtne sám, +15 ⚡), `sada` (splněno, když projde všechny otázky pevné sady, např. příklady z hodiny),
-  `tema` + `uloh` (počet úloh tréninku v tématu, bez pevných sad). Stav vidí i rodiče.
+  `tema` + `uloh` (počet úloh tréninku v tématu, bez pevných sad). Ruční úkol může mít `pozn` (text pod ním). Stav vidí i rodiče.
+- **Pracovní listy** (`listy` v `data/ukoly.json`): zadání od učitelky, které Tomáš vyplní přímo v aplikaci (ukládá se
+  samo, jde vytisknout). Sekce s `min` musí mít aspoň tolik vyplněných odpovědí, `radek: true` = jednořádková pole.
+  Úkol `{ "list": "pujcky" }` se splní sám. Rodiče vidí stav listu v souhrnu.
+- **Testy:** téma s `"test": "RRRR-MM-DD"` má na planetě žlutý štítek „📝 test 7. 12.“ až do dne testu
+  (teď chemie – opakování a alkeny 7. 12., přírodopis – nerosty a uhličitany 8. 12.).
+- **Příklady v textech:** Tomáše baví iPhone Duo, proto ho výklady a některé generované úlohy používají jako vzorový předmět
+  (zadání od učitelů se nemění).
 - **Pevné sady:** `data/cermat.json` a `data/finance.json` (příklady od paní učitelky). Sada s `vporadi: true` jde
   v pořadí, úlohy mohou mít `kontext` (společné zadání z `kontexty`) a `tolerance` (zaokrouhlení).
 - **Velká výzva** (`data/vyzva.json`): odměna od rodičů, když jsou všechna témata vybraných předmětů **najednou** nad

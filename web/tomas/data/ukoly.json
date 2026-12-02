@@ -1,10 +1,83 @@
 {
-  "popis": "Úkoly od učitelů na nejbližší dny. rucne = Tomáš odškrtne sám (vnější web), sada = splní se vyřešením všech úloh sady, tema+uloh = splní se počtem úloh v tématu. od/do = kdy se ukazuje.",
-  "nadpis": "Úkoly od paní učitelky – týden finanční gramotnosti",
+  "popis": "Úkoly od učitelů na nejbližší dny. rucne = Tomáš odškrtne sám (vnější web), sada = splní se vyřešením všech úloh sady, tema+uloh = splní se počtem úloh v tématu. od/do = kdy se ukazuje. pozn = vlastní poznámka pod ručním úkolem. list = pracovní list z `listy` (Tomáš ho vyplní v aplikaci, splněno při dosažení `min` v každé sekci).",
+  "nadpis": "Úkoly ze školy",
   "ukoly": [
     { "id": "umime-stredni-2026-12-01", "od": "2026-12-01", "do": "2026-12-07", "text": "Umíme to: rozhodovačka <b>středně těžká</b> – 9. třída, procenta a slovní úlohy", "odkaz": "https://www.umimematiku.cz", "rucne": true },
     { "id": "umime-tezka-2026-12-01", "od": "2026-12-01", "do": "2026-12-07", "text": "Umíme to: rozhodovačka <b>těžká</b> – 9. třída, procenta a slovní úlohy", "odkaz": "https://www.umimematiku.cz", "rucne": true },
     { "id": "vanoce-2026-12-01", "od": "2026-12-01", "do": "2026-12-07", "text": "Příklady z hodiny: <b>Vánoční nákupy</b> (2 úlohy, 17 otázek)", "sada": "finance", "tema": "finance", "dovednost": "ucitelka" },
-    { "id": "finance-trenink-2026-12-01", "od": "2026-12-01", "do": "2026-12-07", "text": "Trénink <b>Finanční gramotnost</b> – slevy, inflace, půjčky (aspoň 2 kola)", "tema": "finance", "uloh": 16 }
-  ]
+    { "id": "finance-trenink-2026-12-01", "od": "2026-12-01", "do": "2026-12-07", "text": "Trénink <b>Finanční gramotnost</b> – slevy, inflace, půjčky (aspoň 2 kola)", "tema": "finance", "uloh": 16 },
+    { "id": "chemie-test-2026-12-07", "od": "2026-12-02", "do": "2026-12-07", "text": "Chemie: <b>opakovací test příští týden</b> – projdi planetu <b>Opakování na test</b> (čištění mincí, oxidy, pH)", "tema": "chemie-test", "uloh": 16 },
+    { "id": "alkeny-test-2026-12-07", "od": "2026-12-02", "do": "2026-12-07", "text": "Chemie: zopakuj <b>alkeny</b> (taky budou v testu)", "tema": "alkeny", "uloh": 8 },
+    { "id": "classroom-2026-12-07", "od": "2026-12-02", "do": "2026-12-08", "text": "Google Classroom: přečti si <b>zadání k opakovacím testům</b> z chemie a přírodopisu", "odkaz": "https://classroom.google.com", "rucne": true, "pozn": "tohle je v Google Classroom – odškrtni sám, až to přečteš" },
+    { "id": "prirodopis-test-2026-12-08", "od": "2026-12-02", "do": "2026-12-08", "text": "Přírodopis: <b>opakovací test příští týden</b> – planeta <b>Nerosty a uhličitany</b> (křemen × fluorit, uhličitany)", "tema": "nerosty", "uloh": 16 },
+    { "id": "zapis-spoluzak-2026-12-08", "od": "2026-12-02", "do": "2026-12-08", "text": "Přírodopis: vezmi si od spolužáka <b>zápis o uhličitanech a nerostech</b> (bude v testu)", "rucne": true, "pozn": "odškrtni sám, až zápis máš a prošel jsi ho" },
+    { "id": "pujcky-videa-2026-12-02", "od": "2026-12-02", "do": "2026-12-09", "text": "Matika: pusť si <b>videa o půjčkách</b> (bankovní a nebankovní) – <a href='https://www.youtube.com/watch?v=ukhM4c-WXoM' target='_blank' rel='noopener'>1 ↗</a> <a href='https://www.youtube.com/watch?v=rF4vJpMGXYU' target='_blank' rel='noopener'>2 ↗</a> <a href='https://www.youtube.com/watch?v=5rWU8t4VcMI' target='_blank' rel='noopener'>3 ↗</a>", "rucne": true, "pozn": "YouTube – klidně se zapnutými titulky (CC); odškrtni, až je uvidíš" },
+    { "id": "pujcky-list-2026-12-02", "od": "2026-12-02", "do": "2026-12-09", "text": "Matika: <b>pracovní list Půjčky</b> – aspoň 7 otázek z 1. strany a 5 pravidel", "list": "pujcky" },
+    { "id": "pujcky-planeta-2026-12-02", "od": "2026-12-02", "do": "2026-12-09", "text": "Matika: zkontroluj se na planetě <b>Půjčky v praxi</b> (1 kolo)", "tema": "pujcky", "uloh": 8 }
+  ],
+  "listy": {
+    "pujcky": {
+      "nazev": "Půjčky – finanční gramotnost",
+      "od": "paní učitelka Jitka",
+      "uvod": "Během sledování videí najdi odpovědi na otázky a stručně je zapiš <b>vlastními slovy</b>. Na 1. straně nemusí být vyplněné všechny, ale <b>aspoň 7</b>. Píše se to samo ukládá.",
+      "videa": [
+        {
+          "url": "https://www.youtube.com/watch?v=ukhM4c-WXoM",
+          "nazev": "Video 1"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=rF4vJpMGXYU",
+          "nazev": "Video 2"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=5rWU8t4VcMI",
+          "nazev": "Video 3"
+        }
+      ],
+      "sekce": [
+        {
+          "id": "videa",
+          "nadpis": "1. strana: Otázky ke sledování videí",
+          "min": 7,
+          "otazky": [
+            "Jaký je rozdíl mezi bankovní a nebankovní půjčkou?",
+            "Co je jistina, úrok a úroková sazba?",
+            "Co znamená zkratka RPSN a proč je tento údaj důležitý?",
+            "Znamená nižší měsíční splátka vždy výhodnější půjčku?",
+            "Jaké další poplatky mohou být s půjčkou spojené?",
+            "Co se může stát, pokud člověk přestane půjčku splácet?",
+            "Co je dluhová past a jak se do ní může člověk dostat?",
+            "Jaké informace bychom si měli zjistit před podpisem smlouvy o půjčce?",
+            "Na co má smysl si půjčit peníze a na co by sis naopak nikdy nepůjčil? Zdůvodni.",
+            "Jakými způsoby lze předcházet zadlužení?"
+          ]
+        },
+        {
+          "id": "diskuse",
+          "nadpis": "Otázky k závěrečné diskusi",
+          "pozn": "Tady jde o tvůj názor. Stačí pár vět.",
+          "otazky": [
+            "Je rozumné půjčit si peníze na vánoční dárky nebo dovolenou?",
+            "Proč některé společnosti nabízejí první půjčku zdarma?",
+            "Proč reklamy na půjčky zdůrazňují rychlost získání peněz a nízkou měsíční splátku?",
+            "Co bys poradil kamarádovi, který si chce vzít novou půjčku, aby splatil tu předchozí?"
+          ]
+        },
+        {
+          "id": "pravidla",
+          "nadpis": "Závěrečný samostatný úkol: 5 pravidel zodpovědného půjčování",
+          "pozn": "Pravidla, kterými by ses chtěl v dospělosti řídit.",
+          "min": 5,
+          "radek": true,
+          "otazky": [
+            "Pravidlo 1",
+            "Pravidlo 2",
+            "Pravidlo 3",
+            "Pravidlo 4",
+            "Pravidlo 5"
+          ]
+        }
+      ]
+    }
+  }
 }

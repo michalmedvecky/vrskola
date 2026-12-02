@@ -3,6 +3,882 @@
   "nazev": "Bonusová galaxie",
   "temata": [
     {
+      "id": "pujcky",
+      "nazev": "Matika: půjčky v praxi",
+      "ikona": "🏦",
+      "popis": "Bankovní a nebankovní půjčky, RPSN, splátky, dluhová past. Nejdřív videa a pracovní list, tady se zkontroluj.",
+      "lekce": [
+        {
+          "nadpis": "Nejdřív videa a pracovní list",
+          "text": "<p>Paní učitelka chce, aby sis nejdřív pustil <b>videa o půjčkách</b> a vyplnil <b>pracovní list</b> (najdeš ho v úkolech na základně). Piš ho <b>vlastními slovy</b>, podle toho, co jsi viděl.</p><p>Tahle planeta je až potom: shrne, co ve videích bylo, a kvízem ověří, že tomu rozumíš.</p>"
+        },
+        {
+          "nadpis": "Banka, nebo nebankovní společnost?",
+          "text": "<ul><li><b>Banka</b> je pod přísným dohledem <b>České národní banky (ČNB)</b>. Než půjčí, pečlivě prověří tvoje příjmy a registry dlužníků. Půjčka bývá <b>levnější</b>, ale vyřízení trvá déle.</li><li><b>Nebankovní společnost</b> půjčuje peníze, ale není banka. Od roku 2016 i ona potřebuje <b>povolení od ČNB</b>. Láká na <b>rychlost a jednoduchost</b> („peníze do 15 minut“), ale bývá <b>dražší</b>: vyšší úrok, víc poplatků a tvrdší pokuty.</li></ul><p>Půjčku od někoho bez povolení ČNB si nikdy neber. Seznam povolených poskytovatelů je na webu ČNB.</p>",
+          "otazka": {
+            "text": "Kdo dohlíží na banky v Česku?",
+            "moznosti": [
+              "Česká národní banka",
+              "Ministerstvo školství",
+              "nikdo"
+            ],
+            "spravne": 0,
+            "vysvetleni": "ČNB dohlíží na banky i nebankovní poskytovatele úvěrů."
+          }
+        },
+        {
+          "nadpis": "Jistina, úrok, úroková sazba",
+          "text": "<ul><li><b>Jistina</b> = kolik si půjčíš.</li><li><b>Úrok</b> = kolik zaplatíš navíc za to, že ti někdo půjčil (v korunách).</li><li><b>Úroková sazba</b> = úrok v procentech, obvykle <b>za rok</b> (p. a. = per annum).</li></ul><p class='vzor'>iPhone Duo za 25 000 Kč na půjčku, sazba 12 % ročně<br>úrok za rok: 25 000 · 0,12 = <b>3 000 Kč</b> → vrátíš 28 000 Kč</p><p>(Ve skutečnosti se úrok počítá ze zbývající jistiny, ale princip je stejný.)</p>",
+          "otazka": {
+            "text": "Jistina je…",
+            "moznosti": [
+              "úrok v procentech",
+              "půjčená částka",
+              "měsíční splátka"
+            ],
+            "spravne": 1,
+            "vysvetleni": "Jistina = kolik si půjčíš."
+          }
+        },
+        {
+          "nadpis": "RPSN – to hlavní číslo",
+          "text": "<p><b>RPSN</b> = <b>roční procentní sazba nákladů</b>. Na rozdíl od úrokové sazby zahrnuje <b>i všechny poplatky</b> (za sjednání, za vedení úvěru, povinné pojištění…).</p><p>Proto se půjčky <b>porovnávají podle RPSN</b>. Úrok může být nízký, ale poplatky ho zdraží. Každá reklama na půjčku musí RPSN uvádět.</p><p class='vzor'>Půjčka A: úrok 9 %, RPSN 10 %<br>Půjčka B: úrok 7 %, RPSN 19 % → B je <b>dražší</b>, i když má nižší úrok</p>",
+          "otazka": {
+            "text": "Podle čeho nejlépe porovnáš dvě půjčky?",
+            "moznosti": [
+              "podle RPSN",
+              "podle výše splátky",
+              "podle reklamy"
+            ],
+            "spravne": 0,
+            "vysvetleni": "RPSN zahrnuje úrok i poplatky."
+          }
+        },
+        {
+          "nadpis": "Nízká splátka neznamená výhodnou půjčku",
+          "text": "<p>Delší doba splácení = nižší měsíční splátka, ale <b>zaplatíš celkem víc</b>.</p><p class='vzor'>iPhone Duo za 24 000 Kč na splátky<br>A: 12 splátek po 2 200 Kč = <b>26 400 Kč</b><br>B: 36 splátek po 900 Kč = <b>32 400 Kč</b></p><p>Splátka B vypadá líp, ale stojí o <b>6 000 Kč víc</b>. Vždycky si spočítej <b>celkovou částku</b> (splátka · počet splátek).</p><p><b>Další poplatky:</b> za sjednání úvěru, za vedení účtu, pojištění schopnosti splácet, poplatek za předčasné splacení, upomínky a pokuty za pozdní splátku.</p>",
+          "otazka": {
+            "text": "Co musíš spočítat, abys poznal, kolik tě půjčka opravdu stojí?",
+            "moznosti": [
+              "jen měsíční splátku",
+              "celkovou částku = splátka · počet splátek",
+              "jen úrokovou sazbu"
+            ],
+            "spravne": 1,
+            "vysvetleni": "Celková zaplacená částka minus půjčka = kolik tě půjčka stojí."
+          }
+        },
+        {
+          "nadpis": "Když člověk přestane splácet",
+          "text": "<ol><li><b>Upomínky a sankce</b> – smluvní pokuty a úrok z prodlení, dluh roste.</li><li><b>Zápis do registru dlužníků</b> – další půjčku dostane těžko, nebo jen drahou.</li><li><b>Zesplatnění</b> – věřitel může chtít zaplatit celý zbytek najednou.</li><li><b>Soud a exekuce</b> – exekutor může srazit část mzdy nebo zabavit majetek. Náklady exekuce zaplatí dlužník.</li></ol><p><b>Dluhová past</b> (spirála): člověk si vezme novou půjčku, aby splatil starou. Dluhy a poplatky rostou rychleji, než je stíhá splácet. Krajní řešení je <b>oddlužení</b> (osobní bankrot), které trvá roky.</p>",
+          "otazka": {
+            "text": "Půjčka na splacení jiné půjčky často vede do…",
+            "moznosti": [
+              "dluhové pasti",
+              "bohatství",
+              "nižších poplatků"
+            ],
+            "spravne": 0,
+            "vysvetleni": "Dluh se jen přesune a ještě vzroste."
+          }
+        },
+        {
+          "nadpis": "Než něco podepíšeš",
+          "text": "<ul><li>Kdo půjčuje a má <b>povolení ČNB</b>?</li><li>Jaké je <b>RPSN</b> a kolik zaplatím <b>celkem</b>?</li><li>Kolik je splátek, jak jsou vysoké a jak dlouho budu splácet?</li><li>Jaké jsou <b>poplatky a sankce</b>? Můžu splatit dřív?</li><li>Přečíst <b>celou smlouvu</b> včetně drobného písma a nepodepisovat pod tlakem.</li><li>Od smlouvy o spotřebitelském úvěru se dá do <b>14 dnů</b> odstoupit.</li></ul><p><b>Jak se zadlužení vyhnout:</b> mít rozpočet, šetřit si dopředu, mít <b>finanční rezervu</b> na nečekané výdaje a nekupovat na dluh věci, které rychle ztratí hodnotu.</p><p>Na otázky v pracovním listu, kde se ptají na <b>tvůj názor</b> (na co by sis půjčil, rada kamarádovi), odpověz po svém.</p>",
+          "otazka": {
+            "text": "Do kolika dnů můžeš odstoupit od smlouvy o spotřebitelském úvěru?",
+            "moznosti": [
+              "3",
+              "14",
+              "60"
+            ],
+            "spravne": 1,
+            "vysvetleni": "Zákon dává 14 dní na odstoupení."
+          }
+        }
+      ],
+      "otazky": [
+        {
+          "text": "Co je jistina?",
+          "moznosti": [
+            "částka, kterou si půjčíš",
+            "pokuta za pozdní splátku",
+            "poplatek za sjednání"
+          ],
+          "spravne": 0,
+          "vysvetleni": "Jistina = půjčené peníze."
+        },
+        {
+          "text": "Co je úrok?",
+          "moznosti": [
+            "cena za půjčení peněz, kterou zaplatíš navíc",
+            "půjčená částka",
+            "zápis v registru dlužníků"
+          ],
+          "spravne": 0,
+          "vysvetleni": "Úrok platíš navíc k jistině."
+        },
+        {
+          "text": "Úroková sazba 10 % p. a. znamená…",
+          "moznosti": [
+            "10 % za rok",
+            "10 % za měsíc",
+            "10 % za celou dobu"
+          ],
+          "spravne": 0,
+          "vysvetleni": "p. a. = per annum = ročně."
+        },
+        {
+          "text": "Co zahrnuje RPSN navíc oproti úrokové sazbě?",
+          "moznosti": [
+            "všechny poplatky spojené s půjčkou",
+            "nic, je to totéž",
+            "jen pojištění auta"
+          ],
+          "spravne": 0,
+          "vysvetleni": "RPSN = úrok + poplatky v jednom čísle."
+        },
+        {
+          "text": "Půjčka A má úrok 6 % a RPSN 18 %, půjčka B úrok 8 % a RPSN 9 %. Která je levnější?",
+          "moznosti": [
+            "B",
+            "A",
+            "jsou stejné"
+          ],
+          "spravne": 0,
+          "vysvetleni": "Rozhoduje RPSN. A má nízký úrok, ale vysoké poplatky."
+        },
+        {
+          "text": "iPhone Duo za 24 000 Kč: 12 splátek po 2 200 Kč, nebo 36 splátek po 900 Kč. Která varianta je celkově levnější?",
+          "moznosti": [
+            "12 splátek po 2 200 Kč",
+            "36 splátek po 900 Kč",
+            "obě stojí stejně"
+          ],
+          "spravne": 0,
+          "vysvetleni": "12 · 2 200 = 26 400 Kč, 36 · 900 = 32 400 Kč."
+        },
+        {
+          "text": "Nižší měsíční splátka obvykle znamená…",
+          "moznosti": [
+            "delší splácení a víc zaplaceno celkem",
+            "vždy levnější půjčku",
+            "nižší RPSN"
+          ],
+          "spravne": 0,
+          "vysvetleni": "Splátka klesne, ale platíš déle."
+        },
+        {
+          "text": "Čím se typicky liší nebankovní půjčka od bankovní?",
+          "moznosti": [
+            "bývá rychlejší, ale dražší",
+            "bývá vždy levnější",
+            "nemusí se splácet"
+          ],
+          "spravne": 0,
+          "vysvetleni": "Nebankovky lákají na rychlost, ale mají vyšší náklady."
+        },
+        {
+          "text": "Co se může stát, když dlouho nesplácíš?",
+          "moznosti": [
+            "exekuce",
+            "dostaneš slevu",
+            "dluh zmizí"
+          ],
+          "spravne": 0,
+          "vysvetleni": "Po upomínkách a soudu může přijít exekutor."
+        },
+        {
+          "text": "Registr dlužníků je…",
+          "moznosti": [
+            "databáze lidí, kteří nesplácí, kterou si věřitelé prověřují",
+            "seznam bank v Česku",
+            "spořicí účet"
+          ],
+          "spravne": 0,
+          "vysvetleni": "Kdo je v registru, další půjčku dostane těžko."
+        },
+        {
+          "text": "Dluhová past vzniká hlavně tak, že…",
+          "moznosti": [
+            "si člověk bere nové půjčky na splacení starých",
+            "si člověk spoří",
+            "splácí včas"
+          ],
+          "spravne": 0,
+          "vysvetleni": "Dluhy se nabalují."
+        },
+        {
+          "text": "Proč některé firmy nabízejí první půjčku zdarma?",
+          "moznosti": [
+            "aby získaly zákazníka, který si pak vezme další, už placenou",
+            "protože jsou charita",
+            "protože to nařizuje zákon"
+          ],
+          "spravne": 0,
+          "vysvetleni": "První půjčka je návnada."
+        },
+        {
+          "text": "Proč reklamy zdůrazňují rychlost a nízkou splátku?",
+          "moznosti": [
+            "aby člověk nepřemýšlel o celkové ceně",
+            "protože je to nejdůležitější údaj",
+            "protože RPSN je tajné"
+          ],
+          "spravne": 0,
+          "vysvetleni": "Rychlé rozhodnutí bez počítání je pro poskytovatele výhodné."
+        },
+        {
+          "text": "Který údaj musí být v každé reklamě na spotřebitelský úvěr?",
+          "moznosti": [
+            "RPSN",
+            "telefon na ředitele",
+            "počet poboček"
+          ],
+          "spravne": 0,
+          "vysvetleni": "RPSN je povinný údaj."
+        },
+        {
+          "text": "Na co dává největší smysl si půjčit?",
+          "moznosti": [
+            "na bydlení, které má dlouhodobou hodnotu",
+            "na dovolenou",
+            "na vánoční dárky"
+          ],
+          "spravne": 0,
+          "vysvetleni": "Půjčka na věc, která vydrží a má hodnotu, dává větší smysl než na spotřebu."
+        },
+        {
+          "text": "Co nejlépe chrání před zadlužením?",
+          "moznosti": [
+            "finanční rezerva a rozpočet",
+            "více kreditních karet",
+            "půjčka u více firem"
+          ],
+          "spravne": 0,
+          "vysvetleni": "Kdo má rezervu, nemusí si půjčovat na nečekané výdaje."
+        },
+        {
+          "text": "Kde ověříš, že poskytovatel půjčky smí legálně půjčovat?",
+          "moznosti": [
+            "v seznamu na webu ČNB",
+            "v reklamě",
+            "na sociálních sítích"
+          ],
+          "spravne": 0,
+          "vysvetleni": "ČNB vede seznam poskytovatelů s povolením."
+        },
+        {
+          "text": "Půjčíš si 10 000 Kč na rok s úrokem 15 % (bez poplatků). Kolik vrátíš?",
+          "moznosti": [
+            "11 500 Kč",
+            "10 150 Kč",
+            "15 000 Kč"
+          ],
+          "spravne": 0,
+          "vysvetleni": "10 000 + 15 % z 10 000 = 11 500 Kč."
+        }
+      ],
+      "dovednosti": [
+        {
+          "id": "kviz",
+          "nazev": "Kvíz",
+          "typ": "teorie"
+        }
+      ]
+    },
+    {
+      "id": "chemie-test",
+      "nazev": "Chemie: opakování na test",
+      "ikona": "🪙",
+      "popis": "Na test: čištění mincí, oxidy, kyseliny a pH. K tomu planeta Alkeny.",
+      "test": "2026-12-07",
+      "lekce": [
+        {
+          "nadpis": "Proč mince tmavnou",
+          "text": "<p>Mince obsahují <b>měď</b> (čistou nebo ve slitinách: mosaz = měď + zinek, bronz = měď + cín). České mince jsou často ocel, která je jen <b>pokovená mědí</b>.</p><p>Měď na vzduchu reaguje s <b>kyslíkem</b>. Vznikají <b>oxidy mědi</b>:</p><ul><li><b>oxid měďný</b> Cu<sub>2</sub>O – červenohnědý</li><li><b>oxid měďnatý</b> CuO – černý</li></ul><p>S vlhkem a CO<sub>2</sub> ze vzduchu vzniká zelená <b>měděnka</b> (zásaditý uhličitan měďnatý, podobný malachitu). Proto zelenají měděné střechy.</p><p>I měděné spoje uvnitř telefonu, třeba v iPhonu Duo, jsou chráněné vrstvou jiného kovu nebo laku, aby nezoxidovaly.</p>",
+          "otazka": {
+            "text": "Jaký oxid mědi je černý?",
+            "moznosti": [
+              "oxid měďný Cu₂O",
+              "oxid měďnatý CuO",
+              "oxid uhličitý CO₂"
+            ],
+            "spravne": 1,
+            "vysvetleni": "Cu₂O je červenohnědý, CuO černý."
+          }
+        },
+        {
+          "nadpis": "Pokus: čištění mincí",
+          "text": "<p>Zašlou minci namočíme do <b>kyseliny</b>: <b>ocet se solí</b> (kyselina octová), <b>citronová šťáva</b> (kyselina citronová), <b>kečup</b> nebo <b>Coca-Cola</b> (kyselina fosforečná).</p><p><b>Co se děje:</b> kyselina rozpustí vrstvu oxidů a pod ní se objeví lesklá měď.</p><p class='vzor'>oxid kovu + kyselina → <b>sůl + voda</b><br>CuO + 2 HCl → CuCl<sub>2</sub> + H<sub>2</sub>O</p><p>Sůl v octu reakci urychlí. Nakonec minci <b>opláchneme vodou</b> (tím reakce skončí) a osušíme, jinak by znovu rychle ztmavla.</p><p><b>Bezpečnost:</b> ochranné brýle, nic neochutnávat, s kyselinami pracovat v rukavicích.</p><p>Představ si, že čistíš kontakty starého iPhonu Duo. Taky bys nejdřív musel odstranit vrstvu oxidu, aby zase vedly proud.</p>",
+          "otazka": {
+            "text": "Co vznikne reakcí oxidu kovu s kyselinou?",
+            "moznosti": [
+              "sůl a voda",
+              "vodík a kyslík",
+              "jen plyn CO₂"
+            ],
+            "spravne": 0,
+            "vysvetleni": "Oxid kovu + kyselina → sůl + voda."
+          }
+        },
+        {
+          "nadpis": "Kyseliny, zásady a pH",
+          "text": "<ul><li><b>pH &lt; 7</b> kyselé (ocet, citron, Coca-Cola, žaludeční šťáva), <b>pH = 7</b> neutrální (čistá voda), <b>pH &gt; 7</b> zásadité (mýdlo, prášek na praní, hydroxid sodný).</li><li><b>Indikátory:</b> univerzální indikátorový papírek (barevná škála pH), <b>lakmus</b> v kyselém zčervená, <b>fenolftalein</b> v zásaditém zfialoví.</li><li><b>Neutralizace:</b> kyselina + hydroxid → <b>sůl + voda</b>. HCl + NaOH → NaCl + H<sub>2</sub>O</li><li><b>Ředění:</b> „Nejdřív voda, potom kyselina, jinak se stane zlá věc jistá.“ Kyselinu lijeme do vody, nikdy obráceně.</li></ul><p>Baterie v iPhonu Duo nesmí přijít do styku s kyselinou ani zásadou. Obojí je <b>žíravé</b> a poškodí kov i kůži.</p>",
+          "otazka": {
+            "text": "Roztok má pH 3. Je…",
+            "moznosti": [
+              "kyselý",
+              "neutrální",
+              "zásaditý"
+            ],
+            "spravne": 0,
+            "vysvetleni": "pH menší než 7 = kyselý."
+          }
+        },
+        {
+          "nadpis": "Oxidy a jejich názvy",
+          "text": "<p><b>Oxid</b> = prvek + kyslík. Koncovka říká <b>oxidační číslo</b> prvku:</p><table class='prevod'><tr><td>I</td><td>-ný</td><td>Cu<sub>2</sub>O oxid měďný</td></tr><tr><td>II</td><td>-natý</td><td>CaO oxid vápenatý, CuO oxid měďnatý</td></tr><tr><td>III</td><td>-itý</td><td>Fe<sub>2</sub>O<sub>3</sub> oxid železitý</td></tr><tr><td>IV</td><td>-ičitý</td><td>CO<sub>2</sub> oxid uhličitý, SiO<sub>2</sub> oxid křemičitý</td></tr><tr><td>V</td><td>-ečný / -ičný</td><td>P<sub>4</sub>O<sub>10</sub> oxid fosforečný</td></tr><tr><td>VI</td><td>-ový</td><td>SO<sub>3</sub> oxid sírový</td></tr><tr><td>VII</td><td>-istý</td><td>Mn<sub>2</sub>O<sub>7</sub> oxid manganistý</td></tr><tr><td>VIII</td><td>-ičelý</td><td>OsO<sub>4</sub> oxid osmičelý</td></tr></table><p>Kyslík má v oxidech vždy <b>−II</b>. Vzorec sestavíš „křížovým pravidlem“: Fe<sup>III</sup> a O<sup>−II</sup> → Fe<sub>2</sub>O<sub>3</sub>.</p>",
+          "otazka": {
+            "text": "Jak se jmenuje CO₂?",
+            "moznosti": [
+              "oxid uhelnatý",
+              "oxid uhličitý",
+              "oxid uhlíkový"
+            ],
+            "spravne": 1,
+            "vysvetleni": "Uhlík má IV, koncovka -ičitý."
+          }
+        },
+        {
+          "nadpis": "Než půjdeš na test",
+          "text": "<ul><li>Přesné zadání opakování je v <b>Google Classroom</b>. Projdi ho a co tu chybí, napiš rodičům, doplní se to.</li><li>Projdi taky planetu <b>Chemie: alkeny</b> v Bonusové galaxii.</li><li>Umět: proč mince tmavnou a jak je kyselina vyčistí, oxid + kyselina → sůl + voda, pH a indikátory, názvy oxidů, alkeny (C<sub>n</sub>H<sub>2n</sub>, dvojná vazba, ethen, adice, polymerace).</li></ul>"
+        }
+      ],
+      "otazky": [
+        {
+          "text": "Proč stará měděná mince ztmavne?",
+          "moznosti": [
+            "měď reaguje s kyslíkem a vzniknou oxidy",
+            "usadí se na ní prach",
+            "měď se mění na železo"
+          ],
+          "spravne": 0,
+          "vysvetleni": "Na povrchu vzniká vrstva oxidů mědi."
+        },
+        {
+          "text": "Zelená vrstva na staré měděné střeše se jmenuje…",
+          "moznosti": [
+            "měděnka",
+            "rez",
+            "vodní kámen"
+          ],
+          "spravne": 0,
+          "vysvetleni": "Měděnka je zásaditý uhličitan měďnatý. Rez je na železe."
+        },
+        {
+          "text": "Mosaz je slitina mědi a…",
+          "moznosti": [
+            "zinku",
+            "cínu",
+            "železa"
+          ],
+          "spravne": 0,
+          "vysvetleni": "Měď + zinek = mosaz, měď + cín = bronz."
+        },
+        {
+          "text": "Bronz je slitina mědi a…",
+          "moznosti": [
+            "cínu",
+            "zinku",
+            "hliníku"
+          ],
+          "spravne": 0,
+          "vysvetleni": "Měď + cín = bronz."
+        },
+        {
+          "text": "Čím můžeme doma vyčistit zašlou měděnou minci?",
+          "moznosti": [
+            "octem se solí",
+            "cukrem",
+            "olejem"
+          ],
+          "spravne": 0,
+          "vysvetleni": "Kyselina v octu rozpustí oxidy."
+        },
+        {
+          "text": "Proč minci po vyčištění opláchneme vodou?",
+          "moznosti": [
+            "aby skončila reakce s kyselinou",
+            "aby víc oxidovala",
+            "aby se ochladila"
+          ],
+          "spravne": 0,
+          "vysvetleni": "Zbytky kyseliny by dál působily a mince by rychle ztmavla."
+        },
+        {
+          "text": "Kyselina v Coca-Cole, která čistí mince, je…",
+          "moznosti": [
+            "kyselina fosforečná",
+            "kyselina sírová",
+            "kyselina octová"
+          ],
+          "spravne": 0,
+          "vysvetleni": "Ocet má kyselinu octovou, cola fosforečnou."
+        },
+        {
+          "text": "CuO + 2 HCl → CuCl₂ + H₂O. Vznikla…",
+          "moznosti": [
+            "sůl a voda",
+            "zásada a vodík",
+            "oxid a kyslík"
+          ],
+          "spravne": 0,
+          "vysvetleni": "CuCl₂ je sůl (chlorid měďnatý)."
+        },
+        {
+          "text": "Vzorec oxidu měďnatého je…",
+          "moznosti": [
+            "CuO",
+            "Cu₂O",
+            "CuO₂"
+          ],
+          "spravne": 0,
+          "vysvetleni": "Měď II, kyslík −II → CuO."
+        },
+        {
+          "text": "Roztok s pH 12 je…",
+          "moznosti": [
+            "zásaditý",
+            "kyselý",
+            "neutrální"
+          ],
+          "spravne": 0,
+          "vysvetleni": "pH nad 7 = zásaditý."
+        },
+        {
+          "text": "Lakmus v kyselém roztoku…",
+          "moznosti": [
+            "zčervená",
+            "zmodrá",
+            "zfialoví"
+          ],
+          "spravne": 0,
+          "vysvetleni": "Lakmus: kyselé = červená, zásadité = modrá."
+        },
+        {
+          "text": "Fenolftalein se zbarví fialově v roztoku…",
+          "moznosti": [
+            "zásaditém",
+            "kyselém",
+            "neutrálním"
+          ],
+          "spravne": 0,
+          "vysvetleni": "V kyselém a neutrálním zůstává bezbarvý."
+        },
+        {
+          "text": "Kyselina + hydroxid → sůl + voda. Této reakci se říká…",
+          "moznosti": [
+            "neutralizace",
+            "polymerace",
+            "adice"
+          ],
+          "spravne": 0,
+          "vysvetleni": "Kyselost a zásaditost se navzájem zruší."
+        },
+        {
+          "text": "Jak správně ředit kyselinu?",
+          "moznosti": [
+            "kyselinu lít do vody",
+            "vodu lít do kyseliny",
+            "je to jedno"
+          ],
+          "spravne": 0,
+          "vysvetleni": "„Nejdřív voda, potom kyselina.“"
+        },
+        {
+          "text": "Oxid železitý má vzorec…",
+          "moznosti": [
+            "Fe₂O₃",
+            "FeO",
+            "Fe₃O₂"
+          ],
+          "spravne": 0,
+          "vysvetleni": "Fe III, O −II → Fe₂O₃."
+        },
+        {
+          "text": "Koncovka -ičitý znamená oxidační číslo…",
+          "moznosti": [
+            "IV",
+            "II",
+            "VI"
+          ],
+          "spravne": 0,
+          "vysvetleni": "-ný I, -natý II, -itý III, -ičitý IV."
+        },
+        {
+          "text": "SO₃ se jmenuje…",
+          "moznosti": [
+            "oxid sírový",
+            "oxid siřičitý",
+            "oxid sirnatý"
+          ],
+          "spravne": 0,
+          "vysvetleni": "Síra VI → -ový."
+        },
+        {
+          "text": "Jaké oxidační číslo má kyslík v oxidech?",
+          "moznosti": [
+            "−II",
+            "+II",
+            "−I"
+          ],
+          "spravne": 0,
+          "vysvetleni": "Kyslík v oxidech je vždy −II."
+        },
+        {
+          "text": "Proč jsou měděné spoje v elektronice (třeba v iPhonu Duo) chráněné?",
+          "moznosti": [
+            "aby nezoxidovaly a dobře vedly proud",
+            "aby byly těžší",
+            "aby svítily"
+          ],
+          "spravne": 0,
+          "vysvetleni": "Vrstva oxidů vede proud hůř než čistá měď."
+        }
+      ],
+      "dovednosti": [
+        {
+          "id": "kviz",
+          "nazev": "Kvíz",
+          "typ": "teorie"
+        }
+      ]
+    },
+    {
+      "id": "nerosty",
+      "nazev": "Přírodopis: nerosty a uhličitany",
+      "ikona": "🔬",
+      "popis": "Na test: jak poznat nerost, křemen × fluorit, uhličitany.",
+      "test": "2026-12-08",
+      "lekce": [
+        {
+          "nadpis": "Jak poznat nerost",
+          "text": "<p>Nerost (minerál) poznáš podle jeho <b>vlastností</b>. Ve škole se nejvíc používají tyhle:</p><ul><li><b>Barva</b> – často klame, stejný nerost může mít víc barev.</li><li><b>Vryp</b> – barva prášku, když nerostem přejedeš po neglazované porcelánové destičce. Je stálejší než barva.</li><li><b>Lesk</b> – skelný, kovový, perleťový, mastný…</li><li><b>Tvrdost</b> – co čím poškrábeš (Mohsova stupnice).</li><li><b>Štěpnost</b> – jestli se nerost rozpadá podle rovných ploch. Když ne, má <b>lom</b> (třeba lasturnatý jako sklo).</li><li><b>Tvar krystalů</b>, <b>hustota</b>, reakce s <b>kyselinou</b>, <b>magnetismus</b>, <b>světélkování</b> v UV světle.</li></ul><p>Představ si, že máš dva telefony iPhone Duo v různých barvách. Pořád je to stejný model. S nerosty je to stejné: <b>barva nerozhoduje</b>, rozhodují vlastnosti jako tvrdost a štěpnost.</p>",
+          "otazka": {
+            "text": "Která vlastnost nerostu nejvíc klame?",
+            "moznosti": [
+              "tvrdost",
+              "barva",
+              "vryp"
+            ],
+            "spravne": 1,
+            "vysvetleni": "Barva se mění podle příměsí. Tvrdost a vryp jsou stálejší."
+          }
+        },
+        {
+          "nadpis": "Mohsova stupnice tvrdosti",
+          "text": "<table class='prevod'><tr><td>1</td><td>mastek</td></tr><tr><td>2</td><td>sádrovec</td></tr><tr><td>3</td><td><b>kalcit</b></td></tr><tr><td>4</td><td><b>fluorit</b></td></tr><tr><td>5</td><td>apatit</td></tr><tr><td>6</td><td>živec (ortoklas)</td></tr><tr><td>7</td><td><b>křemen</b></td></tr><tr><td>8</td><td>topaz</td></tr><tr><td>9</td><td>korund</td></tr><tr><td>10</td><td>diamant</td></tr></table><p>Tvrdší nerost <b>poškrábe</b> měkčí. Pomůcky: nehet má tvrdost asi 2,5, měděná mince asi 3,5, sklo a nůž asi 5,5.</p><p><b>Příklad s iPhonem Duo:</b> když nosíš iPhone Duo v kapse s pískem, může se sklo displeje poškrábat. Písek je hlavně <b>křemen</b> (tvrdost 7) a ten je tvrdší než běžné sklo.</p>",
+          "otazka": {
+            "text": "Nerost s tvrdostí 4 je…",
+            "moznosti": [
+              "fluorit",
+              "křemen",
+              "kalcit"
+            ],
+            "spravne": 0,
+            "vysvetleni": "Kalcit 3, fluorit 4, křemen 7."
+          }
+        },
+        {
+          "nadpis": "Křemen × fluorit",
+          "text": "<p>Na pohled si můžou být podobné (oba bývají fialové a průhledné). Ale jsou úplně jiné:</p><div class='srovnani-obal'><table class='srovnani'><tr><th></th><th>Křemen</th><th>Fluorit (kazivec)</th></tr><tr><td>vzorec</td><td>SiO<sub>2</sub> (oxid)</td><td>CaF<sub>2</sub> (halogenid)</td></tr><tr><td>tvrdost</td><td><b>7</b>, poškrábe sklo</td><td><b>4</b>, sklo nepoškrábe, nůž ho poškrábe</td></tr><tr><td>štěpnost</td><td><b>žádná</b>, lom lasturnatý</td><td><b>dokonalá</b>, štěpí se na osmistěny</td></tr><tr><td>krystaly</td><td>šestiboké sloupky s hrotem</td><td>nejčastěji <b>krychle</b></td></tr><tr><td>barvy</td><td>čirý křišťál, fialový ametyst, hnědá záhněda, růženín…</td><td>fialový, zelený, žlutý, modrý, často pruhovaný</td></tr><tr><td>UV světlo</td><td>nesvětélkuje</td><td><b>světélkuje</b> (podle něj se jev jmenuje fluorescence)</td></tr><tr><td>použití</td><td>sklo, z křemene se vyrábí křemík pro čipy</td><td>tavidlo v hutích, výroba fluoru a kyseliny fluorovodíkové, speciální čočky</td></tr></table></div><p><b>Jak je rozlišit:</b> zkus poškrábat sklo. Křemen ho poškrábe, fluorit ne. Další nápověda je tvar: krychlička je fluorit.</p><p>Čip v iPhonu Duo je z <b>křemíku</b>, a ten se vyrábí právě z <b>křemene</b>.</p>",
+          "otazka": {
+            "text": "Fialový nerost poškrábal sklo. Je to…",
+            "moznosti": [
+              "fluorit",
+              "křemen (ametyst)",
+              "nedá se říct"
+            ],
+            "spravne": 1,
+            "vysvetleni": "Sklo má tvrdost asi 5,5. Fluorit (4) ho nepoškrábe, křemen (7) ano."
+          }
+        },
+        {
+          "nadpis": "Uhličitany",
+          "text": "<p><b>Uhličitany</b> jsou soli kyseliny uhličité, obsahují skupinu <b>CO<sub>3</sub></b>. Společný znak: s <b>kyselinou chlorovodíkovou (HCl)</b> šumí, uvolňuje se oxid uhličitý CO<sub>2</sub>.</p><ul><li><b>Kalcit</b> CaCO<sub>3</sub> – tvrdost <b>3</b>, dokonalá štěpnost (klence), s HCl šumí <b>už za studena</b>. Čirá odrůda (<b>islandský vápenec</b>) má <b>dvojlom</b>: písmo pod ním vidíš dvakrát. Tvoří vápenec, mramor a krápníky v jeskyních. Použití: vápno, cement.</li><li><b>Aragonit</b> CaCO<sub>3</sub> – stejný vzorec, jiná stavba krystalů. Tvoří perleť, <b>hrachovec</b> a <b>vřídlovec</b> v Karlových Varech.</li><li><b>Dolomit</b> CaMg(CO<sub>3</sub>)<sub>2</sub> – s HCl šumí jen slabě, nebo až jako prášek či za tepla.</li><li><b>Magnezit</b> MgCO<sub>3</sub> – žáruvzdorné materiály (vyzdívky pecí).</li><li><b>Siderit</b> FeCO<sub>3</sub> – ruda <b>železa</b>.</li><li><b>Malachit</b> – <b>zelený</b>, měďnatý, ozdobný kámen. <b>Azurit</b> – <b>modrý</b>, taky měďnatý.</li></ul><p>Zelená <b>měděnka</b> na starých měděných mincích a střechách je chemicky podobná malachitu. To se hodí i do chemie.</p>",
+          "otazka": {
+            "text": "Jak jednoduše dokážeš, že je nerost uhličitan?",
+            "moznosti": [
+              "kápnu na něj HCl a šumí",
+              "přiložím magnet",
+              "dám ho pod UV lampu"
+            ],
+            "spravne": 0,
+            "vysvetleni": "Z uhličitanu se kyselinou uvolní plyn CO₂, proto šumí."
+          }
+        },
+        {
+          "nadpis": "Než půjdeš na test",
+          "text": "<ul><li>Půjč si od spolužáka <b>zápis o uhličitanech a nerostech</b> a porovnej ho s touhle kapitolou. Co je v zápisu navíc, to se nauč taky.</li><li>Zadání k testu je v <b>Google Classroom</b>.</li><li>Umět nazpaměť: <b>Mohsovu stupnici</b>, <b>křemen × fluorit</b> (tvrdost, štěpnost, krystaly, světélkování) a <b>uhličitany</b> (vzorec, barva, použití, reakce s HCl).</li></ul><p>Kvído radí: řekni si stupnici nahlas pokaždé, když vezmeš do ruky svůj telefon, a za dva dny ji umíš. Mastek, sádrovec, kalcit, fluorit, apatit, živec, křemen, topaz, korund, diamant.</p>"
+        }
+      ],
+      "otazky": [
+        {
+          "text": "Co je vryp nerostu?",
+          "moznosti": [
+            "barva jeho prášku na porcelánové destičce",
+            "rýha, kterou udělá nehet",
+            "barva krystalu na slunci"
+          ],
+          "spravne": 0,
+          "vysvetleni": "Vryp je barva prášku. Je stálejší než barva celého kusu."
+        },
+        {
+          "text": "Nejměkčí nerost Mohsovy stupnice je…",
+          "moznosti": [
+            "mastek",
+            "sádrovec",
+            "kalcit",
+            "diamant"
+          ],
+          "spravne": 0,
+          "vysvetleni": "1 = mastek, 10 = diamant."
+        },
+        {
+          "text": "Nejtvrdší nerost Mohsovy stupnice je…",
+          "moznosti": [
+            "diamant",
+            "korund",
+            "křemen",
+            "topaz"
+          ],
+          "spravne": 0,
+          "vysvetleni": "Diamant má tvrdost 10, korund 9."
+        },
+        {
+          "text": "Jakou tvrdost má fluorit?",
+          "moznosti": [
+            "4",
+            "7",
+            "3",
+            "6"
+          ],
+          "spravne": 0,
+          "vysvetleni": "Kalcit 3, fluorit 4, apatit 5."
+        },
+        {
+          "text": "Jakou tvrdost má kalcit?",
+          "moznosti": [
+            "3",
+            "4",
+            "2",
+            "7"
+          ],
+          "spravne": 0,
+          "vysvetleni": "Kalcit má tvrdost 3, poškrábe ho měděná mince."
+        },
+        {
+          "text": "Který nerost poškrábe sklo?",
+          "moznosti": [
+            "křemen",
+            "fluorit",
+            "kalcit"
+          ],
+          "spravne": 0,
+          "vysvetleni": "Sklo má asi 5,5. Křemen (7) ho poškrábe."
+        },
+        {
+          "text": "Vzorec fluoritu je…",
+          "moznosti": [
+            "CaF₂",
+            "SiO₂",
+            "CaCO₃"
+          ],
+          "spravne": 0,
+          "vysvetleni": "Fluorit = fluorid vápenatý CaF₂."
+        },
+        {
+          "text": "Fluorit patří mezi…",
+          "moznosti": [
+            "halogenidy",
+            "oxidy",
+            "uhličitany"
+          ],
+          "spravne": 0,
+          "vysvetleni": "Obsahuje fluor, halogen. Křemen je oxid."
+        },
+        {
+          "text": "Jak se štěpí fluorit?",
+          "moznosti": [
+            "dokonale, na osmistěny",
+            "neštěpí se, má lasturnatý lom",
+            "na tenké lístky"
+          ],
+          "spravne": 0,
+          "vysvetleni": "Fluorit má dokonalou štěpnost, křemen žádnou."
+        },
+        {
+          "text": "Jaký lom má křemen?",
+          "moznosti": [
+            "lasturnatý",
+            "štěpí se na krychle",
+            "štěpí se na klence"
+          ],
+          "spravne": 0,
+          "vysvetleni": "Křemen se neštěpí, láme se lasturnatě jako sklo."
+        },
+        {
+          "text": "Krystaly fluoritu mají nejčastěji tvar…",
+          "moznosti": [
+            "krychle",
+            "šestibokého sloupku s hrotem",
+            "jehlic"
+          ],
+          "spravne": 0,
+          "vysvetleni": "Šestiboké sloupky má křemen."
+        },
+        {
+          "text": "Který nerost světélkuje v UV světle a dal jméno fluorescenci?",
+          "moznosti": [
+            "fluorit",
+            "křemen",
+            "kalcit"
+          ],
+          "spravne": 0,
+          "vysvetleni": "Fluorescence je pojmenovaná podle fluoritu."
+        },
+        {
+          "text": "Ze kterého nerostu se vyrábí křemík pro čipy, třeba do iPhonu Duo?",
+          "moznosti": [
+            "z křemene",
+            "z fluoritu",
+            "z kalcitu"
+          ],
+          "spravne": 0,
+          "vysvetleni": "Křemen je oxid křemičitý SiO₂."
+        },
+        {
+          "text": "Fialový průhledný nerost má tvar krychle a sklo nepoškrábe. Je to…",
+          "moznosti": [
+            "fluorit",
+            "ametyst",
+            "kalcit"
+          ],
+          "spravne": 0,
+          "vysvetleni": "Krychle a tvrdost 4 ukazují na fluorit."
+        },
+        {
+          "text": "Uhličitany poznáme tak, že s kyselinou chlorovodíkovou…",
+          "moznosti": [
+            "šumí, uvolňuje se CO₂",
+            "zčernají",
+            "zmagnetizují se"
+          ],
+          "spravne": 0,
+          "vysvetleni": "Uhličitan + kyselina → sůl + voda + CO₂."
+        },
+        {
+          "text": "Vzorec kalcitu je…",
+          "moznosti": [
+            "CaCO₃",
+            "CaF₂",
+            "MgCO₃",
+            "FeCO₃"
+          ],
+          "spravne": 0,
+          "vysvetleni": "Kalcit = uhličitan vápenatý."
+        },
+        {
+          "text": "Islandský vápenec (čirý kalcit) je známý tím, že…",
+          "moznosti": [
+            "má dvojlom, písmo pod ním je vidět dvakrát",
+            "svítí ve tmě",
+            "je magnetický"
+          ],
+          "spravne": 0,
+          "vysvetleni": "Dvojlom je typický pro čirý kalcit."
+        },
+        {
+          "text": "Krápníky v jeskyních jsou hlavně z…",
+          "moznosti": [
+            "kalcitu",
+            "křemene",
+            "fluoritu"
+          ],
+          "spravne": 0,
+          "vysvetleni": "Krápníky a vápence tvoří uhličitan vápenatý."
+        },
+        {
+          "text": "Aragonit má stejný vzorec jako kalcit, ale…",
+          "moznosti": [
+            "jinou stavbu krystalů",
+            "jinou barvu vrypu",
+            "obsahuje železo"
+          ],
+          "spravne": 0,
+          "vysvetleni": "CaCO₃ ve dvou podobách: kalcit a aragonit."
+        },
+        {
+          "text": "Vřídlovec a hrachovec z Karlových Varů jsou z…",
+          "moznosti": [
+            "aragonitu",
+            "fluoritu",
+            "sideritu"
+          ],
+          "spravne": 0,
+          "vysvetleni": "Tvoří je aragonit z horkých pramenů."
+        },
+        {
+          "text": "Siderit FeCO₃ je ruda…",
+          "moznosti": [
+            "železa",
+            "mědi",
+            "hořčíku"
+          ],
+          "spravne": 0,
+          "vysvetleni": "Fe = železo."
+        },
+        {
+          "text": "Zelený měďnatý uhličitan, ozdobný kámen, je…",
+          "moznosti": [
+            "malachit",
+            "azurit",
+            "magnezit"
+          ],
+          "spravne": 0,
+          "vysvetleni": "Azurit je modrý, malachit zelený."
+        },
+        {
+          "text": "Magnezit MgCO₃ se používá hlavně na…",
+          "moznosti": [
+            "žáruvzdorné vyzdívky pecí",
+            "šperky",
+            "výrobu skla"
+          ],
+          "spravne": 0,
+          "vysvetleni": "Magnezit snese vysoké teploty."
+        },
+        {
+          "text": "Dolomit s kyselinou HCl za studena…",
+          "moznosti": [
+            "šumí jen slabě nebo vůbec",
+            "šumí silně jako kalcit",
+            "vybuchne"
+          ],
+          "spravne": 0,
+          "vysvetleni": "Dolomit šumí až jako prášek nebo za tepla. Tím se liší od kalcitu."
+        }
+      ],
+      "dovednosti": [
+        {
+          "id": "kviz",
+          "nazev": "Kvíz",
+          "typ": "teorie"
+        }
+      ]
+    },
+    {
       "id": "gatsby",
       "nazev": "Literatura: 1. pol. 20. století",
       "ikona": "🎷",
@@ -41,6 +917,7 @@
     },
     {
       "id": "alkeny",
+      "test": "2026-12-07",
       "nazev": "Chemie: alkeny",
       "ikona": "🧪",
       "popis": "Uhlovodíky s dvojnou vazbou.",
@@ -51,7 +928,7 @@
         },
         {
           "nadpis": "Ethen a propen",
-          "text": "<ul><li><b>Ethen</b> C<sub>2</sub>H<sub>4</sub> (H<sub>2</sub>C=CH<sub>2</sub>) – nejjednodušší alken. Je to plyn a rostliny ho vylučují: <b>urychluje zrání ovoce</b> (proto zrají banány vedle jablek rychleji). Vyrábí se z něj <b>polyethylen (PE)</b> – sáčky, fólie.</li><li><b>Propen</b> C<sub>3</sub>H<sub>6</sub> → <b>polypropylen (PP)</b> – kelímky, víčka, hračky.</li></ul>"
+          "text": "<ul><li><b>Ethen</b> C<sub>2</sub>H<sub>4</sub> (H<sub>2</sub>C=CH<sub>2</sub>) – nejjednodušší alken. Je to plyn a rostliny ho vylučují: <b>urychluje zrání ovoce</b> (proto zrají banány vedle jablek rychleji). Vyrábí se z něj <b>polyethylen (PE)</b> – sáčky, fólie. Bublinková fólie, ve které ti přijde nový iPhone Duo, je taky z polyethylenu, tedy vlastně z ethenu.</li><li><b>Propen</b> C<sub>3</sub>H<sub>6</sub> → <b>polypropylen (PP)</b> – kelímky, víčka, hračky.</li></ul>"
         },
         {
           "nadpis": "Jak reagují",

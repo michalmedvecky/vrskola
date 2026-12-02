@@ -83,6 +83,8 @@ for (const p of Object.values(kurz.predmety)) {
       if (/"/.test(k.text)) chyba(t.id, 'rovné uvozovky v textu lekce', k.nadpis);
     }
     for (const o of t.otazky || []) if (!(o.spravne >= 0 && o.spravne < o.moznosti.length)) chyba(t.id, 'otázka mimo rozsah', o.text);
+    for (const o of [...(t.otazky || []), ...t.lekce.map((k) => k.otazka).filter(Boolean)]) if (new Set(o.moznosti).size !== o.moznosti.length) chyba(t.id, 'stejné možnosti', o.text);
+    if (t.test && !/^\d{4}-\d{2}-\d{2}$/.test(t.test)) chyba(t.id, 'špatné datum testu', t.test);
     for (const d of t.dovednosti) {
       if ((d.typ === 'rozbor' || d.typ === 'urci')) {
         const n = vety.filter((v) => vyhovuje(v, d.vety || {})).length;
@@ -124,6 +126,20 @@ const uk = J.ukoly(st, kurz, '2026-12-02');
 if (uk.length !== data.ukoly.ukoly.length) chyba('úkoly – aktivní');
 for (const u of data.ukoly.ukoly) { if (u.sada && !kurz.sady[u.sada]) chyba('úkol: neznámá sada', u.id); if (u.tema && !kurz.tema(u.tema)) chyba('úkol: neznámé téma', u.id); }
 if (J.ukoly(st, kurz, '2027-02-01').length) chyba('úkoly – po termínu');
+for (const u of data.ukoly.ukoly) if (u.list && !kurz.ukoly.listy?.[u.list]) chyba('úkol: neznámý pracovní list', u.id);
+{
+  const L = kurz.ukoly.listy.pujcky, s2 = J.novyStav();
+  if (J.stavListu(s2, L).hotovo) chyba('list – prázdný je hotový');
+  s2.listy.pujcky = { odpovedi: {}, upraveno: '2026-12-02' };
+  L.sekce[0].polozky.slice(0, 7).forEach((q) => { s2.listy.pujcky.odpovedi[q.id] = 'odpověď'; });
+  if (J.stavListu(s2, L).hotovo) chyba('list – bez pravidel je hotový');
+  L.sekce[2].polozky.forEach((q) => { s2.listy.pujcky.odpovedi[q.id] = 'pravidlo'; });
+  s2.listy.pujcky.odpovedi['videa-1'] = '  ';
+  if (J.stavListu(s2, L).hotovo) chyba('list – prázdná odpověď se počítá');
+  s2.listy.pujcky.odpovedi['videa-8'] = 'ok ano';
+  if (!J.stavListu(s2, L).hotovo) chyba('list – 7 + 5 není hotovo');
+  if (!J.ukoly(s2, kurz, '2026-12-03').find((u) => u.list === 'pujcky')?.hotovo) chyba('list – úkol nesplněn');
+}
 const vz = J.stavVyzvy(st, kurz);
 if (!vz || vz.celkem !== data.mat.temata.length + data.cj.temata.length || vz.splneno) chyba('výzva – stav');
 const st2 = J.novyStav();

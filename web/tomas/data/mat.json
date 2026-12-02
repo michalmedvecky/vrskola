@@ -193,7 +193,7 @@
         },
         {
           "nadpis": "V jakém poměru se to změnilo?",
-          "text": "<p>Cena se změnila z 80 Kč na 100 Kč. Poměr změny = <b>nová : původní</b> = 100 : 80 = <b>5 : 4</b>.</p>",
+          "text": "<p>Cena iPhonu Duo se změnila z 20 000 Kč na 25 000 Kč. Poměr změny = <b>nová : původní</b> = 25 000 : 20 000 = <b>5 : 4</b>.</p>",
           "otazka": {
             "text": "Výška stromku se změnila z 30 cm na 45 cm. V jakém poměru se zvětšila?",
             "moznosti": [
@@ -424,20 +424,20 @@
         },
         {
           "nadpis": "Zdražení a zlevnění",
-          "text": "<p>Zlevnit o 15 % = zaplatit <b>85 %</b> = násobit <b>0,85</b>.<br>Zdražit o 15 % = zaplatit <b>115 %</b> = násobit <b>1,15</b>.</p><p class='vzor'>800 Kč, sleva 15 % → 800 · 0,85 = <b>680 Kč</b></p>"
+          "text": "<p>Zlevnit o 15 % = zaplatit <b>85 %</b> = násobit <b>0,85</b>.<br>Zdražit o 15 % = zaplatit <b>115 %</b> = násobit <b>1,15</b>.</p><p class='vzor'>iPhone Duo za 24 000 Kč, sleva 15 % → 24 000 · 0,85 = <b>20 400 Kč</b></p>"
         },
         {
           "nadpis": "Dvě oblíbené pasti",
-          "text": "<p><b>1. Zpětný výpočet.</b> Po slevě 20 % stojí tablet 1 600 Kč. Původní cena <b>není</b> 1 600 + 20 %! Nová cena je 80 % původní: 1 600 : 0,8 = <b>2 000 Kč</b>.</p><p><b>2. Dvě změny.</b> Zdražení o 10 % a pak zlevnění o 10 % <b>nevrátí</b> původní cenu: 100 → 110 → 99. Druhá změna se počítá z nové ceny.</p>",
+          "text": "<p><b>1. Zpětný výpočet.</b> Po slevě 20 % stojí iPhone Duo 20 000 Kč. Původní cena <b>není</b> 20 000 + 20 %! Nová cena je 80 % původní: 20 000 : 0,8 = <b>25 000 Kč</b>.</p><p><b>2. Dvě změny.</b> Zdražení o 10 % a pak zlevnění o 10 % <b>nevrátí</b> původní cenu: 100 → 110 → 99. Druhá změna se počítá z nové ceny.</p>",
           "otazka": {
-            "text": "Bunda po slevě 50 % stojí 900 Kč. Kolik stála původně?",
+            "text": "iPhone Duo po slevě 50 % stojí 12 000 Kč. Kolik stál původně?",
             "moznosti": [
-              "1 350 Kč",
-              "1 800 Kč",
-              "450 Kč"
+              "18 000 Kč",
+              "24 000 Kč",
+              "6 000 Kč"
             ],
             "spravne": 1,
-            "vysvetleni": "900 Kč je 50 % = polovina původní ceny, takže původně 1 800 Kč."
+            "vysvetleni": "12 000 Kč je 50 % = polovina původní ceny, takže původně 24 000 Kč."
           }
         },
         {
@@ -524,20 +524,20 @@
         },
         {
           "nadpis": "Inflace",
-          "text": "<p><b>Inflace</b> = růst cen. Když je inflace 10 %, stojí za rok nákup za 1 000 Kč <b>1 100 Kč</b>. Peníze ležící doma tak „ztrácejí hodnotu“.</p><p>Za 2 roky se inflace nabaluje: 1 000 · 1,1 · 1,1 = <b>1 210 Kč</b> (ne 1 200).</p><p>Když plat roste <b>pomaleji</b> než ceny, koupíš si za něj <b>méně</b> (reálná mzda klesá).</p>"
+          "text": "<p><b>Inflace</b> = růst cen. Když je inflace 10 %, stojí za rok nákup za 1 000 Kč <b>1 100 Kč</b>. Kdyby iPhone Duo za 25 000 Kč zdražoval stejně, stál by za rok 27 500 Kč. Peníze ležící doma tak „ztrácejí hodnotu“.</p><p>Za 2 roky se inflace nabaluje: 1 000 · 1,1 · 1,1 = <b>1 210 Kč</b> (ne 1 200).</p><p>Když plat roste <b>pomaleji</b> než ceny, koupíš si za něj <b>méně</b> (reálná mzda klesá).</p>"
         },
         {
           "nadpis": "Půjčky a splátky",
-          "text": "<p>Kdo si půjčí, vrací <b>půjčenou částku + úrok</b>.</p><p class='vzor'>20 000 Kč na rok s úrokem 10 % → vrátíš 20 000 + 2 000 = <b>22 000 Kč</b></p><p>U nákupu na splátky spočítej, kolik zaplatíš celkem: 12 splátek po 1 100 Kč = 13 200 Kč. Když věc stojí 12 000 Kč, je <b>přeplatek</b> 1 200 Kč = <b>10 %</b> (z ceny věci).</p><p>Banky musí uvádět <b>RPSN</b> – roční procentní sazbu nákladů, včetně poplatků. Čím nižší, tím levnější půjčka.</p>",
+          "text": "<p>Kdo si půjčí, vrací <b>půjčenou částku + úrok</b>.</p><p class='vzor'>20 000 Kč na rok s úrokem 10 % → vrátíš 20 000 + 2 000 = <b>22 000 Kč</b></p><p>U nákupu na splátky spočítej, kolik zaplatíš celkem. iPhone Duo za 24 000 Kč na 12 splátek po 2 200 Kč = 26 400 Kč. <b>Přeplatek</b> je 2 400 Kč = <b>10 %</b> (z ceny telefonu).</p><p>Banky musí uvádět <b>RPSN</b> – roční procentní sazbu nákladů, včetně poplatků. Čím nižší, tím levnější půjčka.</p>",
           "otazka": {
-            "text": "Telefon za 10 000 Kč, nebo 10 splátek po 1 150 Kč. Jaký je přeplatek?",
+            "text": "iPhone Duo za 20 000 Kč, nebo 10 splátek po 2 300 Kč. Jaký je přeplatek?",
             "moznosti": [
-              "1 150 Kč",
-              "1 500 Kč",
+              "2 300 Kč",
+              "3 000 Kč",
               "15 %"
             ],
             "spravne": 1,
-            "vysvetleni": "10 · 1 150 = 11 500 Kč, přeplatek 1 500 Kč (= 15 %). 11 500 Kč je celková částka, přeplatek je jen to, co zaplatíš navíc."
+            "vysvetleni": "10 · 2 300 = 23 000 Kč, přeplatek 3 000 Kč (= 15 %). 23 000 Kč je celková částka, přeplatek je jen to, co zaplatíš navíc."
           }
         }
       ],
