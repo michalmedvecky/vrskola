@@ -81,12 +81,15 @@ function hlavicka() {
   </header>`;
 }
 
+const datum = (d) => d.split('-').slice(1).reverse().map(Number).join('. ') + '.';
+
 function planeta(t) {
   const p = J.porozumeni(st, t), u = J.uroven(p), hvezda = st.temata[t.id]?.kontrola?.splneno;
   return `<button class="planeta ${barvaPredmetu[t.predmet]} u-${u.id}" data-tema="${t.id}">
     <div class="pl-kruh">${prstenec(p)}<span class="pl-ikona">${t.ikona}</span>${hvezda ? '<span class="pl-hvezda">⭐</span>' : ''}</div>
     <div class="pl-nazev">${esc(t.nazev)}</div>
     <div class="pl-pct">${p} % · ${u.nazev}</div>
+    ${t.test && t.test >= J.dnes() ? `<div class="pl-test">📝 test ${datum(t.test)}</div>` : ''}
   </button>`;
 }
 
@@ -97,7 +100,7 @@ function ukolyHTML() {
   return `<section class="ukoly ${vse ? 'splneno' : ''}"><h2>📌 ${esc(kurz.ukoly.nadpis || 'Úkoly od učitelů')}${vse ? ' <small>✔ vše splněno</small>' : ''}</h2>
     ${uk.map((u) => {
       const ikona = u.hotovo ? '✅' : '⬜';
-      if (u.rucne) return `<div class="ukol ${u.hotovo ? 'hotovo' : ''}"><button class="ukol-check" data-ukol="${u.id}" title="Odškrtni, až to bude hotové">${ikona}</button><span>${u.text}${u.odkaz ? ` <a href="${u.odkaz}" target="_blank" rel="noopener">otevřít ↗</a>` : ''}<small>tohle je na webu Umíme to – odškrtni sám, až to doděláš</small></span></div>`;
+      if (u.rucne) return `<div class="ukol ${u.hotovo ? 'hotovo' : ''}"><button class="ukol-check" data-ukol="${u.id}" title="Odškrtni, až to bude hotové">${ikona}</button><span>${u.text}${u.odkaz ? ` <a href="${u.odkaz}" target="_blank" rel="noopener">otevřít ↗</a>` : ''}<small>${u.pozn || 'tohle je na webu Umíme to – odškrtni sám, až to doděláš'}</small></span></div>`;
       return `<button class="ukol ${u.hotovo ? 'hotovo' : ''}" ${u.sada ? `data-akce="sada" data-sada="${u.sada}" data-tema="${u.tema}" data-dov="${u.dovednost}"` : `data-akce="trenink" data-tema="${u.tema}"`}><span class="ukol-check">${ikona}</span><span>${u.text}${u.postup ? `<small>${u.postup}</small>` : ''}</span><span class="mu-stav">▶</span></button>`;
     }).join('')}</section>`;
 }
@@ -169,7 +172,7 @@ function domu() {
   </section>
   <section class="galaxie mat"><h2>Matematika <small>${prumer('mat')} %</small></h2><div class="planety">${kurz.predmety.mat.temata.map(planeta).join('')}</div></section>
   <section class="galaxie cj"><h2>Čeština <small>${prumer('cj')} %</small></h2><div class="planety">${kurz.predmety.cj.temata.map(planeta).join('')}</div></section>
-  <section class="galaxie bonus"><h2>Bonusová galaxie <small>lehčí kapitoly z ostatních předmětů</small></h2><div class="planety">${kurz.predmety.bonus.temata.map(planeta).join('')}</div></section>
+  <section class="galaxie bonus"><h2>Bonusová galaxie <small>ostatní předměty, 📝 = brzy test</small></h2><div class="planety">${kurz.predmety.bonus.temata.map(planeta).join('')}</div></section>
   <footer class="paticka">
     <button class="tl" data-akce="odznaky">🏅 Odznaky (${Object.keys(st.odznaky).length}/${Object.keys(J.ODZNAKY).length})</button>
     <button class="tl" data-akce="rodice">👪 Pro rodiče</button>

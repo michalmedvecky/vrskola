@@ -104,6 +104,7 @@ h2 small, .galaxie h2 small { color: var(--tlumeny); font-weight: 400; font-size
 .pl-hvezda { position: absolute; right: -2px; top: -4px; font-size: 22px; filter: drop-shadow(0 0 6px #ffd34d); }
 .pl-nazev { font-weight: 700; font-size: .88em; line-height: 1.2; min-height: 2.4em; display: flex; align-items: center; justify-content: center; }
 .pl-pct { font-size: .78em; color: var(--tlumeny); }
+.pl-test { margin-top: 4px; font-size: .74em; font-weight: 700; color: #1b1030; background: #ffd34d; border-radius: 999px; padding: 1px 8px; display: inline-block; }
 .paticka { display: flex; gap: 10px; justify-content: center; margin-top: 22px; flex-wrap: wrap; }
 
 /* horní lišta */
@@ -157,6 +158,11 @@ h2 small, .galaxie h2 small { color: var(--tlumeny); font-weight: 400; font-size
 .dily .d.a { background: var(--mat); } .dily .d.b { background: var(--cj); } .dily .d.c { background: var(--pn); }
 table.prevod { border-collapse: collapse; margin: 6px 0; }
 table.prevod td { padding: 4px 12px 4px 0; border-bottom: 1px solid #ffffff15; }
+.srovnani-obal { overflow-x: auto; }
+table.srovnani { border-collapse: collapse; margin: 8px 0; font-size: .92em; width: 100%; }
+table.srovnani th, table.srovnani td { padding: 5px 8px; border-bottom: 1px solid #ffffff18; text-align: left; vertical-align: top; }
+table.srovnani th { color: var(--zlata, #ffd34d); }
+table.srovnani td:first-child { color: var(--tlumeny); white-space: nowrap; }
 .legenda { line-height: 2.2; }
 .mini-otazka { margin-top: 14px; background: #0d103080; border-radius: 16px; padding: 10px 14px; border: 1px dashed #6c7cff88; }
 .vysvetleni { margin: 8px 0 0; }

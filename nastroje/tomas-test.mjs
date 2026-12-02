@@ -83,6 +83,8 @@ for (const p of Object.values(kurz.predmety)) {
       if (/"/.test(k.text)) chyba(t.id, 'rovné uvozovky v textu lekce', k.nadpis);
     }
     for (const o of t.otazky || []) if (!(o.spravne >= 0 && o.spravne < o.moznosti.length)) chyba(t.id, 'otázka mimo rozsah', o.text);
+    for (const o of [...(t.otazky || []), ...t.lekce.map((k) => k.otazka).filter(Boolean)]) if (new Set(o.moznosti).size !== o.moznosti.length) chyba(t.id, 'stejné možnosti', o.text);
+    if (t.test && !/^\d{4}-\d{2}-\d{2}$/.test(t.test)) chyba(t.id, 'špatné datum testu', t.test);
     for (const d of t.dovednosti) {
       if ((d.typ === 'rozbor' || d.typ === 'urci')) {
         const n = vety.filter((v) => vyhovuje(v, d.vety || {})).length;
