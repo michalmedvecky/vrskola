@@ -8,6 +8,7 @@
     "pa": { "nazev": "přívlastek", "otazka": "Jaký? Který? Čí? (k podstatnému jménu)" },
     "pk": { "nazev": "přívlastek shodný", "otazka": "stojí před jménem a mění se s ním" },
     "pn": { "nazev": "přívlastek neshodný", "otazka": "stojí za jménem a nemění se" },
+    "pu": {"nazev": "příslovečné určení", "otazka": "Kde? Kdy? Jak? Proč? (k slovesu)"},
     "x": { "nazev": "jiný větný člen", "otazka": "např. příslovečné určení (kde? kdy? jak?)" }
   },
   "temata": [
@@ -213,6 +214,285 @@
         { "id": "najdi", "nazev": "Najdi přívlastky", "typ": "rozbor", "pera": ["pa"], "vety": { "musi": ["pa"] } },
         { "id": "shoda", "nazev": "Shodný × neshodný", "typ": "rozbor", "pera": ["pk", "pn"], "vety": { "musi": ["pn"] } },
         { "id": "urci", "nazev": "Urči větný člen", "typ": "urci", "moznosti": ["po", "pr", "pt", "pa", "x"], "vety": { "musi": ["pa"] } }
+      ]
+    },
+    {
+      "id": "urceni",
+      "nazev": "Příslovečné určení",
+      "ikona": "🧭",
+      "popis": "Kde? Kdy? Jak? Proč? Místa, času, způsobu, míry, příčiny a účelu.",
+      "lekce": [
+        {
+          "nadpis": "Příslovečné určení rozvíjí sloveso",
+          "text": "<p><b>Příslovečné určení</b> (zkratka <b>PU</b>) říká <b>okolnosti děje</b>: kde, kdy, jak, proč se něco děje. Nejčastěji rozvíjí <b>sloveso</b> (přísudek).</p><p class='vzor'>[[Ptáci[po] zpívají[pr] na stromě[pum].]] &nbsp; Kde zpívají? → na stromě</p><p>Bývá to <b>příslovce</b> (dnes, rychle, doma) nebo <b>podstatné jméno</b>, často s předložkou (na stromě, kvůli dešti).</p><p>Značíme ho <span class='r-pu'>tečkovaně</span>.</p>"
+        },
+        {
+          "nadpis": "Místa a času",
+          "text": "<ul><li><b>Místa</b>: Kde? Kam? Odkud? Kudy?<br>[[Kometa[po] letí[pr] vesmírem[pum].]] (kudy?)</li><li><b>Času</b>: Kdy? Jak dlouho? Odkdy? Dokdy?<br>[[Letadlo[po] přistálo[pr] v Praze[pum] o půlnoci[puc].]]</li></ul><p>Ve větě může být PU <b>víc</b>. Každé najdi zvlášť.</p>",
+          "otazka": {
+            "text": "„Táta vstává ráno.“ – „ráno“ je PU…",
+            "moznosti": [
+              "místa",
+              "času",
+              "způsobu"
+            ],
+            "spravne": 1,
+            "vysvetleni": "Kdy vstává? ráno → času."
+          }
+        },
+        {
+          "nadpis": "Způsobu a míry",
+          "text": "<ul><li><b>Způsobu</b>: Jak? Jakým způsobem?<br>[[Žáci[po] pracovali[pr] pečlivě[puz].]]</li><li><b>Míry</b>: Jak moc? Do jaké míry? Kolik?<br>[[Polévka[po] byla[pr] příliš[pus] slaná[pr].]] (jak moc slaná?)</li></ul><p>Pozor: <b>velmi, příliš, hodně, málo</b> bývají PU <b>míry</b>. V [[Kluci[po] běželi[pr] velmi[pus] rychle[puz].]] je „rychle“ způsobu (jak běželi?) a „velmi“ míry (jak moc rychle?).</p>",
+          "otazka": {
+            "text": "„Kvído je velmi chytrý.“ – „velmi“ je PU…",
+            "moznosti": [
+              "způsobu",
+              "míry",
+              "příčiny"
+            ],
+            "spravne": 1,
+            "vysvetleni": "Jak moc chytrý? velmi → míry."
+          }
+        },
+        {
+          "nadpis": "Příčiny a účelu",
+          "text": "<ul><li><b>Příčiny</b>: Proč? Z jaké příčiny? (co bylo <b>dřív</b> a způsobilo to)<br>[[Tomáš[po] zůstal[pr] doma[pum] kvůli nemoci[pup].]]</li><li><b>Účelu</b>: Za jakým účelem? (cíl, co se má stát <b>potom</b>)<br>[[Táta[po] šel[pr] do obchodu[pum] pro chleba[puu].]]</li></ul><p>Na obojí se dá zeptat „proč?“. Rozhodni: je to <b>důvod</b> (kvůli, díky, ze strachu) → příčiny. Je to <b>cíl</b> (pro, na, aby…, jít nakoupit) → účelu.</p>",
+          "otazka": {
+            "text": "„Babička přišla na návštěvu.“ – „na návštěvu“ je PU…",
+            "moznosti": [
+              "příčiny",
+              "účelu",
+              "místa"
+            ],
+            "spravne": 1,
+            "vysvetleni": "Za jakým účelem přišla? na návštěvu → účelu (cíl)."
+          }
+        },
+        {
+          "nadpis": "PU, nebo předmět?",
+          "text": "<p>Na <b>předmět</b> se ptáme <b>pádovou otázkou</b> (koho? co? komu? o kom?). Na <b>PU</b> se ptáme <b>okolnostní otázkou</b> (kde? kdy? jak? proč?).</p><p class='vzor'>[[Kluci[po] čekají[pr] na autobus[pt].]] → na koho, na co čekají? = předmět</p><p class='vzor'>[[Kluci[po] hrají[pr] na hřišti[pum].]] → kde hrají? = PU místa</p><p>Postup rozboru: <b>přísudek → podmět → předmět → PU → přívlastky</b>.</p>",
+          "otazka": {
+            "text": "„Tereza mluví o filmu.“ – „o filmu“ je…",
+            "moznosti": [
+              "předmět",
+              "PU místa",
+              "PU způsobu"
+            ],
+            "spravne": 0,
+            "vysvetleni": "O čem mluví? – pádová otázka → předmět."
+          }
+        }
+      ],
+      "otazky": [
+        {
+          "text": "Příslovečné určení nejčastěji rozvíjí…",
+          "moznosti": [
+            "sloveso",
+            "podstatné jméno",
+            "předložku"
+          ],
+          "spravne": 0,
+          "vysvetleni": "PU vyjadřuje okolnosti děje, proto patří ke slovesu."
+        },
+        {
+          "text": "Na PU místa se ptáme…",
+          "moznosti": [
+            "Kde? Kam? Odkud? Kudy?",
+            "Kdy? Jak dlouho?",
+            "Jak? Jakým způsobem?"
+          ],
+          "spravne": 0,
+          "vysvetleni": "Místo = kde, kam, odkud, kudy."
+        },
+        {
+          "text": "Na PU času se ptáme…",
+          "moznosti": [
+            "Kdy? Jak dlouho? Odkdy?",
+            "Kde? Kam?",
+            "Proč?"
+          ],
+          "spravne": 0,
+          "vysvetleni": "Čas = kdy, jak dlouho, odkdy, dokdy."
+        },
+        {
+          "text": "Na PU způsobu se ptáme…",
+          "moznosti": [
+            "Jak? Jakým způsobem?",
+            "Jak moc?",
+            "Za jakým účelem?"
+          ],
+          "spravne": 0,
+          "vysvetleni": "Jak moc je míra, ne způsob."
+        },
+        {
+          "text": "„Cena klesla o třetinu.“ – „o třetinu“ je PU…",
+          "moznosti": [
+            "míry",
+            "času",
+            "účelu"
+          ],
+          "spravne": 0,
+          "vysvetleni": "O kolik klesla? → míry."
+        },
+        {
+          "text": "„Kvůli dešti zůstali doma.“ – „kvůli dešti“ je PU…",
+          "moznosti": [
+            "příčiny",
+            "účelu",
+            "času"
+          ],
+          "spravne": 0,
+          "vysvetleni": "Proč zůstali? Důvod = déšť → příčiny."
+        },
+        {
+          "text": "„Jdeme na houby.“ – „na houby“ je PU…",
+          "moznosti": [
+            "účelu",
+            "místa",
+            "příčiny"
+          ],
+          "spravne": 0,
+          "vysvetleni": "Za jakým účelem jdeme? Sbírat houby → účelu."
+        },
+        {
+          "text": "„Plakala radostí.“ – „radostí“ je PU…",
+          "moznosti": [
+            "příčiny",
+            "způsobu",
+            "míry"
+          ],
+          "spravne": 0,
+          "vysvetleni": "Proč plakala? Z radosti → příčiny."
+        },
+        {
+          "text": "„Pes radostně vrtí ocasem.“ – „radostně“ je PU…",
+          "moznosti": [
+            "způsobu",
+            "příčiny",
+            "míry"
+          ],
+          "spravne": 0,
+          "vysvetleni": "Jak vrtí? radostně → způsobu."
+        },
+        {
+          "text": "„Tomáš se učil hodně.“ – „hodně“ je PU…",
+          "moznosti": [
+            "míry",
+            "způsobu",
+            "času"
+          ],
+          "spravne": 0,
+          "vysvetleni": "Jak moc se učil? → míry."
+        },
+        {
+          "text": "„Sestra jela do města nakoupit.“ – „nakoupit“ je PU…",
+          "moznosti": [
+            "účelu",
+            "místa",
+            "času"
+          ],
+          "spravne": 0,
+          "vysvetleni": "Za jakým účelem jela? → účelu. „do města“ je PU místa."
+        },
+        {
+          "text": "Ve větě „Kluci čekají na autobus.“ je „na autobus“…",
+          "moznosti": [
+            "předmět",
+            "PU místa",
+            "PU účelu"
+          ],
+          "spravne": 0,
+          "vysvetleni": "Na koho, na co čekají? Pádová otázka → předmět."
+        },
+        {
+          "text": "Které slovo je PU ve větě „Obchod je dnes zavřený.“?",
+          "moznosti": [
+            "dnes",
+            "obchod",
+            "zavřený"
+          ],
+          "spravne": 0,
+          "vysvetleni": "Kdy je zavřený? dnes → PU času. „je zavřený“ je přísudek."
+        },
+        {
+          "text": "Jak se ve větném rozboru značí PU v téhle aplikaci?",
+          "moznosti": [
+            "tečkovaně",
+            "rovnou čarou",
+            "vlnovkou"
+          ],
+          "spravne": 0,
+          "vysvetleni": "Podmět rovně, přísudek dvojitě, předmět čárkovaně, přívlastek vlnovkou, PU tečkovaně."
+        },
+        {
+          "text": "„Ze strachu se schoval pod postel.“ – kolik je ve větě PU?",
+          "moznosti": [
+            "dvě (příčiny a místa)",
+            "jedno",
+            "žádné"
+          ],
+          "spravne": 0,
+          "vysvetleni": "Ze strachu = proč (příčiny), pod postel = kam (místa)."
+        }
+      ],
+      "dovednosti": [
+        {
+          "id": "teorie",
+          "nazev": "Druhy a otázky",
+          "typ": "teorie"
+        },
+        {
+          "id": "najdi",
+          "nazev": "Najdi PU",
+          "typ": "rozbor",
+          "pera": [
+            "pu"
+          ],
+          "vety": {
+            "musi": [
+              "pudruh"
+            ]
+          }
+        },
+        {
+          "id": "druh",
+          "nazev": "Jaké je to PU?",
+          "typ": "druhpu"
+        },
+        {
+          "id": "urci",
+          "nazev": "PU, nebo jiný člen?",
+          "typ": "urci",
+          "moznosti": [
+            "po",
+            "pr",
+            "pt",
+            "pa",
+            "pu"
+          ],
+          "vety": {
+            "musi": [
+              "pudruh"
+            ]
+          }
+        },
+        {
+          "id": "vse",
+          "nazev": "Rozbor i s PU",
+          "typ": "rozbor",
+          "pera": [
+            "po",
+            "pr",
+            "pt",
+            "pa",
+            "pu"
+          ],
+          "vety": {
+            "musi": [
+              "pudruh"
+            ]
+          }
+        }
       ]
     },
     {

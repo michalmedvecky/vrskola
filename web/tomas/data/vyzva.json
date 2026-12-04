@@ -1,8 +1,181 @@
 {
-  "popis": "Velká výzva: odměna od rodičů za všechna témata vybraných předmětů nad prahem porozumění (najednou).",
+  "popis": "Velká výzva: odměna od rodičů za všechna témata vybraných předmětů nad prahem porozumění (najednou). album = další motivace: karty vymyšlených vesmírných tvorů za planety na Mistra (prah) s poraženou kometou; hlavní karty (predmety) = skutečná odměna.",
   "nazev": "Velká výzva",
   "odmena": "balíček Pokémon karet",
   "od": "táta",
   "prah": 90,
-  "predmety": ["mat", "cj"]
+  "predmety": [
+    "mat",
+    "cj"
+  ],
+  "album": {
+    "nazev": "Album vesmírných karet",
+    "odmena": "zážitek podle tvého výběru (kino, trampolíny, bowling…)",
+    "od": "táta",
+    "prah": 85,
+    "predmety": [
+      "mat",
+      "cj"
+    ],
+    "karty": {
+      "pomer": {
+        "jmeno": "Dvojtečkáč",
+        "ikona": "🦎",
+        "popis": "Všechno dělí na díly. Krátí rychleji, než mrkneš.",
+        "hvezdy": 2
+      },
+      "rozdel": {
+        "jmeno": "Dílovník",
+        "ikona": "🐙",
+        "popis": "Osm chapadel, osm stejných dílů.",
+        "hvezdy": 2
+      },
+      "zvetseni": {
+        "jmeno": "Nafukovač",
+        "ikona": "🐡",
+        "popis": "Umí se zvětšit v poměru 5 : 4. A zase zmenšit.",
+        "hvezdy": 2
+      },
+      "meritko": {
+        "jmeno": "Mapoun",
+        "ikona": "🦉",
+        "popis": "Na 1 cm vidí 50 000 cm krajiny.",
+        "hvezdy": 2
+      },
+      "procenta": {
+        "jmeno": "Procentaur",
+        "ikona": "🐎",
+        "popis": "Napůl kůň, napůl kalkulačka. Sleva ho nenachytá.",
+        "hvezdy": 2
+      },
+      "finance": {
+        "jmeno": "Šetřílek",
+        "ikona": "🐿️",
+        "popis": "Ví, že dvě slevy nejsou součet. A že RPSN je pravda.",
+        "hvezdy": 2
+      },
+      "umernost": {
+        "jmeno": "Trojčlenka",
+        "ikona": "🦜",
+        "popis": "Opakuje: kolikrát víc, tolikrát… víc, nebo míň?",
+        "hvezdy": 2
+      },
+      "prijimacky": {
+        "jmeno": "Cermatodon",
+        "ikona": "🦖",
+        "popis": "Pradávný strážce přijímaček. Velmi vzácný.",
+        "hvezdy": 3
+      },
+      "skladba": {
+        "jmeno": "Kostrouš",
+        "ikona": "🐢",
+        "popis": "Nosí na zádech kostru věty: podmět a přísudek.",
+        "hvezdy": 2
+      },
+      "podmet": {
+        "jmeno": "Kdocožel",
+        "ikona": "🦒",
+        "popis": "Vždycky se ptá: kdo? co?",
+        "hvezdy": 2
+      },
+      "prisudek": {
+        "jmeno": "Dělálek",
+        "ikona": "🐝",
+        "popis": "Pořád něco dělá. Bzz, to je přísudek!",
+        "hvezdy": 2
+      },
+      "predmet": {
+        "jmeno": "Pádovník",
+        "ikona": "🦀",
+        "popis": "Chodí bokem přes všechny pády.",
+        "hvezdy": 2
+      },
+      "privlastek": {
+        "jmeno": "Jakýček",
+        "ikona": "🦋",
+        "popis": "Jaký? Který? Čí? Barví podstatná jména.",
+        "hvezdy": 2
+      },
+      "urceni": {
+        "jmeno": "Kdekdyš",
+        "ikona": "🦇",
+        "popis": "Létá nocí a ví kde, kdy, jak i proč.",
+        "hvezdy": 3
+      },
+      "rozbor": {
+        "jmeno": "Rozbořil",
+        "ikona": "🐉",
+        "popis": "Drak, který rozebere každou větu na kousky.",
+        "hvezdy": 3
+      },
+      "pujcky": {
+        "jmeno": "Úrokožrout",
+        "ikona": "🦈",
+        "popis": "Kdo nečte smlouvu, toho sežere. Ty ho ale přechytračíš.",
+        "hvezdy": 1
+      },
+      "chemie-test": {
+        "jmeno": "Měďák",
+        "ikona": "🪲",
+        "popis": "Brouk lesklý jako vyčištěná mince.",
+        "hvezdy": 1
+      },
+      "nerosty": {
+        "jmeno": "Křemenáč",
+        "ikona": "🦔",
+        "popis": "Bodlinky tvrdosti 7. Sklo poškrábe.",
+        "hvezdy": 1
+      },
+      "gatsby": {
+        "jmeno": "Gatsbyk",
+        "ikona": "🦚",
+        "popis": "Pořádá večírky a dívá se na zelené světlo.",
+        "hvezdy": 1
+      },
+      "alkeny": {
+        "jmeno": "Etheňák",
+        "ikona": "🐛",
+        "popis": "Má dvojnou vazbu a urychluje zrání banánů.",
+        "hvezdy": 1
+      },
+      "oxidy": {
+        "jmeno": "Rubínek",
+        "ikona": "🐞",
+        "popis": "Korund v červeném kabátku.",
+        "hvezdy": 1
+      },
+      "grafika": {
+        "jmeno": "Vrstvák",
+        "ikona": "🦑",
+        "popis": "Inkoust v deseti vrstvách. Ořízne cokoli.",
+        "hvezdy": 1
+      },
+      "zavislosti": {
+        "jmeno": "Odolňák",
+        "ikona": "🦬",
+        "popis": "Řekne „Nechci.“ a jde dál.",
+        "hvezdy": 1
+      }
+    },
+    "specialni": [
+      {
+        "id": "ohnivak",
+        "jmeno": "Ohnivák",
+        "ikona": "🔥",
+        "popis": "Legendární: 7 dní v řadě s tréninkem.",
+        "hvezdy": 4,
+        "podminka": "rada",
+        "kolik": 7
+      },
+      {
+        "id": "kometobijec",
+        "jmeno": "Kometobijec",
+        "ikona": "☄️",
+        "popis": "Legendární: kometa Popleta poražena na 10 planetách.",
+        "hvezdy": 4,
+        "podminka": "komety",
+        "kolik": 10
+      }
+    ]
+  }
 }

@@ -13,7 +13,7 @@ const denMinus = (s, n) => { const d = new Date(s + 'T12:00:00'); d.setDate(d.ge
 const dnyMezi = (a, b) => Math.round((new Date(b + 'T12:00:00') - new Date(a + 'T12:00:00')) / 864e5);
 
 export function novyStav() {
-  return { verze: 1, xp: 0, temata: {}, dny: {}, chyby: [], pasti: {}, zameny: {}, odznaky: {}, vety: {}, vetyDne: null, pevne: {}, ukoly: {}, listy: {}, vyzva: null, zalozeno: dnes() };
+  return { verze: 1, xp: 0, temata: {}, dny: {}, chyby: [], pasti: {}, zameny: {}, odznaky: {}, vety: {}, vetyDne: null, pevne: {}, ukoly: {}, listy: {}, vyzva: null, karty: {}, album: null, zalozeno: dnes() };
 }
 export function nacti(uloziste) {
   try { const s = JSON.parse(uloziste.getItem(KLIC)); if (s && s.verze === 1) return { ...novyStav(), ...s }; } catch (e) { /* prázdné nebo poškozené */ }
@@ -195,6 +195,39 @@ export function zkontrolujVyzvu(st, kurz) {
   return true;
 }
 
+// ---------- Album vesmírných karet ----------
+// Karta planety: porozumění aspoň `prah` a poražená kometa. Získaná karta zůstává, ale „bledne“, když planeta spadne pod prah.
+// Album (skutečná odměna) = všechny karty planet z `predmety` získané a zároveň lesklé.
+export function stavAlba(st, kurz, kdy = dnes()) {
+  const a = kurz.vyzva?.album;
+  if (!a) return null;
+  const karty = [];
+  for (const [pid, p] of Object.entries(kurz.predmety)) for (const t of p.temata) {
+    const k = a.karty[t.id];
+    if (!k) continue;
+    const pr = porozumeni(st, t, kdy), kometa = !!st.temata[t.id]?.kontrola?.splneno;
+    karty.push({ ...k, id: t.id, tema: t.id, nazevTematu: t.nazev, predmet: pid, hlavni: a.predmety.includes(pid), p: pr, kometa, muze: pr >= a.prah && kometa, ziskana: st.karty?.[t.id] || null, lesk: pr >= a.prah });
+  }
+  const komety = Object.values(st.temata).filter((x) => x.kontrola?.splneno).length, r = rada(st, kdy);
+  for (const s of a.specialni || []) {
+    const ted = s.podminka === 'rada' ? r : komety;
+    karty.push({ ...s, specialni: true, hlavni: false, postup: Math.min(ted, s.kolik), muze: ted >= s.kolik, ziskana: st.karty?.[s.id] || null, lesk: true });
+  }
+  const hl = karty.filter((k) => k.hlavni);
+  return { ...a, karty, hlavni: { celkem: hl.length, ziskano: hl.filter((k) => k.ziskana).length, lesk: hl.filter((k) => k.ziskana && k.lesk).length }, ziskano: karty.filter((k) => k.ziskana).length, celkem: karty.length, splneno: st.album?.splneno || null };
+}
+// Rozdá nové karty; vrací { nove: [karty], album: true když bylo album právě splněno }.
+export function zkontrolujKarty(st, kurz) {
+  const s = stavAlba(st, kurz);
+  if (!s) return { nove: [], album: false };
+  st.karty = st.karty || {};
+  const nove = s.karty.filter((k) => !k.ziskana && k.muze);
+  for (const k of nove) { st.karty[k.id] = dnes(); k.ziskana = st.karty[k.id]; }
+  let album = false;
+  if (!st.album?.splneno && s.karty.filter((k) => k.hlavni).every((k) => k.ziskana && k.lesk)) { st.album = { splneno: dnes() }; album = true; }
+  return { nove, album };
+}
+
 // ---------- úkoly od učitelů ----------
 export function ukoly(st, kurz, kdy = dnes()) {
   return (kurz.ukoly.ukoly || []).filter((u) => (!u.od || u.od <= kdy) && (!u.do || u.do >= kdy)).map((u) => {
@@ -209,7 +242,7 @@ export function ukoly(st, kurz, kdy = dnes()) {
     } else if (u.tema) {
       // Počítají se jen generované úlohy tréninku, ne pevné sady (ty má vlastní úkol).
       const t = kurz.tema(u.tema), dov = st.temata[u.tema]?.dov || {};
-      const n = t.dovednosti.filter((d) => !d.zdroj).reduce((a, d) => a + (dov[d.id]?.n || 0), 0);
+      const n = t.dovednosti.filter((d) => !d.zdroj && (!u.dovednosti || u.dovednosti.includes(d.id))).reduce((a, d) => a + (dov[d.id]?.n || 0), 0);
       hotovo = n >= u.uloh; postup = `${Math.min(n, u.uloh)}/${u.uloh}`;
     }
     return { ...u, hotovo, postup, kdy: st.ukoly?.[u.id] || null };
@@ -226,7 +259,7 @@ export function stavListu(st, list) {
 }
 
 // ---------- doporučení ----------
-export const PORADI = { mat: ['pomer', 'rozdel', 'zvetseni', 'meritko', 'procenta', 'finance', 'umernost', 'prijimacky'], cj: ['skladba', 'podmet', 'prisudek', 'predmet', 'privlastek', 'rozbor'] };
+export const PORADI = { mat: ['pomer', 'rozdel', 'zvetseni', 'meritko', 'procenta', 'finance', 'umernost', 'prijimacky'], cj: ['skladba', 'podmet', 'prisudek', 'predmet', 'privlastek', 'urceni', 'rozbor'] };
 export function doporuceneTema(st, kurz, predmet) {
   for (const id of PORADI[predmet]) { const t = kurz.tema(id); if (t && porozumeni(st, t) < 80) return t; }
   // Vše umí: nejslabší (nebo nejdéle neprocvičované).
@@ -264,7 +297,7 @@ export function souhrn(st, kurz, kdy = dnes()) {
   slabe.sort((a, b) => a.s - b.s);
   const pasti = Object.entries(st.pasti).map(([k, n]) => { const [tid, msg] = [k.slice(0, k.indexOf('|')), k.slice(k.indexOf('|') + 1)]; return { tema: kurz.tema(tid)?.nazev || tid, msg, n }; }).sort((a, b) => b.n - a.n).slice(0, 6);
   const zameny = Object.entries(st.zameny).filter(([k]) => k.split('>')[0] !== k.split('>')[1]).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([k, n]) => ({ text: popisZameny(k), n }));
-  return { kdy, celkem, dny14, predmety, slabe: slabe.slice(0, 6), pasti, zameny, chyby: st.chyby.slice(0, 10), rada: rada(st, kdy), ukoly: ukoly(st, kurz, kdy), vyzva: stavVyzvy(st, kurz, kdy), doporuceni: doporuceni(st, kurz, predmety, slabe, kdy) };
+  return { kdy, celkem, dny14, predmety, slabe: slabe.slice(0, 6), pasti, zameny, chyby: st.chyby.slice(0, 10), rada: rada(st, kdy), ukoly: ukoly(st, kurz, kdy), vyzva: stavVyzvy(st, kurz, kdy), album: stavAlba(st, kurz, kdy), doporuceni: doporuceni(st, kurz, predmety, slabe, kdy) };
 }
 
 function doporuceni(st, kurz, predmety, slabe, kdy) {

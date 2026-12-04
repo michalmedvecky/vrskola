@@ -1032,6 +1032,14 @@
         {
           "nadpis": "Co pomáhá",
           "text": "<ul><li>Umět <b>říct ne</b> (klidně, bez vysvětlování: „Nechci.“)</li><li>Koníčky, pohyb, kamarádi, dost <b>spánku</b></li><li>Pravidla pro mobil (třeba žádný displej hodinu před spaním)</li><li>Mluvit s někým, komu věříš – rodiče, učitel, školní psycholog</li><li><b>Linka bezpečí 116 111</b> – zdarma, nonstop, i chat</li></ul><p><b>Projekt do školy:</b> zkus si týden zapisovat čas na mobilu – a pak vymyslet, co s ním.</p>"
+        },
+        {
+          "nadpis": "Kolik stojí cigarety a alkohol",
+          "text": "<p>Závislost bere zdraví i <b>peníze</b>. Spočítej to:</p><ul><li>Krabička cigaret stojí kolem <b>160 Kč</b>. Krabička denně = 160 · 365 = <b>58 400 Kč za rok</b>. To jsou víc než dva iPhony Duo.</li><li>3 piva týdně po 50 Kč = 150 · 52 = <b>7 800 Kč za rok</b>.</li><li>Jednorázový vape za 300 Kč na 5 dní = <b>1 800 Kč za měsíc</b>.</li></ul><p>Navíc to stojí <b>zdraví</b>: nemoci plic a srdce, rakovina, poškození jater a mozku. A ceny cigaret a alkoholu rostou kvůli daním každý rok.</p>"
+        },
+        {
+          "nadpis": "Kratom (podklady k prezentaci)",
+          "text": "<p>Na prezentaci o <b>kratomu</b> se hodí tahle osnova. Fakta si ověř a doplň ze zdrojů (třeba web <b>drogy-info.cz</b> nebo stránky ministerstva zdravotnictví):</p><ol><li><b>Co to je:</b> rozdrcené listy stromu <i>Mitragyna speciosa</i> z jihovýchodní Asie. Prodává se jako prášek, kapsle nebo čaj.</li><li><b>Účinky:</b> v malém množství povzbuzuje, ve větším tlumí a působí podobně jako opioidy.</li><li><b>Rizika:</b> <b>závislost</b> a abstinenční příznaky, nevolnost, zácpa, bušení srdce, poškození jater, nebezpečné kombinace s alkoholem a léky. Nikdo nehlídá, kolik účinné látky v balíčku opravdu je.</li><li><b>Zákon:</b> v Česku je prodej kratomu regulovaný a <b>dětem a mladistvým se nesmí prodávat</b>.</li><li><b>Proč je to téma:</b> dříve se prodával volně v obchodech a automatech a vypadal „přírodně“ a neškodně.</li><li><b>Kde hledat pomoc:</b> rodiče, školní psycholog, <b>Linka bezpečí 116 111</b>.</li></ol><p>Tip: prezentaci zakonči jednou otázkou do diskuse, třeba „Proč si lidé myslí, že co je přírodní, je bezpečné?“</p>"
         }
       ],
       "otazky": [
@@ -1043,9 +1051,55 @@
         { "text": "Který je znak možné závislosti na mobilu?", "moznosti": ["zanedbávání spánku a kamarádů kvůli mobilu", "občas si napsat se spolužákem", "poslech hudby cestou do školy"], "spravne": 0, "vysvetleni": "Problém je, když mobil vytlačuje ostatní důležité věci." },
         { "text": "Jak nejlépe odmítnout nabídnutou cigaretu?", "moznosti": ["klidně a jasně: „Ne, díky.“", "vzít si a zahodit", "utéct"], "spravne": 0, "vysvetleni": "Asertivní odmítnutí nepotřebuje dlouhé vysvětlování." },
         { "text": "Hazard je…", "moznosti": ["sázení peněz na náhodu", "sport", "druh hudby"], "spravne": 0, "vysvetleni": "Sázky, automaty i placené „lootboxy“ ve hrách fungují podobně." },
-        { "text": "Co pomáhá předcházet závislostem?", "moznosti": ["koníčky, pohyb a dost spánku", "být pořád sám", "nikomu nic neříkat"], "spravne": 0, "vysvetleni": "Spokojený život s kamarády a koníčky je nejlepší prevence." }
+        { "text": "Co pomáhá předcházet závislostem?", "moznosti": ["koníčky, pohyb a dost spánku", "být pořád sám", "nikomu nic neříkat"], "spravne": 0, "vysvetleni": "Spokojený život s kamarády a koníčky je nejlepší prevence." },
+        {
+          "text": "Krabička cigaret za 160 Kč denně stojí za rok (365 dní) zhruba…",
+          "moznosti": [
+            "58 400 Kč",
+            "5 840 Kč",
+            "19 200 Kč"
+          ],
+          "spravne": 0,
+          "vysvetleni": "160 · 365 = 58 400 Kč."
+        },
+        {
+          "text": "Kratom se vyrábí z…",
+          "moznosti": [
+            "listů tropického stromu z jihovýchodní Asie",
+            "konopí",
+            "tabáku"
+          ],
+          "spravne": 0,
+          "vysvetleni": "Strom Mitragyna speciosa."
+        },
+        {
+          "text": "Hlavní riziko kratomu je…",
+          "moznosti": [
+            "vznik závislosti a abstinenční příznaky",
+            "že po něm rostou vlasy",
+            "žádné, je přírodní"
+          ],
+          "spravne": 0,
+          "vysvetleni": "Přírodní neznamená bezpečný. Kratom působí podobně jako opioidy."
+        },
+        {
+          "text": "Smí se kratom v Česku prodávat dětem?",
+          "moznosti": [
+            "ne",
+            "ano",
+            "jen v lékárně bez omezení"
+          ],
+          "spravne": 0,
+          "vysvetleni": "Prodej je regulovaný a nezletilým se prodávat nesmí."
+        }
       ],
-      "dovednosti": [{ "id": "kviz", "nazev": "Kvíz", "typ": "teorie" }]
+      "dovednosti": [{ "id": "kviz", "nazev": "Kvíz", "typ": "teorie" },
+        {
+          "id": "cena",
+          "nazev": "Kolik to stojí",
+          "gen": "zdravi-cena"
+        }
+      ]
     }
   ]
 }

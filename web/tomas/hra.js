@@ -2,7 +2,7 @@
 import * as J from './jadro.js';
 import { pripravKurz, vytvorUlohu, cistyText } from './kurz.js';
 import { zkontroluj, fmt } from './mat.js';
-import { parsujVetu, zkontrolujRozbor, ocekavanePero, PERA } from './cj.js';
+import { parsujVetu, zkontrolujRozbor, ocekavanePero, vyhovuje, PERA } from './cj.js';
 import { KVIDO, KOMETA, prstenec } from './kresby.js';
 
 const JMENO = 'Tomáš';
@@ -22,12 +22,13 @@ const barvaPredmetu = { mat: 'mat', cj: 'cj', bonus: 'bonus' };
 function vetaZnacky(zapis) {
   const v = parsujVetu(zapis);
   const slova = v.slova.map((w) => {
-    const pero = w.znacka === 'pk' || w.znacka === 'pn' ? 'pa' : w.znacka;
-    return (pero && pero !== 'pu' ? `<span class="r-${pero}">${esc(w.text)}</span>` : esc(w.text)) + w.interp;
+    const pero = w.znacka === 'pk' || w.znacka === 'pn' ? 'pa' : w.znacka && w.znacka.startsWith('pu') ? 'pu' : w.znacka;
+    return (pero && (pero !== 'pu' || urceniVLekci) ? `<span class="r-${pero}">${esc(w.text)}</span>` : esc(w.text)) + w.interp;
   });
   return `<span class="veta">${v.nevyj ? `<span class="nevyj">(${esc(v.nevyj)})</span> ` : ''}${slova.join(' ')}</span>`;
 }
-const textLekce = (html) => html.replace(/\[\[(.+?)\]\]/g, (m, s) => vetaZnacky(s));
+let urceniVLekci = false;
+const textLekce = (html, pu = false) => { urceniVLekci = pu; const r = html.replace(/\[\[(.+?)\]\]/g, (m, s) => vetaZnacky(s)); urceniVLekci = false; return r; };
 
 // ---------- měření času (jen když je vidět úloha nebo brief a Tomáš je aktivní) ----------
 let aktivniTema = null, posledniAkce = Date.now(), posledniTik = Date.now();
@@ -98,11 +99,13 @@ function ukolyHTML() {
   if (!uk.length) return '';
   const vse = uk.every((u) => u.hotovo);
   return `<section class="ukoly ${vse ? 'splneno' : ''}"><h2>📌 ${esc(kurz.ukoly.nadpis || 'Úkoly od učitelů')}${vse ? ' <small>✔ vše splněno</small>' : ''}</h2>
-    ${uk.map((u) => {
-      const ikona = u.hotovo ? '✅' : '⬜';
-      if (u.rucne) return `<div class="ukol ${u.hotovo ? 'hotovo' : ''}"><button class="ukol-check" data-ukol="${u.id}" title="Odškrtni, až to bude hotové">${ikona}</button><span>${u.text}${u.odkaz ? ` <a href="${u.odkaz}" target="_blank" rel="noopener">otevřít ↗</a>` : ''}<small>${u.pozn || 'tohle je na webu Umíme to – odškrtni sám, až to doděláš'}</small></span></div>`;
-      return `<button class="ukol ${u.hotovo ? 'hotovo' : ''}" ${u.list ? `data-akce="list" data-list="${u.list}"` : u.sada ? `data-akce="sada" data-sada="${u.sada}" data-tema="${u.tema}" data-dov="${u.dovednost}"` : `data-akce="trenink" data-tema="${u.tema}"`}><span class="ukol-check">${ikona}</span><span>${u.text}${u.postup ? `<small>${u.postup}</small>` : ''}</span><span class="mu-stav">▶</span></button>`;
-    }).join('')}</section>`;
+    ${uk.filter((u) => !u.hotovo).map(ukolHTML).join('')}
+    ${!vse && uk.some((u) => u.hotovo) ? `<details class="ukoly-hotove"><summary>✅ Splněno: ${uk.filter((u) => u.hotovo).length}</summary>${uk.filter((u) => u.hotovo).map(ukolHTML).join('')}</details>` : vse ? uk.map(ukolHTML).join('') : ''}</section>`;
+}
+function ukolHTML(u) {
+  const ikona = u.hotovo ? '✅' : '⬜';
+  if (u.rucne) return `<div class="ukol ${u.hotovo ? 'hotovo' : ''}"><button class="ukol-check" data-ukol="${u.id}" title="Odškrtni, až to bude hotové">${ikona}</button><span>${u.text}${u.odkaz ? ` <a href="${u.odkaz}" target="_blank" rel="noopener">otevřít ↗</a>` : ''}<small>${u.pozn || 'tohle je na webu Umíme to – odškrtni sám, až to doděláš'}</small></span></div>`;
+  return `<button class="ukol ${u.hotovo ? 'hotovo' : ''}" ${u.list ? `data-akce="list" data-list="${u.list}"` : u.sada ? `data-akce="sada" data-sada="${u.sada}" data-tema="${u.tema}" data-dov="${u.dovednost}"` : `data-akce="trenink" data-tema="${u.tema}"`}><span class="ukol-check">${ikona}</span><span>${u.text}${u.postup ? `<small>${u.postup}</small>` : ''}</span><span class="mu-stav">▶</span></button>`;
 }
 
 function vyzvaHTML() {
@@ -115,6 +118,51 @@ function vyzvaHTML() {
     <div class="vyzva-bar"><i style="width:${Math.round(100 * v.nad / v.celkem)}%"></i><span>${v.nad} / ${v.celkem} témat</span></div>
     <div class="vyzva-chipy">${v.temata.map((t) => `<button class="chip ${t.p >= v.prah ? 'ok' : t.p >= 60 ? 'blizko' : ''}" data-tema="${t.id}" title="${esc(t.nazev)}">${t.ikona} ${t.p}</button>`).join('')}</div>
     <small>${nej ? `Nejblíž cíli: ${nej.ikona} ${esc(nej.nazev)} (${nej.p} %). ` : ''}Počítá se, když jsou všechna najednou nad ${v.prah} % – co dlouho neopakuješ, pomalu klesá.</small></div></section>`;
+}
+
+// ---------- Album vesmírných karet ----------
+const hvezdy = (n) => '★'.repeat(n);
+function kartaHTML(k, velka = false) {
+  if (!k.ziskana) {
+    const jak = k.specialni ? `${k.postup}/${k.kolik}` : `${k.p} % · ${k.kometa ? '☄️ ✔' : k.p >= kurz.vyzva.album.prah ? 'poraz kometu!' : 'kometa ✘'}`;
+    return `<button class="vkarta zamcena ${velka ? 'velka' : ''}" ${k.tema ? `data-tema="${k.tema}"` : ''}><span class="vk-ikona">❔</span><b>???</b><small>${k.specialni ? esc(k.popis) : esc(k.nazevTematu)}</small><span class="vk-postup">${jak}</span></button>`;
+  }
+  return `<div class="vkarta ${k.predmet || 'spec'} h${k.hvezdy} ${k.lesk ? '' : 'vybledla'} ${velka ? 'velka' : ''}"><span class="vk-hvezdy">${hvezdy(k.hvezdy)}</span><span class="vk-ikona">${k.ikona}</span><b>${esc(k.jmeno)}</b><small>${esc(k.popis)}</small>${k.lesk ? '' : `<span class="vk-postup">vybledlá – ${esc(k.nazevTematu)} je pod ${kurz.vyzva.album.prah} %</span>`}</div>`;
+}
+function albumHTML() {
+  const a = J.stavAlba(st, kurz);
+  if (!a) return '';
+  const zbyva = a.hlavni.celkem - a.hlavni.lesk;
+  return `<section class="album-pruh"><div class="vyzva-ikona">🃏</div><div class="vyzva-text">
+    <b>${esc(a.nazev)}:</b> ${a.splneno ? `kompletní od ${a.splneno.split('-').reverse().join('. ')}! Řekni ${a.od === 'táta' ? 'tátovi' : esc(a.od)} o ${esc(a.odmena)} 🎉` : `sbírej karty vesmírných tvorů. Planeta na <b>Mistra (${a.prah} %)</b> + poražená kometa = karta. Všech ${a.hlavni.celkem} karet z matiky a češtiny a ${esc(a.od)} ti dá <b>${esc(a.odmena)}</b>!`}
+    <div class="vyzva-bar"><i style="width:${Math.round(100 * a.hlavni.lesk / a.hlavni.celkem)}%"></i><span>${a.hlavni.lesk} / ${a.hlavni.celkem} karet</span></div>
+    <small>${a.splneno ? 'Sbírej dál bonusové a legendární karty.' : zbyva ? `Ještě ${zbyva} ${zbyva === 1 ? 'karta' : zbyva < 5 ? 'karty' : 'karet'}. Karta bledne, když planeta spadne pod ${a.prah} %.` : ''} Celkem máš ${a.ziskano} z ${a.celkem} karet.</small>
+    <button class="tl" data-akce="album">Otevřít album</button></div></section>`;
+}
+function album() {
+  aktivniTema = null;
+  const a = J.stavAlba(st, kurz);
+  const skup = [['mat', 'Matematika'], ['cj', 'Čeština'], ['bonus', 'Bonusová galaxie']];
+  h(`<div class="horni"><button class="zpet" data-akce="domu">← Základna</button></div><h1 class="nadpis">🃏 ${esc(a.nazev)}</h1>
+  <p class="mala">Karta za planetu: porozumění aspoň ${a.prah} % (Mistr) a poražená kometa Popleta. Zamčenou kartou otevřeš planetu.</p>
+  ${skup.map(([p, n]) => `<h2 class="nadpis">${n} <small>${a.karty.filter((k) => k.predmet === p && k.ziskana).length}/${a.karty.filter((k) => k.predmet === p).length}</small></h2><div class="vkarty">${a.karty.filter((k) => k.predmet === p).map((k) => kartaHTML(k)).join('')}</div>`).join('')}
+  <h2 class="nadpis">Legendární</h2><div class="vkarty">${a.karty.filter((k) => k.specialni).map((k) => kartaHTML(k)).join('')}</div>`);
+  na('[data-akce="domu"]', domu);
+  na('.vkarta[data-tema]', (e) => obrazovkaTematu(e.currentTarget.dataset.tema));
+}
+// Ukáže nově získané karty (a splněné album). Vrací true, když něco ukázal.
+function ukazKarty(dal) {
+  const r = J.zkontrolujKarty(st, kurz);
+  if (!r.nove.length && !r.album) return false;
+  uloz();
+  konfety(r.album ? 120 : 60);
+  const a = J.stavAlba(st, kurz);
+  h(`<section class="oznameni"><h1>${r.album ? `${esc(a.nazev)} je kompletní! 🎉` : r.nove.length > 1 ? 'Nové karty do alba!' : 'Nová karta do alba!'}</h1>
+    <div class="vkarty stred">${r.nove.map((k) => kartaHTML(k, r.nove.length <= 3)).join("")}</div>
+    ${r.album ? `<p class="vyzva-velka">Máš všech ${a.hlavni.celkem} karet z matiky a češtiny! Řekni ${a.od === 'táta' ? 'tátovi' : esc(a.od)}: ${esc(a.odmena)} 🎁</p>` : `<p>Karty z matiky a češtiny: <b>${a.hlavni.lesk}/${a.hlavni.celkem}</b>.</p>`}
+    <button class="tl hlavni" data-akce="dal">Pokračovat ▶</button></section>`);
+  na('[data-akce="dal"]', dal);
+  return true;
 }
 
 function vyzvaSplnena(dal) {
@@ -155,6 +203,7 @@ function sadaUloh(sadaId, tid, did) {
 function domu() {
   aktivniTema = null;
   if (J.zkontrolujVyzvu(st, kurz)) { uloz(); return vyzvaSplnena(domu); }
+  if (ukazKarty(domu)) return;
   const mat = J.doporuceneTema(st, kurz, 'mat'), cj = J.doporuceneTema(st, kurz, 'cj');
   const vd = J.vetyDne(st, kurz.vety.length);
   const d = st.dny[J.dnes()] || { uloh: 0, vety: 0 };
@@ -163,6 +212,7 @@ function domu() {
   const prumer = (p) => Math.round(kurz.predmety[p].temata.reduce((a, t) => a + J.porozumeni(st, t), 0) / pocet(p));
   h(`${hlavicka()}
   ${ukolyHTML()}
+  ${albumHTML()}
   ${vyzvaHTML()}
   <section class="mise">
     <h2>🛰️ Dnešní mise</h2>
@@ -174,6 +224,7 @@ function domu() {
   <section class="galaxie cj"><h2>Čeština <small>${prumer('cj')} %</small></h2><div class="planety">${kurz.predmety.cj.temata.map(planeta).join('')}</div></section>
   <section class="galaxie bonus"><h2>Bonusová galaxie <small>další kapitoly a ostatní předměty, 📝 = brzy test</small></h2><div class="planety">${kurz.predmety.bonus.temata.map(planeta).join('')}</div></section>
   <footer class="paticka">
+    <button class="tl" data-akce="album">🃏 Album</button>
     <button class="tl" data-akce="odznaky">🏅 Odznaky (${Object.keys(st.odznaky).length}/${Object.keys(J.ODZNAKY).length})</button>
     <button class="tl" data-akce="rodice">👪 Pro rodiče</button>
   </footer>`);
@@ -185,6 +236,7 @@ function domu() {
     else if (a === 'tema') obrazovkaTematu(tid);
     else if (a === 'vety') vetyDne();
     else if (a === 'odznaky') odznaky();
+    else if (a === 'album') album();
     else if (a === 'rodice') rodice();
     else if (a === 'list') pracovniList(e.currentTarget.dataset.list);
     else if (a === 'sada') { const d = e.currentTarget.dataset; const t = kurz.tema(d.tema); if (!st.temata[d.tema]?.lekce) brief(t); else sadaUloh(d.sada, d.tema, d.dov); }
@@ -194,6 +246,7 @@ function domu() {
 // ---------- planeta (téma) ----------
 function obrazovkaTematu(tid) {
   aktivniTema = null;
+  if (ukazKarty(() => obrazovkaTematu(tid))) return;
   const t = kurz.tema(tid), ts = J.tema(st, tid), p = J.porozumeni(st, t), u = J.uroven(p);
   const kontrolaOK = p >= J.ODEMKNI_KONTROLU, splneno = ts.kontrola?.splneno;
   h(`<div class="horni"><button class="zpet" data-akce="domu">← Základna</button></div>
@@ -231,7 +284,7 @@ function brief(t) {
     <article class="karta ${barvaPredmetu[t.predmet]}">
       <div class="karta-kvido">${KVIDO}</div>
       <h2>${esc(k.nadpis)}</h2>
-      <div class="karta-text">${textLekce(k.text)}</div>
+      <div class="karta-text">${textLekce(k.text, t.id === 'urceni')}</div>
       ${ot ? `<div class="mini-otazka"><p><b>Rozumíš?</b> ${esc(ot.text)}</p><div class="volby">${ot.moznosti.map((m, j) => `<button class="volba ${odpovezeno[i] != null ? (j === ot.spravne ? 'spravne' : j === odpovezeno[i] ? 'spatne' : '') : ''}" data-j="${j}" ${odpovezeno[i] != null ? 'disabled' : ''}>${esc(m)}</button>`).join('')}</div>
         ${odpovezeno[i] != null ? `<p class="vysvetleni ${odpovezeno[i] === ot.spravne ? 'ok' : 'ne'}">${odpovezeno[i] === ot.spravne ? '✔ Přesně tak! ' : '✘ Ne tak docela. '}${esc(ot.vysvetleni || '')}</p>` : ''}</div>` : ''}
     </article>
@@ -280,6 +333,8 @@ const INSTRUKCE = {
   'po,pr': 'Najdi <b>základní skladební dvojici</b>: podmět a přísudek.',
   'po,pr,pt': 'Označ <b>podmět, přísudek a předměty</b>.',
   'po,pr,pt,pa': '<b>Celý rozbor:</b> podmět, přísudek, předměty a přívlastky. Ostatní slova nech bez barvy.',
+  pu: 'Klepni na všechna <b>příslovečná určení</b> (kde? kdy? jak? proč?). Předložky neřeš.',
+  'po,pr,pt,pa,pu': '<b>Celý rozbor včetně příslovečných určení:</b> každé slovo kromě předložek a spojek má svou barvu.',
 };
 
 function uloha(u, { rezim, horni, hotovo, popisek }) {
@@ -549,7 +604,7 @@ function vetyDne() {
     return;
   }
   const i = vd.idx[vd.hotovo], veta = kurz.vety[i];
-  const pera = ['po', 'pr', 'pt', 'pa'];
+  const pera = vyhovuje(veta, { musi: ['pudruh'] }) ? ['po', 'pr', 'pt', 'pa', 'pu'] : ['po', 'pr', 'pt', 'pa'];
   const u = { typ: 'rozbor', veta, vetaIdx: i, pera, tid: 'rozbor', did: 'cely', klic: 'v' + i, kroky: (() => { const sk = {}; veta.slova.forEach((w) => { const p = ocekavanePero(w, pera); if (p) (sk[p] = sk[p] || []).push(w.text); }); return pera.map((p) => (p === 'po' && veta.nevyj && !sk.po ? `podmět: nevyjádřený (${veta.nevyj})` : `${kurz.nazvyPer[p]}: ${sk[p] ? sk[p].join(', ') : 've větě není'}`)).concat(veta.pozn ? [veta.pozn] : []); })() };
   const horni = () => `<div class="horni"><button class="zpet" data-akce-zpet>✕</button><div class="postup-kola">${vd.idx.map((x, j) => `<i class="${j < vd.hotovo ? 'h' : j === vd.hotovo ? 'a' : ''}"></i>`).join('')}</div><div class="combo">✏️ Věty dne</div></div>`;
   uloha(u, {
@@ -641,6 +696,7 @@ function rodice() {
     <div class="graf-dny">${s.dny14.map((d) => `<div title="${datum(d.den)}: ${J.minuty(d.cas)}, ${d.uloh} úloh, vět ${d.vety}"><i style="height:${Math.round(100 * d.cas / maxCas)}%" class="${J.denAktivni(d) ? 'aktivni' : ''}"></i><small>${d.den.slice(8)}.</small></div>`).join('')}</div>
     <p class="mala">Výška = čas, plný sloupec = den, kdy splnil denní minimum (10 úloh nebo Věty dne).</p>
     ${s.vyzva ? `<h2>🎴 ${esc(s.vyzva.nazev)}: ${esc(s.vyzva.odmena)}</h2><p>${s.vyzva.splneno ? `<b>Splněno ${datum(s.vyzva.splneno)}</b> – všechna témata byla najednou nad ${s.vyzva.prah} %. Teď je řada na ${s.vyzva.od === 'táta' ? 'tátovi' : esc(s.vyzva.od)} 🙂` : `Nad ${s.vyzva.prah} % je <b>${s.vyzva.nad} z ${s.vyzva.celkem}</b> témat matematiky a češtiny. Nejblíž: ${s.vyzva.chybi.slice(0, 3).map((x) => `${esc(x.nazev)} ${x.p} %`).join(', ')}.`}</p><p class="mala">Tomáš ji vidí na základně. Podmínka se mění v souboru <code>data/vyzva.json</code>.</p>` : ''}
+    ${s.album ? `<h2>🃏 ${esc(s.album.nazev)}: ${esc(s.album.odmena)}</h2><p>${s.album.splneno ? `<b>Kompletní ${datum(s.album.splneno)}.</b> ` : ''}Lesklé karty z matematiky a češtiny: <b>${s.album.hlavni.lesk} z ${s.album.hlavni.celkem}</b> (karta = planeta aspoň na ${s.album.prah} % a poražená kometa). Celkem karet včetně bonusových: ${s.album.ziskano} z ${s.album.celkem}.${s.album.splneno ? '' : ` Chybí: ${s.album.karty.filter((k) => k.hlavni && !(k.ziskana && k.lesk)).map((k) => `${esc(k.nazevTematu)} (${k.p} %${k.kometa ? '' : ', kometa'})`).join(', ')}.`}</p><p class="mala">Odměna a karty se mění v <code>data/vyzva.json</code> (klíč <code>album</code>).</p>` : ''}
     ${s.ukoly.length ? `<h2>📌 Úkoly od učitelky</h2><ul class="ukoly-rodice">${s.ukoly.map((u) => `<li>${u.hotovo ? '✅' : '⬜'} ${u.text}${u.postup ? ` <small>(${u.postup})</small>` : ''}${u.rucne ? ' <small>– odškrtává Tomáš sám</small>' : ''}</li>`).join('')}</ul>` : ''}
     ${Object.values(kurz.ukoly.listy || {}).filter((L) => st.listy[L.id]?.upraveno).map((L) => { const s = J.stavListu(st, L); return `<h2>📝 ${esc(L.nazev)}</h2><p>${s.sekce.map((x) => `${esc(x.nadpis.split(':')[0])}: ${x.vyplneno}/${x.celkem}`).join(' · ')} · naposledy ${datum(s.upraveno)} <button class="tl tisk-skryt" data-akce="list" data-list="${L.id}">Otevřít</button></p>`; }).join('')}
     <h2>Doporučení</h2><ul class="doporuceni">${s.doporuceni.map((d) => `<li>${esc(d)}</li>`).join('')}</ul>
@@ -700,7 +756,7 @@ async function start() {
   st = J.nacti(localStorage);
   document.getElementById('nacitani')?.remove();
   // Ladění a testy: window.__tomas.
-  window.__tomas = { get st() { return st; }, kurz, J, domu, sadaUloh, obrazovkaTematu, trenink, kontrola, vetyDne, rodice, brief, uloz, pracovniList };
+  window.__tomas = { get st() { return st; }, kurz, J, domu, sadaUloh, obrazovkaTematu, trenink, kontrola, vetyDne, rodice, brief, uloz, pracovniList, album };
   domu();
 }
 start().catch((e) => { document.getElementById('nacitani').textContent = 'Nepodařilo se načíst data: ' + e.message; });

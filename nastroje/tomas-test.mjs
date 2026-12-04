@@ -18,7 +18,7 @@ if (fmt(50000) !== '50 000' || fmt(2.5) !== '2,5') chyba('fmt');
 
 // generátory
 const pouzite = new Set();
-for (const p of [data.mat]) for (const t of p.temata) for (const d of t.dovednosti) { if (d.gen) pouzite.add(d.gen); (d.geny || []).forEach((g) => pouzite.add(g)); }
+for (const p of [data.mat, data.bonus]) for (const t of p.temata) for (const d of t.dovednosti) { if (d.gen) pouzite.add(d.gen); (d.geny || []).forEach((g) => pouzite.add(g)); }
 for (const g of Object.keys(GENERATORY)) {
   if (!pouzite.has(g)) chyba('generátor se nikde nepoužívá', g);
   for (let i = 0; i < 400; i++) {
@@ -51,7 +51,7 @@ for (const u of data.finance.ulohy) {
 if (new Set(data.cermat.ulohy.map((u) => u.id)).size !== data.cermat.ulohy.length) chyba('cermat: duplicitní id');
 
 // věty
-const ZNACKY = new Set(['po', 'pr', 'pt', 'pk', 'pn', 'pu']);
+const ZNACKY = new Set(['po', 'pr', 'pt', 'pk', 'pn', 'pu', 'pum', 'puc', 'puz', 'pus', 'pup', 'puu']);
 const vety = data.vety.vety.map(parsujVetu);
 vety.forEach((v) => {
   for (const w of v.slova) {
@@ -59,6 +59,8 @@ vety.forEach((v) => {
     if (!w.text) chyba('prázdné slovo', v.zapis);
     if (/[[\]{}]/.test(w.text)) chyba('rozbitý zápis', v.zapis);
   }
+  // Věty s druhem PU se používají i s perem PU: každé slovo kromě předložek a spojek musí mít značku a obecné [pu] tam nesmí být.
+  if ([...v.znacky].some((z) => z.length === 3 && z.startsWith('pu'))) for (const w of v.slova) if (!w.znacka && !w.neutralni) chyba('věta s druhem PU má slovo bez značky', w.text, v.zapis);
   if (!v.znacky.has('pr')) chyba('věta bez přísudku', v.zapis);
   if (!v.znacky.has('po') && !v.nevyj) chyba('věta bez podmětu', v.zapis);
   if (v.znacky.has('po') && v.nevyj) chyba('podmět i nevyjádřený', v.zapis);
@@ -123,10 +125,23 @@ const txt = J.souhrnText(s);
 if (!txt.includes('Poměr a krácení') || !s.doporuceni.length || !s.pasti.length || !s.zameny.length) chyba('souhrn pro rodiče');
 // úkoly a výzva
 const uk = J.ukoly(st, kurz, '2026-12-02');
-if (uk.length !== data.ukoly.ukoly.length) chyba('úkoly – aktivní');
+if (uk.length !== data.ukoly.ukoly.filter((u) => u.od <= '2026-12-02' && u.do >= '2026-12-02').length) chyba('úkoly – aktivní');
 for (const u of data.ukoly.ukoly) { if (u.sada && !kurz.sady[u.sada]) chyba('úkol: neznámá sada', u.id); if (u.tema && !kurz.tema(u.tema)) chyba('úkol: neznámé téma', u.id); }
 if (J.ukoly(st, kurz, '2027-02-01').length) chyba('úkoly – po termínu');
 for (const u of data.ukoly.ukoly) if (u.list && !kurz.ukoly.listy?.[u.list]) chyba('úkol: neznámý pracovní list', u.id);
+for (const u of data.ukoly.ukoly) for (const d of u.dovednosti || []) if (!kurz.tema(u.tema).dovednosti.some((x) => x.id === d)) chyba('úkol: neznámá dovednost', u.id, d);
+// album karet
+{
+  for (const p of Object.values(kurz.predmety)) for (const t of p.temata) if (!data.vyzva.album.karty[t.id]) chyba('album: planeta bez karty', t.id);
+  const s3 = J.novyStav();
+  let a = J.stavAlba(s3, kurz);
+  if (a.ziskano || a.hlavni.celkem !== kurz.predmety.mat.temata.length + kurz.predmety.cj.temata.length) chyba('album – počty');
+  for (const pid of ['mat', 'cj']) for (const t of kurz.predmety[pid].temata) { J.tema(s3, t.id).lekce = { kdy: J.dnes() }; J.tema(s3, t.id).kontrola = { splneno: true }; for (let i = 0; i < 15; i++) for (const d of t.dovednosti) J.zapisUlohu(s3, { tid: t.id, did: d.id, vysledek: 'ok' }); }
+  const r = J.zkontrolujKarty(s3, kurz);
+  if (r.nove.length < 15 || !r.album) chyba('album – nesplněno', r.nove.length);
+  if (J.zkontrolujKarty(s3, kurz).nove.length) chyba('album – karty dvakrát');
+  if (!J.stavAlba(s3, kurz).karty.find((k) => k.id === 'kometobijec').ziskana) chyba('album – kometobijec');
+}
 {
   const L = kurz.ukoly.listy.pujcky, s2 = J.novyStav();
   if (J.stavListu(s2, L).hotovo) chyba('list – prázdný je hotový');
