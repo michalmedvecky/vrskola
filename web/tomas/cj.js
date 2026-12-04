@@ -3,10 +3,20 @@
 // Zápis věty: „Malý[pk] pes[po] štěká[pr].“, „{my} Jedeme[pr] na hory[pu].“ (nevyjádřený podmět).
 // Slovo bez značky musí zůstat nebarvené, kromě předložek a spojek (ty jsou neutrální – barva se na nich nehodnotí).
 
-export const NEUTRALNI = new Set(['a', 'i', 'nebo', 'ale', 'ani', 'v', 've', 'na', 'do', 'z', 'ze', 's', 'se', 'k', 'ke', 'o', 'u', 'po', 'za', 'před', 'pod', 'nad', 'mezi', 'pro', 'přes', 'bez', 'od', 'ode', 'kolem', 'vedle', 'při']);
+export const NEUTRALNI = new Set(['a', 'i', 'nebo', 'ale', 'ani', 'kvůli', 'díky', 'během', 'podle', 'v', 've', 'na', 'do', 'z', 'ze', 's', 'se', 'k', 'ke', 'o', 'u', 'po', 'za', 'před', 'pod', 'nad', 'mezi', 'pro', 'přes', 'bez', 'od', 'ode', 'kolem', 'vedle', 'při']);
 
 // Pero → které značky pokrývá.
-export const PERA = { po: ['po'], pr: ['pr'], pt: ['pt'], pa: ['pk', 'pn'], pk: ['pk'], pn: ['pn'] };
+export const PERA = { po: ['po'], pr: ['pr'], pt: ['pt'], pa: ['pk', 'pn'], pk: ['pk'], pn: ['pn'], pu: ['pu', 'pum', 'puc', 'puz', 'pus', 'pup', 'puu'] };
+
+// Druhy příslovečného určení: značka → název a otázky. Věty se značkou druhu jsou ověřené pro rozbor s perem PU.
+export const DRUHY_PU = {
+  pum: { nazev: 'místa', otazka: 'Kde? Kam? Odkud? Kudy?' },
+  puc: { nazev: 'času', otazka: 'Kdy? Jak dlouho? Odkdy? Dokdy?' },
+  puz: { nazev: 'způsobu', otazka: 'Jak? Jakým způsobem?' },
+  pus: { nazev: 'míry', otazka: 'Jak moc? Do jaké míry? Kolik?' },
+  pup: { nazev: 'příčiny', otazka: 'Proč? Z jaké příčiny?' },
+  puu: { nazev: 'účelu', otazka: 'Za jakým účelem? Proč (s jakým cílem)?' },
+};
 
 export function parsujVetu(zapis) {
   const v = typeof zapis === 'string' ? { v: zapis } : zapis;
@@ -25,7 +35,8 @@ export function parsujVetu(zapis) {
 
 // Splňuje věta filtr dovednosti? { musi: [..] (aspoň jedna), bez: [..] }. Zvláštní: nevyj, pr2, pa.
 export function vyhovuje(veta, f = {}) {
-  const ma = (z) => (z === 'nevyj' ? !!veta.nevyj : z === 'pr2' ? veta.prPocet >= 2 : z === 'pa' ? veta.znacky.has('pk') || veta.znacky.has('pn') : veta.znacky.has(z));
+  const ma = (z) => (z === 'nevyj' ? !!veta.nevyj : z === 'pr2' ? veta.prPocet >= 2 : z === 'pa' ? veta.znacky.has('pk') || veta.znacky.has('pn')
+    : z === 'pudruh' ? [...veta.znacky].some((x) => DRUHY_PU[x]) && !veta.znacky.has('pu') : veta.znacky.has(z));
   if (f.musi && f.musi.length && !f.musi.some(ma)) return false;
   if (f.bez && f.bez.some(ma)) return false;
   return true;
@@ -66,6 +77,16 @@ export function vyberSlovoKUrceni(veta, moznosti, nahoda = Math.random) {
   let r = nahoda() * vahy.reduce((a, b) => a + b, 0);
   for (let k = 0; k < kandidati.length; k++) { r -= vahy[k]; if (r <= 0) return kandidati[k].i; }
   return kandidati.length ? kandidati[kandidati.length - 1].i : -1;
+}
+
+// Úloha „druh PU“: index slova se značkou druhu a rozsah zvýraznění (s předložkami před ním).
+export function vyberUrceni(veta, nahoda = Math.random) {
+  const kand = veta.slova.map((w, i) => i).filter((i) => DRUHY_PU[veta.slova[i].znacka]);
+  if (!kand.length) return null;
+  const k = kand[Math.floor(nahoda() * kand.length)];
+  let od = k;
+  while (od > 0 && veta.slova[od - 1].neutralni && !veta.slova[od - 1].interp) od--;
+  return { k, od, druh: veta.slova[k].znacka };
 }
 
 // Vysvětlení k větě pro tabuli po chybě: který člen je které slovo.

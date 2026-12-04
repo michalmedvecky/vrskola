@@ -2,7 +2,7 @@
   --pozadi: #0d1030; --panel: #1a1f4f; --panel2: #232a63; --text: #eef0ff; --tlumeny: #a9b0e0;
   --mat: #ffb347; --cj: #5fd6c4; --bonus: #c08cff;
   --ok: #5fe08a; --ne: #ff6b7a; --zlata: #ffd34d; --modra: #5fb7ff; --fialova: #b58cff;
-  --po: #5fb7ff; --pr: #ff6b7a; --pt: #5fe08a; --pa: #ffb347; --pk: #ffb347; --pn: #ff8de1;
+  --po: #5fb7ff; --pr: #ff6b7a; --pt: #5fe08a; --pa: #ffb347; --pk: #ffb347; --pn: #ff8de1; --pu: #c9a0ff;
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; min-height: 100%; }
@@ -176,6 +176,7 @@ table.srovnani td:first-child { color: var(--tlumeny); white-space: nowrap; }
 .r-pt { text-decoration: underline dashed var(--pt) 3px; text-underline-offset: 5px; }
 .r-pa, .r-pk { text-decoration: underline wavy var(--pa) 2px; text-underline-offset: 5px; }
 .r-pn { text-decoration: underline wavy var(--pn) 2px; text-underline-offset: 5px; }
+.r-pu { text-decoration: underline dotted var(--pu) 3px; text-underline-offset: 5px; }
 mark { background: #ffd34d; color: #1a1f4f; border-radius: 4px; padding: 0 4px; }
 .veta-velka { font-size: 1.3em; margin: 12px 0 4px; line-height: 1.8; }
 
@@ -217,7 +218,7 @@ mark { background: #ffd34d; color: #1a1f4f; border-radius: 4px; padding: 0 4px; 
 .slovo.neutralni { color: var(--tlumeny); }
 .slovo.chybne { border-color: var(--ne); animation: tres .3s; }
 @keyframes tres { 25% { transform: translateX(-3px); } 75% { transform: translateX(3px); } }
-.slovo.r-po { background: #5fb7ff2a; } .slovo.r-pr { background: #ff6b7a2a; } .slovo.r-pt { background: #5fe08a2a; } .slovo.r-pa, .slovo.r-pk { background: #ffb3472a; } .slovo.r-pn { background: #ff8de12a; }
+.slovo.r-po { background: #5fb7ff2a; } .slovo.r-pr { background: #ff6b7a2a; } .slovo.r-pt { background: #5fe08a2a; } .slovo.r-pa, .slovo.r-pk { background: #ffb3472a; } .slovo.r-pn { background: #ff8de12a; } .slovo.r-pu { background: #c9a0ff2a; }
 .interp { margin-left: -4px; }
 .nevyj-tl { margin-top: 10px; background: none; border: 2px dashed #4450b8; border-radius: 12px; padding: 8px 12px; color: var(--tlumeny); min-height: 44px; }
 .nevyj-tl.zap { border-style: solid; border-color: var(--po); color: var(--text); background: #5fb7ff22; }
@@ -319,3 +320,29 @@ mark { background: #ffd34d; color: #1a1f4f; border-radius: 4px; padding: 0 4px; 
   body.tisk-list .list-q textarea, body.tisk-list .list-q input { display: none; }
   body.tisk-list .list-tisk { display: block; border-bottom: 1px solid #bbb; min-height: 2.4em; white-space: pre-wrap; }
 }
+
+/* Album vesmírných karet */
+.album-pruh { display: flex; gap: 12px; align-items: flex-start; margin-top: 14px; background: linear-gradient(135deg, #12305e, #3b1d5e); border: 2px solid var(--modra); border-radius: 20px; padding: 12px 14px; }
+.album-pruh small { display: block; color: #cfe2ff; font-size: .8em; margin: 4px 0 8px; }
+.vkarty { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; margin: 8px 0 18px; }
+.vkarty.stred { justify-content: center; grid-template-columns: repeat(auto-fit, minmax(150px, 190px)); }
+.vkarta { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; padding: 14px 10px 12px; border-radius: 16px; aspect-ratio: 5 / 7; border: 3px solid #ffffff40; background: linear-gradient(160deg, #2a3378, #1a1f4f); color: var(--text); box-shadow: 0 6px 18px #0006; overflow: hidden; }
+.vkarta::after { content: ''; position: absolute; inset: 0; background: linear-gradient(120deg, transparent 30%, #ffffff30 45%, transparent 60%); pointer-events: none; }
+.vkarta.mat { background: linear-gradient(160deg, #1f5fa8, #1a1f4f); border-color: var(--modra); }
+.vkarta.cj { background: linear-gradient(160deg, #1d7a55, #1a1f4f); border-color: var(--ok); }
+.vkarta.bonus { background: linear-gradient(160deg, #6b3fa8, #1a1f4f); border-color: var(--fialova); }
+.vkarta.spec, .vkarta.h4 { background: linear-gradient(160deg, #a8641f, #4a1f3a); border-color: var(--zlata); box-shadow: 0 0 22px #ffd34d66; }
+.vkarta.h3 { border-color: var(--zlata); }
+.vk-ikona { font-size: 3.2em; line-height: 1.2; margin-top: 6px; }
+.vkarta b { font-size: 1.05em; }
+.vkarta small { font-size: .74em; color: #dfe3ff; }
+.vk-hvezdy { position: absolute; top: 6px; right: 8px; color: var(--zlata); font-size: .8em; letter-spacing: 1px; }
+.vk-postup { margin-top: auto; font-size: .74em; color: var(--zlata); }
+.vkarta.zamcena { background: repeating-linear-gradient(45deg, #1a1f4f, #1a1f4f 8px, #20265c 8px, #20265c 16px); border-style: dashed; color: var(--tlumeny); cursor: pointer; }
+.vkarta.zamcena::after { display: none; }
+.vkarta.zamcena .vk-ikona { opacity: .5; }
+.vkarta.vybledla { filter: grayscale(.85) brightness(.75); }
+.vkarta.velka { font-size: 1.15em; }
+.vyzva-velka { font-size: 1.15em; font-weight: 700; color: var(--zlata); }
+.ukoly-hotove { margin-top: 8px; }
+.ukoly-hotove summary { cursor: pointer; color: var(--tlumeny); padding: 6px 2px; }

@@ -27,6 +27,12 @@ Každá planeta (téma) má tři kroky:
 - **Pracovní listy** (`listy` v `data/ukoly.json`): zadání od učitelky, které Tomáš vyplní přímo v aplikaci (ukládá se
   samo, jde vytisknout). Sekce s `min` musí mít aspoň tolik vyplněných odpovědí, `radek: true` = jednořádková pole.
   Úkol `{ "list": "pujcky" }` se splní sám. Rodiče vidí stav listu v souhrnu.
+- **Album vesmírných karet** (`album` v `data/vyzva.json`): další motivace po Velké výzvě. Každá planeta má kartu
+  vymyšleného tvora, získá se za porozumění aspoň `prah` (85 %) a poraženou kometu. Karta zůstane, ale bledne, když planeta
+  spadne pod prah. Všechny karty z `predmety` (mat + čj) lesklé najednou = skutečná `odmena`. Plus legendární karty
+  (7 dní v řadě, 10 komet). Úkol typu `tema` může mít `dovednosti` (počítají se jen vybrané).
+- **Příslovečné určení:** značky `[pum]` místa, `[puc]` času, `[puz]` způsobu, `[pus]` míry, `[pup]` příčiny, `[puu]` účelu.
+  Věta s druhem PU musí mít označená všechna slova (kromě předložek a spojek) – používá se i s perem PU a ve Větách dne.
 - **Testy:** téma s `"test": "RRRR-MM-DD"` má na planetě žlutý štítek „📝 test 7. 12.“ až do dne testu
   (teď chemie – opakování a alkeny 7. 12., přírodopis – nerosty a uhličitany 8. 12.).
 - **Příklady v textech:** Tomáše baví iPhone Duo, proto ho výklady a některé generované úlohy používají jako vzorový předmět

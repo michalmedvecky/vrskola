@@ -13,7 +13,10 @@
     { "id": "zapis-spoluzak-2026-12-08", "od": "2026-12-02", "do": "2026-12-08", "text": "Přírodopis: vezmi si od spolužáka <b>zápis o uhličitanech a nerostech</b> (bude v testu)", "rucne": true, "pozn": "odškrtni sám, až zápis máš a prošel jsi ho" },
     { "id": "pujcky-videa-2026-12-02", "od": "2026-12-02", "do": "2026-12-09", "text": "Matika: pusť si <b>videa o půjčkách</b> (bankovní a nebankovní) – <a href='https://www.youtube.com/watch?v=ukhM4c-WXoM' target='_blank' rel='noopener'>1 ↗</a> <a href='https://www.youtube.com/watch?v=rF4vJpMGXYU' target='_blank' rel='noopener'>2 ↗</a> <a href='https://www.youtube.com/watch?v=5rWU8t4VcMI' target='_blank' rel='noopener'>3 ↗</a>", "rucne": true, "pozn": "YouTube – klidně se zapnutými titulky (CC); odškrtni, až je uvidíš" },
     { "id": "pujcky-list-2026-12-02", "od": "2026-12-02", "do": "2026-12-09", "text": "Matika: <b>pracovní list Půjčky</b> – aspoň 7 otázek z 1. strany a 5 pravidel", "list": "pujcky" },
-    { "id": "pujcky-planeta-2026-12-02", "od": "2026-12-02", "do": "2026-12-09", "text": "Matika: zkontroluj se na planetě <b>Půjčky v praxi</b> (1 kolo)", "tema": "pujcky", "uloh": 8 }
+    { "id": "pujcky-planeta-2026-12-02", "od": "2026-12-02", "do": "2026-12-09", "text": "Matika: zkontroluj se na planetě <b>Půjčky v praxi</b> (1 kolo)", "tema": "pujcky", "uloh": 8 },
+    { "id": "urceni-2026-12-04", "od": "2026-12-04", "do": "2026-12-11", "text": "Čeština: planeta <b>Příslovečné určení</b> – brief a trénink (aspoň 2 kola)", "tema": "urceni", "uloh": 16 },
+    { "id": "obchod-2026-12-04", "od": "2026-12-04", "do": "2026-12-11", "text": "Matika: <b>Matematický obchod</b>, úroky a RPSN – trénink na planetě Finanční gramotnost", "tema": "finance", "dovednosti": ["obchod", "baleni", "akce", "rpsn"], "uloh": 12 },
+    { "id": "kratom-2026-12-09", "od": "2026-12-04", "do": "2026-12-09", "text": "Výchova ke zdraví: <b>prezentace o kratomu</b> do 9. 12.", "rucne": true, "pozn": "osnovu najdeš na planetě Výchova ke zdraví – odškrtni sám, až bude hotová" }
   ],
   "listy": {
     "pujcky": {

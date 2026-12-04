@@ -1,6 +1,6 @@
 // Kurz = data všech předmětů pohromadě + výroba úlohy pro danou dovednost. Bez DOM (testuje se v Node).
 import { vytvor as vytvorMat, zamichej, vyber } from './mat.js';
-import { parsujVetu, vyhovuje, vyberSlovoKUrceni, clenSlova, popisVety } from './cj.js';
+import { parsujVetu, vyhovuje, vyberSlovoKUrceni, clenSlova, popisVety, vyberUrceni, DRUHY_PU } from './cj.js';
 
 export function pripravKurz({ mat, cj, bonus, vety, cermat, finance, ukoly, vyzva }) {
   const predmety = { mat, cj, bonus };
@@ -22,8 +22,8 @@ export function pripravKurz({ mat, cj, bonus, vety, cermat, finance, ukoly, vyzv
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
 // Věta jako HTML se zvýrazněným slovem (pro „urči“).
-export function vetaHTML(veta, zvyrazni = -1) {
-  const slova = veta.slova.map((w, i) => (i === zvyrazni ? `<mark>${esc(w.text)}</mark>` : esc(w.text)) + w.interp);
+export function vetaHTML(veta, zvyrazni = -1, od = zvyrazni) {
+  const slova = veta.slova.map((w, i) => (i === od ? '<mark>' : '') + esc(w.text) + (i === zvyrazni ? '</mark>' : '') + w.interp);
   return (veta.nevyj ? '' : '') + slova.join(' ');
 }
 
@@ -59,6 +59,16 @@ export function vytvorUlohu(kurz, t, dov, ctx = {}) {
     if (u.typ === 'volba') { const tt = teorie({ text: u.zadani, moznosti: u.moznosti, spravne: u.spravne }); u.moznosti = tt.moznosti; u.spravne = tt.spravne; }
   } else if (dov.typ === 'teorie') {
     u = teorie(vyberNove(t.otazky, (o) => o.text, nedavne));
+  } else if (dov.typ === 'druhpu') {
+    const kandidati = kurz.vety.map((v, i) => ({ v, i })).filter(({ v }) => vyhovuje(v, { musi: ['pudruh'] }));
+    const { v, i } = vyberNove(kandidati, (x) => 'd' + x.i, nedavne);
+    const z = vyberUrceni(v), kody = Object.keys(DRUHY_PU);
+    const cast = v.slova.slice(z.od, z.k + 1).map((w) => w.text).join(' ');
+    u = {
+      typ: 'volba', zadani: `Jaké je to příslovečné určení?<div class='veta-velka'>${vetaHTML(v, z.k, z.od)}</div>`,
+      moznosti: kody.map((c) => DRUHY_PU[c].nazev), spravne: kody.indexOf(z.druh), klic: 'd' + i,
+      kroky: [`„${esc(cast)}“ je příslovečné určení <b>${DRUHY_PU[z.druh].nazev}</b> – ptáme se ${DRUHY_PU[z.druh].otazka}`].concat(v.pozn ? [v.pozn] : []),
+    };
   } else if (dov.typ === 'rozbor' || dov.typ === 'urci') {
     const kandidati = kurz.vety.map((v, i) => ({ v, i })).filter(({ v }) => vyhovuje(v, dov.vety || {}));
     const { v, i } = vyberNove(kandidati, (x) => 'v' + x.i, nedavne);
