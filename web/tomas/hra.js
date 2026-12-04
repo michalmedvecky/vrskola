@@ -111,7 +111,7 @@ function ukolHTML(u) {
 function vyzvaHTML() {
   const v = J.stavVyzvy(st, kurz);
   if (!v) return '';
-  if (v.splneno) return `<section class="vyzva splneno"><div class="vyzva-ikona">🎴</div><div><b>${esc(v.nazev)} splněna ${v.splneno.split('-').reverse().join('. ')}!</b><br>Všech ${v.celkem} témat bylo nad ${v.prah} %. Řekni ${v.od === 'táta' ? 'tátovi' : esc(v.od)} o ${esc(v.odmena)} 🎉<small>Drž procenta nahoře, ať je to pořád pravda.</small></div></section>`;
+  if (v.splneno) return `<section class="vyzva splneno"><div class="vyzva-ikona">🎴</div><div><b>${esc(v.nazev)} splněna ${v.splneno.split('-').reverse().join('. ')}!</b><br>Všech ${v.celkem} témat bylo nad ${v.prah} %. Řekni ${v.od === 'táta' ? 'tátovi' : esc(v.od)}: ${esc(v.odmena)} 🎉<small>Drž procenta nahoře, ať je to pořád pravda.</small></div></section>`;
   const nej = v.chybi[0];
   return `<section class="vyzva"><div class="vyzva-ikona">🎴</div><div class="vyzva-text">
     <b>${esc(v.nazev)}:</b> dostaň <b>všech ${v.celkem} témat</b> z matiky a češtiny nad <b>${v.prah} %</b> a ${esc(v.od)} ti koupí <b>${esc(v.odmena)}</b>!
@@ -132,11 +132,12 @@ function kartaHTML(k, velka = false) {
 function albumHTML() {
   const a = J.stavAlba(st, kurz);
   if (!a) return '';
-  const zbyva = a.hlavni.celkem - a.hlavni.lesk;
+  const kdo = a.od === 'táta' ? 'tátovi' : esc(a.od);
   return `<section class="album-pruh"><div class="vyzva-ikona">🃏</div><div class="vyzva-text">
-    <b>${esc(a.nazev)}:</b> ${a.splneno ? `kompletní od ${a.splneno.split('-').reverse().join('. ')}! Řekni ${a.od === 'táta' ? 'tátovi' : esc(a.od)} o ${esc(a.odmena)} 🎉` : `sbírej karty vesmírných tvorů. Planeta na <b>Mistra (${a.prah} %)</b> + poražená kometa = karta. Všech ${a.hlavni.celkem} karet z matiky a češtiny a ${esc(a.od)} ti dá <b>${esc(a.odmena)}</b>!`}
-    <div class="vyzva-bar"><i style="width:${Math.round(100 * a.hlavni.lesk / a.hlavni.celkem)}%"></i><span>${a.hlavni.lesk} / ${a.hlavni.celkem} karet</span></div>
-    <small>${a.splneno ? 'Sbírej dál bonusové a legendární karty.' : zbyva ? `Ještě ${zbyva} ${zbyva === 1 ? 'karta' : zbyva < 5 ? 'karty' : 'karet'}. Karta bledne, když planeta spadne pod ${a.prah} %.` : ''} Celkem máš ${a.ziskano} z ${a.celkem} karet.</small>
+    <b>${esc(a.nazev)}:</b> ${a.splneno ? `cíl splněn ${a.splneno.split('-').reverse().join('. ')}! Řekni ${kdo}: ${esc(a.cil.odmena)} 🎉` : `planeta na <b>Mistra (${a.prah} %)</b> + poražená kometa = karta. Pak si vyber <b>jeden cíl</b>, odměnu dostaneš jednu:`}
+    <div class="vyzva-bar mala-bar"><i style="width:${Math.round(100 * a.hlavni.lesk / a.hlavni.celkem)}%"></i><span>${a.hlavni.lesk} / ${a.hlavni.celkem} karet z matiky a češtiny</span></div>
+    ${a.splneno ? '' : a.cile.map((c) => `<div class="cil ${a.cil?.id === c.id ? 'muj' : ''}"><span class="cil-ikona">${c.ikona}</span><div class="cil-text"><b>${c.prah} %</b> → ${esc(c.odmena)}<div class="vyzva-bar"><i style="width:${Math.round(100 * c.nad / a.hlavni.celkem)}%"></i><span>${c.nad} / ${a.hlavni.celkem} planet s kartou nad ${c.prah} %</span></div></div>${a.cil?.id === c.id ? '<span class="cil-muj">✔ můj cíl</span>' : `<button class="tl" data-cil="${c.id}">Jdu na to</button>`}</div>`).join('')}
+    <small>${a.splneno ? 'Sbírej dál bonusové a legendární karty.' : `Počítá se, když jsou všechny planety s kartou nad prahem najednou. Cíl můžeš změnit, dokud ho nesplníš. Karta bledne pod ${a.prah} %.`} Celkem máš ${a.ziskano} z ${a.celkem} karet.</small>
     <button class="tl" data-akce="album">Otevřít album</button></div></section>`;
 }
 function album() {
@@ -150,16 +151,33 @@ function album() {
   na('[data-akce="domu"]', domu);
   na('.vkarta[data-tema]', (e) => obrazovkaTematu(e.currentTarget.dataset.tema));
 }
+// První cíl je splněný a Tomáš si ještě nevybral: vezme odměnu hned, nebo jde dál na vyšší?
+function volbaCile(a, dal) {
+  const [nizsi, vyssi] = [...a.cile].sort((x, y) => x.prah - y.prah);
+  h(`<section class="oznameni"><h1>Máš všechny planety nad ${nizsi.prah} %! ${nizsi.ikona}</h1>
+    <p>Teď se rozhodni. Odměnu dostaneš <b>jednu</b>:</p>
+    <div class="cil-volba">
+      <button class="tl hlavni" data-cil="${nizsi.id}">${nizsi.ikona} Beru ${esc(nizsi.odmena)}</button>
+      ${vyssi && vyssi !== nizsi ? `<button class="tl" data-cil="${vyssi.id}">${vyssi.ikona} Jdu dál na ${vyssi.prah} % – ${esc(vyssi.odmena)}</button>` : ''}
+    </div>
+    <p class="mala">Rozmyslet se můžeš i později – volbu najdeš v albu na základně.</p>
+    <button class="tl" data-akce="pozdeji">Rozmyslím si to</button></section>`);
+  na('[data-cil]', (e) => { J.zvolCil(st, e.currentTarget.dataset.cil); uloz(); if (!ukazKarty(dal)) dal(); });
+  na('[data-akce="pozdeji"]', () => { st.album = { ...(st.album || {}), odlozeno: J.dnes() }; uloz(); dal(); });
+}
+
 // Ukáže nově získané karty (a splněné album). Vrací true, když něco ukázal.
 function ukazKarty(dal) {
   const r = J.zkontrolujKarty(st, kurz);
-  if (!r.nove.length && !r.album) return false;
+  if (!r.nove.length && !r.album && !r.volba) return false;
   uloz();
-  konfety(r.album ? 120 : 60);
   const a = J.stavAlba(st, kurz);
-  h(`<section class="oznameni"><h1>${r.album ? `${esc(a.nazev)} je kompletní! 🎉` : r.nove.length > 1 ? 'Nové karty do alba!' : 'Nová karta do alba!'}</h1>
+  if (!r.nove.length && r.volba) { volbaCile(a, dal); return true; }
+  konfety(r.album ? 120 : 60);
+  if (r.volba) dal = ((d) => () => { if (!ukazKarty(d)) d(); })(dal);
+  h(`<section class="oznameni"><h1>${r.album ? `Cíl splněn! ${a.cil.ikona} 🎉` : r.nove.length > 1 ? 'Nové karty do alba!' : 'Nová karta do alba!'}</h1>
     <div class="vkarty stred">${r.nove.map((k) => kartaHTML(k, r.nove.length <= 3)).join("")}</div>
-    ${r.album ? `<p class="vyzva-velka">Máš všech ${a.hlavni.celkem} karet z matiky a češtiny! Řekni ${a.od === 'táta' ? 'tátovi' : esc(a.od)}: ${esc(a.odmena)} 🎁</p>` : `<p>Karty z matiky a češtiny: <b>${a.hlavni.lesk}/${a.hlavni.celkem}</b>.</p>`}
+    ${r.album ? `<p class="vyzva-velka">Všech ${a.hlavni.celkem} planet s kartou je nad ${a.cil.prah} %! Řekni ${a.od === 'táta' ? 'tátovi' : esc(a.od)}: ${esc(a.cil.odmena)} 🎁</p>` : `<p>Karty z matiky a češtiny: <b>${a.hlavni.lesk}/${a.hlavni.celkem}</b>.</p>`}
     <button class="tl hlavni" data-akce="dal">Pokračovat ▶</button></section>`);
   na('[data-akce="dal"]', dal);
   return true;
@@ -229,6 +247,7 @@ function domu() {
     <button class="tl" data-akce="rodice">👪 Pro rodiče</button>
   </footer>`);
   na('.planeta, .chip', (e) => { e.stopPropagation(); obrazovkaTematu(e.currentTarget.dataset.tema); });
+  na('.album-pruh [data-cil]', (e) => { J.zvolCil(st, e.currentTarget.dataset.cil); uloz(); domu(); });
   na('.ukol-check[data-ukol]', (e) => { const id = e.currentTarget.dataset.ukol; if (st.ukoly[id]) delete st.ukoly[id]; else { st.ukoly[id] = J.dnes(); J.pridejXP(st, 15); bublina('+15 ⚡'); } uloz(); domu(); });
   na('[data-akce]', (e) => {
     const a = e.currentTarget.dataset.akce, tid = e.currentTarget.dataset.tema;
@@ -696,7 +715,7 @@ function rodice() {
     <div class="graf-dny">${s.dny14.map((d) => `<div title="${datum(d.den)}: ${J.minuty(d.cas)}, ${d.uloh} úloh, vět ${d.vety}"><i style="height:${Math.round(100 * d.cas / maxCas)}%" class="${J.denAktivni(d) ? 'aktivni' : ''}"></i><small>${d.den.slice(8)}.</small></div>`).join('')}</div>
     <p class="mala">Výška = čas, plný sloupec = den, kdy splnil denní minimum (10 úloh nebo Věty dne).</p>
     ${s.vyzva ? `<h2>🎴 ${esc(s.vyzva.nazev)}: ${esc(s.vyzva.odmena)}</h2><p>${s.vyzva.splneno ? `<b>Splněno ${datum(s.vyzva.splneno)}</b> – všechna témata byla najednou nad ${s.vyzva.prah} %. Teď je řada na ${s.vyzva.od === 'táta' ? 'tátovi' : esc(s.vyzva.od)} 🙂` : `Nad ${s.vyzva.prah} % je <b>${s.vyzva.nad} z ${s.vyzva.celkem}</b> témat matematiky a češtiny. Nejblíž: ${s.vyzva.chybi.slice(0, 3).map((x) => `${esc(x.nazev)} ${x.p} %`).join(', ')}.`}</p><p class="mala">Tomáš ji vidí na základně. Podmínka se mění v souboru <code>data/vyzva.json</code>.</p>` : ''}
-    ${s.album ? `<h2>🃏 ${esc(s.album.nazev)}: ${esc(s.album.odmena)}</h2><p>${s.album.splneno ? `<b>Kompletní ${datum(s.album.splneno)}.</b> ` : ''}Lesklé karty z matematiky a češtiny: <b>${s.album.hlavni.lesk} z ${s.album.hlavni.celkem}</b> (karta = planeta aspoň na ${s.album.prah} % a poražená kometa). Celkem karet včetně bonusových: ${s.album.ziskano} z ${s.album.celkem}.${s.album.splneno ? '' : ` Chybí: ${s.album.karty.filter((k) => k.hlavni && !(k.ziskana && k.lesk)).map((k) => `${esc(k.nazevTematu)} (${k.p} %${k.kometa ? '' : ', kometa'})`).join(', ')}.`}</p><p class="mala">Odměna a karty se mění v <code>data/vyzva.json</code> (klíč <code>album</code>).</p>` : ''}
+    ${s.album ? `<h2>🃏 ${esc(s.album.nazev)}</h2><p>Cíle: ${s.album.cile.map((c) => `${c.ikona} ${c.prah} % → ${esc(c.odmena)} (${c.nad}/${s.album.hlavni.celkem})`).join(' · ')}. ${s.album.cil ? `Tomáš si vybral: <b>${esc(s.album.cil.odmena)}</b>.` : 'Tomáš si cíl zatím nevybral.'} ${s.album.splneno ? `<b>Splněno ${datum(s.album.splneno)}.</b> ` : ''}Lesklé karty z matematiky a češtiny: <b>${s.album.hlavni.lesk} z ${s.album.hlavni.celkem}</b> (karta = planeta aspoň na ${s.album.prah} % a poražená kometa). Celkem karet včetně bonusových: ${s.album.ziskano} z ${s.album.celkem}.${s.album.splneno || s.album.hlavni.lesk === s.album.hlavni.celkem ? '' : ` Chybí karty: ${s.album.karty.filter((k) => k.hlavni && !(k.ziskana && k.lesk)).map((k) => `${esc(k.nazevTematu)} (${k.p} %${k.kometa ? '' : ', kometa'})`).join(', ')}.`}</p><p class="mala">Odměny, prahy a karty se mění v <code>data/vyzva.json</code> (klíč <code>album</code>).</p>` : ''}
     ${s.ukoly.length ? `<h2>📌 Úkoly od učitelky</h2><ul class="ukoly-rodice">${s.ukoly.map((u) => `<li>${u.hotovo ? '✅' : '⬜'} ${u.text}${u.postup ? ` <small>(${u.postup})</small>` : ''}${u.rucne ? ' <small>– odškrtává Tomáš sám</small>' : ''}</li>`).join('')}</ul>` : ''}
     ${Object.values(kurz.ukoly.listy || {}).filter((L) => st.listy[L.id]?.upraveno).map((L) => { const s = J.stavListu(st, L); return `<h2>📝 ${esc(L.nazev)}</h2><p>${s.sekce.map((x) => `${esc(x.nadpis.split(':')[0])}: ${x.vyplneno}/${x.celkem}`).join(' · ')} · naposledy ${datum(s.upraveno)} <button class="tl tisk-skryt" data-akce="list" data-list="${L.id}">Otevřít</button></p>`; }).join('')}
     <h2>Doporučení</h2><ul class="doporuceni">${s.doporuceni.map((d) => `<li>${esc(d)}</li>`).join('')}</ul>

@@ -138,7 +138,10 @@ for (const u of data.ukoly.ukoly) for (const d of u.dovednosti || []) if (!kurz.
   if (a.ziskano || a.hlavni.celkem !== kurz.predmety.mat.temata.length + kurz.predmety.cj.temata.length) chyba('album – počty');
   for (const pid of ['mat', 'cj']) for (const t of kurz.predmety[pid].temata) { J.tema(s3, t.id).lekce = { kdy: J.dnes() }; J.tema(s3, t.id).kontrola = { splneno: true }; for (let i = 0; i < 15; i++) for (const d of t.dovednosti) J.zapisUlohu(s3, { tid: t.id, did: d.id, vysledek: 'ok' }); }
   const r = J.zkontrolujKarty(s3, kurz);
-  if (r.nove.length < 15 || !r.album) chyba('album – nesplněno', r.nove.length);
+  if (r.nove.length < 15 || r.album || !r.volba) chyba('album – bez volby cíle se nesplní, ale nabídne volbu', r.nove.length);
+  J.zvolCil(s3, 'switch');
+  if (J.zkontrolujKarty(s3, kurz).album !== (J.stavAlba(s3, kurz).cile.find((c) => c.id === 'switch').hotovoTed)) chyba('album – switch');
+  if (!s3.album.splneno) { J.zvolCil(s3, 'pokemon'); if (!J.zkontrolujKarty(s3, kurz).album) chyba('album – pokémon cíl nesplněn'); }
   if (J.zkontrolujKarty(s3, kurz).nove.length) chyba('album – karty dvakrát');
   if (!J.stavAlba(s3, kurz).karty.find((k) => k.id === 'kometobijec').ziskana) chyba('album – kometobijec');
 }
