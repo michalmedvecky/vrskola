@@ -29,7 +29,9 @@ Každá planeta (téma) má tři kroky:
   Úkol `{ "list": "pujcky" }` se splní sám. Rodiče vidí stav listu v souhrnu.
 - **Album vesmírných karet** (`album` v `data/vyzva.json`): další motivace po Velké výzvě. Každá planeta má kartu
   vymyšleného tvora, získá se za porozumění aspoň `prah` (85 %) a poraženou kometu. Karta zůstane, ale bledne, když planeta
-  spadne pod prah. Všechny karty z `predmety` (mat + čj) lesklé najednou = skutečná `odmena`. Plus legendární karty
+  spadne pod prah. `cile`: Tomáš si vybere jeden cíl (teď 90 % → balíček Pokémon karet, nebo 97 % → hra na
+  Nintendo Switch). Splněno, když má všechny karty z `predmety` (mat + čj) a jejich planety jsou najednou nad prahem cíle.
+  Když splní nižší cíl a ještě nevybral, aplikace se zeptá: vzít odměnu hned, nebo jít dál. Plus legendární karty
   (7 dní v řadě, 10 komet). Úkol typu `tema` může mít `dovednosti` (počítají se jen vybrané).
 - **Příslovečné určení:** značky `[pum]` místa, `[puc]` času, `[puz]` způsobu, `[pus]` míry, `[pup]` příčiny, `[puu]` účelu.
   Věta s druhem PU musí mít označená všechna slova (kromě předložek a spojek) – používá se i s perem PU a ve Větách dne.

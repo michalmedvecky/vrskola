@@ -1,5 +1,5 @@
 {
-  "popis": "Velká výzva: odměna od rodičů za všechna témata vybraných předmětů nad prahem porozumění (najednou). album = další motivace: karty vymyšlených vesmírných tvorů za planety na Mistra (prah) s poraženou kometou; hlavní karty (predmety) = skutečná odměna.",
+  "popis": "Velká výzva: odměna od rodičů za všechna témata vybraných předmětů nad prahem porozumění (najednou). album = další motivace: karty vymyšlených vesmírných tvorů za planety na Mistra (prah) s poraženou kometou; hlavní karty (predmety) = skutečná odměna. cile = Tomáš si vybere jeden cíl: všechny hlavní karty a všechny jejich planety najednou aspoň na prah cíle; dostane jednu odměnu.",
   "nazev": "Velká výzva",
   "odmena": "balíček Pokémon karet",
   "od": "táta",
@@ -10,7 +10,10 @@
   ],
   "album": {
     "nazev": "Album vesmírných karet",
-    "odmena": "další balíček Pokémon karet",
+    "cile": [
+      { "id": "pokemon", "prah": 90, "ikona": "🎴", "odmena": "balíček Pokémon karet" },
+      { "id": "switch", "prah": 97, "ikona": "🎮", "odmena": "hra na Nintendo Switch podle tvého výběru" }
+    ],
     "od": "táta",
     "prah": 85,
     "predmety": [

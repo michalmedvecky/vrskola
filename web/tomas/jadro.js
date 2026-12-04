@@ -214,18 +214,31 @@ export function stavAlba(st, kurz, kdy = dnes()) {
     karty.push({ ...s, specialni: true, hlavni: false, postup: Math.min(ted, s.kolik), muze: ted >= s.kolik, ziskana: st.karty?.[s.id] || null, lesk: true });
   }
   const hl = karty.filter((k) => k.hlavni);
-  return { ...a, karty, hlavni: { celkem: hl.length, ziskano: hl.filter((k) => k.ziskana).length, lesk: hl.filter((k) => k.ziskana && k.lesk).length }, ziskano: karty.filter((k) => k.ziskana).length, celkem: karty.length, splneno: st.album?.splneno || null };
+  // Cíle: všechny hlavní karty získané a jejich planety najednou aspoň na prah cíle.
+  const cile = (a.cile || []).map((c) => { const nad = hl.filter((k) => k.ziskana && k.p >= c.prah).length; return { ...c, nad, hotovoTed: nad === hl.length }; });
+  const cil = cile.find((c) => c.id === st.album?.cil) || null;
+  return { ...a, karty, cile, cil, hlavni: { celkem: hl.length, ziskano: hl.filter((k) => k.ziskana).length, lesk: hl.filter((k) => k.ziskana && k.lesk).length }, ziskano: karty.filter((k) => k.ziskana).length, celkem: karty.length, splneno: st.album?.splneno || null };
 }
-// Rozdá nové karty; vrací { nove: [karty], album: true když bylo album právě splněno }.
+// Rozdá nové karty; vrací { nove: [karty], album: true když byl zvolený cíl právě splněn, volba: true když je splněn první cíl a Tomáš si ještě nevybral }.
 export function zkontrolujKarty(st, kurz) {
   const s = stavAlba(st, kurz);
   if (!s) return { nove: [], album: false };
   st.karty = st.karty || {};
   const nove = s.karty.filter((k) => !k.ziskana && k.muze);
   for (const k of nove) { st.karty[k.id] = dnes(); k.ziskana = st.karty[k.id]; }
-  let album = false;
-  if (!st.album?.splneno && s.karty.filter((k) => k.hlavni).every((k) => k.ziskana && k.lesk)) { st.album = { splneno: dnes() }; album = true; }
-  return { nove, album };
+  let album = false, volba = false;
+  const s2 = stavAlba(st, kurz);
+  if (!s2.splneno) {
+    if (s2.cil && s2.cil.hotovoTed) { st.album = { ...st.album, splneno: dnes() }; album = true; }
+    else if (!s2.cil && s2.cile.some((c) => c.hotovoTed) && st.album?.odlozeno !== dnes()) volba = true;
+  }
+  return { nove, album, volba };
+}
+// Tomáš si vybere cíl alba (jde měnit, dokud není splněný).
+export function zvolCil(st, id) {
+  if (st.album?.splneno) return false;
+  st.album = { ...(st.album || {}), cil: id };
+  return true;
 }
 
 // ---------- úkoly od učitelů ----------
