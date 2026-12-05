@@ -43,12 +43,15 @@ async function pripojPohadky() {
     const ctrl = new AbortController(); const t = setTimeout(() => ctrl.abort(), 4000);
     const r = await fetch(odmeny.zdroj, { cache: 'no-cache', signal: ctrl.signal }); clearTimeout(t);
     if (!r.ok) return;
-    const { dily } = await r.json();
-    if (!dily?.length) return;
+    const vse = (await r.json()).dily || [];
+    // od = kolik prvních dílů se přeskočí (už viděné); komnat je pak stejně jako v odmeny.json
+    const od = odmeny.od || 0;
+    const dily = vse.slice(od, od + (odmeny.komnaty?.length || vse.length));
+    if (!dily.length) return;
     const puvodni = odmeny.komnaty || [];
     odmeny.komnaty = dily.map((d, i) => ({
       nazev: d.nazev || puvodni[i]?.nazev || `Díl ${i + 1}`,
-      popisek: `${odmeny.serial || 'Díl'} ${d.ep ?? i + 1}`,
+      popisek: `${odmeny.serial || 'Díl'} ${d.ep ?? od + i + 1}`,
       soubor: d.video,
       odkaz: puvodni[i]?.odkaz,
     }));
@@ -345,8 +348,8 @@ async function hradOtevren(svg) {
       <p>Jenže… v noci přiletěl kouzelník a zamkl hrad znovu! Najdeš klíče i tentokrát?</p>`);
     obal.append(popis);
     const dalsiKolo = () => { noveKolo(); zavriPanel(); obnovHud(); uvodHradu(napovez); };
-    if (maKomnaty() && stav.hradu <= odmeny.komnaty.length) {
-      const c = stav.hradu;
+    const c = stav.hradu - (stav.komnatyZaklad || 0);
+    if (maKomnaty() && c >= 1 && c <= odmeny.komnaty.length) {
       obal.append(div('pribeh komnata-nova', `<p>🚪 <b>A ještě něco!</b> Uvnitř hradu se odemkly dveře do komnaty č. ${c}.</p>`));
       obal.append(tlacitko('Jít do komnaty ➜', () => komnaty(c, dalsiKolo), 'hlavni'));
     } else obal.append(tlacitko('Nové dobrodružství ➜', dalsiKolo, 'hlavni'));
@@ -356,7 +359,14 @@ async function hradOtevren(svg) {
 
 // ---------- komnaty hradu (odměny za otevřené hrady, data/odmeny.json) ----------
 const maKomnaty = () => !!odmeny?.komnaty?.length;
-const otevrenychKomnat = () => Math.min(stav.hradu, odmeny.komnaty.length);
+// Nová řada dílů (jiné odmeny.od): komnaty začnou zase zamčené a odemykají se po jedné za každý další hrad.
+// stav.komnatyZaklad = kolik hradů bylo odemčeno, když se řada vyměnila.
+function prepniRaduKomnat() {
+  const od = odmeny?.od || 0;
+  if ((stav.komnatyRada ?? 0) === od) return;
+  stav.komnatyRada = od; stav.komnatyZaklad = od ? stav.hradu : 0; stav.videneKomnaty = [];
+}
+const otevrenychKomnat = () => Math.max(0, Math.min(stav.hradu - (stav.komnatyZaklad || 0), odmeny.komnaty.length));
 // nova = číslo právě odemčené komnaty (zvýrazní se), pak = co dělat po zavření (nové kolo)
 function komnaty(nova = 0, pak = null) {
   const obal = div('komnaty');
@@ -741,6 +751,7 @@ async function start() {
   catch (e) { $('#nacitani').textContent = 'Mapu se nepodařilo načíst: ' + e.message; return; }
   if (!stav.kolo || !dataMapy.mesta.some((m) => m.id === stav.pozice)) { stav.pozice = startId(); }
   if (!stav.kolo) noveKolo();
+  prepniRaduKomnat();
   uloz();
 
   mapa = new Mapa($('#mapa'), dataMapy, {

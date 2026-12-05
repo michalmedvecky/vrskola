@@ -108,7 +108,7 @@ Komnaty jsou vidět na hradě, v albu a hned po otevření hradu.
 { "nazev": "Komnaty hradu", "popis": "…", "komnaty": [ { "nazev": "Na ulici", "popisek": "Bob a Bobek 1/39", "odkaz": "https://www.ceskatelevize.cz/porady/…/" } ] }
 ```
 
-Další díly (nebo úplně jiné odměny) se přidávají na konec seznamu. Když soubor chybí nebo je seznam prázdný, komnaty se nezobrazí.
+Další díly (nebo úplně jiné odměny) se přidávají na konec seznamu. **Výměna řady:** `"od": 13` = prvních 13 dílů se přeskočí (z domácího serveru i v `komnaty` jsou díly 14–26); když se `od` změní, komnaty začnou znovu zamčené a s každým dalším hradem se otevře jedna. Když soubor chybí nebo je seznam prázdný, komnaty se nezobrazí.
 
 ## Výměna mapy
 
