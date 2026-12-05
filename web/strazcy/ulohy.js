@@ -566,7 +566,7 @@ function zamekZUloh(tema, z) {
     // správná odpověď musí zůstat i po zkrácení na `pocet` možností
     const spravne = u.moznosti[u.spravna];
     const moznosti = zamichej([spravne, ...u.moznosti.filter((m) => m !== spravne).slice(0, pocet - 1)]);
-    return { otazka: u.otazka, moznosti, spravna: moznosti.indexOf(spravne), maleMoznosti: moznosti.some((m) => m.length > 6) };
+    return { pokyn: u.pokyn, otazka: u.otazka, moznosti, spravna: moznosti.indexOf(spravne), maleMoznosti: moznosti.some((m) => m.length > 6) };
   }
   // doplňovačka / diktát: jedno slovo s mezerou
   const veta = rozeber(nahodne(def.vety));
