@@ -478,7 +478,7 @@ async function navstevaMesta(id) {
   plocha.append(kouzlo);
   const uEl = div('uloha');
   plocha.append(uEl);
-  const uloha = vytvorUlohu(tema, { diktat: umimMluvit('cs-CZ'), nedavno: stav.nedavno });
+  const uloha = vytvorUlohu(tema, { diktat: umimMluvit('cs-CZ'), nedavno: stav.nedavno, podtypy: stav.stat[tema.id]?.podtypy });
   // pamatuje si posledních 300 použitých vět a zadání, ať se neopakují dřív, než se vystřídají ostatní
   stav.nedavno = [...(stav.nedavno || []).filter((x) => !uloha.pouzite.includes(x)), ...uloha.pouzite].slice(-300);
   $('#panel-zavrit').hidden = true; // úloha se dodělá (nebo prohraje), neutíká se od ní
@@ -541,6 +541,8 @@ function zapisStatistiku(tema, uloha, v) {
   const s = (stav.stat[tema.id] ||= { ok: 0, chyb: 0, podtypy: {} });
   const p = (s.podtypy[uloha.podtyp] ||= { ok: 0, chyb: 0 });
   if (v.ok) { s.ok++; p.ok++; } else { s.chyb++; p.chyb++; }
+  // druhy chyb (u násobení mezivýsledek / přenos / součet, u rýsování postup …) pro rodiče
+  for (const [d, n] of Object.entries(v.druhy || {})) { s.druhy ||= {}; s.druhy[d] = (s.druhy[d] || 0) + n; }
   for (const c of v.chyby) stav.chyby.unshift({ kdy: Date.now(), tema: tema.id, text: c });
   stav.chyby = stav.chyby.slice(0, 60);
   uloz();
@@ -644,6 +646,8 @@ function nastaveni() {
   for (const t of temata) {
     const s = stav.stat[t.id];
     html += `<tr><td>${t.nazev}</td><td>${s?.ok || 0}</td><td>${s?.chyb || 0}</td></tr>`;
+    const d = Object.entries(s?.druhy || {}).filter(([, n]) => n).sort((x, y) => y[1] - x[1]);
+    if (d.length) html += `<tr class="druhy-chyb"><td colspan="3">chyby: ${d.map(([k, n]) => `${DRUHY_CHYB[k] || k} ${n}×`).join(', ')}</td></tr>`;
   }
   html += '</table>';
   if (stav.chyby.length) {
@@ -667,6 +671,10 @@ function nastaveni() {
 }
 
 // ---------- drobnosti ----------
+const DRUHY_CHYB = {
+  mezivysledek: 'mezivýsledek (řádek násobení)', nasobeni: 'násobilka', prenos: 'přenos (co si pamatuji)',
+  soucet: 'sčítání mezivýsledků', rysovani: 'rýsování', postup: 'postup rýsování', poradi: 'pořadí kroků',
+};
 const pauza = (ms) => new Promise((r) => setTimeout(r, ms));
 // 754 000 ms → „12 min 34 s“
 function formatCas(ms) {

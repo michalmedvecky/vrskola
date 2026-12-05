@@ -86,6 +86,7 @@ configMapGenerator:
       - web/strazcy/postava.js
       - web/strazcy/ulohy.js
       - web/strazcy/ulohy-ui.js
+      - web/strazcy/rysovani.js
       - web/strazcy/nalepky.js
       - web/strazcy/zvuky.js
       - web/strazcy/manifest.json
@@ -100,6 +101,10 @@ configMapGenerator:
       - web/strazcy/data/ukoly-pady.json
       - web/strazcy/data/ukoly-pocty.json
       - web/strazcy/data/ukoly-anglictina.json
+      - web/strazcy/data/ukoly-pravopis-z.json
+      - web/strazcy/data/ukoly-nasobeni.json
+      - web/strazcy/data/ukoly-rysovani.json
+      - web/strazcy/data/ukoly-anglictina-casy.json
   - name: vrskola-padam   # samostatná hra pro tablet na /padam/ (určování pádů, bez VR, bez serveru)
     files:
       - web/padam/index.html

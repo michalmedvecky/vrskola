@@ -1,0 +1,47 @@
+{
+  "id": "rysovani",
+  "nazev": "Rýsování kolmic a rovnoběžek trojúhelníkem s ryskou",
+  "kouzlo": "Kouzelné rýsování",
+  "ulohy": [
+    {
+      "typ": "rysovani-postup",
+      "vaha": 2,
+      "druhy": ["kolmice", "rovnobezka"],
+      "co": ["prilozeni", "poradi", "chyba"]
+    },
+    {
+      "typ": "rysovani",
+      "vaha": 3,
+      "druhy": ["kolmice", "rovnobezka"],
+      "az": { "podtyp": "rysovani-postup", "ok": 3 }
+    },
+    {
+      "typ": "vyber",
+      "vaha": 1,
+      "pokyn": "Vyber správnou odpověď.",
+      "polozky": [
+        { "otazka": "Přímky, které se nikdy neprotnou, jsou…", "moznosti": ["rovnoběžky", "kolmice", "různoběžky"] },
+        { "otazka": "Kolmice svírají úhel…", "moznosti": ["pravý (90°)", "ostrý", "tupý"] },
+        { "otazka": "Zápis <b>q ⟂ p</b> čteme:", "moznosti": ["přímka q je kolmá k přímce p", "přímka q je rovnoběžná s přímkou p", "přímka q protíná přímku p šikmo"] },
+        { "otazka": "Zápis <b>q ∥ p</b> čteme:", "moznosti": ["přímka q je rovnoběžná s přímkou p", "přímka q je kolmá k přímce p", "přímky q a p jsou stejně dlouhé"] },
+        { "otazka": "Ryska na trojúhelníku je kolmá…", "moznosti": ["k přeponě", "k pravítku", "k nejkratší straně"] },
+        { "otazka": "Kolmici k přímce p rýsujeme podél…", "moznosti": ["přepony, když ryska leží na p", "rysky", "odvěsny, když přepona leží na p"] },
+        { "otazka": "Kolik rovnoběžek s přímkou p prochází bodem A, který na p neleží?", "moznosti": ["právě jedna", "dvě", "nekonečně mnoho"] },
+        { "otazka": "Kolik kolmic k přímce p prochází bodem A?", "moznosti": ["právě jedna", "žádná", "nekonečně mnoho"] },
+        { "otazka": "Přímky, které se protínají, ale nejsou kolmé, jsou…", "moznosti": ["různoběžky", "rovnoběžky", "kolmice"] },
+        { "otazka": "Body a přímky značíme takto:", "moznosti": ["body velkým písmenem (A), přímky malým (p)", "body malým písmenem (a), přímky velkým (P)", "obojí velkým písmenem"] }
+      ]
+    }
+  ],
+  "zamky": {
+    "pokyn": "Odemkni truhlu:",
+    "polozky": [
+      { "otazka": "Značka pro „je kolmá“:", "moznosti": ["⟂", "∥", "="] },
+      { "otazka": "Značka pro „je rovnoběžná“:", "moznosti": ["∥", "⟂", "≠"] },
+      { "otazka": "Pravý úhel má…", "moznosti": ["90°", "45°", "180°"] },
+      { "otazka": "Nejdelší strana trojúhelníku s ryskou je…", "moznosti": ["přepona", "odvěsna", "ryska"] },
+      { "otazka": "Rovnoběžky se…", "moznosti": ["nikdy neprotnou", "protnou v pravém úhlu", "protnou šikmo"] },
+      { "otazka": "Kolmice se protínají v úhlu…", "moznosti": ["pravém", "ostrém", "tupém"] }
+    ]
+  }
+}

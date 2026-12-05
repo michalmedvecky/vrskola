@@ -271,3 +271,54 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .kino-tv { font-size: 96px; animation: kino-tv 1.6s ease-in-out infinite; }
 @keyframes kino-tv { 50% { transform: translateY(-8px) rotate(-3deg); } }
 .kino-stav { font-size: 22px; line-height: 1.5; max-width: 30em; position: relative; }
+
+/* ---------- písemné násobení: přenosy a vysvětlení chyby ---------- */
+.bunka.prenos-bunka { height: 30px; font-size: 20px; color: #c0392b; align-self: end; }
+.bunka.prenos-bunka.vstup { border-width: 2px; border-radius: 8px; width: 28px; justify-self: end; }
+.bunka.prenos-bunka.vstup.aktivni { border-width: 2px; }
+.bunka.prenos-bunka.hotovo { color: #c0392b; }
+.bunka.preskrtnuto { text-decoration: line-through; opacity: .45; }
+.vysvetleni-krok { min-height: 24px; font-weight: 800; color: #c0392b; text-align: center; font-size: 19px; }
+.vysvetleni-krok:empty { display: none; }
+
+/* ---------- angličtina: mezera ve větě ---------- */
+.mezera-slovo { display: inline-block; min-width: 70px; border-bottom: 4px solid var(--modra); color: transparent; }
+.zaklad { color: #8e44ad; font-weight: 700; }
+
+/* ---------- pořadí kroků ---------- */
+.poradi-hotove { margin: 4px 0 12px; padding-left: 30px; font-size: 19px; font-weight: 700; color: #1e8449; }
+.poradi-hotove:empty { display: none; }
+.poradi-hotove li { margin: 4px 0; animation: vyskoc .25s; }
+
+/* ---------- rýsování s trojúhelníkem ---------- */
+.rys-obal { background: #fff; border-radius: 16px; overflow: hidden; box-shadow: inset 0 0 0 3px #e8d8b8; }
+.rys-plocha { display: block; width: 100%; height: auto; touch-action: none; user-select: none; -webkit-user-select: none; }
+.rys-plocha line, .rys-plocha polygon, .rys-plocha rect { vector-effect: non-scaling-stroke; }
+.rys-popis { font-family: Georgia, serif; font-style: italic; font-weight: 700; fill: #2c3e50; }
+.rys-popis.zeleny { fill: #1e8449; }
+.trojuhelnik { cursor: grab; }
+.troj-telo { fill: rgba(120, 200, 230, .35); stroke: #2980b9; stroke-width: 2; }
+.troj-okno { fill: rgba(255, 255, 255, .55); stroke: #2980b9; stroke-width: 1; }
+.troj-stupnice line { stroke: #2980b9; stroke-width: 1; }
+.troj-ryska { stroke: #e74c3c; stroke-width: 2; stroke-dasharray: 8 5; }
+.troj-prepona { stroke: #2980b9; stroke-width: 3; }
+.trojuhelnik.ryska-ok .troj-ryska { stroke: var(--zelena); stroke-width: 4; stroke-dasharray: none; }
+.trojuhelnik.prepona-ok .troj-prepona { stroke: var(--zelena); stroke-width: 6; }
+.trojuhelnik.odlozeny { opacity: .25; pointer-events: none; }
+.troj-uchyt { cursor: pointer; }
+.troj-uchyt circle { fill: var(--zlata); stroke: #a0782b; stroke-width: 3; }
+.troj-uchyt text { fill: #4a3000; font-weight: 900; pointer-events: none; }
+.pravitko-telo { fill: rgba(245, 197, 24, .55); stroke: #a0782b; stroke-width: 2; }
+.pravitko-ryska { stroke: #7a5a12; stroke-width: 1; }
+.rys-cara { stroke: #1e8449; stroke-linecap: round; }
+.rys-cara.spatne { stroke: var(--cervena); stroke-dasharray: 14 8; }
+.rys-napoveda { min-height: 28px; text-align: center; font-weight: 800; margin: 8px 0; color: #7b5e57; font-size: 19px; }
+.rys-tlacitka { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.rys-tl:disabled { opacity: .45; }
+.rys-obrazky { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.rys-obrazek { position: relative; padding: 4px; background: #fff; }
+.rys-obrazek .rys-plocha { border-radius: 10px; }
+.rys-pismeno { position: absolute; left: 8px; top: 4px; font-size: 22px; font-weight: 900; }
+.druhy-chyb td { font-size: 14px; color: #c0392b; padding-top: 0; }
+.tl.male { font-size: 17px; padding: 10px 14px; }
+.rys-tlacitka[hidden] { display: none; }
