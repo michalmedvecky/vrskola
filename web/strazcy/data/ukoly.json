@@ -1,8 +1,13 @@
 {
   "baliky": [
     {
-      "id": "4-trida",
-      "nazev": "4. třída: co teď potřebuje procvičit",
+      "id": "4-trida-prosinec",
+      "nazev": "4. třída, prosinec: Z, násobení po krocích, rýsování, I play × I am playing",
+      "temata": ["ukoly-pravopis-z.json", "ukoly-nasobeni.json", "ukoly-rysovani.json", "ukoly-anglictina-casy.json", "ukoly-pady.json"]
+    },
+    {
+      "id": "4-trida-listopad",
+      "nazev": "4. třída, listopad: P a S, pády, odčítání a složené příklady, present simple",
       "temata": ["ukoly-pravopis.json", "ukoly-pady.json", "ukoly-pocty.json", "ukoly-anglictina.json"]
     }
   ]

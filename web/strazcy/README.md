@@ -29,6 +29,7 @@ Na tabletu jde stránku přidat na plochu (manifest, spustí se přes celou obra
 | `postava.js` | vymyšlená postavička a její volby (kůže, vlasy, oblečení, pokrývka hlavy, brašnička) |
 | `ulohy.js` | „motory“ úloh: z dat témat vyrábí konkrétní úlohy a otázky na zámky (bez DOM, testuje se v Node) |
 | `ulohy-ui.js` | zobrazení úloh a kontrola každého kroku |
+| `rysovani.js` | rýsování trojúhelníkem s ryskou (posun a otáčení prsty, pravítko), obrázky přiložení a kontrola výkresu |
 | `nalepky.js`, `zvuky.js` | nálepky a hodnosti, zvuky (WebAudio) a předčítání (speechSynthesis) |
 | `data/` | **vyměnitelná data**: mapy a sady úkolů |
 
@@ -60,13 +61,18 @@ se generují, takže se prakticky neopakují. Typy úloh:
 
 | typ | data | co dítě dělá |
 |---|---|---|
-| `doplnovacka` | `vety: ["Kůň klop[ý]tl…"]`, `minMezer` | doplňuje písmena jedno po druhém; špatná možnost ze `zamena`, nebo výslovně `[ý\|í]` (první je správná) |
+| `doplnovacka` | `vety: ["Kůň klop[ý]tl…"]`, `minMezer`, `nahlas: true` | doplňuje písmena jedno po druhém; špatná možnost ze `zamena`, nebo výslovně `[ý\|í]` (první je správná). S `nahlas` je to krátký diktát: hra text přečte (a tlačítko 🔊 znovu) |
 | `diktat` | `vety` jako výše, `moznosti` | hra větu přečte nahlas, dítě vybere správně napsanou ze 2–3 variant (bez českého hlasu v tabletu se vynechá) |
 | `urcovani` | `vety: ["Babička dala [vnučce\|3] [jablko\|4]."]`, `moznosti: [{hodnota, popis, napoveda}]`, `minSlov` | u každého zvýrazněného slova vybere hodnotu (pády, ale klidně slovní druhy, rody…) |
-| `vyber` | `polozky: [{otazka, moznosti: ["správně", "špatně", …]}]` | obecná otázka s výběrem |
-| `pisemne` | `operace: "-"` nebo `"×"`, rozsahy `a`, `b`, u odčítání `minPrechodu` | počítá pod sebou zprava, každá číslice se kontroluje hned; u násobení dvojciferným nejdřív mezivýsledky, pak součet |
+| `vyber` | `polozky: [{otazka, moznosti: ["správně", "špatně", …]}]` nebo `generator: "present-casy"` se `slovnik` | obecná otázka s výběrem; generátor dělá věty present simple × continuous (I play × I am playing) podle signálních slov |
+| `pisemne` | `operace: "-"` nebo `"×"`, rozsahy `a`, `b`, u odčítání `minPrechodu` | počítá pod sebou zprava, každá číslice se kontroluje hned; u násobení dvojciferným nejdřív mezivýsledky, pak součet. S `prenosy: true` píše i malá čísla „pamatuji si“ a při chybě vidí vysvětlení (7 × 8 + 2 = 58 → píšeš 8, pamatuješ si 5); rodič vidí, jestli chybuje v mezivýsledcích, přenosech, nebo součtu |
 | `slozene` | `sablony: [{vyraz: "(a − b) × c", a: [40, 300], …}]`, `max` | nejdřív vybere, co se počítá první, pak zapisuje mezivýsledky; generátor hlídá celá nezáporná čísla |
-| `skladani` | `polozky: [{pokyn, predloha, vysledek, navic}]` nebo `generator: "present-simple"` se `slovnik` | skládá větu z kartiček, kartičky navíc jsou chytáky (`Do`/`Does`, `plays`) |
+| `skladani` | `polozky: [{pokyn, predloha, vysledek, navic}]` nebo `generator: "present-simple"` se `slovnik` | skládá větu z kartiček, kartičky navíc jsou chytáky (`Do`/`Does`, `plays`); taky `generator: "present-casy"` |
+| `rysovani-postup` | `druhy: ["kolmice", "rovnobezka"]`, `co: ["prilozeni", "poradi", "chyba"]` | vybere správně přiložený trojúhelník, seřadí kroky postupu, nebo najde chybu na hotovém výkresu |
+| `rysovani` | `druhy` jako výše | narýsuje kolmici / rovnoběžku bodem A: trojúhelník posouvá a otáčí prsty, u rovnoběžky přiloží pravítko a klouže po něm |
+
+Co platí pro všechny typy: `az: {podtyp: "rysovani-postup", ok: 3}` = úloha se objeví až po 3 zvládnutých úlohách daného
+podtypu (nejdřív postup, pak rýsování). `"slovnik": "@sport"` vezme slovník z `slovniky.sport` v tématu (sdílí ho víc úloh).
 
 Zámky truhel (`zamky`): `slova: ["p[y]tel", …]` (chybějící písmeno), `polozky: [{otazka, moznosti}]`,
 `generator: "pocty-zpameti"` (násobilka, sčítání a odčítání zpaměti) nebo `generator: "z-uloh"` (otázka se

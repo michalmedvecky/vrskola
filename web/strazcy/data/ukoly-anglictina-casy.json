@@ -1,0 +1,118 @@
+{
+  "id": "anglictina-casy",
+  "nazev": "Angličtina: I play × I am playing, slovíčka ke sportu",
+  "kouzlo": "Kouzlo z ostrovů",
+  "jazykRec": "en-GB",
+  "ulohy": [
+    {
+      "typ": "vyber",
+      "vaha": 3,
+      "generator": "present-casy",
+      "moznosti": 3,
+      "pokyn": "Děje se to <b>teď</b>, nebo <b>pravidelně</b>? Doplň správný tvar:",
+      "slovnik": "@sport"
+    },
+    {
+      "typ": "skladani",
+      "vaha": 2,
+      "generator": "present-casy",
+      "pokyny": {
+        "ted": "Poskládej větu. Děje se to <b>právě teď</b>:",
+        "pravidelne": "Poskládej větu. Dělá to <b>pravidelně</b>:"
+      },
+      "slovnik": "@sport"
+    },
+    {
+      "typ": "vyber",
+      "vaha": 2,
+      "pokyn": "Sportovní slovíčka:",
+      "polozky": [
+        { "otazka": "Jak se řekne anglicky <b>fotbal</b>?", "moznosti": ["football", "basketball", "volleyball"] },
+        { "otazka": "Jak se řekne anglicky <b>plavání</b>?", "moznosti": ["swimming", "skiing", "skating"] },
+        { "otazka": "Jak se řekne anglicky <b>lyžování</b>?", "moznosti": ["skiing", "skating", "swimming"] },
+        { "otazka": "Jak se řekne anglicky <b>bruslení</b>?", "moznosti": ["skating", "skiing", "sailing"] },
+        { "otazka": "Jak se řekne anglicky <b>jízda na kole</b>?", "moznosti": ["cycling", "running", "riding a horse"] },
+        { "otazka": "Jak se řekne anglicky <b>běhání</b>?", "moznosti": ["running", "riding", "rowing"] },
+        { "otazka": "Jak se řekne anglicky <b>hokej</b>?", "moznosti": ["ice hockey", "ice skating", "hockey stick"] },
+        { "otazka": "Jak se řekne anglicky <b>míč</b>?", "moznosti": ["ball", "bat", "goal"] },
+        { "otazka": "Jak se řekne anglicky <b>branka</b> (gól)?", "moznosti": ["goal", "ball", "team"] },
+        { "otazka": "Jak se řekne anglicky <b>tým</b>?", "moznosti": ["team", "match", "coach"] },
+        { "otazka": "Jak se řekne anglicky <b>trenér</b>?", "moznosti": ["coach", "player", "team"] },
+        { "otazka": "Jak se řekne anglicky <b>hráč</b>?", "moznosti": ["player", "coach", "winner"] },
+        { "otazka": "Jak se řekne anglicky <b>vyhrát</b>?", "moznosti": ["win", "lose", "throw"] },
+        { "otazka": "Jak se řekne anglicky <b>prohrát</b>?", "moznosti": ["lose", "win", "catch"] },
+        { "otazka": "Jak se řekne anglicky <b>házet</b>?", "moznosti": ["throw", "catch", "kick"] },
+        { "otazka": "Jak se řekne anglicky <b>chytat</b>?", "moznosti": ["catch", "throw", "jump"] },
+        { "otazka": "Jak se řekne anglicky <b>kopat</b> (do míče)?", "moznosti": ["kick", "catch", "climb"] },
+        { "otazka": "Jak se řekne anglicky <b>skákat</b>?", "moznosti": ["jump", "climb", "run"] },
+        { "otazka": "Jak se řekne anglicky <b>lézt</b> (na stěnu)?", "moznosti": ["climb", "jump", "swim"] },
+        { "otazka": "Jak se řekne anglicky <b>helma</b>?", "moznosti": ["helmet", "racket", "boots"] },
+        { "otazka": "Jak se řekne anglicky <b>raketa</b> (na tenis)?", "moznosti": ["racket", "bat", "helmet"] },
+        { "otazka": "Jak se řekne anglicky <b>zápas</b>?", "moznosti": ["match", "team", "race"] },
+        { "otazka": "Jak se řekne anglicky <b>závod</b>?", "moznosti": ["race", "match", "rest"] },
+        { "otazka": "Co znamená <b>gymnastics</b>?", "moznosti": ["gymnastika", "atletika", "tělocvična"], "mluvit": "gymnastics", "jazyk": "en-GB" },
+        { "otazka": "Co znamená <b>skiing</b>?", "moznosti": ["lyžování", "bruslení", "plavání"], "mluvit": "skiing", "jazyk": "en-GB" },
+        { "otazka": "Co znamená <b>skating</b>?", "moznosti": ["bruslení", "lyžování", "skákání"], "mluvit": "skating", "jazyk": "en-GB" },
+        { "otazka": "Co znamená <b>coach</b>?", "moznosti": ["trenér", "hráč", "autobus do školy"], "mluvit": "coach", "jazyk": "en-GB" },
+        { "otazka": "Co znamená <b>lose</b>?", "moznosti": ["prohrát", "vyhrát", "hrát"], "mluvit": "lose", "jazyk": "en-GB" },
+        { "otazka": "Co znamená <b>throw</b>?", "moznosti": ["házet", "chytat", "kopat"], "mluvit": "throw", "jazyk": "en-GB" },
+        { "otazka": "Co znamená <b>climbing</b>?", "moznosti": ["lezení", "skákání", "běhání"], "mluvit": "climbing", "jazyk": "en-GB" },
+        { "otazka": "Doplň: I ___ football.", "moznosti": ["play", "go", "do"] },
+        { "otazka": "Doplň: We ___ swimming on Sundays.", "moznosti": ["go", "play", "do"] },
+        { "otazka": "Doplň: My sister ___ judo.", "moznosti": ["does", "plays", "goes"] },
+        { "otazka": "Doplň: They ___ tennis after school.", "moznosti": ["play", "go", "do"] },
+        { "otazka": "Doplň: I ___ skiing in winter.", "moznosti": ["go", "play", "do"] },
+        { "otazka": "Doplň: Tom ___ gymnastics.", "moznosti": ["does", "plays", "goes"] },
+        { "otazka": "Doplň: We ___ basketball in PE.", "moznosti": ["play", "do", "go"] },
+        { "otazka": "Doplň: She ___ karate on Mondays.", "moznosti": ["does", "plays", "goes"] }
+      ]
+    }
+  ],
+  "slovniky": {
+    "sport": {
+      "podmety": [
+        { "slovo": "I", "osoba": "1" },
+        { "slovo": "you", "osoba": "2" },
+        { "slovo": "we", "osoba": "1pl" },
+        { "slovo": "they", "osoba": "3pl" },
+        { "slovo": "he", "osoba": "3" },
+        { "slovo": "she", "osoba": "3" },
+        { "slovo": "Tom", "osoba": "3" },
+        { "slovo": "Anna", "osoba": "3" },
+        { "slovo": "my brother", "osoba": "3" },
+        { "slovo": "my friends", "osoba": "3pl" },
+        { "slovo": "the children", "osoba": "3pl" },
+        { "slovo": "our team", "osoba": "3" }
+      ],
+      "cinnosti": [
+        { "zaklad": "play", "tvar3": "plays", "ing": "playing", "predmet": "football" },
+        { "zaklad": "play", "tvar3": "plays", "ing": "playing", "predmet": "tennis" },
+        { "zaklad": "play", "tvar3": "plays", "ing": "playing", "predmet": "basketball" },
+        { "zaklad": "play", "tvar3": "plays", "ing": "playing", "predmet": "ice hockey" },
+        { "zaklad": "go", "tvar3": "goes", "ing": "going", "predmet": "swimming" },
+        { "zaklad": "go", "tvar3": "goes", "ing": "going", "predmet": "skiing" },
+        { "zaklad": "go", "tvar3": "goes", "ing": "going", "predmet": "skating" },
+        { "zaklad": "do", "tvar3": "does", "ing": "doing", "predmet": "judo" },
+        { "zaklad": "do", "tvar3": "does", "ing": "doing", "predmet": "gymnastics" },
+        { "zaklad": "ride", "tvar3": "rides", "ing": "riding", "predmet": "a bike" },
+        { "zaklad": "ride", "tvar3": "rides", "ing": "riding", "predmet": "a horse" },
+        { "zaklad": "swim", "tvar3": "swims", "ing": "swimming", "predmet": "in the pool" },
+        { "zaklad": "run", "tvar3": "runs", "ing": "running", "predmet": "in the park" },
+        { "zaklad": "climb", "tvar3": "climbs", "ing": "climbing", "predmet": "the wall" },
+        { "zaklad": "kick", "tvar3": "kicks", "ing": "kicking", "predmet": "the ball" },
+        { "zaklad": "dance", "tvar3": "dances", "ing": "dancing", "predmet": "" },
+        { "zaklad": "skate", "tvar3": "skates", "ing": "skating", "predmet": "on the lake" },
+        { "zaklad": "watch", "tvar3": "watches", "ing": "watching", "predmet": "a match" }
+      ],
+      "pravidelne": ["every day", "every Saturday", "on Mondays", "after school", "every week", "in winter", "twice a week"],
+      "pravidelneUvod": ["usually", "often", "always", "sometimes"],
+      "ted": ["now", "right now", "at the moment"],
+      "tedUvod": ["Look!", "Listen!"]
+    }
+  },
+  "zamky": {
+    "generator": "z-uloh",
+    "pokyn": "Která věta je kouzelná (správně)?",
+    "moznosti": 2
+  }
+}

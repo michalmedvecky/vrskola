@@ -1,0 +1,40 @@
+{
+  "id": "nasobeni",
+  "nazev": "Písemné násobení po krocích (mezivýsledky a přenosy)",
+  "kouzlo": "Kouzelné násobení",
+  "ulohy": [
+    {
+      "typ": "pisemne",
+      "vaha": 2,
+      "operace": "×",
+      "prenosy": true,
+      "pokyn": "Vynásob pod sebou. Piš od jednotek a malým číslem si zapiš, kolik si pamatuješ.",
+      "a": [124, 989],
+      "b": [3, 9]
+    },
+    {
+      "typ": "pisemne",
+      "vaha": 1,
+      "operace": "×",
+      "prenosy": true,
+      "pokyn": "Vynásob pod sebou. Piš od jednotek a malým číslem si zapiš, kolik si pamatuješ.",
+      "a": [1203, 9879],
+      "b": [3, 9]
+    },
+    {
+      "typ": "pisemne",
+      "vaha": 3,
+      "operace": "×",
+      "prenosy": true,
+      "pokyn": "Vynásob pod sebou. Nejdřív jednotkami, pak desítkami (o místo doleva), nakonec mezivýsledky sečti.",
+      "a": [23, 489],
+      "b": [12, 49]
+    }
+  ],
+  "zamky": {
+    "generator": "pocty-zpameti",
+    "druhy": ["x"],
+    "pokyn": "Kolik to je?",
+    "moznosti": 3
+  }
+}

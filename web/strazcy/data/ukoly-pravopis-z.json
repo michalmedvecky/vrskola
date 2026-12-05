@@ -1,0 +1,124 @@
+{
+  "id": "pravopis-z",
+  "nazev": "Vyjmenovaná slova po Z (+ opakování B, L, M, P, S)",
+  "kouzlo": "Kouzelný nápis",
+  "zamena": { "y": "i", "i": "y", "ý": "í", "í": "ý" },
+  "ulohy": [
+    {
+      "typ": "doplnovacka",
+      "vaha": 3,
+      "pokyn": "Oprav kouzelný nápis: doplň písmenka, ať truhla vydá klíč.",
+      "minMezer": 3,
+      "vety": [
+        "Z[í]tra musíme vstávat brz[y] ráno.",
+        "Pes vyplázl jaz[y]k, protože mu bylo horko.",
+        "Jak se naz[ý]vá tvoje kočka?",
+        "Na letišti v Ruz[y]ni přistálo velké letadlo.",
+        "V z[i]mě jezdíme na hory.",
+        "Učíme se ciz[í] jaz[y]k.",
+        "Mám na jaz[ý]čku kousek čokolády.",
+        "Kamarádka mě vyz[ý]vá k závodu.",
+        "Z lesa se oz[ý]vá kukačka.",
+        "Babička nás poz[ý]vá na nedělní oběd.",
+        "Kluk z[í]vá, protože je unavený.",
+        "Na bundě mám nový z[i]p.",
+        "Z[i]mní prázdniny začnou brz[y].",
+        "Do školy nosím jaz[y]kovou učebnici.",
+        "Ten strom se naz[ý]vá l[í]pa.",
+        "Na hřišti se oz[ý]valo veselé volání.",
+        "Had vyplazuje jaz[y]k.",
+        "Učitel vyz[ý]vá děti, aby byly potichu.",
+        "Táta volá: Pojďte brz[y] domů!",
+        "Ten obchod se naz[ý]vá U Lva.",
+        "Brz[y] ráno z[í]vám jako hroch.",
+        "Česk[ý] jaz[y]k je náš mateřsk[ý] jaz[y]k.",
+        "V z[i]mě s[i] obleču teplou bundu.",
+        "Jaz[y]kem cítíme, co je sladké.",
+        "Kdo se oz[ý]vá za dveřmi?",
+        "Brz[y] bude venku z[i]ma."
+      ]
+    },
+    {
+      "typ": "doplnovacka",
+      "vaha": 2,
+      "pokyn": "Opakování B, L, M, P, S: doplň písmenka.",
+      "minMezer": 3,
+      "vety": [
+        "B[y]dlíme v novém b[y]tě.",
+        "Kob[y]la a b[ý]k se pasou na louce.",
+        "B[y]strý pes hlídá dob[y]tek.",
+        "Na louce rostou b[y]linky a b[í]lé kopretiny.",
+        "Sl[y]šíš, jak se bl[ý]ská?",
+        "Řeka pl[y]ne kolem ml[ý]na.",
+        "Nepl[ý]tvej vodou, když s[i] čistíš zuby!",
+        "Na l[y]žích jezdíme v zimě.",
+        "M[y] jsme si um[y]li ruce.",
+        "Hm[y]z bzučí kolem lampy.",
+        "M[y]š utekla do díry před kocourem.",
+        "M[y]slím, že se m[ý]líš.",
+        "Zam[y]kej dveře, když odcházíš.",
+        "Kůň klop[ý]tl a ztratil podkovu z kop[y]ta.",
+        "Včely nosí p[y]l do úlu a p[i]lně pracují.",
+        "Děda nesl p[y]tel p[í]sku na zahradu.",
+        "P[y]šný kohout si čep[ý]řil peří.",
+        "Netop[ý]r spí v jeskyni hlavou dolů.",
+        "S[ý]kora sedí na s[í]ti u okna.",
+        "S[y]n s[y]pe zrní slepicím.",
+        "Maminka koupila s[ý]r a s[i]rup.",
+        "S[y]sel se schoval do nory, protože bylo s[y]chravo.",
+        "Po obědě byl Matěj s[y]tý a spokojený.",
+        "Táta má velkou s[í]lu a unese těžký p[y]tel."
+      ]
+    },
+    {
+      "typ": "doplnovacka",
+      "vaha": 2,
+      "nahlas": true,
+      "pokyn": "Krátký diktát: poslechni si text a doplň písmenka.",
+      "minMezer": 1,
+      "vety": [
+        "Ráno jsme vstali brz[y]. Babička nás poz[ý]vala na snídani. Na stole b[y]l s[ý]r a med.",
+        "Kluci hrají na hřišti fotbal. Z dálky se oz[ý]vá p[í]skání. Ondra m[y]slí, že vyhrají.",
+        "Naše kočka se naz[ý]vá Micka. Ráda s[i] lehne na p[í]sek a z[í]vá.",
+        "V lese b[y]dlí s[y]sel. Ráno s[i] um[y]je packy a jde hledat zrní.",
+        "Pes Alík vyplázl jaz[y]k. Je mu horko, a tak p[i]je vodu z misky.",
+        "V z[i]mě jezdíme na hory. Táta nás učí jezdit na l[y]žích. Brz[y] to budu umět taky.",
+        "Učíme se ciz[í] jaz[y]k. Paní učitelka nás vyz[ý]vá ke čtení. Nejlépe čte Ema.",
+        "Na letišti v Ruz[y]ni přistálo letadlo. Na křídlech se třp[y]tilo slunce.",
+        "Netop[ý]r spí celý den. V noci létá a chytá hm[y]z.",
+        "Z[í]tra půjdeme brz[y] spát. Ráno pojedeme k babičce do ml[ý]na.",
+        "Kob[y]la má malé hříbě. Na pastvě se oz[ý]vá jeho veselé řehtání.",
+        "S[ý]kora s[i] postavila hnízdo. Do budky nosí p[í]rka a mech."
+      ]
+    },
+    {
+      "typ": "diktat",
+      "vaha": 1,
+      "pokyn": "Poslouchej kouzelnou větu a vyber, který nápis je správně.",
+      "moznosti": 3,
+      "vety": [
+        "Z[í]tra musíme vstávat brz[y] ráno.",
+        "Učíme se ciz[í] jaz[y]k.",
+        "Kamarádka mě vyz[ý]vá k závodu.",
+        "Kluk z[í]vá, protože je unavený.",
+        "Z lesa se oz[ý]vá kukačka.",
+        "Babička nás poz[ý]vá na nedělní oběd.",
+        "Z[i]mní prázdniny začnou brz[y].",
+        "Mám na jaz[ý]čku kousek čokolády.",
+        "B[y]strý pes hlídá dob[y]tek.",
+        "M[y]slím, že se m[ý]líš.",
+        "S[y]n s[y]pe zrní slepicím.",
+        "Řeka pl[y]ne kolem ml[ý]na."
+      ]
+    }
+  ],
+  "zamky": {
+    "pokyn": "Které písmenko chybí?",
+    "slova": [
+      "brz[y]", "jaz[y]k", "jaz[ý]ček", "jaz[y]kový", "naz[ý]vat", "vyz[ý]vat", "oz[ý]vat se", "poz[ý]vat", "Ruz[y]ně",
+      "z[i]ma", "z[í]vat", "z[i]p", "z[í]tra", "ciz[í]", "z[i]mní", "z[i]sk",
+      "b[ý]t", "b[y]dlit", "kob[y]la", "b[y]strý", "ml[ý]n", "l[y]že", "m[y]š", "hm[y]z", "m[y]slet",
+      "p[y]tel", "netop[ý]r", "p[y]l", "s[ý]r", "s[y]n", "s[ý]kora", "s[y]sel"
+    ]
+  }
+}

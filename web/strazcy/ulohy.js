@@ -9,7 +9,9 @@
 //   vyber       – obecné otázky s výběrem z možností (první možnost je správná)
 //   pisemne     – písemné odčítání / násobení pod sebou, kontrola každé číslice
 //   slozene     – složené příklady počítané po krocích (šablony s proměnnými)
-//   skladani    – skládání věty z kartiček (pevné položky nebo generátor present-simple)
+//   skladani    – skládání věty z kartiček (pevné položky nebo generátory present-simple, present-casy)
+//   rysovani    – opravdové rýsování kolmice / rovnoběžky trojúhelníkem s ryskou (posouvá se a otáčí prsty)
+//   rysovani-postup – jak se to dělá: správné přiložení trojúhelníku, pořadí kroků, najdi chybu na výkresu
 
 export const nahodne = (pole) => pole[Math.floor(Math.random() * pole.length)];
 export const cislo = ([min, max]) => min + Math.floor(Math.random() * (max - min + 1));
@@ -76,7 +78,9 @@ function doplnovacka(def, tema) {
     }
   });
   const reseni = vybrane.map((v) => rozeber(v).map((c) => (typeof c === 'string' ? esc(c) : `<b>${esc(c.moznosti[0])}</b>`)).join('')).join(' ');
-  return { typ: 'postupne', pokyn: def.pokyn, casti, reseni, popis: vybrane.map((v) => textVety(rozeber(v))).join(' ') };
+  const popis = vybrane.map((v) => textVety(rozeber(v))).join(' ');
+  // nahlas: krátký diktát – hra text přečte a dítě doplňuje podle poslechu
+  return { typ: 'postupne', pokyn: def.pokyn, casti, reseni, popis, mluvit: def.nahlas ? popis : undefined, jazyk: 'cs-CZ' };
 }
 
 function diktat(def, tema) {
@@ -132,6 +136,7 @@ function urcovani(def) {
 }
 
 function vyber(def) {
+  if (def.generator === 'present-casy') return vyberCasy(def);
   const p = pouzij(cerstve(def.polozky)[0]);
   const moznosti = zamichej(p.moznosti);
   return {
@@ -169,7 +174,7 @@ function pisemne(def) {
   const vysledek = def.operace === '-' ? a - b : a * b;
   const znak = def.operace === '-' ? '−' : '×';
   return {
-    typ: 'sloupec', pokyn: def.pokyn, operace: def.operace, a, b, vysledek,
+    typ: 'sloupec', pokyn: def.pokyn, operace: def.operace, a, b, vysledek, prenosy: !!def.prenosy && def.operace === '×',
     reseni: `${a} ${znak} ${b} = <b>${vysledek}</b>`, popis: `${a} ${znak} ${b}`,
   };
 }
@@ -306,6 +311,7 @@ function rozdelVysledek(p) {
 }
 function skladaniPolozka(def) {
   if (def.generator === 'present-simple') return presentSimple(def);
+  if (def.generator === 'present-casy') return skladaniCasy(def);
   return rozdelVysledek(pouzij(cerstve(def.polozky)[0]));
 }
 function skladani(def, tema) {
@@ -317,8 +323,163 @@ function skladani(def, tema) {
   };
 }
 
-const TYPY = { doplnovacka, diktat, urcovani, vyber, pisemne, slozene, skladani };
+// --- present simple × present continuous (I play × I am playing) ---
+// slovnik: { podmety: [{slovo, osoba: 1|2|3|1pl|3pl}], cinnosti: [{zaklad, tvar3, ing, predmet}],
+//            pravidelne: ["every day", …] (na konci věty), pravidelneUvod: ["usually", …] (před slovesem),
+//            ted: ["now", …] (na konci), tedUvod: ["Look!", …] (na začátku) }
+const BE = { '1': 'am', '2': 'are', '3': 'is', '1pl': 'are', '3pl': 'are' };
+function vetaCasy(def) {
+  const sl = def.slovnik;
+  let v;
+  for (let pokus = 0; pokus < 20; pokus++) {
+    const podmet = nahodne(sl.podmety);
+    const c = nahodne(sl.cinnosti);
+    const ted = Math.random() < 0.5;
+    const kl = `${podmet.slovo}|${c.zaklad}|${ted}`;
+    v = { podmet, c, ted, kl };
+    if (!nedavno.has(kl)) break;
+  }
+  const { podmet, c, ted } = v;
+  pouzite.push(v.kl);
+  const treti = podmet.osoba === '3';
+  const be = BE[podmet.osoba];
+  let uvod = '', vsunuto = '', konec = '';
+  if (ted) {
+    if (sl.tedUvod?.length && Math.random() < 0.35) uvod = nahodne(sl.tedUvod);
+    else konec = nahodne(sl.ted);
+  } else if (sl.pravidelneUvod?.length && Math.random() < 0.4) vsunuto = nahodne(sl.pravidelneUvod);
+  else konec = nahodne(sl.pravidelne);
+  const zacatek = velke(podmet.slovo); // i po „Look!“ začíná nová věta
+  return {
+    podmet, c, ted, treti, be, uvod, vsunuto, konec, zacatek,
+    tvarSimple: treti ? c.tvar3 : c.zaklad, tvarCont: `${be} ${c.ing}`, pred: c.predmet || '',
+  };
+}
+const slozVetu = (v, sloveso) => [v.uvod, v.zacatek, v.vsunuto, sloveso, v.pred, v.konec].filter(Boolean).join(' ') + '.';
+const vysvetleniCasu = (v) => (v.ted
+  ? 'Děje se to <b>právě teď</b> → <b>am / is / are + -ing</b>'
+  : 'Dělá to <b>pravidelně</b> → present simple' + (v.treti ? ' (he / she / it → <b>-s</b>)' : ''));
+function vyberCasy(def) {
+  const v = vetaCasy(def);
+  const spravne = v.ted ? v.tvarCont : v.tvarSimple;
+  const moznosti = [spravne, v.ted ? v.tvarSimple : v.tvarCont];
+  // třetí chyták: špatná shoda (play × plays, is × are)
+  if ((def.moznosti || 2) > 2) {
+    const shoda = v.ted ? `${v.be === 'is' ? 'are' : 'is'} ${v.c.ing}` : (v.treti ? v.c.zaklad : v.c.tvar3);
+    if (!moznosti.includes(shoda)) moznosti.push(shoda);
+  }
+  const mezera = `<span class="mezera-slovo">_____</span> <i class="zaklad">(${esc(v.c.zaklad)})</i>`;
+  const otazka = [v.uvod, v.zacatek, v.vsunuto].filter(Boolean).map(esc).join(' ') + ' ' + mezera
+    + (v.pred ? ' ' + esc(v.pred) : '') + (v.konec ? ' ' + esc(v.konec) : '') + '.';
+  const veta = slozVetu(v, spravne);
+  const zam = zamichej(moznosti);
+  return {
+    typ: 'vyber', pokyn: def.pokyn || 'Doplň správný tvar slovesa:', otazka, moznosti: zam, spravna: zam.indexOf(spravne),
+    reseni: `${esc(veta)}<br><small>${vysvetleniCasu(v)}</small>`, popis: veta, zivoty: 1, rictPo: veta, jazyk: 'en-GB',
+  };
+}
+function skladaniCasy(def) {
+  const v = vetaCasy(def);
+  const tokeny = [v.uvod, v.zacatek, v.vsunuto, ...(v.ted ? [v.be, v.c.ing] : [v.tvarSimple]), v.pred, v.konec].filter(Boolean);
+  const navic = (v.ted ? [v.tvarSimple] : [v.c.ing, v.be]).filter((n) => !tokeny.includes(n));
+  const pokyn = v.ted ? (def.pokyny?.ted || 'Poskládej větu. Děje se to právě teď:') : (def.pokyny?.pravidelne || 'Poskládej větu. Dělá to pravidelně:');
+  const predloha = `${v.podmet.slovo} · ${v.c.zaklad}${v.pred ? ' ' + v.pred : ''} · ${v.uvod || v.vsunuto || v.konec}`;
+  return { pokyn, predloha, tokeny, navic, konec: '.', bezPredcitani: true };
+}
+
+// --- rýsování: přímka p (bod, úhel ve stupních) a bod A, plocha 800 × 500 ---
+function zadaniRysovani(druh) {
+  const uhel = nahodne([0, 0, 15, -15, 25, -25, 35, -35, 90, 60, -60]) + cislo([-4, 4]);
+  const r = (uhel * Math.PI) / 180;
+  const dir = [Math.cos(r), Math.sin(r)], norm = [-Math.sin(r), Math.cos(r)];
+  const stred = [400 + cislo([-50, 50]), 250 + cislo([-25, 25])];
+  // bod A: u kolmice někdy přímo na přímce, jinak 80–150 px od ní
+  const naPrimce = druh === 'kolmice' && Math.random() < 0.3;
+  const vzd = naPrimce ? 0 : nahodne([-1, 1]) * cislo([80, 150]);
+  const posun = cislo([-120, 120]);
+  let A = [stred[0] + dir[0] * posun + norm[0] * vzd, stred[1] + dir[1] * posun + norm[1] * vzd];
+  if (A[0] < 80 || A[0] > 720 || A[1] < 70 || A[1] > 430) { // mimo plochu: obrátit stranu
+    A = [stred[0] - dir[0] * posun - norm[0] * vzd, stred[1] - dir[1] * posun - norm[1] * vzd];
+  }
+  return { p: { bod: stred, uhel }, A: A.map(Math.round), naPrimce };
+}
+function rysovani(def) {
+  const druh = nahodne(def.druhy || ['kolmice', 'rovnobezka']);
+  const z = zadaniRysovani(druh);
+  return {
+    typ: 'rysuj', druh, ...z,
+    pokyn: druh === 'kolmice'
+      ? 'Narýsuj <b>kolmici</b> k přímce <i>p</i>, která prochází bodem <i>A</i>.'
+      : 'Narýsuj <b>rovnoběžku</b> s přímkou <i>p</i>, která prochází bodem <i>A</i>.',
+    reseni: druh === 'kolmice'
+      ? 'Ryska trojúhelníku musí ležet přesně na přímce p a přepona procházet bodem A. Pak rýsuješ podél přepony.'
+      : 'Přepona leží na přímce p, k odvěsně přiložíš pravítko, trojúhelník posuneš po pravítku k bodu A a rýsuješ podél přepony.',
+    popis: druh === 'kolmice' ? 'rýsování kolmice' : 'rýsování rovnoběžky',
+  };
+}
+export const POSTUP = {
+  kolmice: [
+    'Přiložím trojúhelník ryskou na přímku p.',
+    'Posunu ho po přímce p, až přepona prochází bodem A.',
+    'Podél přepony narýsuji přímku q.',
+    'Zapíšu: q ⟂ p.',
+  ],
+  rovnobezka: [
+    'Přiložím přeponu trojúhelníku na přímku p.',
+    'K odvěsně trojúhelníku přiložím pravítko.',
+    'Trojúhelník posunu po pravítku, až přepona prochází bodem A.',
+    'Podél přepony narýsuji přímku q a zapíšu: q ∥ p.',
+  ],
+};
+function rysovaniPostup(def) {
+  const druh = nahodne(def.druhy || ['kolmice', 'rovnobezka']);
+  const co = nahodne(def.co || ['prilozeni', 'poradi', 'chyba']);
+  const nazev = druh === 'kolmice' ? 'kolmici' : 'rovnoběžku';
+  pouzite.push(`${druh}|${co}`);
+  if (co === 'poradi') {
+    const kroky = POSTUP[druh];
+    return {
+      typ: 'poradi', pokyn: `Jak narýsuješ ${nazev} k přímce <i>p</i> bodem <i>A</i>? Klepej na kroky popořadě.`,
+      kroky, reseni: kroky.map((k, i) => `${i + 1}. ${esc(k)}`).join('<br>'), popis: `pořadí kroků (${nazev})`,
+    };
+  }
+  const z = zadaniRysovani(druh);
+  if (co === 'prilozeni') {
+    // tři obrázky: správné přiložení a dva časté omyly
+    const varianty = druh === 'kolmice' ? ['ok', 'prepona-na-p', 'mimo-a'] : ['ok', 'ryska-na-p', 'odvesna-na-p'];
+    const obrazky = zamichej(varianty);
+    return {
+      typ: 'obrazky', druh, ...z, obrazky, spravna: obrazky.indexOf('ok'),
+      pokyn: `Na kterém obrázku je trojúhelník přiložený správně, když rýsuješ <b>${nazev}</b> bodem <i>A</i>?`,
+      reseni: druh === 'kolmice' ? 'Ryska leží na přímce p a přepona prochází bodem A.' : 'Přepona leží na přímce p a k odvěsně je přiložené pravítko.',
+      popis: `přiložení trojúhelníku (${nazev})`, zivoty: 1,
+    };
+  }
+  // najdi chybu: hotový výkres – je přímka q opravdu kolmá / rovnoběžná a prochází bodem A?
+  if (z.naPrimce) { // bod A na přímce by se na výkresu špatně posuzoval: odsunout ho
+    const r = (z.p.uhel * Math.PI) / 180;
+    z.A = [z.A[0] - Math.sin(r) * 110, z.A[1] + Math.cos(r) * 110].map(Math.round);
+    z.naPrimce = false;
+  }
+  const chyba = nahodne(['zadna', 'uhel', 'mimo']);
+  const moznosti = ['Ano, je to správně.', druh === 'kolmice' ? 'Ne, q není kolmá k p.' : 'Ne, q není rovnoběžná s p.', 'Ne, q neprochází bodem A.'];
+  const spravna = { zadna: 0, uhel: 1, mimo: 2 }[chyba];
+  return {
+    typ: 'vykres', druh, ...z, chyba, uhelChyby: nahodne([-1, 1]) * cislo([9, 14]),
+    pokyn: `Matěj rýsoval ${nazev} q k přímce <i>p</i> bodem <i>A</i>. Udělal to dobře?`,
+    moznosti, spravna, reseni: moznosti[spravna], popis: `kontrola výkresu (${nazev}, ${chyba})`, zivoty: 1,
+  };
+}
+
+const TYPY = { doplnovacka, diktat, urcovani, vyber, pisemne, slozene, skladani, rysovani, 'rysovani-postup': rysovaniPostup };
+
 export const znameTypy = Object.keys(TYPY);
+
+// "slovnik": "@sport" = sdílený slovník z tema.slovniky.sport (ať se nemusí opisovat do každé úlohy)
+function rozbal(def, tema) {
+  if (typeof def.slovnik === 'string' && def.slovnik.startsWith('@')) return { ...def, slovnik: tema.slovniky?.[def.slovnik.slice(1)] };
+  return def;
+}
 
 function vazenyVyber(polozky) {
   const celkem = polozky.reduce((s, p) => s + (p.vaha ?? 1), 0);
@@ -334,7 +495,11 @@ export function vytvorUlohu(tema, moznosti = {}) {
   pouzite = [];
   let defy = tema.ulohy.filter((u) => TYPY[u.typ]);
   if (moznosti.diktat === false) defy = defy.filter((u) => u.typ !== 'diktat');
-  const def = vazenyVyber(defy);
+  // az: { podtyp, ok } = úloha se objeví, až dítě zvládne aspoň `ok` úloh daného podtypu (nejdřív postup, pak rýsování)
+  const zvladnuto = (pt) => moznosti.podtypy?.[pt]?.ok || 0;
+  const odemcene = defy.filter((u) => !u.az || moznosti.vse || zvladnuto(u.az.podtyp) >= u.az.ok);
+  if (odemcene.length) defy = odemcene;
+  const def = rozbal(vazenyVyber(defy), tema);
   const u = TYPY[def.typ](def, tema);
   u.tema = tema.id;
   u.podtyp = def.typ + (def.operace ? def.operace : '');
@@ -355,8 +520,8 @@ function zamekZeSlova(slovo, tema, pokyn) {
   return { pokyn, otazka: zobraz, moznosti, spravna: moznosti.indexOf(spravne) };
 }
 
-function pocetZpameti(pocet) {
-  const druh = nahodne(['x', 'x', '-', '+']);
+function pocetZpameti(pocet, druhy) {
+  const druh = nahodne(druhy || ['x', 'x', '-', '+']);
   let otazka, v;
   let blizko;
   if (druh === 'x') { const a = cislo([3, 9]), b = cislo([3, 9]); otazka = `${a} × ${b}`; v = a * b; blizko = [v + a, v - a, v + b, v - b, v + 1, v - 1]; }
@@ -369,7 +534,7 @@ function pocetZpameti(pocet) {
 
 function zamekZUloh(tema, z) {
   const defy = tema.ulohy.filter((u) => ['doplnovacka', 'diktat', 'urcovani', 'skladani', 'vyber'].includes(u.typ));
-  const def = nahodne(defy);
+  const def = rozbal(nahodne(defy), tema);
   const pocet = z.moznosti || 3;
   if (def.typ === 'urcovani') {
     const veta = rozeber(nahodne(def.vety));
@@ -398,7 +563,10 @@ function zamekZUloh(tema, z) {
   }
   if (def.typ === 'vyber') {
     const u = vyber(def);
-    return { otazka: u.otazka, moznosti: u.moznosti.slice(0, pocet), spravna: u.spravna };
+    // správná odpověď musí zůstat i po zkrácení na `pocet` možností
+    const spravne = u.moznosti[u.spravna];
+    const moznosti = zamichej([spravne, ...u.moznosti.filter((m) => m !== spravne).slice(0, pocet - 1)]);
+    return { pokyn: u.pokyn, otazka: u.otazka, moznosti, spravna: moznosti.indexOf(spravne), maleMoznosti: moznosti.some((m) => m.length > 6) };
   }
   // doplňovačka / diktát: jedno slovo s mezerou
   const veta = rozeber(nahodne(def.vety));
@@ -416,9 +584,10 @@ export function vytvorZamek(tema) {
     const p = nahodne(z.polozky);
     const moznosti = zamichej(p.moznosti);
     q = { otazka: p.otazka, moznosti, spravna: moznosti.indexOf(p.moznosti[0]) };
-  } else if (z.generator === 'pocty-zpameti') q = pocetZpameti(z.moznosti || 3);
+  } else if (z.generator === 'pocty-zpameti') q = pocetZpameti(z.moznosti || 3, z.druhy);
   else q = zamekZUloh(tema, z);
   q.pokyn = q.pokyn || z.pokyn || 'Odemkni truhlu:';
+  if (q.maleMoznosti === undefined) q.maleMoznosti = q.moznosti.some((m) => String(m).length > 6);
   q.tema = tema.id;
   return q;
 }
@@ -428,6 +597,9 @@ export function zkontrolujTema(tema) {
   const chyby = [];
   if (!tema.id) chyby.push('chybí id');
   if (!Array.isArray(tema.ulohy) || !tema.ulohy.length) chyby.push('chybí ulohy');
-  for (const u of tema.ulohy || []) if (!TYPY[u.typ]) chyby.push(`neznámý typ úlohy: ${u.typ}`);
+  for (const u of tema.ulohy || []) {
+    if (!TYPY[u.typ]) chyby.push(`neznámý typ úlohy: ${u.typ}`);
+    if (typeof u.slovnik === 'string' && !tema.slovniky?.[u.slovnik.slice(1)]) chyby.push(`chybí slovník ${u.slovnik}`);
+  }
   return chyby;
 }

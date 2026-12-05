@@ -2,6 +2,7 @@
 // spustUlohu(el, uloha, {zivoty}) → Promise<{ ok, chyby: [text] }>
 import { zvuk, rekni } from './zvuky.js';
 import { zamichej } from './ulohy.js';
+import { rysuj, obrazky, vykres } from './rysovani.js';
 
 const h = (tag, attrs = {}, ...deti) => {
   const e = document.createElement(tag);
@@ -22,6 +23,7 @@ export function spustUlohu(el, u, { zivoty = 2 } = {}) {
     window.__mkUloha = u; // pro automatické testy
     let zbyva = u.zivoty || zivoty;
     const chyby = [];
+    const druhy = {}; // druh chyby → počet (např. mezivýsledek, přenos, součet u násobení)
     const srdce = h('div', { class: 'srdce' });
     const ukazSrdce = () => { srdce.textContent = '❤️'.repeat(Math.max(0, zbyva)) + '🤍'.repeat(Math.max(0, (u.zivoty || zivoty) - zbyva)); };
     ukazSrdce();
@@ -29,23 +31,30 @@ export function spustUlohu(el, u, { zivoty = 2 } = {}) {
     const telo = h('div', { class: 'uloha-telo' });
     el.append(telo);
     let skonceno = false;
-    const konec = (ok) => { if (skonceno) return; skonceno = true; setTimeout(() => hotovo({ ok, chyby }), ok ? 650 : 900); };
+    const konec = (ok) => { if (skonceno) return; skonceno = true; setTimeout(() => hotovo({ ok, chyby, druhy }), ok ? 650 : 900); };
     // vrací true, když ještě hraje
-    const chyba = (prvek, popis) => {
+    const chyba = (prvek, popis, druh) => {
       if (skonceno) return false;
       zvuk.spatne(); if (prvek) zatres(prvek);
       chyby.push(popis);
+      if (druh) druhy[druh] = (druhy[druh] || 0) + 1;
       zbyva--; ukazSrdce(); zatres(srdce);
       if (zbyva <= 0) { konec(false); return false; }
       return true;
     };
     const ctx = { telo, chyba, konec, zvuk };
-    ({ postupne, vyber, sloupec, kroky, skladani })[u.typ](u, ctx);
+    ({ postupne, vyber, sloupec, kroky, skladani, poradi, rysuj, obrazky, vykres })[u.typ](u, { ...ctx, h, zatres, rekni });
   });
 }
 
 // ---------- postupné doplňování (písmena, pády…) ----------
 function postupne(u, { telo, chyba, konec }) {
+  if (u.mluvit) { // krátký diktát: hra text přečte, dítě doplňuje
+    const repro = h('button', { class: 'tl repro' }, '🔊 Přečíst znovu');
+    repro.onclick = () => rekni(u.mluvit, u.jazyk || 'cs-CZ', 0.75);
+    telo.append(repro);
+    setTimeout(() => rekni(u.mluvit, u.jazyk || 'cs-CZ', 0.75), 400);
+  }
   const veta = h('div', { class: 'veta' });
   const mista = [];
   // Slovo s mezerou (s_rup) drží pohromadě v jednom nezalomitelném spanu, ať se nerozdělí na dva řádky.
@@ -100,7 +109,11 @@ function vyber(u, { telo, chyba, konec }) {
   u.moznosti.forEach((m, k) => {
     const b = h('button', { class: 'tl moznost dlouha' }, m);
     b.onclick = () => {
-      if (k === u.spravna) { zvuk.dobre(); b.classList.add('spravne'); tl.querySelectorAll('button').forEach((x) => (x.disabled = true)); konec(true); }
+      if (k === u.spravna) {
+        zvuk.dobre(); b.classList.add('spravne'); tl.querySelectorAll('button').forEach((x) => (x.disabled = true));
+        if (u.rictPo) rekni(u.rictPo, u.jazyk, 0.9);
+        konec(true);
+      }
       else if (chyba(b, `${u.popis}: vybráno „${m}“`)) b.disabled = true;
     };
     tl.append(b);
@@ -122,7 +135,9 @@ function klavesnice(naCislo, sOK) {
 }
 
 // ---------- písemné počítání pod sebou ----------
-function sloupec(u, { telo, chyba, konec }) {
+function sloupec(u, ctx) {
+  if (u.operace === '×') return nasobeniSloupec(u, ctx);
+  const { telo, chyba, konec } = ctx;
   const { a, b, operace } = u;
   const radky = []; // {cislice: [..], posun, kontrola:boolean}
   const kroky = []; // pořadí buněk ke kontrole: {radek, sloupec(od prava), hodnota}
@@ -189,6 +204,152 @@ function sloupec(u, { telo, chyba, konec }) {
   }, false));
 }
 
+// ---------- písemné násobení: mezivýsledky, přenosy (malá čísla „pamatuji si“) a součet ----------
+// Každý krok má druh (mezivysledek / prenos / soucet / nasobeni), aby rodič viděl, kde přesně dítě chybuje.
+function nasobeniSloupec(u, { telo, chyba, konec }) {
+  const { a, b } = u;
+  const ca = String(a).split('').reverse().map(Number);
+  const cb = String(b).split('').reverse().map(Number);
+  const dvou = cb.length > 1;
+  const kroky = []; // { radek, sloupec (od prava), hodnota, druh, napoveda, vysvetleni, prenos?: true, zacatekRadku?: index }
+  const radky = []; // mezivýsledky: { cislice: {sloupec: hodnota} }
+  // mezivýsledky (u jednociferného činitele rovnou výsledek)
+  cb.forEach((db, k) => {
+    const cislice = {};
+    let prenos = 0;
+    const prvni = kroky.length;
+    ca.forEach((da, pos) => {
+      const v = da * db + prenos;
+      const novy = Math.floor(v / 10);
+      const posledni = pos === ca.length - 1;
+      const vypocet = `${da} × ${db}${prenos ? ` + ${prenos}` : ''} = ${v}`;
+      cislice[pos + k] = v % 10;
+      kroky.push({
+        radek: k, sloupec: pos + k, hodnota: String(v % 10), druh: dvou ? 'mezivysledek' : 'nasobeni',
+        napoveda: `Násobíš ${da} × ${db}${prenos ? ` a přičteš ${prenos}` : ''}.`,
+        vysvetleni: `${vypocet} → píšeš ${posledni ? v : v % 10}${!posledni && novy ? `, pamatuješ si ${novy}` : ''}`,
+      });
+      if (posledni && novy) {
+        cislice[pos + k + 1] = novy;
+        kroky.push({ radek: k, sloupec: pos + k + 1, hodnota: String(novy), druh: dvou ? 'mezivysledek' : 'nasobeni', napoveda: `Napiš celé ${v}.`, vysvetleni: `${vypocet} → píšeš celé ${v}` });
+      } else if (!posledni && novy && u.prenosy) {
+        kroky.push({ radek: 'p', sloupec: pos + 1, hodnota: String(novy), druh: 'prenos', prenos: true, napoveda: `Kolik si pamatuješ z ${v}? Napiš to malým číslem nahoru.`, vysvetleni: `${vypocet} → pamatuješ si ${novy}` });
+      }
+      prenos = novy;
+    });
+    kroky[prvni].zacatekRadku = k;
+    radky.push({ cislice, posun: k });
+  });
+  // součet mezivýsledků
+  const vysledek = u.vysledek;
+  if (dvou) {
+    const delka = String(vysledek).length;
+    let prenos = 0;
+    const prvni = kroky.length;
+    for (let s = 0; s < delka; s++) {
+      const casti = radky.map((r) => r.cislice[s]).filter((x) => x !== undefined);
+      const v = casti.reduce((x, y) => x + y, 0) + prenos;
+      const novy = Math.floor(v / 10);
+      const posledni = s === delka - 1;
+      const vypocet = `${[...casti, ...(prenos ? [prenos] : [])].join(' + ')} = ${v}`;
+      kroky.push({
+        radek: 'v', sloupec: s, hodnota: String(posledni ? v : v % 10).slice(-1), druh: 'soucet',
+        napoveda: `Sečti sloupec${prenos ? ` a přičti ${prenos}` : ''}.`,
+        vysvetleni: `${vypocet} → píšeš ${v % 10}${!posledni && novy ? `, pamatuješ si ${novy}` : ''}`,
+      });
+      if (!posledni && novy && u.prenosy) {
+        kroky.push({ radek: 'ps', sloupec: s + 1, hodnota: String(novy), druh: 'prenos', prenos: true, napoveda: `Kolik si pamatuješ z ${v}? Napiš to malým číslem.`, vysvetleni: `${vypocet} → pamatuješ si ${novy}` });
+      }
+      prenos = novy;
+    }
+    kroky[prvni].zacatekRadku = 'v';
+  }
+  // mřížka
+  const sirka = Math.max(ca.length, cb.length + 1, String(vysledek).length, ...radky.map((r) => Math.max(...Object.keys(r.cislice).map(Number)) + 1)) + 1;
+  const grid = h('div', { class: 'sloupec', style: `grid-template-columns: repeat(${sirka}, 1fr)` });
+  const bunka = (text, cls = '') => h('div', { class: 'bunka ' + cls }, text);
+  const bunky = {}; // `${radek}:${sloupec}` → element
+  const pevnyRadek = (cislo, znak = '') => {
+    const s = String(cislo);
+    for (let i = 0; i < sirka; i++) {
+      const odPrava = sirka - 1 - i;
+      if (znak && odPrava === s.length) grid.append(bunka(znak, 'znak'));
+      else grid.append(bunka(odPrava < s.length ? s[s.length - 1 - odPrava] : ''));
+    }
+  };
+  const vstupRadek = (radek, cls = '') => {
+    const moje = new Set(kroky.filter((k) => k.radek === radek).map((k) => k.sloupec));
+    for (let i = 0; i < sirka; i++) {
+      const odPrava = sirka - 1 - i;
+      const posunuto = typeof radek === 'number' && radek > 0 && odPrava < radek;
+      const e = bunka('', moje.has(odPrava) ? 'vstup ' + cls : cls + (posunuto ? ' posun' : ''));
+      bunky[`${radek}:${odPrava}`] = e;
+      grid.append(e);
+    }
+  };
+  const cara = () => { for (let i = 0; i < sirka; i++) grid.append(bunka('', 'cara')); };
+  if (u.prenosy) vstupRadek('p', 'prenos-bunka');
+  pevnyRadek(a);
+  pevnyRadek(b, '×');
+  cara();
+  radky.forEach((r, k) => vstupRadek(k));
+  if (dvou) {
+    if (u.prenosy) vstupRadek('ps', 'prenos-bunka');
+    cara();
+    vstupRadek('v');
+  }
+  for (const k of kroky) k.e = bunky[`${k.radek}:${k.sloupec}`];
+  const napoveda = h('div', { class: 'napoveda-krok' });
+  const vysvetleni = h('div', { class: 'vysvetleni-krok' });
+  telo.append(h('div', { class: 'sloupec-obal' }, grid, napoveda, vysvetleni));
+  let i = 0;
+  const ukaz = () => {
+    kroky.forEach((k, j) => k.e.classList.toggle('aktivni', j === i));
+    if (i >= kroky.length) { napoveda.textContent = ''; return; }
+    const k = kroky[i];
+    // nový řádek: malá čísla z minulého řádku se smažou (jako když je dítě přeškrtne)
+    if (k.zacatekRadku !== undefined && k.zacatekRadku !== 0) {
+      for (const x of kroky) if (x.prenos && x.radek === 'p' && x.e.classList.contains('hotovo')) x.e.classList.add('preskrtnuto');
+    }
+    const kde = k.druh === 'soucet' || k.radek === 'ps' ? 'Součet: ' : dvou ? `Mezivýsledek ${a} × ${cb[k.radek === 'p' ? radekPrenosu(i) : k.radek]}: ` : '';
+    napoveda.textContent = kde + k.napoveda;
+  };
+  // ke kterému řádku mezivýsledků patří přenos na pozici i
+  const radekPrenosu = (j) => { for (let x = j; x >= 0; x--) if (typeof kroky[x].radek === 'number') return kroky[x].radek; return 0; };
+  ukaz();
+  u._cislice = kroky.map((k) => k.hodnota);
+  telo.append(klavesnice((c) => {
+    if (i >= kroky.length) return;
+    const k = kroky[i];
+    if (c === k.hodnota) {
+      zvuk.klik(); k.e.textContent = c; k.e.classList.add('hotovo'); k.e.classList.remove('preskrtnuto');
+      vysvetleni.textContent = ''; i++; ukaz();
+      if (i >= kroky.length) { zvuk.dobre(); konec(true); }
+    } else {
+      const nazvy = { mezivysledek: 'mezivýsledek', prenos: 'přenos (pamatuji si)', soucet: 'součet mezivýsledků', nasobeni: 'násobení' };
+      if (chyba(k.e, `${u.popis}: ${nazvy[k.druh]} – ${k.vysvetleni} (napsáno ${c})`, k.druh)) vysvetleni.textContent = k.vysvetleni;
+    }
+  }, false));
+}
+
+// ---------- seřazení kroků (postup rýsování) ----------
+function poradi(u, { telo, chyba, konec }) {
+  const hotove = h('ol', { class: 'poradi-hotove' });
+  const tl = h('div', { class: 'moznosti svisle' });
+  telo.append(hotove, tl);
+  let i = 0;
+  for (const krok of zamichej(u.kroky)) {
+    const b = h('button', { class: 'tl moznost dlouha' }, krok);
+    b.onclick = () => {
+      if (krok === u.kroky[i]) {
+        zvuk.klik(); b.remove(); hotove.append(h('li', {}, krok)); i++;
+        if (i >= u.kroky.length) { zvuk.dobre(); konec(true); }
+      } else chyba(b, `${u.popis}: „${krok}“ místo „${u.kroky[i]}“`, 'poradi');
+    };
+    tl.append(b);
+  }
+}
+
 // ---------- složené příklady po krocích ----------
 function kroky(u, { telo, chyba, konec }) {
   const vyraz = h('div', { class: 'vyraz-velky' }, u.vyraz);
@@ -239,9 +400,11 @@ function kroky(u, { telo, chyba, konec }) {
 function skladani(u, { telo, chyba, konec }) {
   if (u.predloha) {
     const p = h('div', { class: 'predloha' }, h('span', {}, u.predloha));
-    const r = h('button', { class: 'tl repro male' }, '🔊');
-    r.onclick = () => rekni(u.predloha, u.jazyk, 0.9);
-    p.append(r);
+    if (!u.bezPredcitani) {
+      const r = h('button', { class: 'tl repro male' }, '🔊');
+      r.onclick = () => rekni(u.predloha, u.jazyk, 0.9);
+      p.append(r);
+    }
     telo.append(p);
   }
   const cil = h('div', { class: 'cil-vety' });
