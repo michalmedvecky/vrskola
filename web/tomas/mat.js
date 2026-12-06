@@ -629,6 +629,96 @@ G['zdravi-cena'] = () => opakuj(() => {
     pasti: [], kroky: [`Za 30 dní spotřebuje 30 : ${dny} = ${ks} kusů.`, `${ks} · ${c} = ${b(fmt(c * ks))} Kč`] };
 });
 
+// --- Chemie: názvosloví alkanů a alkenů ---
+const PREDPONY = ['meth', 'eth', 'prop', 'but', 'pent', 'hex', 'hept', 'okt', 'non', 'dek'];
+const DOLNI = '₀₁₂₃₄₅₆₇₈₉';
+const dolni = (n) => String(n).split('').map((c) => DOLNI[c]).join('');
+const nazevUhl = (n, en) => PREDPONY[n - 1] + (en ? 'en' : 'an');
+const sumarni = (n, en) => `C${n > 1 ? dolni(n) : ''}H${dolni(en ? 2 * n : 2 * n + 2)}`;
+// Strukturní vzorec jako text v mřížce. dvojna = index vazby (0 = mezi 1. a 2. uhlíkem) nebo -1.
+export function strukturni(n, dvojna = -1) {
+  const hy = [];
+  for (let i = 0; i < n; i++) {
+    let v = 0;
+    if (i > 0) v += i - 1 === dvojna ? 2 : 1;
+    if (i < n - 1) v += i === dvojna ? 2 : 1;
+    hy.push(4 - v);
+  }
+  const W = 4, sl = (i) => 3 + W * i; // sloupec uhlíku
+  const sirka = sl(n - 1) + 4;
+  const radky = Array.from({ length: 5 }, () => Array(sirka).fill(' '));
+  for (let i = 0; i < n; i++) {
+    const c = sl(i), h = hy[i];
+    radky[2][c] = 'C';
+    if (i < n - 1) for (let k = 1; k < W; k++) radky[2][c + k] = i === dvojna ? '═' : '─';
+    // rozmístění vodíků: nahoru, dolů, a u konců do strany
+    const strany = [];
+    if (h >= 1) strany.push('nahoru');
+    if (h >= 2) strany.push('dolu');
+    if (h >= 3) strany.push(i === 0 ? 'vlevo' : 'vpravo');
+    if (h >= 4) strany.push('vpravo');
+    for (const s of strany) {
+      if (s === 'nahoru') { radky[0][c] = 'H'; radky[1][c] = '│'; }
+      if (s === 'dolu') { radky[4][c] = 'H'; radky[3][c] = '│'; }
+      if (s === 'vlevo') { radky[2][c - 2] = '─'; radky[2][c - 3] = 'H'; radky[2][c - 1] = '─'; }
+      if (s === 'vpravo') { radky[2][c + 1] = '─'; radky[2][c + 2] = '─'; radky[2][c + 3] = 'H'; }
+    }
+  }
+  return radky.map((r) => r.join('').replace(/\s+$/, '')).join('\n');
+}
+const vzorecHTML = (n, d) => `<pre class="vzorec">${strukturni(n, d)}</pre>`;
+const nahodnaDvojna = (n) => (n === 2 ? 0 : vyber([0, 0, 1].filter((x) => x < n - 1)));
+const ucit = (n, en) => `${nazevUhl(n, en)}: ${n} ${sk(n, 'uhlík', 'uhlíky', 'uhlíků')} (${PREDPONY[n - 1]}-), ${en ? 'jedna dvojná vazba → -en' : 'jen jednoduché vazby → -an'}`;
+
+G['uhl-nazev'] = () => {
+  const en = Math.random() < 0.5, n = en ? nah(2, 8) : nah(1, 10), d = en ? nahodnaDvojna(n) : -1;
+  const spravne = nazevUhl(n, en);
+  const jine = new Set([n > 1 || !en ? nazevUhl(n, !en) : null, n > 1 ? nazevUhl(n - 1, en) : null, n < 10 ? nazevUhl(n + 1, en) : null, n > 2 ? nazevUhl(n - 1, !en) : null].filter((x) => x && x !== spravne && x !== 'methen'));
+  const moz = zamichej([spravne, ...zamichej([...jine]).slice(0, 3)]);
+  return { typ: 'volba', zadani: `Jak se jmenuje tento uhlovodík?${vzorecHTML(n, d)}`, moznosti: moz, spravne: moz.indexOf(spravne),
+    kroky: [`Spočítej uhlíky: ${n} → předpona <b>${PREDPONY[n - 1]}-</b>.`, en ? 'Je tam dvojná vazba (═) → koncovka <b>-en</b>.' : 'Všechny vazby jsou jednoduché → koncovka <b>-an</b>.', `= <b>${spravne}</b>`] };
+};
+G['uhl-vzorec'] = () => {
+  const en = Math.random() < 0.5, n = en ? nah(2, 6) : nah(1, 6), d = en ? nahodnaDvojna(n) : -1;
+  const kand = [[n, d]];
+  if (n > 1) kand.push([n, en ? -1 : nahodnaDvojna(n)]);
+  kand.push([n + 1, d], [n > 2 ? n - 1 : n + 2, en ? Math.min(d, (n > 2 ? n - 1 : n + 2) - 2) : -1]);
+  const unik = kand.filter((x, i) => kand.findIndex((y) => y[0] === x[0] && (y[1] >= 0) === (x[1] >= 0)) === i).slice(0, 3);
+  const poradi = zamichej(unik.map((x, i) => i));
+  return { typ: 'volba', zadani: `Který vzorec je <b>${nazevUhl(n, en)}</b>?`, moznosti: poradi.map((i) => vzorecHTML(...unik[i])), spravne: poradi.indexOf(0),
+    kroky: [`${PREDPONY[n - 1]}- = ${n} ${sk(n, 'uhlík', 'uhlíky', 'uhlíků')}.`, en ? '-en = jedna dvojná vazba C═C.' : '-an = všechny vazby jednoduché.', 'Každý uhlík má 4 čárky (vazby), zbytek doplní vodíky.'] };
+};
+G['uhl-sumarni'] = () => {
+  const en = Math.random() < 0.5, n = en ? nah(2, 8) : nah(1, 10), tvar = Math.random();
+  if (tvar < 0.35) {
+    return { typ: 'cislo', zadani: `Kolik atomů vodíku má molekula <b>${nazevUhl(n, en)}u</b>?`, odpoved: en ? 2 * n : 2 * n + 2, jednotka: 'H',
+      pasti: en ? [{ h: 2 * n + 2, msg: 'To by byl alkan. Alken má o 2 vodíky méně: CₙH₂ₙ.' }] : [{ h: 2 * n, msg: 'To by byl alken. Alkan má ještě +2 na koncích: CₙH₂ₙ₊₂.' }],
+      kroky: [ucit(n, en), en ? `Alken: H = 2 · ${n} = <b>${2 * n}</b>` : `Alkan: H = 2 · ${n} + 2 = <b>${2 * n + 2}</b>`] };
+  }
+  const spravne = sumarni(n, en);
+  if (tvar < 0.7) {
+    const jine = [...new Set([n > 1 || en ? sumarni(n, !en) : null, `C${n > 1 ? dolni(n) : ''}H${dolni(2 * n + (en ? 1 : 1))}`, n < 10 ? sumarni(n + 1, en) : sumarni(n - 1, en), `C${dolni(2 * n)}H${dolni(n)}`].filter((x) => x && x !== spravne))].slice(0, 3);
+    const moz = zamichej([spravne, ...jine]);
+    return { typ: 'volba', zadani: `Sumární vzorec <b>${nazevUhl(n, en)}u</b> je…`, moznosti: moz, spravne: moz.indexOf(spravne),
+      kroky: [ucit(n, en), en ? `Alken CₙH₂ₙ → ${spravne}` : `Alkan CₙH₂ₙ₊₂ → ${spravne}`] };
+  }
+  const nazev = nazevUhl(n, en), jine = [...new Set([n > 1 || en ? nazevUhl(n, !en) : null, n < 10 ? nazevUhl(n + 1, en) : null, n > 1 ? nazevUhl(n - 1, en) : null].filter((x) => x && x !== nazev && x !== 'methen'))];
+  const moz = zamichej([nazev, ...jine]);
+  return { typ: 'volba', zadani: `Který uhlovodík má sumární vzorec <b>${spravne}</b>?`, moznosti: moz, spravne: moz.indexOf(nazev),
+    kroky: [`${n} ${sk(n, 'uhlík', 'uhlíky', 'uhlíků')} → ${PREDPONY[n - 1]}-.`, en ? `H = 2 · ${n} → CₙH₂ₙ → alken (-en).` : `H = 2 · ${n} + 2 → CₙH₂ₙ₊₂ → alkan (-an).`, `= <b>${nazev}</b>`] };
+};
+G['uhl-predpona'] = () => {
+  const n = nah(1, 10);
+  if (Math.random() < 0.5) {
+    const moz = zamichej([n, ...zamichej([1, 2, 3, 4, 5, 6, 7, 8, 9, 10].filter((x) => x !== n)).slice(0, 3)]);
+    return { typ: 'volba', zadani: `Kolik uhlíků znamená předpona <b>${PREDPONY[n - 1]}-</b>?`, moznosti: moz.map(String), spravne: moz.indexOf(n),
+      kroky: ['Malý Eevee Prý Bojuje, Pikachu Hází Hromy, Onix Nosí Diamanty.', 'meth 1, eth 2, prop 3, but 4, pent 5, hex 6, hept 7, okt 8, non 9, dek 10', `${PREDPONY[n - 1]}- = <b>${n}</b>`] };
+  }
+  const moz = zamichej([n, ...zamichej([1, 2, 3, 4, 5, 6, 7, 8, 9, 10].filter((x) => x !== n && Math.abs(x - n) <= 3)).slice(0, 3)]);
+  return { typ: 'volba', zadani: `Jakou předponu má uhlovodík s <b>${n}</b> ${sk(n, 'uhlíkem', 'uhlíky', 'uhlíky')}?`, moznosti: moz.map((x) => PREDPONY[x - 1] + '-'), spravne: moz.indexOf(n),
+    kroky: ['Malý Eevee Prý Bojuje, Pikachu Hází Hromy, Onix Nosí Diamanty.', `${n} = <b>${PREDPONY[n - 1]}-</b>`] };
+};
+
 export const GENERATORY = G;
 export function vytvor(gen) {
   const g = G[gen];

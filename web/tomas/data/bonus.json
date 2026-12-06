@@ -3,6 +3,342 @@
   "nazev": "Bonusová galaxie",
   "temata": [
     {
+      "id": "uhlovodiky",
+      "nazev": "Chemie: názvosloví alkanů a alkenů",
+      "ikona": "⚗️",
+      "popis": "Na test: z názvu vzorec, ze vzorce název, sumární vzorce, k čemu se uhlovodíky používají. Vysvětleno na Pokémonech.",
+      "test": "2026-12-07",
+      "lekce": [
+        {
+          "nadpis": "Uhlík je Pokémon se čtyřmi rukama",
+          "text": "<p><b>Uhlovodíky</b> jsou látky jen z <b>uhlíku C</b> a <b>vodíku H</b>. Představ si je jako tým Pokémonů:</p><ul><li><b>Uhlík C</b> má vždycky <b>4 ruce</b> (4 vazby, 4 čárky). Nikdy víc, nikdy míň.</li><li><b>Vodík H</b> má jen <b>1 ruku</b>.</li></ul><p>Uhlíky se drží za ruce v <b>řetězu</b> a volné ruce chytají vodíky. Když napíšeš vzorec, zkontroluj u každého C: <b>má 4 čárky?</b></p><pre class='vzorec'>   H   H\n   │   │\nH──C───C──H\n   │   │\n   H   H</pre><p class='mala'>Ethan: 2 uhlíky, každý má 4 čárky.</p>",
+          "otazka": {
+            "text": "Kolik vazeb (čárek) má vždycky uhlík?",
+            "moznosti": [
+              "2",
+              "4",
+              "6"
+            ],
+            "spravne": 1,
+            "vysvetleni": "Uhlík je čtyřvazný: 4 ruce, 4 čárky."
+          }
+        },
+        {
+          "nadpis": "Předpony: kolik je v týmu uhlíků",
+          "text": "<p>Začátek názvu říká, <b>kolik uhlíků</b> je v řetězu:</p><table class='prevod'><tr><td>1</td><td><b>meth</b>-</td><td>6</td><td><b>hex</b>-</td></tr><tr><td>2</td><td><b>eth</b>-</td><td>7</td><td><b>hept</b>-</td></tr><tr><td>3</td><td><b>prop</b>-</td><td>8</td><td><b>okt</b>-</td></tr><tr><td>4</td><td><b>but</b>-</td><td>9</td><td><b>non</b>-</td></tr><tr><td>5</td><td><b>pent</b>-</td><td>10</td><td><b>dek</b>-</td></tr></table><p><b>Básnička na zapamatování</b> (první písmena = předpony):</p><p class='vzor'><b>M</b>alý <b>E</b>evee <b>P</b>rý <b>B</b>ojuje,<br><b>P</b>ikachu <b>H</b>ází <b>H</b>romy,<br><b>O</b>nix <b>N</b>osí <b>D</b>iamanty.</p><p>meth · eth · prop · but · pent · hex · hept · okt · non · dek</p><p>Od pěti dál je to jako řečtina: <b>pent</b>agon má 5 stran, <b>hex</b>agon 6, <b>okt</b>opus 8 chapadel, <b>dek</b>áda 10 let.</p>",
+          "otazka": {
+            "text": "Kolik uhlíků má hexan?",
+            "moznosti": [
+              "5",
+              "6",
+              "7"
+            ],
+            "spravne": 1,
+            "vysvetleni": "Pikachu Hází… hex = 6 (hexagon má 6 stran)."
+          }
+        },
+        {
+          "nadpis": "Koncovky: najedený Snorlax a útok",
+          "text": "<ul><li><b>-an</b> (alkan): jen <b>jednoduché</b> vazby C─C. Alkany jsou <b>nasycené</b>: jako <b>najedený Snorlax</b>, který už nic dalšího nechce (žádný další vodík se nepřidá).</li><li><b>-en</b> (alken): jedna <b>dvojná</b> vazba C═C. Dva uhlíky se drží <b>oběma rukama</b>, takže mají méně rukou na vodíky. Jsou <b>nenasycené</b>: hladové, dvojná vazba se umí „rozpojit“ a přibrat další atomy.</li><li><b>-yn</b> (alkyn): <b>trojná</b> vazba C≡C, ještě hladovější.</li></ul><p class='vzor'>an = jednoduchá ─ &nbsp;·&nbsp; en = dvojná ═ &nbsp;·&nbsp; yn = trojná ≡</p><p>Takže <b>butan</b> = 4 uhlíky, jen jednoduché vazby. <b>Buten</b> = 4 uhlíky a jedna dvojná vazba.</p>",
+          "otazka": {
+            "text": "Který název patří uhlovodíku s dvojnou vazbou?",
+            "moznosti": [
+              "propan",
+              "propen",
+              "propyn"
+            ],
+            "spravne": 1,
+            "vysvetleni": "-en = dvojná vazba. -an jednoduché, -yn trojná."
+          }
+        },
+        {
+          "nadpis": "Z názvu vzorec krok za krokem",
+          "text": "<p>Příklad: <b>penten</b>.</p><ol><li><b>Předpona → počet C:</b> pent = 5. Napiš 5 uhlíků vedle sebe: C C C C C</li><li><b>Koncovka → vazby:</b> -en = jednu vazbu udělej dvojnou (třeba hned první): C═C─C─C─C</li><li><b>Doplň vodíky</b>, aby měl každý C 4 čárky.</li></ol><pre class='vzorec'>   H   H   H   H   H\n   │   │   │   │   │\n   C═══C───C───C───C──H\n   │       │   │   │\n   H       H   H   H</pre><p>Ze vzorce název jde obráceně: <b>spočítej C</b> (předpona) a <b>podívej se na vazby</b> (koncovka). Vodíky počítat nemusíš.</p><p class='mala'>V 9. třídě se přidá číslo, kde dvojná vazba je (pent-1-en). Teď stačí penten.</p>",
+          "otazka": {
+            "text": "Ve vzorci je řetěz 7 uhlíků a jedna dvojná vazba. Je to…",
+            "moznosti": [
+              "hepten",
+              "heptan",
+              "hexen"
+            ],
+            "spravne": 0,
+            "vysvetleni": "7 = hept, dvojná vazba = -en."
+          }
+        },
+        {
+          "nadpis": "Sumární vzorec: počítání vodíků",
+          "text": "<p>Sumární vzorec jen spočítá atomy: kolik C a kolik H.</p><ul><li><b>Alkan:</b> C<sub>n</sub>H<sub>2n+2</sub> – vodíků je dvakrát víc než uhlíků <b>a ještě 2 navíc</b> (ty na koncích řetězu).</li><li><b>Alken:</b> C<sub>n</sub>H<sub>2n</sub> – vodíků přesně dvakrát víc. Dvojná vazba „sebrala“ 2 vodíky.</li></ul><table class='prevod'><tr><td>methan</td><td>CH<sub>4</sub></td><td>ethen</td><td>C<sub>2</sub>H<sub>4</sub></td></tr><tr><td>butan</td><td>C<sub>4</sub>H<sub>10</sub></td><td>buten</td><td>C<sub>4</sub>H<sub>8</sub></td></tr><tr><td>pentan</td><td>C<sub>5</sub>H<sub>12</sub></td><td>penten</td><td>C<sub>5</sub>H<sub>10</sub></td></tr><tr><td>oktan</td><td>C<sub>8</sub>H<sub>18</sub></td><td>okten</td><td>C<sub>8</sub>H<sub>16</sub></td></tr></table><p>Trik: <b>Snorlax je najedený, má +2</b> (alkan +2), hladový alken ne.</p>",
+          "otazka": {
+            "text": "Sumární vzorec butanu je…",
+            "moznosti": [
+              "C₄H₈",
+              "C₄H₁₀",
+              "C₄H₁₂"
+            ],
+            "spravne": 1,
+            "vysvetleni": "Alkan: 2 · 4 + 2 = 10 vodíků."
+          }
+        },
+        {
+          "nadpis": "Pasti v testu",
+          "text": "<ul><li><b>Methen neexistuje!</b> Dvojná vazba je <b>mezi dvěma</b> uhlíky, s jedním uhlíkem ji neuděláš. Nejmenší alken je <b>ethen</b>. Kdyby to bylo v testu, napiš, že methen nejde nakreslit, a proč.</li><li><b>Dien:</b> když jsou v řetězu <b>dvě</b> dvojné vazby, je to <b>dien</b>. C═C─C═C se 4 uhlíky = <b>butadien</b> (buta-1,3-dien). Z něj se vyrábí syntetický kaučuk na pneumatiky.</li><li><b>Cykloalkan:</b> uhlíky nejsou v řetězu, ale v <b>kruhu</b>, jako když se tým Pokémonů chytí za ruce do kolečka. Název má předponu <b>cyklo-</b>: cyklohexan (6 C v kruhu). Vzorec C<sub>n</sub>H<sub>2n</sub>, protože konce chybí.</li><li><b>Ethyn (acetylen)</b> C<sub>2</sub>H<sub>2</sub> patří mezi <b>alkyny</b> (trojná vazba). Hoří velmi horkým plamenem, používá se ke <b>svařování a řezání kovů</b>.</li></ul>",
+          "otazka": {
+            "text": "Proč neexistuje methen?",
+            "moznosti": [
+              "dvojná vazba potřebuje aspoň dva uhlíky",
+              "methen je jedovatý",
+              "methen je kapalina"
+            ],
+            "spravne": 0,
+            "vysvetleni": "Dvojná vazba spojuje dva uhlíky, s jedním to nejde."
+          }
+        },
+        {
+          "nadpis": "K čemu jsou a jaké mají vlastnosti",
+          "text": "<ul><li><b>Methan</b> CH<sub>4</sub> – hlavní složka <b>zemního plynu</b>: topení, vaření, ohřev vody. Vzniká i v bažinách a v kravských žaludcích.</li><li><b>Propan a butan</b> – <b>propan-butan</b> v plynových bombách: kempinkové vařiče, grily, zapalovače, pohon aut (LPG). Snadno zkapalní pod tlakem.</li><li><b>Oktan</b> a další kapalné alkany – <b>benzín</b>, nafta (oktanové číslo benzínu).</li><li><b>Ethen</b> – výroba <b>polyethylenu</b> (sáčky, fólie), <b>urychluje zrání ovoce</b>, výroba lihu a dalších látek.</li><li><b>Ethyn</b> – svařování a řezání kovů.</li></ul><p><b>Vlastnosti uhlovodíků (a většiny organických látek):</b></p><ul><li>jsou <b>hořlavé</b> (hoří na CO<sub>2</sub> a vodu), plyny s ovzduším tvoří <b>výbušné směsi</b></li><li><b>nerozpouštějí se ve vodě</b>, jsou <b>lehčí než voda</b> (benzín plave)</li><li>rozpouštějí se v organických rozpouštědlech, rozpouštějí tuky</li><li>mají <b>nízké teploty tání a varu</b>; C1–C4 jsou <b>plyny</b>, C5–C16 <b>kapaliny</b>, delší <b>pevné</b> (parafín)</li><li>obsahují uhlík, atomy drží <b>kovalentní vazby</b></li></ul>",
+          "otazka": {
+            "text": "Co je v plynové bombě na vaření při kempování?",
+            "moznosti": [
+              "propan-butan",
+              "ethen",
+              "ethyn"
+            ],
+            "spravne": 0,
+            "vysvetleni": "Propan-butan snadno zkapalní a dobře hoří."
+          }
+        }
+      ],
+      "otazky": [
+        {
+          "text": "Uhlovodíky obsahují jen…",
+          "moznosti": [
+            "uhlík a vodík",
+            "uhlík a kyslík",
+            "vodík a kyslík"
+          ],
+          "spravne": 0,
+          "vysvetleni": "Uhlo-vodíky = uhlík + vodík."
+        },
+        {
+          "text": "Básnička Malý Eevee Prý Bojuje, Pikachu Hází Hromy, Onix Nosí Diamanty pomáhá zapamatovat…",
+          "moznosti": [
+            "předpony podle počtu uhlíků",
+            "vlastnosti alkanů",
+            "typy vazeb"
+          ],
+          "spravne": 0,
+          "vysvetleni": "M-E-P-B-P-H-H-O-N-D = meth, eth, prop, but, pent, hex, hept, okt, non, dek."
+        },
+        {
+          "text": "Alkany jsou uhlovodíky…",
+          "moznosti": [
+            "nasycené, jen jednoduché vazby",
+            "nenasycené s dvojnou vazbou",
+            "s trojnou vazbou"
+          ],
+          "spravne": 0,
+          "vysvetleni": "Najedený Snorlax: nasycený, jen jednoduché vazby."
+        },
+        {
+          "text": "Obecný vzorec alkanů je…",
+          "moznosti": [
+            "CₙH₂ₙ₊₂",
+            "CₙH₂ₙ",
+            "CₙH₂ₙ₋₂"
+          ],
+          "spravne": 0,
+          "vysvetleni": "Alkan má +2 vodíky na koncích."
+        },
+        {
+          "text": "Obecný vzorec alkenů je…",
+          "moznosti": [
+            "CₙH₂ₙ",
+            "CₙH₂ₙ₊₂",
+            "CₙHₙ"
+          ],
+          "spravne": 0,
+          "vysvetleni": "Dvojná vazba sebere 2 vodíky."
+        },
+        {
+          "text": "Methen…",
+          "moznosti": [
+            "neexistuje, dvojná vazba potřebuje 2 uhlíky",
+            "je nejmenší alken",
+            "je zemní plyn"
+          ],
+          "spravne": 0,
+          "vysvetleni": "Nejmenší alken je ethen."
+        },
+        {
+          "text": "Nejmenší alken je…",
+          "moznosti": [
+            "ethen",
+            "methen",
+            "propen"
+          ],
+          "spravne": 0,
+          "vysvetleni": "Ethen C₂H₄, methen neexistuje."
+        },
+        {
+          "text": "Hlavní složka zemního plynu je…",
+          "moznosti": [
+            "methan",
+            "ethen",
+            "oktan"
+          ],
+          "spravne": 0,
+          "vysvetleni": "Zemní plyn je hlavně methan CH₄."
+        },
+        {
+          "text": "Propan-butan se používá…",
+          "moznosti": [
+            "v plynových bombách na vaření, do zapalovačů a grilů",
+            "na výrobu sáčků",
+            "na svařování"
+          ],
+          "spravne": 0,
+          "vysvetleni": "Plynové bomby, zapalovače, LPG."
+        },
+        {
+          "text": "Ethen se používá k…",
+          "moznosti": [
+            "výrobě polyethylenu a urychlení zrání ovoce",
+            "svařování",
+            "topení v domácnosti"
+          ],
+          "spravne": 0,
+          "vysvetleni": "Z ethenu je polyethylen (PE), ethen je rostlinný hormon zrání."
+        },
+        {
+          "text": "Ethyn (acetylen) patří mezi…",
+          "moznosti": [
+            "alkyny",
+            "alkany",
+            "alkeny"
+          ],
+          "spravne": 0,
+          "vysvetleni": "Má trojnou vazbu C≡C → alkyn."
+        },
+        {
+          "text": "Ethyn (acetylen) se používá ke…",
+          "moznosti": [
+            "svařování a řezání kovů",
+            "zrání ovoce",
+            "výrobě benzínu"
+          ],
+          "spravne": 0,
+          "vysvetleni": "Hoří velmi horkým plamenem."
+        },
+        {
+          "text": "Cykloalkan je uhlovodík, který…",
+          "moznosti": [
+            "má uhlíky spojené do kruhu",
+            "má dvojnou vazbu",
+            "obsahuje kyslík"
+          ],
+          "spravne": 0,
+          "vysvetleni": "Cyklo = kruh, např. cyklohexan."
+        },
+        {
+          "text": "Uhlovodík se dvěma dvojnými vazbami se jmenuje…",
+          "moznosti": [
+            "dien (např. butadien)",
+            "dialkan",
+            "alkyn"
+          ],
+          "spravne": 0,
+          "vysvetleni": "Dvě dvojné vazby = dien."
+        },
+        {
+          "text": "Která vlastnost platí pro uhlovodíky?",
+          "moznosti": [
+            "jsou hořlavé",
+            "dobře se rozpouštějí ve vodě",
+            "jsou těžší než voda"
+          ],
+          "spravne": 0,
+          "vysvetleni": "Hoří, ve vodě se nerozpouštějí a plavou na ní."
+        },
+        {
+          "text": "Uhlovodíky s 1 až 4 uhlíky jsou za běžné teploty…",
+          "moznosti": [
+            "plyny",
+            "kapaliny",
+            "pevné látky"
+          ],
+          "spravne": 0,
+          "vysvetleni": "Methan, ethan, propan, butan jsou plyny."
+        },
+        {
+          "text": "Benzín na vodě…",
+          "moznosti": [
+            "plave, je lehčí než voda a nerozpouští se v ní",
+            "klesne ke dnu",
+            "se rozpustí"
+          ],
+          "spravne": 0,
+          "vysvetleni": "Uhlovodíky jsou lehčí než voda a nemísí se s ní."
+        },
+        {
+          "text": "Čím se liší butan a buten?",
+          "moznosti": [
+            "buten má jednu dvojnou vazbu",
+            "butan má víc uhlíků",
+            "nijak"
+          ],
+          "spravne": 0,
+          "vysvetleni": "Oba mají 4 C, buten má dvojnou vazbu a o 2 H méně."
+        },
+        {
+          "text": "Kolik vazeb má každý uhlík ve vzorci?",
+          "moznosti": [
+            "4",
+            "3",
+            "2"
+          ],
+          "spravne": 0,
+          "vysvetleni": "Uhlík je čtyřvazný – zkontroluj každý C ve svém vzorci."
+        },
+        {
+          "text": "Organické látky…",
+          "moznosti": [
+            "obsahují uhlík a většinou hoří",
+            "jsou jen kovy",
+            "nikdy nehoří"
+          ],
+          "spravne": 0,
+          "vysvetleni": "Organické látky jsou sloučeniny uhlíku, většinou hořlavé."
+        }
+      ],
+      "dovednosti": [
+        {
+          "id": "predpona",
+          "nazev": "Předpony (Eevee a Pikachu)",
+          "gen": "uhl-predpona"
+        },
+        {
+          "id": "nazev",
+          "nazev": "Ze vzorce název",
+          "gen": "uhl-nazev"
+        },
+        {
+          "id": "vzorec",
+          "nazev": "Z názvu vzorec",
+          "gen": "uhl-vzorec"
+        },
+        {
+          "id": "sumarni",
+          "nazev": "Sumární vzorce",
+          "gen": "uhl-sumarni"
+        },
+        {
+          "id": "kviz",
+          "nazev": "Využití a vlastnosti",
+          "typ": "teorie"
+        }
+      ]
+    },
+    {
       "id": "pujcky",
       "nazev": "Matika: půjčky v praxi",
       "ikona": "🏦",

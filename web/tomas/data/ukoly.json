@@ -16,7 +16,8 @@
     { "id": "pujcky-planeta-2026-12-02", "od": "2026-12-02", "do": "2026-12-09", "text": "Matika: zkontroluj se na planetě <b>Půjčky v praxi</b> (1 kolo)", "tema": "pujcky", "uloh": 8 },
     { "id": "urceni-2026-12-04", "od": "2026-12-04", "do": "2026-12-11", "text": "Čeština: planeta <b>Příslovečné určení</b> – brief a trénink (aspoň 2 kola)", "tema": "urceni", "uloh": 16 },
     { "id": "obchod-2026-12-04", "od": "2026-12-04", "do": "2026-12-11", "text": "Matika: <b>Matematický obchod</b>, úroky a RPSN – trénink na planetě Finanční gramotnost", "tema": "finance", "dovednosti": ["obchod", "baleni", "akce", "rpsn"], "uloh": 12 },
-    { "id": "kratom-2026-12-09", "od": "2026-12-04", "do": "2026-12-09", "text": "Výchova ke zdraví: <b>prezentace o kratomu</b> do 9. 12.", "rucne": true, "pozn": "osnovu najdeš na planetě Výchova ke zdraví – odškrtni sám, až bude hotová" }
+    { "id": "kratom-2026-12-09", "od": "2026-12-04", "do": "2026-12-09", "text": "Výchova ke zdraví: <b>prezentace o kratomu</b> do 9. 12.", "rucne": true, "pozn": "osnovu najdeš na planetě Výchova ke zdraví – odškrtni sám, až bude hotová" },
+    { "id": "uhlovodiky-2026-12-06", "od": "2026-12-06", "do": "2026-12-07", "text": "Chemie: <b>názvosloví alkanů a alkenů</b> na test – planeta s Pokémony, cíl 90 %", "tema": "uhlovodiky", "uloh": 24 }
   ],
   "listy": {
     "pujcky": {
