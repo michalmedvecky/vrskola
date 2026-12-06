@@ -573,3 +573,17 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .sv-mam { color: #1e8449; font-weight: 900; white-space: nowrap; }
 .statek-vec .tl.male { font-size: 15px; padding: 6px 12px; min-width: 86px; line-height: 1.2; }
 @media (max-width: 600px) { .statek-veci { grid-template-columns: 1fr; } }
+
+/* ---------- zlaté podkovičky a výzva týdne ---------- */
+.pk { display: inline-block; width: 1em; height: 1em; vertical-align: -0.12em; background: no-repeat center / contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 4h6v12a4 4 0 0 0 8 0V4h6v12a10 10 0 0 1-20 0z' fill='%23f5c518' stroke='%23b8860b' stroke-width='1.6' stroke-linejoin='round'/%3E%3Cg fill='%23b8860b'%3E%3Ccircle cx='9' cy='8' r='1.3'/%3E%3Ccircle cx='9' cy='13' r='1.3'/%3E%3Ccircle cx='23' cy='8' r='1.3'/%3E%3Ccircle cx='23' cy='13' r='1.3'/%3E%3C/g%3E%3C/svg%3E"); }
+.podkovy-hud { margin-left: 10px; display: inline-flex; align-items: center; gap: 3px; }
+.podkovy-hud[hidden] { display: none; }
+.vyletujici-dukaty .pk { width: 30px; height: 30px; }
+.vyzva { background: #fff8e1; border: 3px solid #f5c518; border-radius: 18px; padding: 10px 14px; margin: 10px auto; max-width: 600px; display: flex; flex-direction: column; gap: 6px; align-items: center; }
+.vyzva.splneno { background: #eefbea; border-color: #2ecc71; }
+.vyzva-nadpis { font-size: 18px; }
+.vyzva-pruh { position: relative; width: 100%; height: 24px; background: #f0e3c0; border-radius: 12px; overflow: hidden; }
+.vyzva-pruh i { position: absolute; inset: 0 auto 0 0; background: linear-gradient(90deg, #f5c518, #f39c12); border-radius: 12px; }
+.vyzva.splneno .vyzva-pruh i { background: #2ecc71; }
+.vyzva-pruh span { position: relative; font-weight: 900; font-size: 15px; line-height: 24px; }
+.vyzva small { color: #7a6248; }

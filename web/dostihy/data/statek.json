@@ -8,7 +8,7 @@
         { "nazev": "Chaloupka", "cena": 0, "popis": "Malá chaloupka s jedním okýnkem." },
         { "nazev": "Selský statek", "cena": 120, "popis": "Větší dům se dvěma okny a komínem, ze kterého se kouří." },
         { "nazev": "Velký statek", "cena": 260, "popis": "Patrový statek s balkonem plným muškátů." },
-        { "nazev": "Zámeček", "cena": 480, "popis": "Zámeček s věžičkami a praporky. Kamarádky v klubu uvidí korunku 👑." }
+        { "nazev": "Zámeček", "cena": 480, "podkovy": 3, "popis": "Zámeček s věžičkami a praporky. Kamarádky v klubu uvidí korunku 👑." }
       ]
     },
     {
@@ -26,7 +26,7 @@
       "urovne": [
         { "nazev": "Bez jízdárny", "cena": 0, "popis": "Koně trénují jen na louce." },
         { "nazev": "Písková jízdárna", "cena": 160, "popis": "Koně se tu po dostihu rozhýbou: odpočívají o 1 truhlu méně." },
-        { "nazev": "Jízdárna s překážkami", "cena": 300, "popis": "Hříbata tu běhají a rostou rychleji: stačí jim 7 truhel místo 10." }
+        { "nazev": "Jízdárna s překážkami", "cena": 300, "podkovy": 2, "popis": "Hříbata tu běhají a rostou rychleji: stačí jim 7 truhel místo 10." }
       ],
       "efekt": "trenink"
     }
@@ -42,7 +42,7 @@
     { "id": "prase", "nazev": "Prasátko", "ikona": "🐖", "cena": 45, "kde": "dvur", "rychlost": 0.35 },
     { "id": "pes", "nazev": "Pejsek", "ikona": "🐕", "cena": 50, "kde": "dvur", "rychlost": 1.0 },
     { "id": "krava", "nazev": "Kravička", "ikona": "🐄", "cena": 90, "kde": "louka", "rychlost": 0.2 },
-    { "id": "pav", "nazev": "Páv", "ikona": "🦚", "cena": 120, "kde": "dvur", "rychlost": 0.3 }
+    { "id": "pav", "nazev": "Páv", "ikona": "🦚", "cena": 120, "podkovy": 2, "kde": "dvur", "rychlost": 0.3 }
   ],
   "ozdoby": [
     { "id": "tulipany", "nazev": "Záhon tulipánů", "ikona": "🌷", "cena": 10 },
@@ -53,6 +53,6 @@
     { "id": "studna", "nazev": "Studna", "ikona": "🪣", "cena": 50 },
     { "id": "rybnik", "nazev": "Rybníček", "ikona": "🌊", "cena": 70 },
     { "id": "houpacka", "nazev": "Houpačka na stromě", "ikona": "🌳", "cena": 60 },
-    { "id": "mlyn", "nazev": "Větrný mlýn", "ikona": "🌬️", "cena": 150 }
+    { "id": "mlyn", "nazev": "Větrný mlýn", "ikona": "🌬️", "cena": 150, "podkovy": 2 }
   ]
 }

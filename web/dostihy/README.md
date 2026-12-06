@@ -152,10 +152,31 @@ Server si nic nepočítá za děti: dukáty jsou dál jen na tabletu, server hl�
 | `POST /klub/novy`, `POST /klub/vstup {kod}`, `POST /klub/opustit`, `GET /klub` | klub |
 | `POST /zpravy {text}`, `DELETE /zpravy` | zprávy |
 | `POST /dar {komu, dukaty}`, `POST /dar/vyzvednout {id}` | dárky |
+| `POST /vyzva {obtiznost, pocet}`, `POST /vyzva/odmena` | výzva týdne (těžké truhly za celý klub) |
 | `GET /proud?hrac=<id>.<token>` | živé události (SSE): `ahoj`, `clen`, `zprava`, `smazano`, `dar`, `dekuji`, `zavod`, `pozice` |
 | `POST /zavod/novy`, `/zavod/<id>/pridat`, `/odejit`, `/start`, `/pozice`, `/cil` | společný dostih (jen v paměti, 15 min) |
 
 `/proud` a `/pozice` jsou mimo omezovač požadavků (300 za minutu na IP), protože obě holky bývají za stejnou IP.
+
+## Těžké truhly se vyplatí
+
+Dřív dala truhla tolik dukátů, kolik měla obtížnost (1–5), a holky zjistily, že pět jedniček je rychlejších než jedna pětka.
+Teď (`data/ukoly.json` → `odmeny`, dá se měnit bez programování):
+
+| obtížnost | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|
+| dukáty | 1 | 2 | 4 | 7 | 12 |
+| zlaté podkovičky | – | – | – | 1 | 2 |
+| ubere koním odpočinku (a přidá hříbatům růstu) | 1 | 1 | 2 | 2 | 3 |
+
+- Za příklad **bez jediné chyby** +1 dukát.
+- Od obtížnosti 4: **první chyba se nepočítá** (🛡️ u srdíček), po neúspěchu se truhla **nezamkne** (jde to hned zkusit
+  s jiným příkladem) a za aspoň **půlku vyřešených kroků** je půlka dukátů.
+- **Zlaté podkovičky** (druhá měna, HUD vedle dukátů) jsou jen z těžkých truhel a z výzvy týdne. Jen za ně (spolu s dukáty)
+  jdou koupit nejlepší věci: hvězdné stupně v obchodě (2–3), vzácní partneři Zlatohřivák a Perla (3), na statku zámeček (3),
+  jízdárna s překážkami, páv a větrný mlýn (2). Pole `podkovy` u věci v datech.
+- **Výzva týdne v klubu** (👭): spolu vyřešit 6 těžkých truhel na holku (aspoň 10) od pondělí do neděle; každá si pak
+  vyzvedne 30 dukátů a 2 podkovičky. Bez internetu se vyřešené truhly počítají a pošlou se po připojení.
 
 ## Úlohy
 
