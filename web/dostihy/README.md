@@ -101,6 +101,21 @@ Vyvážení (`node nastroje/dostihy-sampionat.mjs`), průměrný hráč σ 0,12:
 
 Takže s Herkou jde první podkovu vybojovat (hlavně bronz a stříbro), na vyšší sezóny je potřeba vychovat koně s talentem.
 
+## Statek v Kounicích
+
+V Kounicích je tlačítko **🏡 Statek**: velká animovaná scéna a tři záložky s věcmi na koupení (`data/statek.json`, kreslí `statek.js`).
+Je to hlavně na utrácení a radost, užitek mají jen stavby:
+
+| Stavba | Úrovně (cena) | Užitek |
+|---|---|---|
+| 🏡 Dům | chaloupka → selský statek 120 → velký statek 260 → zámeček 480 | jen vzhled, zámeček má korunku 👑 |
+| 🐴 Stáj | 3 boxy → 4 boxy 70 → 5 boxů 140 → 6 boxů a seník 220 | o box víc za každou úroveň |
+| 🏇 Jízdárna | žádná → písková 160 → s překážkami 300 | kůň po dostihu odpočívá o 1 truhlu méně (aspoň 1); hříbata vyrostou za 7 truhel místo 10 |
+
+K tomu 11 zvířátek (12–120 dukátů, pobíhají po dvoře, pasou se na louce, kachny plavou v rybníčku) a 9 ozdob zahrady
+(tulipány až větrný mlýn, 10–150). Na louce se pasou vlastní koně (hříbata jsou menší) a jeden trénuje v jízdárně.
+Všechno dohromady stojí 2 680 dukátů. Kamarádky v klubu můžou statek navštívit (tlačítko 🏡 u jejich karty).
+
 ## Spolu s kamarádkami (každá na svém tabletu)
 
 Tlačítko 👭 nahoře. Potřebuje server `vrskola-api` (soubor `server/dostihy.mjs`, cesta `/api/dostihy`); bez něj hra
@@ -199,9 +214,10 @@ Tajný kód: napsat na klávesnici `HOPHOP` = 20 dukátů (na zkoušení obchodu
 | `chov.js` | dědičnost hříbat (talent, kresba, vzácná barva) a partneři dne v hřebčínu |
 | `sampionat.js` | šampionát Zlatá podkova: soupeři sezóny, body, tabulka |
 | `dostihy-ui.js` | obrazovka dostihu: kreslení, tlačítka, klávesnice; společný dostih (kamarádky ze sítě) |
+| `statek.js` | statek v Kounicích: animovaná scéna a efekty staveb (boxy, odpočinek, růst hříbat) |
 | `spolu.js` | hraní spolu: profil, klub, zprávy, dárky, společný dostih (síť a SSE, bez DOM) |
 | `zvuky.js` | zvuky (WebAudio, ze Strážců + mince, kopyta, skok) |
-| `data/` | **vyměnitelná data**: mapa, rozsahy příkladů, obchod, dostihové ligy a šampionát, hřebčín |
+| `data/` | **vyměnitelná data**: mapa, rozsahy příkladů, obchod, dostihové ligy a šampionát, hřebčín, statek |
 
 Mapa se píše v GPS a převádí stejným nástrojem jako Berounsko:
 

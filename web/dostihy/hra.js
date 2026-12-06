@@ -12,6 +12,7 @@ import { novaSezona, ligaKola, zapisKolo, tabulka, konecSezony } from './sampion
 import { spustDostih } from './dostihy-ui.js';
 import { MAX_STUPEN, STROP, souperiLigy } from './dostihy.js';
 import { Spolu } from './spolu.js';
+import { novyStatek, uroven, boxuNavic, odpocinekMene, rustHribat, hodnotaStatku, nakresliStatek, W as SW, H as SH } from './statek.js';
 
 const KLIC = 'dostihy-v1';
 const $ = (s) => document.querySelector(s);
@@ -46,6 +47,7 @@ function migruj(s) {
   s.sampionat ||= novaSezona(1);
   s.vitrina ||= [];
   s.atlas ||= { vzory: [], barvy: [] };
+  s.statek ||= novyStatek();
   return s;
 }
 function uloz() {
@@ -55,7 +57,7 @@ function uloz() {
 const spolu = new Spolu();
 let casZalohy = null;
 
-let mapa = null, dataMapy = null, mapyIndex = null, ukoly = null, obchod = null, zavodiste = null, chov = null;
+let mapa = null, dataMapy = null, mapyIndex = null, ukoly = null, obchod = null, zavodiste = null, chov = null, statek = null;
 let panelOtevreny = false;
 
 async function nactiJson(cesta) {
@@ -64,7 +66,7 @@ async function nactiJson(cesta) {
   return r.json();
 }
 async function nactiData() {
-  [mapyIndex, ukoly, obchod, zavodiste, chov] = await Promise.all(['mapy', 'ukoly', 'obchod', 'dostihy', 'chov'].map((s) => nactiJson(`data/${s}.json`)));
+  [mapyIndex, ukoly, obchod, zavodiste, chov, statek] = await Promise.all(['mapy', 'ukoly', 'obchod', 'dostihy', 'chov', 'statek'].map((s) => nactiJson(`data/${s}.json`)));
   const idMapy = params.get('mapa') || stav.nastaveni.mapa;
   const m = mapyIndex.mapy.find((x) => x.id === idMapy) || mapyIndex.mapy[0];
   if (stav.nastaveni.mapa && stav.nastaveni.mapa !== m.id) stav.truhly = {};
@@ -81,7 +83,8 @@ const zapnuteOperace = () => { const o = OPERACE.filter((x) => stav.nastaveni.op
 const kun = () => stav.kone.find((k) => k.id === stav.aktivni) || stav.kone[0];
 const st = (k = kun()) => stupne(k, obchod);
 const veStaji = () => stav.kone.filter((k) => !k.naPastve);
-const boxu = () => (chov?.boxy || 3) + (stav.boxyNavic || 0);
+const boxu = () => (chov?.boxy || 3) + (stav.boxyNavic || 0) + boxuNavic(stav.statek);
+const rust = () => rustHribat(stav.statek, RUST); // jízdárna s překážkami: hříbata rostou rychleji
 const prumerZavodni = (s) => (s.rychlost + s.kondice + s.skok) / 3;
 const odpocinekPo = () => stav.nastaveni.odpocinek ?? zavodiste.odpocinek ?? 2;
 const dukatu = (n) => `${n} ${n === 1 ? 'dukát' : n >= 2 && n <= 4 ? 'dukáty' : 'dukátů'}`;
@@ -127,7 +130,7 @@ function obnovHud() {
   $('#hud').hidden = false;
   $('#dukaty').textContent = stav.dukaty;
   const k = kun(), o = k.odpocinek > 0;
-  $('#kun-stav').innerHTML = `${k.hribe ? '🐣' : '🐴'} <small>${esc(k.jmeno)}: ${k.hribe ? `roste ${k.rust}/${RUST}` : o ? `odpočívá (${k.odpocinek})` : 'připravená'}</small>`;
+  $('#kun-stav').innerHTML = `${k.hribe ? '🐣' : '🐴'} <small>${esc(k.jmeno)}: ${k.hribe ? `roste ${k.rust}/${rust()}` : o ? `odpočívá (${k.odpocinek})` : 'připravená'}</small>`;
   $('#kun-stav').classList.toggle('odpociva', o);
   nastavZtlumeni(!stav.nastaveni.zvuk);
 }
@@ -160,7 +163,7 @@ function napovez() {
   const dalsi = obchod.vlastnosti.map((v) => dalsiVec(k, obchod, v)).filter((x) => x.vec && !x.chybiZdravi).sort((a, b) => a.vec.cena - b.vec.cena)[0];
   const vseKoupeno = obchod.vlastnosti.every((v) => dalsiVec(k, obchod, v).hotovo);
   if (dalsi && stav.dukaty >= dalsi.vec.cena) bublina(`Máš ${dukatu(stav.dukaty)}! <b>${vKounicich()}</b> si můžeš koupit ${dalsi.vec.ikona} ${dalsi.vec.nazev}. 🛒`);
-  else if (k.hribe) bublina(`Hříbě ${esc(k.jmeno)} roste: otevři ještě ${truhel(RUST - k.rust)} a bude z něj závodní kůň. 🍼`);
+  else if (k.hribe) bublina(`Hříbě ${esc(k.jmeno)} roste: otevři ještě ${truhel(Math.max(1, rust() - k.rust))} a bude z něj závodní kůň. 🍼`);
   else if (vseKoupeno && stav.kone.length === 1 && stav.dukaty >= 25) bublina(`${esc(k.jmeno)} má všechno! <b>${vKounicich()}</b> v hřebčínu může mít hříbě s talentem. 💞`);
   else if (k.odpocinek <= 0 && stav.dostihy.zavodu === 0) bublina(`${esc(k.jmeno)} je připravená na první dostih <b>${vKounicich()}</b>. 🏇 Nebo nejdřív sbírej dukáty v truhličkách!`);
   else if (k.odpocinek > 0) bublina(`${esc(k.jmeno)} odpočívá. Otevři ještě ${truhel(k.odpocinek)} a může znovu závodit. ✨`);
@@ -350,7 +353,7 @@ async function resitTruhlu(id, t, scena, plocha) {
     const vyrostla = [];
     for (const k of stav.kone) {
       if (k.odpocinek > 0) k.odpocinek--;
-      if (k.hribe && ++k.rust >= RUST) { k.hribe = false; vyrostla.push(k); }
+      if (k.hribe && ++k.rust >= rust()) { k.hribe = false; vyrostla.push(k); }
     }
     uloz();
     scena.innerHTML = truhlaSvg('otevrena', true) + `<div class="vyletujici-dukaty">${'🪙'.repeat(t.obtiznost)}</div>`;
@@ -394,7 +397,7 @@ function zapisStatistiku(t, uloha, v) {
 const ikonaKone = (k) => (k.hribe ? '🐣' : k.pohlavi === 'hrebec' ? '♂' : '♀');
 function stavKone(k) {
   if (k.naPastve) return '🌿 na pastvině';
-  if (k.hribe) return `🍼 roste ${k.rust}/${RUST}`;
+  if (k.hribe) return `🍼 roste ${k.rust}/${rust()}`;
   return k.odpocinek > 0 ? `😴 odpočívá (${k.odpocinek})` : '🏇 připravená';
 }
 // řada koní ve stáji: klepnutím se vybere, se kterým se teď závodí a nakupuje
@@ -422,7 +425,7 @@ function navstevaKounic() {
   const odpociva = k.odpocinek > 0;
   info.innerHTML = `<div class="kun-jmeno">${ikonaKone(k)} ${esc(k.jmeno)}</div><div class="kun-prezdivka">${k.hribe ? 'hříbě' : prezdivka(s)}${talentText(k)}</div>
     ${radkyVlastnosti(s, k)}
-    <div class="kun-odpocinek ${odpociva || k.hribe ? 'odpociva' : ''}">${k.hribe ? `🍼 Roste. Závodit může, až otevřeš ještě <b>${truhel(RUST - k.rust)}</b>.` : odpociva ? `😴 Odpočívá. Může závodit, až otevřeš ještě <b>${truhel(k.odpocinek)}</b>.` : '🏇 Je připravená závodit!'}</div>
+    <div class="kun-odpocinek ${odpociva || k.hribe ? 'odpociva' : ''}">${k.hribe ? `🍼 Roste. Závodit může, až otevřeš ještě <b>${truhel(Math.max(1, rust() - k.rust))}</b>.` : odpociva ? `😴 Odpočívá. Může závodit, až otevřeš ještě <b>${truhel(k.odpocinek)}</b>.` : '🏇 Je připravená závodit!'}</div>
     ${k.dostihy?.zavodu ? `<div class="kun-skore">🏁 dostihů: <b>${k.dostihy.zavodu}</b> · 🥇 výher: <b>${k.dostihy.vyher}</b></div>` : ''}`;
   horni.append(info);
   obal.append(horni);
@@ -432,6 +435,7 @@ function navstevaKounic() {
   tl.append(tlacitko('🛒 Obchod pro koně', () => obchodPanel()));
   tl.append(tlacitko('🪮 Stáj', () => stajPanel()));
   tl.append(tlacitko('💞 Hřebčín', () => hrebcinPanel()));
+  tl.append(tlacitko('🏡 Statek', () => statekPanel()));
   tl.append(tlacitko(`🏆 Vitrína${stav.vitrina.length ? ` (${stav.vitrina.length})` : ''}`, () => vitrinaPanel()));
   tl.append(tlacitko('👧 Holčička a koník', () => obrazovkaPostavy(() => navstevaKounic())));
   obal.append(tl);
@@ -627,7 +631,7 @@ function pripust(k, p) {
     ${talent.length ? `<br><b>Talent:</b> ${talent.join(', ')} – tyhle vlastnosti půjdou až na ${STROP}!` : '<br>Talent nemá, ale může mít hříbata s talentem, až bude mistr.'}
     ${h.vzor ? `<br><b>Kresba:</b> ${VZORY[h.vzor].ikona} ${VZORY[h.vzor].nazev}` : ''}${h.vzacna ? `<br><b>Vzácná barva:</b> ${VZACNE[h.vzacna].ikona} ${VZACNE[h.vzacna].nazev}!` : ''}
     ${nove.length ? `<br>📖 Nové v atlasu: ${nove.join(', ')}` : ''}
-    <br>Po rodičích umí první dva stupně zdraví, síly a obratnosti. Teď musí vyrůst: otevři <b>${truhel(RUST)}</b>. 🍼`));
+    <br>Po rodičích umí první dva stupně zdraví, síly a obratnosti. Teď musí vyrůst: otevři <b>${truhel(rust())}</b>. 🍼`));
   obal.append(tlacitko('Do stáje ➜', () => navstevaKounic(), 'hlavni'));
   otevriPanel(obal, { zavritelny: false });
   zvuk.fanfara(); konfety(h.vzacna ? 160 : 70);
@@ -677,7 +681,7 @@ function vyberDostihu() {
   obal.append(div('nadpis', `🏇 ${zavodiste.nazev}`));
   if (veStaji().length > 1) obal.append(radaKoni(() => vyberDostihu()));
   if (k.hribe || k.odpocinek > 0) {
-    obal.append(div('pribeh', k.hribe ? `🍼 <b>${esc(k.jmeno)}</b> je ještě hříbě. Závodit může, až otevřeš ještě <b>${truhel(RUST - k.rust)}</b>.`
+    obal.append(div('pribeh', k.hribe ? `🍼 <b>${esc(k.jmeno)}</b> je ještě hříbě. Závodit může, až otevřeš ještě <b>${truhel(Math.max(1, rust() - k.rust))}</b>.`
       : `😴 <b>${esc(k.jmeno)}</b> je po posledním dostihu unavená. Otevři ještě <b>${truhel(k.odpocinek)}</b> a může znovu běžet.`));
     const jiny = veStaji().find((x) => !x.hribe && x.odpocinek <= 0);
     if (jiny) obal.append(div('pribeh male', `Nahoře si můžeš vybrat jiného koně: ${esc(jiny.jmeno)} je připravená. 👆`));
@@ -748,7 +752,7 @@ async function zavod(liga, online = null) {
   const l = (stav.dostihy.ligy[liga.id] ||= { zavodu: 0, vyher: 0, nejlepsi: 9 });
   l.zavodu++; l.nejlepsi = Math.min(l.nejlepsi, misto);
   if (misto === 1) { stav.dostihy.vyher++; l.vyher++; k.dostihy.vyher++; }
-  k.odpocinek = odpocinekPo();
+  k.odpocinek = Math.max(odpocinekPo() > 0 ? 1 : 0, odpocinekPo() - odpocinekMene(stav.statek)); // jízdárna: o truhlu kratší
   uloz(); obnovHud();
   const obal = div('vysledek-dostihu');
   const medaile = ['🥇', '🥈', '🥉', '🎗️'][misto - 1] || '🎗️';
@@ -798,9 +802,70 @@ async function zavodSampionatu() {
   uloz();
 }
 
+// ---------- statek v Kounicích ----------
+const platnoStatku = (s, kone, sirka = SW) => platno('platno-statku', sirka, Math.round((sirka * SH) / SW), (c, t) => { c.scale(sirka / SW, sirka / SW); nakresliStatek(c, s, statek, t, kone); });
+const koneNaStatku = () => stav.kone.map((k) => vzhledKone(k));
+function statekPanel(zalozka = 'budovy') {
+  const s = stav.statek;
+  const obal = div('statek-panel');
+  obal.append(div('nadpis', `🏡 ${statek.nazev}`));
+  obal.append(platnoStatku(s, koneNaStatku()));
+  if (!hodnotaStatku(s, statek)) obal.append(div('pribeh male', statek.popis));
+  const zal = div('zalozky');
+  for (const [id, text] of [['budovy', '🏠 Stavby'], ['zvirata', '🐔 Zvířátka'], ['ozdoby', '🌻 Zahrada']]) {
+    const b = document.createElement('button');
+    b.className = 'zalozka' + (id === zalozka ? ' vybrana' : ''); b.textContent = text;
+    b.onclick = () => { zvuk.klik(); statekPanel(id); };
+    zal.append(b);
+  }
+  obal.append(zal);
+  const seznam = div('statek-veci');
+  const koupit = (cena, provedeni) => (b) => {
+    if (stav.dukaty < cena) return;
+    stav.dukaty -= cena; stav.utraceno += cena;
+    provedeni();
+    uloz(); obnovHud(); zvuk.mince(2); konfety(30);
+    statekPanel(zalozka);
+  };
+  const karta = (ikona, nazev, popis, cena, hotovo, akce, text = 'Koupit') => {
+    const k = div('statek-vec' + (hotovo ? ' hotovo' : ''), `<div class="sv-ikona">${ikona}</div><div class="sv-text"><b>${nazev}</b><small>${popis}</small></div>`);
+    if (hotovo) k.append(div('sv-mam', '✓ máš'));
+    else { const b = tlacitko(`${text}<br>🪙 ${cena}`, akce, 'hlavni male'); b.disabled = stav.dukaty < cena; k.append(b); }
+    seznam.append(k);
+  };
+  if (zalozka === 'budovy') {
+    for (const bd of statek.budovy) {
+      const u = uroven(s, bd.id), dalsi = bd.urovne[u + 1];
+      const ted = bd.urovne[u];
+      if (dalsi) karta(bd.ikona, `${dalsi.nazev}`, `${dalsi.popis} <i>Teď: ${ted.nazev}.</i>`, dalsi.cena, false, koupit(dalsi.cena, () => { s.budovy[bd.id] = u + 1; }), u ? 'Vylepšit' : 'Postavit');
+      else karta(bd.ikona, ted.nazev, ted.popis, 0, true);
+    }
+  } else if (zalozka === 'zvirata') {
+    for (const z of statek.zvirata) karta(z.ikona, z.nazev, z.kde === 'rybnik' ? 'Nejradši plave v rybníčku.' : z.kde === 'louka' ? 'Pase se na louce s koňmi.' : 'Pobíhá po dvoře.', z.cena, s.zvirata.includes(z.id), koupit(z.cena, () => s.zvirata.push(z.id)));
+  } else {
+    for (const o of statek.ozdoby) karta(o.ikona, o.nazev, '', o.cena, s.ozdoby.includes(o.id), koupit(o.cena, () => s.ozdoby.push(o.id)));
+  }
+  obal.append(seznam);
+  obal.append(tlacitko('← Zpět do stáje', () => navstevaKounic()));
+  otevriPanel(obal, { trida: 'siroky' });
+  naZavreni = napovez;
+}
+function navstevaStatku(c) {
+  const v = c.vizitka;
+  const obal = div('statek-panel');
+  obal.append(div('nadpis', `🏡 Statek: ${esc(c.jmeno)}`));
+  obal.append(platnoStatku({ budovy: {}, zvirata: [], ozdoby: [], ...v.statek }, (v.koneStatku || [v.kun]).filter(Boolean)));
+  const s = v.statek, d = statek.budovy.find((b) => b.id === 'dum');
+  obal.append(div('pribeh male', `${d.urovne[uroven(s, 'dum')]?.nazev || 'Chaloupka'} · ${s.zvirata?.length || 0} zvířátek · ${s.ozdoby?.length || 0} ozdob na zahradě`));
+  obal.append(tlacitko('← Zpět do klubu', () => spoluPanel()));
+  otevriPanel(obal, { trida: 'siroky' });
+  naZavreni = napovez;
+}
+
 // ---------- spolu s kamarádkami (každá na svém tabletu, přes server) ----------
 const kunProSit = (k = kun()) => ({ jmeno: k.jmeno, st: st(k), vzhled: { ...k, koupeno: undefined, dostihy: undefined }, jezdec: jezdec() });
-const vizitka = () => ({ kun: kunProSit(), dukaty: stav.dukaty, vyher: stav.dostihy.vyher, zavodu: stav.dostihy.zavodu, koni: stav.kone.length, pohary: stav.vitrina.length });
+const vizitka = () => ({ kun: kunProSit(), dukaty: stav.dukaty, vyher: stav.dostihy.vyher, zavodu: stav.dostihy.zavodu, koni: stav.kone.length, pohary: stav.vitrina.length,
+  statek: stav.statek, koneStatku: stav.kone.slice(0, 6).map((k) => ({ vzhled: { ...k, koupeno: undefined, dostihy: undefined }, st: st(k) })) });
 async function zalohuj() {
   clearTimeout(casZalohy);
   try { await spolu.zalohuj(stav, vizitka()); stav.zalohovano = Date.now(); localStorage.setItem(KLIC, JSON.stringify(stav)); return true; }
@@ -893,6 +958,7 @@ function obnovSpolu() {
       else karta.append(div('mini-kun prazdny', '🐴'));
       karta.append(div('clen-jmeno', `<i class="tecka ${ja || c.online ? 'online' : ''}"></i>${esc(c.jmeno)}${ja ? ' (ty)' : ''}`));
       if (v) karta.append(div('clen-info', `${esc(v.kun?.jmeno || '')}<br>🐴 ${v.koni || 1} · 🥇 ${v.vyher || 0} · 🏆 ${v.pohary || 0}`));
+      if (v?.statek) karta.append(tlacitko(ja ? '🏡 Můj statek' : '🏡 Statek', () => (ja ? statekPanel() : navstevaStatku(c)), 'male-tl'));
       if (!ja) karta.append(tlacitko('🎁 Dukáty', () => darPanel(c), 'male-tl'));
       cl.append(karta);
     }
@@ -1339,4 +1405,4 @@ addEventListener('keydown', (e) => {
 start();
 
 // háčky pro automatické testy
-window.__ds = { get stav() { return stav; }, spolu, spoluPanel, pozvatNaDostih, lobbyPanel, zalohuj, get mapa() { return mapa; }, uloz, nastaveni, uceniRukopisu, obnovHud, navstevaMesta, navstevaKounic, obchodPanel, stajPanel, vyberDostihu, zavod, zavodSampionatu, hrebcinPanel, vitrinaPanel, pripust, pridejDukaty, hezky, get chov() { return chov; } };
+window.__ds = { get stav() { return stav; }, spolu, statekPanel, spoluPanel, pozvatNaDostih, lobbyPanel, zalohuj, get mapa() { return mapa; }, uloz, nastaveni, uceniRukopisu, obnovHud, navstevaMesta, navstevaKounic, obchodPanel, stajPanel, vyberDostihu, zavod, zavodSampionatu, hrebcinPanel, vitrinaPanel, pripust, pridejDukaty, hezky, get chov() { return chov; } };

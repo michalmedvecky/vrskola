@@ -557,3 +557,19 @@ button { font: inherit; color: inherit; cursor: pointer; }
   #pozvanka { font-size: 17px; }
 }
 .spolu-nast .tl { margin: 0; }
+
+/* ---------- statek ---------- */
+.statek-panel { text-align: center; }
+.platno-statku { width: 100%; max-width: 720px; height: auto; aspect-ratio: 720 / 340; border-radius: 18px; border: 3px solid #fff; box-shadow: 0 2px 8px rgba(0,0,0,.12); display: block; margin: 0 auto 10px; }
+.zalozky { display: flex; gap: 8px; justify-content: center; margin: 8px 0; flex-wrap: wrap; }
+.zalozka { font: inherit; font-size: 18px; font-weight: 800; border: 3px solid #e2cfa8; background: #fff; border-radius: 16px; padding: 8px 16px; cursor: pointer; }
+.zalozka.vybrana { background: #f5c518; border-color: #fff; box-shadow: var(--stin); }
+.statek-veci { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 10px; margin: 10px 0; text-align: left; }
+.statek-vec { display: flex; align-items: center; gap: 10px; background: #fff; border-radius: 16px; padding: 10px 12px; }
+.statek-vec.hotovo { background: #eefbea; }
+.sv-ikona { font-size: 36px; width: 46px; text-align: center; flex: none; }
+.sv-text { flex: 1; display: flex; flex-direction: column; gap: 2px; font-size: 17px; }
+.sv-text small { color: #7a6248; font-size: 14px; }
+.sv-mam { color: #1e8449; font-weight: 900; white-space: nowrap; }
+.statek-vec .tl.male { font-size: 15px; padding: 6px 12px; min-width: 86px; line-height: 1.2; }
+@media (max-width: 600px) { .statek-veci { grid-template-columns: 1fr; } }

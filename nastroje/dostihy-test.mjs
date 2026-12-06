@@ -172,6 +172,19 @@ if (parametry({ rychlost: 8, kondice: 8, skok: 8 }).okno <= parametry({}).okno) 
   else if (v) console.log(`  společný dostih: ${za.poradi.map((k) => k.jmeno).join(', ')}`);
 }
 
+// statek: data a efekty budov
+{
+  const { novyStatek, boxuNavic, odpocinekMene, rustHribat, hodnotaStatku } = await import('../web/dostihy/statek.js');
+  const st = JSON.parse(readFileSync(new URL('../web/dostihy/data/statek.json', import.meta.url)));
+  const ids = [...st.zvirata, ...st.ozdoby].map((x) => x.id);
+  if (new Set(ids).size !== ids.length) chyba('statek: opakuje se id zvířátka nebo ozdoby');
+  for (const b of st.budovy) if (b.urovne[0].cena !== 0) chyba(`statek: ${b.nazev} musí mít první úroveň zdarma`);
+  const plny = { budovy: Object.fromEntries(st.budovy.map((b) => [b.id, b.urovne.length - 1])), zvirata: st.zvirata.map((z) => z.id), ozdoby: st.ozdoby.map((o) => o.id) };
+  if (boxuNavic(plny) !== 3 || odpocinekMene(plny) !== 1 || rustHribat(plny, 10) !== 7) chyba('statek: efekty budov nesedí');
+  if (hodnotaStatku(novyStatek(), st) !== 0) chyba('statek: prázdný statek má mít hodnotu 0');
+  console.log(`Statek: ${st.budovy.length} stavby, ${st.zvirata.length} zvířátek, ${st.ozdoby.length} ozdob, všechno za ${hodnotaStatku(plny, st)} dukátů.`);
+}
+
 // rozpoznávání psaných číslic: model se načte a jednoduché tvary přečte správně
 {
   const { nastavModel, predikuj } = await import('../web/dostihy/cislice.js');
