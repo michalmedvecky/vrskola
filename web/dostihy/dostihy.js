@@ -5,13 +5,16 @@
 // v každé lize jinak silní a mírně se přizpůsobují (když hráč hodně ztrácí, trochu zvolní, když vede, přidají).
 // Proto jde vyhrát i se slabým koněm (ve vesnických dostizích, s dobrým skákáním) a prohrát i se silným.
 
-export const MAX_STUPEN = 8;
+export const MAX_STUPEN = 8;      // běžné maximum z obchodu
+export const STROP = 10;          // s vrozeným talentem (hříbata z chovu) jde vlastnost až na 10
+export const STROP_SOUPERU = 12;  // soupeři ve vyšších sezónách šampionátu můžou být ještě silnější
 export const DOBA_SKOKU = 0.56;   // s ve vzduchu
 export const IDEAL_SKOKU = 0.28;  // s před překážkou je ideální chvíle odrazu
 
-// Parametry koně z vlastností (stupně 0..8, mohou být i desetinné u soupeřů).
+// Parametry koně z vlastností (stupně 0..10, mohou být i desetinné u soupeřů). Stupně 9 a 10 (talent) jdou nad 1.
 export function parametry({ rychlost = 0, kondice = 0, skok = 0 }) {
-  const r = Math.min(1, rychlost / MAX_STUPEN), k = Math.min(1, kondice / MAX_STUPEN), s = Math.min(1, skok / MAX_STUPEN);
+  const m = STROP_SOUPERU / MAX_STUPEN;
+  const r = Math.min(m, rychlost / MAX_STUPEN), k = Math.min(m, kondice / MAX_STUPEN), s = Math.min(m, skok / MAX_STUPEN);
   const cestovni = 6.8 + 2.2 * r;
   return {
     cestovni,
@@ -21,7 +24,7 @@ export function parametry({ rychlost = 0, kondice = 0, skok = 0 }) {
     sila: 2.4 + 4.6 * k,          // kolik sekund vydrží sprint
     obnova: 0.2 + 0.4 * k,        // za sekundu bez sprintu
     okno: 0.12 + 0.18 * s,        // ± s kolem ideálního odrazu, kdy je skok platný
-    klopyt: 0.03 + 0.37 * (1 - s) ** 1.4, // základní šance zavadit i při platném skoku
+    klopyt: s <= 1 ? 0.03 + 0.37 * (1 - s) ** 1.4 : 0.03 * (1 - (s - 1) * 2), // základní šance zavadit i při platném skoku
     vzpamatovani: 0.75 * (1.35 - 0.55 * k), // s po zakopnutí bez zrychlování
     r, k, s,
   };
@@ -54,6 +57,7 @@ export class Zavod {
     });
     this.kone = [novy(kun.jmeno, kun, true, 0), ...liga.souperi.map((s) => novy(s.jmeno, s, false, liga.presnost ?? 0.12))];
     this.hrac = this.kone[0];
+    this.gumicka = liga.gumicka !== false; // šampionát: soupeři na hráče nečekají
     this.pomoc = pomoc + (liga.pomoc || 0); // 0..1 navíc přizpůsobení soupeřů (rodič může zapnout pro mladší děti)
     this.poradi = [];
     this.konec = false;
@@ -125,10 +129,11 @@ export class Zavod {
     // vyčerpaný kůň (síly došly během sprintu) může znovu sprintovat, až nabere aspoň třetinu sil
     if (k.vycerpany && k.sila >= k.p.sila * 0.33) k.vycerpany = false;
     const sprintuje = k.sprint && !k.vycerpany && k.uzamceno <= 0;
-    if (sprintuje) { k.sila = Math.max(0, k.sila - dt); if (k.sila <= 0) k.vycerpany = true; }
-    else k.sila = Math.min(k.p.sila, k.sila + dt * k.p.obnova * (k.sprint ? 0.5 : 1));
+    // síly se začnou obnovovat až chvilku po pobízení (rychlé ťukání do Pobídni tak nedá sprint zadarmo)
+    if (sprintuje) { k.sila = Math.max(0, k.sila - dt); k.sprintDo = this.cas; if (k.sila <= 0) k.vycerpany = true; }
+    else if (this.cas - (k.sprintDo ?? -9) > 0.6) k.sila = Math.min(k.p.sila, k.sila + dt * k.p.obnova * (k.sprint ? 0.5 : 1));
     let cil = (sprintuje ? k.p.sprint : k.vycerpany && k.sprint ? k.p.unaveny : k.p.cestovni) * k.forma;
-    if (!k.hrac) {
+    if (!k.hrac && this.gumicka) {
       // přizpůsobení: soupeř, který hráči hodně utekl, trochu zvolní; kdo hodně ztrácí, přidá
       const rozdil = k.x - h.x;
       const mira = 1 + this.pomoc;
@@ -192,7 +197,7 @@ export function souperiLigy(liga, r = Math.random) {
   return jmena.map((s, i) => {
     const [od, do_] = rozsahy[i];
     const zaklad = od + (do_ - od) * r();
-    const v = () => Math.max(0, Math.min(MAX_STUPEN, zaklad + (r() - 0.5) * 1.5));
+    const v = () => Math.max(0, Math.min(STROP, zaklad + (r() - 0.5) * 1.5));
     return { ...s, rychlost: v(), kondice: v(), skok: v() };
   });
 }

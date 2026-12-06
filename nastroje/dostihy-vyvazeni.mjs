@@ -13,7 +13,7 @@ export function zavodRobota(liga, stupen, sigma, styl = 'chytre') {
   const kun = { jmeno: 'robot', rychlost: stupen, kondice: stupen, skok: stupen };
   const z = new Zavod({ ...liga, souperi: souperiLigy(liga) }, kun);
   const h = z.hrac;
-  let plan = null;
+  let plan = null, pobizi = false;
   const dt = 1 / 30;
   for (let t = 0; t < 400 && !z.konec; t += dt) {
     const i = z.dalsiPrekazka(h);
@@ -24,7 +24,10 @@ export function zavodRobota(liga, stupen, sigma, styl = 'chytre') {
       if (d <= Math.max(h.v, 3) * (IDEAL_SKOKU + plan.e)) skok = true;
     }
     const zbyva = z.delka - h.x;
-    const sprint = styl === 'porad' ? true : !h.vycerpany && (zbyva < z.delka * 0.35 || h.sila / h.p.sila > 0.5);
+    // pobízí s rozmyslem: drží, dokud má víc než 40 % sil, znovu začne nad 70 % (v poslední třetině naplno)
+    const plna = h.sila / h.p.sila;
+    pobizi = styl === 'porad' ? true : !h.vycerpany && (zbyva < z.delka * 0.35 || (pobizi ? plna > 0.4 : plna > 0.7));
+    const sprint = pobizi;
     z.krok(dt, { skok, sprint });
   }
   return z.mistoHrace();

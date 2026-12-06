@@ -39,7 +39,8 @@ Proč to není úplně snadné (herní teorie):
 
 Jednoduchá „lineární“ hra z boku: 4 koně (hráčka + 3 soupeři počítače), každý ve své dráze, 5–7 překážek.
 - 🥕 **Pobídni** (držet) = sprint, dokud má kůň síly (ukazatel nad tlačítkem). Když síly dojdou úplně, kůň je chvíli
-  vyčerpaný a běží pomaleji, dokud nenabere aspoň třetinu.
+  vyčerpaný a běží pomaleji, dokud nenabere aspoň třetinu. Síly se začnou obnovovat až 0,6 s po puštění pobídky,
+  takže rychlé ťukání nedává sprint zadarmo.
 - ⤴ **Skoč!** (klepnout, nebo klepnout kamkoli na dráhu) = odraz. Zelený pruh před překážkou ukazuje, kdy je skok platný.
   Přesně uprostřed = „Perfektní skok!“ a malé zrychlení; brzo / pozdě / bez skoku = kůň zakopne a zpomalí.
 - Na PC: mezerník nebo šipka nahoru = skok, šipka doprava nebo Shift = pobídka.
@@ -53,16 +54,52 @@ Vyvážení je ověřené simulací (`node nastroje/dostihy-vyvazeni.mjs`): robo
 
 | stupeň koně | Vesnické | Posázavský pohár | Velká kounická |
 |---|---|---|---|
-| 0 (stará Herka) | 6 % / 55 % | 0 % / 1 % | 0 % / 0 % |
-| 2 | 67 % / 96 % | 0 % / 30 % | 0 % / 1 % |
-| 4 | 99 % / 100 % | 8 % / 82 % | 0 % / 15 % |
-| 6 | 100 % | 45 % / 100 % | 4 % / 69 % |
-| 8 (vše koupeno) | 100 % | 95 % / 100 % | 50 % / 98 % |
+| 0 (stará Herka) | 14 % / 68 % | 0 % / 3 % | 0 % / 0 % |
+| 2 | 85 % / 100 % | 1 % / 44 % | 0 % / 2 % |
+| 4 | 99 % / 100 % | 23 % / 93 % | 0 % / 38 % |
+| 6 | 100 % | 76 % / 100 % | 15 % / 93 % |
+| 8 (vše koupeno) | 100 % | 98 % / 100 % | 67 % / 100 % |
 
-Takže: se starou Herkou jde vyhrát vesnické dostihy (dobrý skokan asi každý 9. závod), a i s nejlepším koněm jde prohrát
+Takže: se starou Herkou jde vyhrát vesnické dostihy (dobrý skokan asi každý 4. závod), a i s nejlepším koněm jde prohrát
 Velkou kounickou. Kdo drží pobídku pořád a nehlídá síly, dopadne hůř (sloupec „pořád pobízí“ ve výpisu).
 Síla soupeřů každé ligy je v `data/dostihy.json` (`souperi` = rozsah stupňů pro slabšího, středního a silného soupeře,
 `presnost` = jak přesně skáčou, `pomoc` = jak moc čekají na slabšího hráče). Po úpravě znovu pustit simulaci.
+
+## Stáj, hříbata a chov
+
+Když má kůň všechno koupené, hra pokračuje chovem. Ve stáji jsou **3 boxy**, další koně můžou být na pastvině
+(nezávodí, ale zůstávají ve sbírce a jdou vrátit). Každý kůň má **vlastní odpočinek**, takže s víc koňmi se dá závodit
+častěji, ale truhly jsou pořád potřeba (každá otevřená truhla ubere odpočinek všem koním a krmí hříbata).
+
+**Hřebčín** (`data/chov.json`, `chov.js`): vlastní kůň + partner opačného pohlaví z hřebčína (každý den 4 jiní, vždy aspoň
+jeden levný). Cena 25–190 dukátů. Hříbě:
+- zdědí **talent** v síle, zdraví a obratnosti (0–2 ⭐). Talent zvedá strop vlastnosti z 8 na 9 nebo 10; hvězdné stupně
+  se kupují v obchodě (⭐ věci, 70–100 dukátů). Talent = talent partnera + talent vlastního koně + 1, když má vlastní
+  kůň tu vlastnost na maximu (≥ 4 → ⭐⭐, ≥ 2 → ⭐), s 20% šancí o stupeň víc a 15% o stupeň míň. Plný talent ⭐⭐
+  se tak dá vychovat nejdřív ve druhé generaci.
+- zdědí **kresbu** (lysina, ponožky, strakáč, jablíčka, tygřík) od jednoho z rodičů, výjimečně novou, a **vzácnou barvu**
+  (zlatá, stříbrná, perleťová) asi v ⅓ případů od rodiče se vzácnou barvou, jinak jen zázrakem (2 %).
+  Objevené kresby a barvy se sbírají v **atlasu srstí** (8 políček).
+- umí po rodičích první dva stupně zdraví, síly a obratnosti a je vykoupané; pak musí **vyrůst: 10 truhel** (do té doby
+  nezávodí a netrénuje, jen se může parádit).
+
+## Šampionát Zlatá podkova
+
+Čtvrtá „liga“ v nabídce dostihů (`data/dostihy.json` → `sampionat`, `sampionat.js`): seriál **4 kol** proti stálým
+čtyřem soupeřům (Šafrán, Polárka, Kapitán, Duha), body 10/7/5/3/1, startovné 10. Po čtvrtém kole dostanou tři nejlepší
+podkovu do **vitríny** a 120/60/30 dukátů; po medaili začíná těžší sezóna (soupeři o 0,4 stupně silnější, nejvýš
+4× = od 5. sezóny už nerostou). Soupeři tu na hráčku nečekají (bez přizpůsobení) a skáčou přesněji. Startovat jde
+s koněm, který má zdraví, sílu a obratnost v průměru aspoň 6. V každém kole může běžet jiný kůň ze stáje.
+
+Vyvážení (`node nastroje/dostihy-sampionat.mjs`), průměrný hráč σ 0,12: šance vyhrát kolo / celou sezónu / být na stupních
+
+| kůň | sezóna 1 | sezóna 2 | sezóna 3 | sezóna 5 |
+|---|---|---|---|---|
+| 8 (Herka, vše koupeno) | 13 / 11 / 62 % | 8 / 3 / 33 % | 5 / 1 / 12 % | 1 / 0 / 3 % |
+| 9 (talent ⭐ všude) | 34 / 49 / 92 % | 29 / 36 / 85 % | 16 / 14 / 56 % | 6 / 2 / 22 % |
+| 10 (talent ⭐⭐ všude) | 66 / 92 / 100 % | 54 / 84 / 99 % | 45 / 69 / 97 % | 22 / 26 / 71 % |
+
+Takže s Herkou jde první podkovu vybojovat (hlavně bronz a stříbro), na vyšší sezóny je potřeba vychovat koně s talentem.
 
 ## Úlohy
 
@@ -118,9 +155,11 @@ Tajný kód: napsat na klávesnici `HOPHOP` = 20 dukátů (na zkoušení obchodu
 | `ulohy-ui.js` | počítání pod sebou a písemné dělení s kontrolou každého kroku a nápovědou; psací plocha a klávesnice |
 | `cislice.js`, `cislice-model.json` | rozpoznávání psaných číslic (síť v čistém JS) a vzorky rukopisu |
 | `dostihy.js` | simulace dostihu (bez DOM, testuje a vyvažuje se v Node) |
+| `chov.js` | dědičnost hříbat (talent, kresba, vzácná barva) a partneři dne v hřebčínu |
+| `sampionat.js` | šampionát Zlatá podkova: soupeři sezóny, body, tabulka |
 | `dostihy-ui.js` | obrazovka dostihu: kreslení, tlačítka, klávesnice |
 | `zvuky.js` | zvuky (WebAudio, ze Strážců + mince, kopyta, skok) |
-| `data/` | **vyměnitelná data**: mapa, rozsahy příkladů, obchod, dostihové ligy |
+| `data/` | **vyměnitelná data**: mapa, rozsahy příkladů, obchod, dostihové ligy a šampionát, hřebčín |
 
 Mapa se píše v GPS a převádí stejným nástrojem jako Berounsko:
 

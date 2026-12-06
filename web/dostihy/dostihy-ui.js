@@ -15,7 +15,7 @@ const TEXTY = {
 // hrac = { jmeno, st: {kondice, rychlost, skok, krasa}, vzhled, jezdec: {kuze, vlasy, triko, helma, kalhoty}, pomoc }
 export function spustDostih(liga, hrac) {
   return new Promise((hotovo) => {
-    const souperi = souperiLigy(liga);
+    const souperi = liga.pripraveni || souperiLigy(liga);
     const z = new Zavod({ ...liga, souperi }, { jmeno: hrac.jmeno, ...hrac.st }, { pomoc: hrac.pomoc || 0 });
     window.__dsZavod = z; // pro testy
     const el = document.createElement('div');
@@ -74,7 +74,7 @@ export function spustDostih(liga, hrac) {
       if (cv.width !== Math.round(W * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
     };
     // dráhy: hráč nejblíž (dole), soupeři za ním
-    const poradiDrah = [1, 2, 3, 0];
+    const poradiDrah = [...z.kone.keys()].slice(1).concat(0);
     const draha = (i) => {
       const r = poradiDrah.indexOf(i), n = z.kone.length;
       const horni = H * (W > H ? 0.44 : 0.4), dolni = H * (W > H ? 0.76 : 0.62);
@@ -212,7 +212,8 @@ export function spustDostih(liga, hrac) {
         fazeKone[i] += k.v * dt * 1.05;
         const s = ppm() * m * 2.6 / 110; // kůň je dlouhý asi 2,6 m
         ctx.save(); ctx.translate(x, y + 6 * m); ctx.scale(s, s);
-        const sv = k.hrac ? hrac : { barva: souperi[i - 1].barva, hrivaBarva: '#2b1d14', st: { krasa: 4, kondice: 6, rychlost: Math.round(k.vlast.rychlost) } };
+        const so = souperi[i - 1];
+        const sv = k.hrac ? hrac : { barva: so?.barva, hrivaBarva: '#2b1d14', vzor: so?.vzor, vzhled: so?.vzhled, st: so?.st || { krasa: 4, kondice: 6, rychlost: Math.min(8, Math.round(k.vlast.rychlost)) } };
         const jezdec = k.hrac ? hrac.jezdec : { triko: souperi[i - 1].dres, helma: souperi[i - 1].dres, vlasy: '#3b2618', kuze: '#f1c9a5', kalhoty: '#fff' };
         nakresliKone(ctx, { ...sv, st: k.hrac ? hrac.st : sv.st }, { t, faze: fazeKone[i], beh: Math.min(1, k.v / 6), vyska: z.vyskaSkoku(k), zakopnuti: k.zakopnuti > 0 ? Math.sin((k.zakopnuti / 0.9) * Math.PI) : 0, jezdec });
         ctx.restore();

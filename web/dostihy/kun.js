@@ -6,7 +6,24 @@ export const SRST = ['#8d5524', '#3b2618', '#c68642', '#e8dcc8', '#9e9e9e', '#d9
 export const NAZVY_SRSTI = ['hnědák', 'vraník', 'ryzák', 'bělouš', 'grošák', 'plavák', 'bílý'];
 export const HRIVA = ['#2b1d14', '#f5f0e0', '#e8c46a', '#7a4a1e', '#555555', '#c0392b'];
 export const DOPLNKY = ['#e74c3c', '#ff6fa8', '#9b59b6', '#3498db', '#2ecc71', '#f1c40f'];
-export const VYCHOZI_KUN = { jmeno: 'Herka', srst: 0, hriva: 0, doplnek: 1, koupeno: [] };
+export const VYCHOZI_KUN = { id: 'herka', jmeno: 'Herka', pohlavi: 'klisna', srst: 0, hriva: 0, doplnek: 1, koupeno: [], talent: {}, vzor: null, vzacna: null, odpocinek: 0 };
+
+// Kresby srsti, které se dědí v chovu (nedají se vybrat ve stáji, kůň se s nimi narodí).
+export const VZORY = {
+  lysina: { nazev: 'lysina', popis: 'bílý pruh na čele', ikona: '⬜' },
+  ponozky: { nazev: 'ponožky', popis: 'bílé nohy', ikona: '🧦' },
+  strakac: { nazev: 'strakáč', popis: 'velké bílé skvrny', ikona: '🐄' },
+  jablka: { nazev: 'jablíčka', popis: 'světlá kolečka na srsti', ikona: '🍏' },
+  tecky: { nazev: 'tygřík', popis: 'bílá záď s tečkami', ikona: '🐆' },
+};
+// Vzácné barvy srsti: jen z chovu, a to málokdy.
+export const VZACNE = {
+  zlata: { nazev: 'zlatá', barva: '#e2b33c', lesk: ['rgba(255,236,150,0.65)', 'rgba(255,200,60,0)'], ikona: '🌟' },
+  stribrna: { nazev: 'stříbrná', barva: '#c9d1da', lesk: ['rgba(255,255,255,0.7)', 'rgba(180,200,230,0)'], ikona: '🌙' },
+  perlova: { nazev: 'perleťová', barva: '#f4ece8', lesk: ['rgba(255,170,220,0.5)', 'rgba(150,210,255,0.45)'], ikona: '🦄' },
+};
+// Talent (z chovu) zvedne strop vlastnosti z 8 až na 10.
+export const strop = (kun, id) => 8 + Math.min(2, kun.talent?.[id] || 0);
 
 // Kolik stupňů má kůň v každé vlastnosti (= počet koupených věcí z kategorie).
 export function stupne(kun, obchod) {
@@ -17,10 +34,12 @@ export function stupne(kun, obchod) {
 // Druhá a další věc síly a obratnosti vyžaduje zdraví: věc č. i (od 0) potřebuje zdraví aspoň i − 1.
 export function potrebneZdravi(vlastnost, index) { return vlastnost.potrebuje ? Math.max(0, index - 1) : 0; }
 // Další věc, kterou jde v kategorii koupit (věci jdou popořadě), a proč případně ne.
+// Věci s polem „talent“ (9. a 10. stupeň) jdou koupit jen koni s vrozeným talentem v té vlastnosti.
 export function dalsiVec(kun, obchod, vlastnost) {
   const st = stupne(kun, obchod);
   const i = vlastnost.veci.findIndex((x) => !kun.koupeno.includes(x.id));
-  if (i < 0) return { hotovo: true };
+  if (i < 0 || (vlastnost.veci[i].talent && (kun.talent?.[vlastnost.id] || 0) < vlastnost.veci[i].talent)) return { hotovo: true, index: i };
+  if (kun.hribe && vlastnost.id !== 'krasa') return { hribe: true };
   const zdravi = potrebneZdravi(vlastnost, i);
   return { vec: vlastnost.veci[i], index: i, chybiZdravi: Math.max(0, zdravi - (st[vlastnost.potrebuje] || 0)), zdravi };
 }
@@ -48,7 +67,9 @@ export function nakresliKone(ctx, kun, stav = {}) {
   const st = kun.st || { kondice: 8, rychlost: 8, skok: 8, krasa: 8 };
   const vz = kun.vzhled || {};
   const krasa = st.krasa ?? 8, kondice = st.kondice ?? 8, sila = st.rychlost ?? 4;
-  const zaklad = kun.barva || SRST[(vz.srst ?? 0) % SRST.length];
+  const zaklad = kun.barva || (vz.vzacna && VZACNE[vz.vzacna] ? VZACNE[vz.vzacna].barva : SRST[(vz.srst ?? 0) % SRST.length]);
+  const vzor = vz.vzor || kun.vzor || null;
+  const vzacna = VZACNE[vz.vzacna || kun.vzacna] || null;
   const srst = krasa < 1 ? smichej(zaklad, '#7d6e5a', 0.45) : zaklad;
   const tmava = tmavsi(srst.startsWith('#') ? srst : '#7d6e5a', 0.22);
   const hrivaB = kun.hrivaBarva || (krasa < 1 ? '#4a3f33' : HRIVA[(vz.hriva ?? 0) % HRIVA.length]);
@@ -59,6 +80,8 @@ export function nakresliKone(ctx, kun, stav = {}) {
   const kulha = stoji && kondice < 2;
 
   ctx.save();
+  if (vz.hribe) ctx.scale(0.66, 0.66); // hříbě: menší a bez jezdkyně
+  const jezdkyne = vz.hribe ? null : jezdec;
   // stín
   ov(ctx, 0, 1, 44 * (1 - vyska * 0.35), 5, `rgba(0,0,0,${0.22 * (1 - vyska * 0.5)})`);
   // zakopnutí: kůň se nakloní dopředu
@@ -109,6 +132,25 @@ export function nakresliKone(ctx, kun, stav = {}) {
     g.addColorStop(0, 'rgba(255,255,255,0.35)'); g.addColorStop(0.5, 'rgba(255,255,255,0)');
     ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(-2, -54, 34, brucho - 2, 0, 0, Math.PI * 2); ctx.fill();
   }
+  // kresba srsti (dědí se v chovu) a lesk vzácné barvy – jen na těle
+  if (vzor || vzacna) {
+    ctx.save();
+    ctx.beginPath(); ctx.ellipse(-2, -52, 36, brucho, 0, 0, Math.PI * 2); ctx.ellipse(-26, -54, 12, 13, 0, 0, Math.PI * 2); ctx.ellipse(20, -54, 13, 14 + svaly * 1.5, 0, 0, Math.PI * 2);
+    ctx.clip();
+    if (vzor === 'strakac') for (const [x, y, rx, ry, r] of [[-14, -48, 12, 9, 0.4], [10, -60, 8, 6, -0.3], [-30, -58, 7, 8, 0], [16, -44, 6, 5, 0.2]]) ov(ctx, x, y, rx, ry, '#fbf8f2', r);
+    if (vzor === 'jablka') for (let i = 0; i < 18; i++) { const x = -30 + (i * 37) % 58, y = -64 + ((i * 23) % 24); ctx.strokeStyle = 'rgba(255,255,255,0.35)'; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.arc(x, y, 3, 0, Math.PI * 2); ctx.stroke(); }
+    if (vzor === 'tecky') {
+      ov(ctx, -24, -56, 20, 16, '#fbf8f2');
+      for (let i = 0; i < 10; i++) ov(ctx, -38 + (i * 13) % 26, -66 + ((i * 7) % 20), 1.8, 1.6, tmava);
+    }
+    if (vzacna) {
+      const sx = Math.sin(t * 1.4) * 30;
+      const g = ctx.createLinearGradient(-40 + sx, -70, 30 + sx, -36);
+      g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(0.45, vzacna.lesk[0]); g.addColorStop(0.6, vzacna.lesk[1]); g.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.fillStyle = g; ctx.fillRect(-60, -80, 120, 50);
+    }
+    ctx.restore();
+  }
   if (krasa < 1) { // bláto
     for (const [x, y, r] of [[-20, -46, 6], [4, -58, 4.5], [14, -46, 5], [-8, -42, 4], [-30, -50, 3.5]]) ov(ctx, x, y, r, r * 0.7, 'rgba(90,70,40,0.55)');
   }
@@ -121,7 +163,7 @@ export function nakresliKone(ctx, kun, stav = {}) {
     ctx.fillStyle = doplnek; ctx.beginPath(); ctx.roundRect(-16, -66, 26, 20, 5); ctx.fill();
     ctx.strokeStyle = '#f5c518'; ctx.lineWidth = 2; ctx.stroke();
   }
-  if (jezdec) {
+  if (jezdkyne) {
     ctx.fillStyle = '#6d3b1e'; ctx.beginPath(); ctx.ellipse(-4, -66, 13, 4.5, 0, Math.PI, Math.PI * 2); ctx.fill();
     ctx.fillRect(-12, -67, 18, 4);
   }
@@ -139,6 +181,7 @@ export function nakresliKone(ctx, kun, stav = {}) {
   ov(ctx, 11, 0.5, 10, 6.2, srst);
   ov(ctx, 17, 1, 5.5, 5.4, tmava);
   ov(ctx, 19, -0.5, 1.2, 1, 'rgba(0,0,0,0.55)');
+  if (vzor === 'lysina' || vzor === 'strakac') ov(ctx, 7, -4.2, 9, 1.9, '#fbf8f2', 0.05);
   ctx.restore();
   // ucho
   ctx.fillStyle = srst; ctx.beginPath(); ctx.moveTo(hx - 6, hy - 6); ctx.lineTo(hx - 6 - (vyhubla * 4), hy - 17 + vyhubla * 3); ctx.lineTo(hx, hy - 8); ctx.closePath(); ctx.fill();
@@ -152,7 +195,7 @@ export function nakresliKone(ctx, kun, stav = {}) {
   ctx.beginPath(); ctx.moveTo(-3, -7); ctx.lineTo(9, -5); ctx.stroke();
   if (krasa >= 7) { for (let i = 0; i < 4; i++) ov(ctx, 8 + i * 2.5, -5 + Math.sin(i) * 1, 1, 1, '#fff'); }
   ctx.restore();
-  if (jezdec) { ctx.strokeStyle = '#4a2c17'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(hx + 10, hy + 9); ctx.lineTo(22, -72); ctx.stroke(); }
+  if (jezdkyne) { ctx.strokeStyle = '#4a2c17'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(hx + 10, hy + 9); ctx.lineTo(22, -72); ctx.stroke(); }
 
   // hříva podél krku
   ctx.strokeStyle = hrivaB; ctx.lineCap = 'round';
@@ -175,7 +218,7 @@ export function nakresliKone(ctx, kun, stav = {}) {
   ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(hx - 5, hy - 8); ctx.quadraticCurveTo(hx + 2, hy - 10, hx + 4, hy - 4); ctx.stroke();
 
   // jezdkyně
-  if (jezdec) nakresliJezdce(ctx, jezdec, { t, faze, beh, vyska });
+  if (jezdkyne) nakresliJezdce(ctx, jezdkyne, { t, faze, beh, vyska });
 
   // blízké nohy
   noha(-20, -42, 0.3, false, srst);

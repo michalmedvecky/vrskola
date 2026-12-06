@@ -1,0 +1,22 @@
+{
+  "nazev": "Hřebčín u Sázavy",
+  "popis": "Vyber partnera pro svého koně. Hříbě po něm zdědí talent (vlastnosti až na 10 místo 8) a možná i kresbu nebo vzácnou barvu srsti. Partneři se mění každý den.",
+  "naDen": 4,
+  "boxy": 3,
+  "partneri": [
+    { "id": "bobes", "jmeno": "Bobeš", "pohlavi": "hrebec", "srst": 0, "hriva": 0, "talent": {}, "vzor": null, "cena": 25 },
+    { "id": "kastan", "jmeno": "Kaštan", "pohlavi": "hrebec", "srst": 2, "hriva": 2, "talent": { "rychlost": 1 }, "vzor": "lysina", "cena": 45 },
+    { "id": "dragoun", "jmeno": "Dragoun", "pohlavi": "hrebec", "srst": 1, "hriva": 0, "talent": { "rychlost": 1, "kondice": 1 }, "vzor": "ponozky", "cena": 65 },
+    { "id": "sokol", "jmeno": "Sokol", "pohlavi": "hrebec", "srst": 4, "hriva": 4, "talent": { "skok": 2 }, "vzor": "jablka", "cena": 85 },
+    { "id": "baron", "jmeno": "Baron", "pohlavi": "hrebec", "srst": 1, "hriva": 0, "talent": { "rychlost": 2, "kondice": 1, "skok": 1 }, "vzor": null, "cena": 120 },
+    { "id": "indian", "jmeno": "Indián", "pohlavi": "hrebec", "srst": 3, "hriva": 1, "talent": { "kondice": 1, "skok": 1 }, "vzor": "strakac", "cena": 95 },
+    { "id": "zlatohrivak", "jmeno": "Zlatohřivák", "pohlavi": "hrebec", "srst": 5, "hriva": 2, "talent": { "rychlost": 2, "kondice": 2, "skok": 2 }, "vzor": null, "vzacna": "zlata", "cena": 190 },
+    { "id": "micka", "jmeno": "Micka", "pohlavi": "klisna", "srst": 0, "hriva": 1, "talent": {}, "vzor": "ponozky", "cena": 25 },
+    { "id": "ruzenka", "jmeno": "Růženka", "pohlavi": "klisna", "srst": 2, "hriva": 1, "talent": { "skok": 1 }, "vzor": "lysina", "cena": 45 },
+    { "id": "vlnka", "jmeno": "Vlnka", "pohlavi": "klisna", "srst": 3, "hriva": 1, "talent": { "kondice": 1, "skok": 1 }, "vzor": null, "cena": 65 },
+    { "id": "strela", "jmeno": "Střela", "pohlavi": "klisna", "srst": 1, "hriva": 5, "talent": { "rychlost": 2 }, "vzor": "tecky", "cena": 90 },
+    { "id": "kneznka", "jmeno": "Kněžna", "pohlavi": "klisna", "srst": 6, "hriva": 1, "talent": { "rychlost": 1, "kondice": 2, "skok": 1 }, "vzor": null, "cena": 120 },
+    { "id": "luna", "jmeno": "Luna", "pohlavi": "klisna", "srst": 4, "hriva": 1, "talent": { "rychlost": 1, "skok": 2 }, "vzor": "jablka", "vzacna": "stribrna", "cena": 160 },
+    { "id": "perla", "jmeno": "Perla", "pohlavi": "klisna", "srst": 6, "hriva": 1, "talent": { "rychlost": 2, "kondice": 2, "skok": 2 }, "vzor": null, "vzacna": "perlova", "cena": 190 }
+  ]
+}

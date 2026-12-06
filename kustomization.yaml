@@ -241,6 +241,8 @@ configMapGenerator:
       - web/dostihy/cislice.js
       - web/dostihy/cislice-model.json
       - web/dostihy/dostihy.js
+      - web/dostihy/chov.js
+      - web/dostihy/sampionat.js
       - web/dostihy/dostihy-ui.js
       - web/dostihy/zvuky.js
       - web/dostihy/manifest.json
@@ -252,6 +254,7 @@ configMapGenerator:
       - web/dostihy/data/ukoly.json
       - web/dostihy/data/obchod.json
       - web/dostihy/data/dostihy.json
+      - web/dostihy/data/chov.json
   - name: vrskola-nasobilka   # samostatný trénink Malá násobilka na /nasobilka/ (tablet; rozpoznávání číslic a zvuky bere z /dostihy/)
     files:
       - web/nasobilka/index.html
