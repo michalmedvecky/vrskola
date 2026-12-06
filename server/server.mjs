@@ -18,7 +18,7 @@
 // Prohlížeč tak nikdy neuvidí tajný kód ani odkaz na celou sdílenou složku, jen díly Boba a Bobka.
 import http from 'node:http';
 import { createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
-import { readFileSync, writeFileSync, renameSync, mkdirSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, renameSync, mkdirSync, existsSync, statSync } from 'node:fs';
 import { join, resolve, extname, normalize, dirname } from 'node:path';
 import { pathToFileURL, fileURLToPath } from 'node:url';
 
@@ -57,6 +57,9 @@ const dbKey = (sada, mode) => `${sada}:${mode}`;
 
 /* ---- úložiště ---- */
 mkdirSync(DATA_DIR, { recursive: true });
+// Dukáty a dostihy spolu (profily, klub, zprávy, dárky, společný dostih) – samostatný modul vedle tohoto souboru
+const { dostihy } = await import(pathToFileURL(resolve(HERE, 'dostihy.mjs')).href);
+const dostihyApi = dostihy({ dataDir: DATA_DIR, send: (...a) => send(...a) });
 const SCORES_FILE = join(DATA_DIR, 'vysledky.json'), KEY_FILE = join(DATA_DIR, 'klic');
 const SECRET = (() => {
   if (existsSync(KEY_FILE)) return readFileSync(KEY_FILE, 'utf8').trim();
@@ -225,8 +228,10 @@ const server = http.createServer(async (req, res) => {
       if (!POHADKY_SEZNAM) return send(res, 404, { chyba: 'pohádky nejsou nastavené' });
       return await videoPohadky(req, res, Number(video[1]));
     }
+    if (dostihyApi.bezLimitu(path) && await dostihyApi.obsluz(req, res, url, path)) return;
     if (limited(ip)) return send(res, 429, { chyba: 'moc požadavků, zkus to za chvíli' });
 
+    if (await dostihyApi.obsluz(req, res, url, path)) return;
     if (req.method === 'GET' && path === '/api/pohadky'){
       if (!POHADKY_SEZNAM) return send(res, 404, { chyba: 'pohádky nejsou nastavené' });
       try {
@@ -281,16 +286,17 @@ const server = http.createServer(async (req, res) => {
     }
     if (STATIC_DIR && req.method === 'GET' && !path.startsWith('/api')){
       const file = normalize(join(STATIC_DIR, decodeURIComponent(url.pathname === '/' ? '/index.html' : url.pathname)));
-      if (file.startsWith(STATIC_DIR) && existsSync(file)){
-        const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8', '.png': 'image/png', '.jpg': 'image/jpeg' };
+      if (file.startsWith(STATIC_DIR) && existsSync(file) && statSync(file).isFile()){
+        const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8', '.png': 'image/png', '.jpg': 'image/jpeg', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml' };
         res.writeHead(200, { 'Content-Type': types[extname(file)] || 'application/octet-stream', 'Cache-Control': 'no-cache' });
         return res.end(readFileSync(file));
       }
     }
     send(res, 404, { chyba: 'nenalezeno' });
   } catch (e) {
+    if (res.headersSent) return res.destroy(); // např. rozběhnutý proud událostí – druhá odpověď by shodila celý server
     send(res, 400, { chyba: e.message || 'chyba' });
   }
 });
 server.listen(PORT, () => console.log(`vrskola-api na :${PORT}, souboj ${CAS} s, sady: ${[...SADY.values()].map(s => `${s.id} (${s.items.length})`).join(', ')}, mazání ${ADMIN_TOKEN ? 'zapnuté' : 'vypnuté'}, pohádky ${POHADKY_SEZNAM ? 'zapnuté' : 'vypnuté'}`));
-for (const s of ['SIGTERM', 'SIGINT']) process.on(s, () => server.close(() => process.exit(0)));
+for (const s of ['SIGTERM', 'SIGINT']) process.on(s, () => { dostihyApi.zavri(); server.close(() => process.exit(0)); server.closeIdleConnections(); });

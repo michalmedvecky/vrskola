@@ -154,6 +154,24 @@ for (const liga of dostihy.ligy) {
 }
 if (parametry({ rychlost: 8, kondice: 8, skok: 8 }).okno <= parametry({}).okno) chyba('lepší kůň musí mít delší okno pro skok');
 
+// společný dostih: počítačoví soupeři musí běžet na obou tabletech stejně, i když každá holčička jede jinak
+{
+  const { KROK } = await import('../web/dostihy/dostihy.js');
+  const liga = { ...dostihy.ligy[0], souperi: souperiLigy(dostihy.ligy[0]), gumicka: false };
+  const A = { jmeno: 'A', rychlost: 8, kondice: 8, skok: 8 }, B = { jmeno: 'B', rychlost: 3, kondice: 4, skok: 2 };
+  const za = new Zavod(liga, A, { seed: 7, kamaradky: [{ ...B, kanon: 1 }], kanon: 0 });
+  const zb = new Zavod(liga, B, { seed: 7, kamaradky: [{ ...A, kanon: 0 }], kanon: 1 });
+  for (let i = 0; i < 60 * 200 && !(za.konec && zb.konec); i++) {
+    za.krok(KROK, { sprint: i % 300 < 120, skok: i % 41 === 0 }); zb.krok(KROK, { sprint: i % 200 < 60, skok: i % 29 === 0 });
+    if (i % 8 === 0) { zb.pridejVzorek(zb.kone[1], za.vzorek()); za.pridejVzorek(za.kone[1], zb.vzorek()); }
+  }
+  const cile = (z) => z.kone.filter((k) => !k.hrac && !k.vzdaleny).map((k) => k.cil).join();
+  if (!za.konec || !zb.konec) chyba('společný dostih nedoběhl');
+  else if (cile(za) !== cile(zb)) chyba('společný dostih: soupeři na tabletech běží různě');
+  else if (za.poradi.map((k) => k.jmeno).join() !== zb.poradi.map((k) => k.jmeno).join()) chyba('společný dostih: pořadí se na tabletech liší');
+  else if (v) console.log(`  společný dostih: ${za.poradi.map((k) => k.jmeno).join(', ')}`);
+}
+
 // rozpoznávání psaných číslic: model se načte a jednoduché tvary přečte správně
 {
   const { nastavModel, predikuj } = await import('../web/dostihy/cislice.js');

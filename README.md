@@ -133,6 +133,7 @@ V k3s jsou to ConfigMapy `vrskola-soustavy` a `vrskola-soustavy-data`, nginx je 
 | `web/sada.js` | parser sad, sdílený hrou i serverem |
 | `web/three.module.min.js` | three.js 0.160 |
 | `server/server.mjs` | mini server pro Souboj třídy (Node.js 22, bez závislostí) |
+| `server/dostihy.mjs` | API pro Dukáty a dostihy spolu (profily, klub, zprávy, dárky, společný dostih), viz `web/dostihy/README.md` |
 | `web/strazcy/` | hra Strážcy klýčú pro tablet (vlastní README) |
 | `web/dostihy/` | hra Dukáty a dostihy pro tablet a mobil, písemné počítání (vlastní README) |
 | `web/padam/` | hra Padám padám pro tablet, určování pádů (vlastní README) |

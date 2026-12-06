@@ -500,3 +500,60 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .kun-karta { width: 108px; }
   .mini-kun { width: 100px; height: 66px; }
 }
+
+/* ---------- spolu s kamarádkami ---------- */
+#tl-spolu { position: relative; }
+#tl-spolu.offline { opacity: .7; }
+#tl-spolu .odznak { position: absolute; top: -6px; right: -6px; min-width: 24px; height: 24px; border-radius: 12px; background: #e74c3c; color: #fff; font-size: 14px; font-style: normal; font-weight: 900; display: flex; align-items: center; justify-content: center; padding: 0 5px; border: 2px solid #fff; }
+#tl-spolu .odznak[hidden] { display: none; }
+#pozvanka { position: fixed; top: calc(max(12px, env(safe-area-inset-top)) + 70px); left: 50%; transform: translateX(-50%); z-index: 60; width: min(560px, calc(100vw - 32px)); background: #f6ecff; border: 3px solid #fff; border-radius: 22px; padding: 14px 18px; font-size: 20px; text-align: center; box-shadow: var(--stin); animation: vyjed .45s cubic-bezier(.2,1.6,.4,1); }
+#pozvanka .tlacitka { margin-top: 10px; justify-content: center; }
+.spolu, .lobby, .dar { text-align: center; }
+.spolu-formular, .obnova { display: flex; flex-direction: column; align-items: center; gap: 10px; margin: 12px auto; max-width: 420px; }
+.spolu-formular label { display: flex; flex-direction: column; gap: 6px; font-weight: 800; font-size: 18px; width: 100%; }
+.spolu-formular input, .psani-zpravy input, .obnova input { font: inherit; font-size: 20px; padding: 10px 14px; border-radius: 14px; border: 3px solid #e2cfa8; background: #fff; width: 100%; box-sizing: border-box; }
+.spolu-formular input[name="kod"] { text-transform: uppercase; letter-spacing: .2em; text-align: center; font-weight: 900; }
+.chyba { color: #c0392b; font-weight: 700; min-height: 1.2em; }
+.spolu-hlava { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 4px 12px; font-size: 20px; margin-bottom: 8px; }
+.spolu-hlava .kod { font-size: 30px; letter-spacing: .15em; background: #fff; padding: 2px 12px; border-radius: 12px; border: 2px dashed #c9a06a; }
+.spolu-hlava small { flex-basis: 100%; color: #7a6248; }
+.spojeni { font-size: 14px; padding: 2px 10px; border-radius: 10px; }
+.spojeni.ano { background: #d5f5e3; color: #1e8449; }
+.spojeni.ne { background: #fdebd0; color: #b9770e; }
+.clenove { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 8px 0; }
+.clen { background: #fff; border-radius: 16px; padding: 8px; width: 140px; display: flex; flex-direction: column; align-items: center; gap: 4px; box-shadow: 0 2px 6px rgba(0,0,0,.08); }
+.clen.ja { background: #fff0f6; }
+.clen.prazdny { opacity: .6; border: 2px dashed #c9a06a; background: transparent; }
+.clen .mini-kun { width: 120px; height: 80px; }
+.mini-kun.prazdny { display: flex; align-items: center; justify-content: center; font-size: 40px; }
+.clen-jmeno { font-weight: 900; font-size: 17px; }
+.clen-info { font-size: 14px; color: #7a6248; }
+.tecka { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #bbb; margin-right: 5px; vertical-align: middle; }
+.tecka.online { background: #2ecc71; box-shadow: 0 0 0 3px rgba(46,204,113,.25); }
+.otevreny-zavod { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; background: #f6ecff; border-radius: 14px; padding: 8px 12px; margin: 6px auto; max-width: 560px; font-size: 17px; }
+.chat { background: #fffaf0; border-radius: 18px; padding: 10px; margin: 12px auto; max-width: 640px; text-align: left; }
+.zpravy { max-height: 34vh; min-height: 90px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; padding: 4px; }
+.zprava { background: #fff; border-radius: 14px 14px 14px 4px; padding: 6px 12px; max-width: 85%; align-self: flex-start; font-size: 18px; overflow-wrap: anywhere; }
+.zprava.moje { background: #ffe0ee; border-radius: 14px 14px 4px 14px; align-self: flex-end; }
+.zprava b { color: #8e44ad; margin-right: 4px; }
+.zprava.moje b { color: #c2185b; }
+.zprava small { color: #a08b70; font-size: 12px; margin-left: 4px; }
+.zpravy .prazdno { color: #a08b70; text-align: center; padding: 20px; }
+.rychle { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; justify-content: center; }
+.rychle button { font: inherit; font-size: 16px; border: 2px solid #e2cfa8; background: #fff; border-radius: 14px; padding: 6px 10px; cursor: pointer; }
+.rychle button:active { transform: scale(.95); }
+.psani-zpravy { display: flex; gap: 8px; }
+.psani-zpravy .tl { white-space: nowrap; }
+.castky { justify-content: center; }
+.kod-obnovy { user-select: all; background: #fff; padding: 2px 6px; border-radius: 6px; font-size: 15px; word-break: break-all; }
+.spolu-nast { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.spolu-nast .obnova { flex-direction: row; flex-wrap: wrap; margin: 0; max-width: none; }
+.spolu-nast .obnova input { width: auto; flex: 1; min-width: 200px; font-size: 16px; }
+.poradi .kamaradka { color: #8e44ad; font-weight: 800; }
+.dostih-trat i.kamaradka { width: 20px; height: 20px; z-index: 1; border-color: #f6ecff; border-width: 3px; }
+@media (max-width: 600px) {
+  .clen { width: calc(50% - 10px); box-sizing: border-box; }
+  .zprava { font-size: 16px; }
+  #pozvanka { font-size: 17px; }
+}
+.spolu-nast .tl { margin: 0; }

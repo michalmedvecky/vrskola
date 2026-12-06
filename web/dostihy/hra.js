@@ -10,7 +10,8 @@ import { nakresliKone, VYCHOZI_KUN, SRST, NAZVY_SRSTI, HRIVA, DOPLNKY, VZORY, VZ
 import { narodHribe, partneriDne, moznyTalent, sanceVzhledu, ZAVODNI, RUST } from './chov.js';
 import { novaSezona, ligaKola, zapisKolo, tabulka, konecSezony } from './sampionat.js';
 import { spustDostih } from './dostihy-ui.js';
-import { MAX_STUPEN, STROP } from './dostihy.js';
+import { MAX_STUPEN, STROP, souperiLigy } from './dostihy.js';
+import { Spolu } from './spolu.js';
 
 const KLIC = 'dostihy-v1';
 const $ = (s) => document.querySelector(s);
@@ -47,7 +48,12 @@ function migruj(s) {
   s.atlas ||= { vzory: [], barvy: [] };
   return s;
 }
-function uloz() { try { localStorage.setItem(KLIC, JSON.stringify(stav)); } catch { /* nevadí */ } }
+function uloz() {
+  try { localStorage.setItem(KLIC, JSON.stringify(stav)); } catch { /* nevadí */ }
+  if (spolu.prihlasena) { clearTimeout(casZalohy); casZalohy = setTimeout(zalohuj, 8000); } // záloha na server chvilku po poslední změně
+}
+const spolu = new Spolu();
+let casZalohy = null;
 
 let mapa = null, dataMapy = null, mapyIndex = null, ukoly = null, obchod = null, zavodiste = null, chov = null;
 let panelOtevreny = false;
@@ -724,7 +730,7 @@ function kartaSampionatu() {
   return l;
 }
 
-async function zavod(liga) {
+async function zavod(liga, online = null) {
   const k = kun();
   if (stav.dukaty < liga.startovne || k.odpocinek > 0 || k.hribe) return null;
   stav.dukaty -= liga.startovne; stav.utraceno += liga.startovne;
@@ -732,7 +738,7 @@ async function zavod(liga) {
   zavriPanel();
   $('#hud').hidden = true;
   const s = st();
-  const vysledek = await spustDostih(liga, { jmeno: k.jmeno, st: s, vzhled: k, jezdec: jezdec(), pomoc: liga.gumicka === false ? 0 : stav.nastaveni.pomoc });
+  const vysledek = await spustDostih(liga, { jmeno: k.jmeno, st: s, vzhled: k, jezdec: jezdec(), pomoc: liga.gumicka === false ? 0 : stav.nastaveni.pomoc }, online);
   const { misto, poradi } = vysledek;
   const cena = liga.ceny[misto - 1] || 0;
   const bonus = bonusKrasy(s.krasa);
@@ -748,12 +754,13 @@ async function zavod(liga) {
   const medaile = ['🥇', '🥈', '🥉', '🎗️'][misto - 1] || '🎗️';
   obal.append(div('nadpis', misto === 1 ? `Vítězství! ${medaile}` : `${misto}. místo ${medaile}`));
   obal.append(div('medaile-velka', medaile));
-  obal.append(div('poradi', poradi.map((x, i) => `<div class="${x.hrac ? 'ja' : ''}"><b>${i + 1}.</b> ${esc(x.jmeno)}${x.hrac ? ' (ty)' : ''}</div>`).join('')));
+  obal.append(div('poradi', poradi.map((x, i) => `<div class="${x.hrac ? 'ja' : x.kamaradka ? 'kamaradka' : ''}"><b>${i + 1}.</b> ${esc(x.jmeno)}${x.hrac ? ' (ty)' : x.kamaradka ? ` (${esc(x.kamaradka)})` : ''}</div>`).join('')));
   const texty = [];
   if (cena) texty.push(`Výhra: <b>${dukatu(cena)}</b>`);
   if (bonus) texty.push(`Diváci za krásu: <b>+${dukatu(bonus)}</b> ✨`);
   obal.append(div('pribeh', texty.length ? texty.join('<br>') : 'Tentokrát bez výhry. Příště to vyjde!'));
-  if (!liga.kolo && liga.kolo !== 0) obal.append(div('pribeh male', misto === 1 ? 'Paráda! Zkus někdy těžší dostih. 🏆' : misto <= 2 ? 'Skoro! Zkus skákat přesně v zeleném pruhu a šetřit síly na konec.' : 'Lepší kůň běží snáz: kup mu v obchodě sílu, obratnost a zdraví. 🛒'));
+  if (online) obal.append(div('pribeh male', poradi.some((x) => x.kamaradka && poradi.indexOf(x) < misto - 1) ? 'Kamarádka byla tentokrát rychlejší. Odveta? 😉' : 'Pošli kamarádce zprávu, jak se ti běželo! 💬'));
+  else if (!liga.kolo && liga.kolo !== 0) obal.append(div('pribeh male', misto === 1 ? 'Paráda! Zkus někdy těžší dostih. 🏆' : misto <= 2 ? 'Skoro! Zkus skákat přesně v zeleném pruhu a šetřit síly na konec.' : 'Lepší kůň běží snáz: kup mu v obchodě sílu, obratnost a zdraví. 🛒'));
   const dalsiPripraveny = veStaji().find((x) => !x.hribe && x.odpocinek <= 0);
   obal.append(div('pribeh male', `😴 Teď si ${esc(k.jmeno)} musí odpočinout: otevři ${truhel(k.odpocinek)}.${dalsiPripraveny ? ` Mezitím může běžet ${esc(dalsiPripraveny.jmeno)}.` : ''}`));
   const tl = tlacitko('Do stáje ➜', () => navstevaKounic(), 'hlavni');
@@ -790,6 +797,290 @@ async function zavodSampionatu() {
   }
   uloz();
 }
+
+// ---------- spolu s kamarádkami (každá na svém tabletu, přes server) ----------
+const kunProSit = (k = kun()) => ({ jmeno: k.jmeno, st: st(k), vzhled: { ...k, koupeno: undefined, dostihy: undefined }, jezdec: jezdec() });
+const vizitka = () => ({ kun: kunProSit(), dukaty: stav.dukaty, vyher: stav.dostihy.vyher, zavodu: stav.dostihy.zavodu, koni: stav.kone.length, pohary: stav.vitrina.length });
+async function zalohuj() {
+  clearTimeout(casZalohy);
+  try { await spolu.zalohuj(stav, vizitka()); stav.zalohovano = Date.now(); localStorage.setItem(KLIC, JSON.stringify(stav)); return true; }
+  catch { return false; }
+}
+const casZpravy = (t) => new Date(t).toLocaleTimeString('cs-CZ', { hour: '2-digit', minute: '2-digit' });
+const RYCHLE = ['Ahoj! 👋', 'Pojď závodit! 🏇', 'Gratuluju! 🏆', 'Mám nové hříbě! 🐣', 'Díky za dárek! 🎁', '🐴', '❤️', '😂', '👍', '🥕'];
+let zavodKun = null, bezimZavod = null;
+const pripravenyKun = (k = kun()) => !k.hribe && k.odpocinek <= 0 && !k.naPastve;
+
+function obnovOdznak() {
+  const o = $('#tl-spolu .odznak');
+  const pozvanek = spolu.zavody.filter((z) => z.stav === 'lobby' && !z.lide.some((l) => l.id === spolu.id)).length;
+  const n = spolu.neprectene + pozvanek;
+  o.hidden = !n; o.textContent = n > 9 ? '9+' : n;
+  $('#tl-spolu').classList.toggle('offline', spolu.prihlasena && !spolu.pripojeno);
+}
+const spoluOtevreno = () => document.querySelector('#panel-obsah > .spolu');
+
+function spoluPanel() {
+  const obal = div('spolu');
+  obal.append(div('nadpis', '👭 Spolu s kamarádkami'));
+  if (!spolu.prihlasena) {
+    obal.append(div('pribeh', 'Každá hraje na svém tabletu. V <b>klubu</b> uvidíš koně kamarádek, můžete si psát, posílat dukáty a běžet <b>spolu jeden dostih</b>. 🏇🏇'));
+    const f = document.createElement('form'); f.className = 'spolu-formular';
+    f.innerHTML = '<label>Jak ti mají kamarádky říkat?<input name="jmeno" maxlength="16" autocomplete="off" placeholder="tvoje jméno"></label>';
+    const chyba = div('chyba');
+    f.append(tlacitko('Začít ➜', () => f.requestSubmit(), 'hlavni'), chyba);
+    f.onsubmit = async (e) => {
+      e.preventDefault();
+      const jm = f.jmeno.value.trim();
+      if (!jm) { chyba.textContent = 'Napiš jméno. 🙂'; return; }
+      try { await spolu.registruj(jm); await zalohuj(); spoluPanel(); } catch (err) { chyba.textContent = err.message; }
+    };
+    obal.append(f);
+    obal.append(div('pribeh male', 'Holčička už hrála na jiném tabletu? Kód obnovy najdou rodiče v nastavení ⚙️.'));
+  } else if (!spolu.klub) {
+    obal.append(div('pribeh', `Ahoj <b>${esc(spolu.jmeno)}</b>! Založ klub a řekni kamarádce jeho kód, nebo napiš kód, který ti dala ona.`));
+    const chyba = div('chyba');
+    const tl = div('tlacitka');
+    tl.append(tlacitko('🏠 Založit nový klub', async () => { try { await spolu.zalozKlub(); spoluPanel(); } catch (err) { chyba.textContent = err.message; } }, 'hlavni'));
+    obal.append(tl);
+    const f = document.createElement('form'); f.className = 'spolu-formular';
+    f.innerHTML = '<label>Kód klubu od kamarádky<input name="kod" maxlength="8" autocomplete="off" autocapitalize="characters" placeholder="např. 8K7VBA"></label>';
+    f.append(tlacitko('Přidat se ➜', () => f.requestSubmit()), chyba);
+    f.onsubmit = async (e) => { e.preventDefault(); try { await spolu.vstup(f.kod.value); spoluPanel(); } catch (err) { chyba.textContent = err.message; } };
+    obal.append(f);
+  } else {
+    const hlava = div('spolu-hlava', `Klub <b class="kod">${esc(spolu.klub)}</b><small>Tenhle kód řekni kamarádce, ať se přidá.</small><span class="spojeni"></span>`);
+    obal.append(hlava, div('clenove'));
+    const akce = div('tlacitka spolu-akce');
+    akce.append(tlacitko('🏇 Pozvat na dostih', () => pozvatNaDostih(), 'hlavni'));
+    obal.append(akce, div('otevrene-zavody'));
+    const chat = div('chat');
+    chat.append(div('zpravy'));
+    const rychle = div('rychle');
+    for (const r of RYCHLE) { const b = document.createElement('button'); b.textContent = r; b.onclick = () => { zvuk.klik(); posliZpravu(r); }; rychle.append(b); }
+    const f = document.createElement('form'); f.className = 'psani-zpravy';
+    f.innerHTML = '<input name="text" maxlength="200" autocomplete="off" placeholder="Napiš zprávu…"><button class="tl">Poslat 💬</button>';
+    f.onsubmit = (e) => { e.preventDefault(); const t = f.text.value.trim(); if (t) { posliZpravu(t); f.text.value = ''; } };
+    chat.append(rychle, f);
+    obal.append(chat);
+    obal.append(tlacitko('Opustit klub', async () => {
+      const b = obal.querySelector('.opustit');
+      if (!b.dataset.potvrd) { b.dataset.potvrd = 1; b.innerHTML = 'Opravdu odejít z klubu? Klepni znovu.'; return; }
+      await spolu.opust().catch(() => {}); spoluPanel();
+    }, 'male-tl opustit'));
+  }
+  otevriPanel(obal, { trida: 'siroky' });
+  naZavreni = napovez;
+  obnovSpolu();
+}
+async function posliZpravu(text) {
+  try { await spolu.napis(text); } catch (err) { bublina(esc(err.message), 3000); }
+}
+// překreslí jen seznam členů, zprávy a otevřené dostihy (psaní zprávy se nepřeruší)
+function obnovSpolu() {
+  obnovOdznak();
+  const obal = spoluOtevreno();
+  if (!obal) return;
+  const spoj = obal.querySelector('.spojeni');
+  if (spoj) { spoj.className = 'spojeni ' + (spolu.pripojeno ? 'ano' : 'ne'); spoj.textContent = spolu.pripojeno ? 'připojeno' : 'připojuji…'; }
+  const cl = obal.querySelector('.clenove');
+  if (cl) {
+    cl.innerHTML = '';
+    for (const c of spolu.clenove) {
+      const ja = c.id === spolu.id, v = c.vizitka;
+      const karta = div('clen' + (ja ? ' ja' : ''));
+      if (v?.kun) karta.append(platno('mini-kun', 120, 80, (cx, t) => { cx.translate(58, 72); cx.scale(0.55, 0.55); nakresliKone(cx, v.kun, { t, jezdec: v.kun.jezdec }); }));
+      else karta.append(div('mini-kun prazdny', '🐴'));
+      karta.append(div('clen-jmeno', `<i class="tecka ${ja || c.online ? 'online' : ''}"></i>${esc(c.jmeno)}${ja ? ' (ty)' : ''}`));
+      if (v) karta.append(div('clen-info', `${esc(v.kun?.jmeno || '')}<br>🐴 ${v.koni || 1} · 🥇 ${v.vyher || 0} · 🏆 ${v.pohary || 0}`));
+      if (!ja) karta.append(tlacitko('🎁 Dukáty', () => darPanel(c), 'male-tl'));
+      cl.append(karta);
+    }
+  }
+  const oz = obal.querySelector('.otevrene-zavody');
+  if (oz) {
+    oz.innerHTML = '';
+    for (const z of spolu.zavody.filter((x) => x.stav === 'lobby')) {
+      const jsem = z.lide.some((l) => l.id === spolu.id);
+      const r = div('otevreny-zavod', `🏇 <b>${esc(z.nazev)}</b> · ${z.lide.map((l) => esc(l.jmeno)).join(', ')}`);
+      r.append(tlacitko(jsem ? 'Otevřít' : 'Přidat se ➜', () => (jsem ? lobbyPanel(z.id) : pridatSe(z)), 'male-tl'));
+      oz.append(r);
+    }
+  }
+  const zp = obal.querySelector('.zpravy');
+  if (zp) {
+    const dole = zp.scrollHeight - zp.scrollTop - zp.clientHeight < 40;
+    zp.innerHTML = spolu.zpravy.length ? spolu.zpravy.map((z) => `<div class="zprava ${z.od === spolu.id ? 'moje' : ''}"><b>${esc(z.jmeno)}</b> ${esc(z.text)} <small>${casZpravy(z.t)}</small></div>`).join('')
+      : '<div class="prazdno">Zatím tu nejsou žádné zprávy. Napiš první! ✏️</div>';
+    if (dole || !zp.dataset.hotovo) { zp.scrollTop = zp.scrollHeight; zp.dataset.hotovo = 1; }
+    spolu.precteno();
+  }
+}
+
+function darPanel(c) {
+  const obal = div('dar');
+  obal.append(div('nadpis', `🎁 Dukáty pro ${esc(c.jmeno)}`));
+  obal.append(div('pribeh', `V měšci máš <b>${dukatu(stav.dukaty)}</b>. Kolik pošleš?`));
+  const chyba = div('chyba');
+  const tl = div('tlacitka castky');
+  for (const n of [5, 10, 20, 50, 100]) {
+    const b = tlacitko(`🪙 ${n}`, async () => {
+      tl.querySelectorAll('button').forEach((x) => { x.disabled = true; });
+      try {
+        await spolu.daruj(c.id, n);
+        stav.dukaty -= n; stav.darovano = (stav.darovano || 0) + n; uloz(); obnovHud();
+        zvuk.mince(2);
+        obal.innerHTML = '';
+        obal.append(div('nadpis', '🎁 Posláno!'), div('pribeh', `${esc(c.jmeno)} dostane <b>${dukatu(n)}</b>, hned jak bude mít hru zapnutou. 💌`));
+        obal.append(tlacitko('Zpět do klubu ➜', () => spoluPanel(), 'hlavni'));
+        posliZpravu(`Posílám ti ${dukatu(n)}! 🎁`);
+      } catch (err) { chyba.textContent = err.message; tl.querySelectorAll('button').forEach((x) => { x.disabled = stav.dukaty < Number(x.dataset.n); }); }
+    });
+    b.dataset.n = n; b.disabled = stav.dukaty < n;
+    tl.append(b);
+  }
+  obal.append(tl, chyba, tlacitko('← Zpět', () => spoluPanel()));
+  otevriPanel(obal);
+  naZavreni = napovez;
+}
+let vyzvedavam = false;
+async function vyzvedniDary() {
+  if (vyzvedavam || document.querySelector('.dostih') || !spolu.dary.length) return;
+  vyzvedavam = true;
+  try {
+    for (const d of [...spolu.dary]) {
+      const n = await spolu.vyzvedni(d).catch(() => 0);
+      if (!n) continue;
+      stav.darem = (stav.darem || 0) + n;
+      pridejDukaty(n);
+      stav.vydelano -= n; uloz(); // dárek se nepočítá do vydělaných (statistika pro rodiče)
+      bublina(`🎁 <b>${esc(d.jmeno)}</b> ti poslala <b>${dukatu(n)}</b>!`, 6000);
+      await new Promise((ok) => setTimeout(ok, 1500));
+    }
+  } finally { vyzvedavam = false; }
+}
+
+// ---- společný dostih ----
+function pozvatNaDostih() {
+  const k = kun();
+  const obal = div('vyber-dostihu');
+  obal.append(div('nadpis', '🏇 Společný dostih'));
+  if (veStaji().length > 1) obal.append(radaKoni(() => pozvatNaDostih()));
+  if (!pripravenyKun(k)) {
+    obal.append(div('pribeh', k.hribe ? `🍼 <b>${esc(k.jmeno)}</b> je ještě hříbě.` : `😴 <b>${esc(k.jmeno)}</b> odpočívá. Otevři ještě <b>${truhel(k.odpocinek)}</b>, nebo vyber nahoře jiného koně.`));
+    obal.append(tlacitko('← Zpět do klubu', () => spoluPanel()));
+    otevriPanel(obal, { trida: 'siroky' });
+    return;
+  }
+  obal.append(div('pribeh male', 'Vyber dostih. Kamarádky dostanou pozvánku. Startovné se neplatí, výhra je jako v obyčejném dostihu.'));
+  const seznam = div('ligy');
+  for (const liga of zavodiste.ligy) {
+    const l = div('liga');
+    l.innerHTML = `<div class="liga-ikona">${liga.ikona}</div><div class="liga-text"><b>${liga.nazev}</b><small>${liga.popis}</small><small>Výhra: 🥇 ${liga.ceny[0]} · 🥈 ${liga.ceny[1]} · 🥉 ${liga.ceny[2]} dukátů</small></div>`;
+    l.append(tlacitko('Pozvat ➜', async (b) => {
+      b.disabled = true;
+      try {
+        const z = await spolu.zalozZavod(liga.id, liga.nazev, souperiLigy(liga), kunProSit(k));
+        zavodKun = k.id;
+        if (!spolu.zavody.some((x) => x.id === z.id)) spolu.zavody.push(z);
+        posliZpravu(`Pojď se mnou na dostih ${liga.nazev}! 🏇`);
+        lobbyPanel(z.id);
+      } catch (err) { b.disabled = false; bublina(esc(err.message), 4000); }
+    }, 'hlavni'));
+    seznam.append(l);
+  }
+  obal.append(seznam, tlacitko('← Zpět do klubu', () => spoluPanel()));
+  otevriPanel(obal, { trida: 'siroky' });
+  naZavreni = napovez;
+}
+async function pridatSe(z) {
+  skryjPozvanku();
+  const k = kun();
+  if (!pripravenyKun(k)) {
+    const jiny = veStaji().find((x) => pripravenyKun(x));
+    if (!jiny) { bublina(`😴 ${esc(k.jmeno)} teď nemůže závodit${k.hribe ? ' (je to hříbě)' : `: otevři ještě ${truhel(k.odpocinek)}`}.`, 5000); return; }
+    stav.aktivni = jiny.id; uloz(); obnovHud();
+  }
+  try {
+    await spolu.pridejSe(z.id, kunProSit());
+    zavodKun = kun().id;
+    lobbyPanel(z.id);
+  } catch (err) { bublina(esc(err.message), 4000); }
+}
+function lobbyPanel(id) {
+  const z = spolu.zavody.find((x) => x.id === id);
+  if (!z) { spoluPanel(); return; }
+  const obal = div('lobby');
+  obal.dataset.zavod = id;
+  obal.append(div('nadpis', `🏇 ${esc(z.nazev)}`));
+  const lide = div('clenove');
+  for (const l of z.lide) {
+    const karta = div('clen' + (l.id === spolu.id ? ' ja' : ''));
+    karta.append(platno('mini-kun', 120, 80, (cx, t) => { cx.translate(58, 72); cx.scale(0.55, 0.55); nakresliKone(cx, l.kun, { t, jezdec: l.kun.jezdec }); }));
+    karta.append(div('clen-jmeno', `${esc(l.jmeno)}${l.id === spolu.id ? ' (ty)' : ''}`), div('clen-info', esc(l.kun.jmeno)));
+    lide.append(karta);
+  }
+  for (let i = z.lide.length; i < 2; i++) lide.append(div('clen prazdny', '<div class="mini-kun prazdny">❔</div><div class="clen-info">čekáme na kamarádku…</div>'));
+  obal.append(lide);
+  const zakladatelka = z.zakladatel === spolu.id;
+  obal.append(div('pribeh male', zakladatelka ? (z.lide.length < 2 ? 'Až se kamarádka přidá, klepni na Start. Dostih začne na všech tabletech naráz.' : 'Všechny připravené? Klepni na Start! 🏁')
+    : `Čekáme, až ${esc(z.lide.find((l) => l.id === z.zakladatel)?.jmeno || 'kamarádka')} klepne na Start…`));
+  const tl = div('tlacitka');
+  if (zakladatelka) {
+    const b = tlacitko('🏁 Start!', async () => { b.disabled = true; try { await spolu.odstartuj(id); } catch (err) { b.disabled = false; bublina(esc(err.message), 4000); } }, 'hlavni');
+    b.disabled = z.lide.length < 2;
+    tl.append(b);
+  }
+  tl.append(tlacitko(zakladatelka ? 'Zrušit dostih' : 'Odejít', async () => { await spolu.odejdi(id); spoluPanel(); }));
+  obal.append(tl);
+  otevriPanel(obal, { trida: 'siroky', zavritelny: false });
+  naZavreni = null;
+}
+async function zavodSpolu(z) {
+  if (bezimZavod === z.id) return;
+  const liga = zavodiste.ligy.find((l) => l.id === z.liga);
+  if (!liga) return;
+  bezimZavod = z.id;
+  skryjPozvanku();
+  if (zavodKun && stav.kone.some((k) => k.id === zavodKun)) stav.aktivni = zavodKun;
+  await zavod({ ...liga, nazev: `${liga.nazev} · spolu`, startovne: 0, gumicka: false }, { zavod: z, ja: spolu.id, spolu });
+  zavodKun = null;
+  setTimeout(vyzvedniDary, 3000);
+}
+function ukazPozvanku(z) {
+  const p = $('#pozvanka');
+  const kdo = z.lide.find((l) => l.id === z.zakladatel)?.jmeno || 'Kamarádka';
+  p.innerHTML = `<div>🏇 <b>${esc(kdo)}</b> tě zve na dostih <b>${esc(z.nazev)}</b>!</div>`;
+  p.dataset.zavod = z.id;
+  const tl = div('tlacitka');
+  tl.append(tlacitko('Přidat se ➜', () => pridatSe(z), 'hlavni'), tlacitko('Teď ne', () => skryjPozvanku(), 'male-tl'));
+  p.append(tl);
+  p.hidden = false;
+  zvuk.mince(1);
+}
+function skryjPozvanku() { $('#pozvanka').hidden = true; }
+
+addEventListener('visibilitychange', () => { if (document.hidden && spolu.prihlasena) zalohuj(); }); // tablet jde spát → záloha hned
+spolu.addEventListener('klub', obnovSpolu);
+spolu.addEventListener('pripojeno', () => { obnovSpolu(); setTimeout(vyzvedniDary, 1500); });
+spolu.addEventListener('odpojeno', obnovSpolu);
+spolu.addEventListener('dar', () => setTimeout(vyzvedniDary, 300));
+spolu.addEventListener('dekuji', (e) => { if (!document.querySelector('.dostih')) bublina(`💌 ${esc(e.detail.jmeno)} si vyzvedla tvůj dárek.`, 4000); });
+spolu.addEventListener('zprava', (e) => {
+  const z = e.detail;
+  if (z.od === spolu.id || spoluOtevreno() || document.querySelector('.dostih')) return;
+  bublina(`💬 <b>${esc(z.jmeno)}</b>: ${esc(z.text)}`, 5000);
+  zvuk.klik();
+});
+spolu.addEventListener('zavod', (e) => {
+  const z = e.detail, jsem = z.lide.some((l) => l.id === spolu.id);
+  obnovSpolu();
+  const lobby = document.querySelector('#panel-obsah > .lobby');
+  if (z.stav === 'bezi' && jsem && z.startAt && spolu.ted() < z.startAt + 20000) { zavodSpolu(z); return; }
+  if (lobby?.dataset.zavod === z.id) { if (z.stav === 'lobby' && jsem) lobbyPanel(z.id); else { spoluPanel(); if (z.stav === 'konec') bublina('Dostih byl zrušený.', 3000); } }
+  if (z.stav === 'lobby' && !jsem && z.zakladatel !== spolu.id && !document.querySelector('.dostih') && $('#pozvanka').dataset.zavod !== z.id) ukazPozvanku(z);
+  if (z.stav !== 'lobby' && $('#pozvanka').dataset.zavod === z.id) skryjPozvanku();
+});
 
 // ---------- nastavení pro rodiče ----------
 function branaRodicu() {
@@ -864,6 +1155,8 @@ function nastaveni() {
   sta.innerHTML = html;
   radek('Jak se daří', sta);
 
+  radek('Hraní spolu (přes internet)', nastaveniSpolu());
+
   const tl = div('tlacitka');
   tl.append(tlacitko('Upravit holčičku a koníka', () => { zavriPanel(); obrazovkaPostavy(napovez); }));
   if (document.fullscreenEnabled) tl.append(tlacitko('Celá obrazovka', () => { document.documentElement.requestFullscreen?.(); }));
@@ -875,6 +1168,43 @@ function nastaveni() {
   obal.append(tl);
   otevriPanel(obal, { trida: 'siroky' });
   naZavreni = napovez;
+}
+
+function nastaveniSpolu() {
+  const w = div('spolu-nast');
+  if (spolu.prihlasena) {
+    w.append(div('male', `Profil <b>${esc(spolu.jmeno)}</b>${spolu.klub ? `, klub <b>${esc(spolu.klub)}</b>` : ''}. ${stav.zalohovano ? `Poslední záloha ${new Date(stav.zalohovano).toLocaleString('cs-CZ', { day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' })}.` : 'Zatím nezálohováno.'}`));
+    w.append(div('male', `Kód obnovy (opište si ho; na jiném tabletu vrátí profil i postup): <code class="kod-obnovy">${esc(spolu.pas)}</code>`));
+    const b = tlacitko('Zálohovat teď', async () => { b.disabled = true; b.innerHTML = (await zalohuj()) ? 'Zálohováno ✓' : 'Záloha se nepovedla (server nedostupný)'; }, 'male-tl');
+    w.append(b);
+    if (spolu.klub) {
+      const sm = tlacitko('Smazat všechny zprávy v klubu', async () => {
+        if (!sm.dataset.potvrd) { sm.dataset.potvrd = 1; sm.innerHTML = 'Smazat zprávy všem v klubu? Klepni znovu.'; return; }
+        try { await spolu.smazZpravy(); sm.innerHTML = 'Smazáno ✓'; } catch (err) { sm.innerHTML = esc(err.message); }
+      }, 'male-tl');
+      w.append(sm);
+    }
+    const od = tlacitko('Odpojit tento tablet', () => {
+      if (!od.dataset.potvrd) { od.dataset.potvrd = 1; od.innerHTML = 'Odpojit? Bez kódu obnovy se k profilu nepůjde vrátit. Klepni znovu.'; return; }
+      spolu.zapomen(); obnovOdznak(); od.innerHTML = 'Odpojeno';
+    }, 'male-tl');
+    w.append(od);
+  } else w.append(div('male', 'Holčička zatím nemá profil. Založí si ho tlačítkem 👭 nahoře.'));
+  const f = document.createElement('form'); f.className = 'obnova';
+  f.innerHTML = '<input name="kod" autocomplete="off" placeholder="kód obnovy z jiného tabletu">';
+  const chyba = div('chyba');
+  f.append(tlacitko('Obnovit', () => f.requestSubmit(), 'male-tl'), chyba);
+  f.onsubmit = async (e) => {
+    e.preventDefault();
+    if (!f.kod.value.trim()) return;
+    try {
+      const zaloha = await spolu.obnov(f.kod.value);
+      if (zaloha?.verze === 1) { localStorage.setItem(KLIC, JSON.stringify(zaloha)); location.reload(); }
+      else { chyba.textContent = 'Profil obnoven, ale záloha postupu na serveru zatím není.'; obnovOdznak(); }
+    } catch (err) { chyba.textContent = err.message; }
+  };
+  w.append(f);
+  return w;
 }
 
 // ---------- učení rukopisu: každou číslici napsat dvakrát ----------
@@ -979,6 +1309,9 @@ async function start() {
   $('#nacitani').hidden = true;
 
   $('#tl-nastaveni').onclick = () => { if (!mapa.postava.cesta && !panelOtevreny) { zvuk.klik(); branaRodicu(); } };
+  $('#tl-spolu').onclick = () => { if (!mapa.postava.cesta && !document.querySelector('.dostih') && (!panelOtevreny || document.querySelector('#panel-obsah > .spolu, #panel-obsah > .dar, #panel-obsah > .kounice'))) { zvuk.klik(); spoluPanel(); } };
+  spolu.pripoj();
+  obnovOdznak();
   $('#mesec').onclick = () => { zvuk.klik(); napovez(); };
   $('#kun-stav').onclick = async () => {
     if (panelOtevreny || mapa.postava.cesta) return;
@@ -1006,4 +1339,4 @@ addEventListener('keydown', (e) => {
 start();
 
 // háčky pro automatické testy
-window.__ds = { get stav() { return stav; }, get mapa() { return mapa; }, uloz, nastaveni, uceniRukopisu, obnovHud, navstevaMesta, navstevaKounic, obchodPanel, stajPanel, vyberDostihu, zavod, zavodSampionatu, hrebcinPanel, vitrinaPanel, pripust, pridejDukaty, hezky, get chov() { return chov; } };
+window.__ds = { get stav() { return stav; }, spolu, spoluPanel, pozvatNaDostih, lobbyPanel, zalohuj, get mapa() { return mapa; }, uloz, nastaveni, uceniRukopisu, obnovHud, navstevaMesta, navstevaKounic, obchodPanel, stajPanel, vyberDostihu, zavod, zavodSampionatu, hrebcinPanel, vitrinaPanel, pripust, pridejDukaty, hezky, get chov() { return chov; } };

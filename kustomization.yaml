@@ -243,6 +243,7 @@ configMapGenerator:
       - web/dostihy/dostihy.js
       - web/dostihy/chov.js
       - web/dostihy/sampionat.js
+      - web/dostihy/spolu.js
       - web/dostihy/dostihy-ui.js
       - web/dostihy/zvuky.js
       - web/dostihy/manifest.json
@@ -313,4 +314,5 @@ configMapGenerator:
   - name: vrskola-api
     files:
       - server/server.mjs
+      - server/dostihy.mjs     # Dukáty a dostihy spolu: profily, klub, zprávy, dárky, společný dostih
       - web/sada.js

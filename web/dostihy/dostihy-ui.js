@@ -2,8 +2,10 @@
 //   🥕 Pobídni (držet) = sprint, dokud má kůň síly (ukazatel nad tlačítkem)
 //   ⤴ Skoč (klepnout) = odraz; zelený pruh před překážkou ukazuje, kdy je skok platný (lepší kůň = delší pruh)
 // Na PC: mezerník / šipka nahoru = skok, šipka doprava nebo Shift (držet) = pobídka.
-// spustDostih(liga, hrac) → Promise<{ misto, poradi: [{jmeno, hrac}], zavod }>
-import { Zavod, souperiLigy, IDEAL_SKOKU } from './dostihy.js';
+// spustDostih(liga, hrac, online) → Promise<{ misto, poradi: [{jmeno, hrac, kamaradka}], zavod }>
+// online = { zavod (dostih ze serveru: lide, souperi, seed, startAt), ja (moje id), spolu } = společný dostih s kamarádkami:
+// každá řídí svého koně na svém tabletu, kamarádky se kreslí podle polohy ze sítě, soupeři běží všude stejně (semínko).
+import { Zavod, souperiLigy, IDEAL_SKOKU, KROK } from './dostihy.js';
 import { nakresliKone } from './kun.js';
 import { zvuk } from './zvuky.js';
 
@@ -13,10 +15,28 @@ const TEXTY = {
 };
 
 // hrac = { jmeno, st: {kondice, rychlost, skok, krasa}, vzhled, jezdec: {kuze, vlasy, triko, helma, kalhoty}, pomoc }
-export function spustDostih(liga, hrac) {
+export function spustDostih(liga, hrac, online = null) {
   return new Promise((hotovo) => {
-    const souperi = liga.pripraveni || souperiLigy(liga);
-    const z = new Zavod({ ...liga, souperi }, { jmeno: hrac.jmeno, ...hrac.st }, { pomoc: hrac.pomoc || 0 });
+    let kamaradky = [], kanon = 0, seed;
+    if (online) {
+      const lide = online.zavod.lide;
+      kanon = lide.findIndex((l) => l.id === online.ja);
+      kamaradky = lide.map((l, i) => ({ l, i })).filter((x) => x.l.id !== online.ja)
+        .map(({ l, i }) => ({ jmeno: l.kun.jmeno, ...l.kun.st, kanon: i, id: l.id, kun: l.kun, majitelka: l.jmeno }));
+      seed = online.zavod.seed;
+    }
+    const souperi = liga.pripraveni || (online ? online.zavod.souperi : souperiLigy(liga));
+    const z = new Zavod({ ...liga, souperi }, { jmeno: hrac.jmeno, ...hrac.st }, { pomoc: online ? 0 : hrac.pomoc || 0, seed, kamaradky, kanon });
+    kamaradky.forEach((k, j) => { z.kone[1 + j].idHrace = k.id; });
+    // vzhled ostatních koní: nejdřív kamarádky (jejich kůň a holčička), pak počítačoví soupeři
+    const ostatni = [...kamaradky.map((k) => ({ ...k.kun, kamaradka: k.majitelka })), ...souperi];
+    const naPozici = (e) => {
+      const p = e.detail;
+      if (p.zavod !== online.zavod.id) return;
+      const k = z.kone.find((x) => x.idHrace === p.od);
+      if (k) z.pridejVzorek(k, p);
+    };
+    if (online) online.spolu.addEventListener('pozice', naPozici);
     window.__dsZavod = z; // pro testy
     const el = document.createElement('div');
     el.className = 'dostih';
@@ -39,7 +59,8 @@ export function spustDostih(liga, hrac) {
     const tecky = z.kone.map((k, i) => {
       const t = document.createElement('i');
       t.className = k.hrac ? 'ja' : '';
-      t.style.background = k.hrac ? (hrac.jezdec?.triko || '#ff6fa8') : souperi[i - 1].dres;
+      t.className = k.hrac ? 'ja' : k.vzdaleny ? 'kamaradka' : '';
+      t.style.background = k.hrac ? (hrac.jezdec?.triko || '#ff6fa8') : ostatni[i - 1].dres || ostatni[i - 1].jezdec?.triko || '#9b59b6';
       trat.append(t); return t;
     });
     const silaEl = el.querySelector('.sila i');
@@ -212,18 +233,18 @@ export function spustDostih(liga, hrac) {
         fazeKone[i] += k.v * dt * 1.05;
         const s = ppm() * m * 2.6 / 110; // kůň je dlouhý asi 2,6 m
         ctx.save(); ctx.translate(x, y + 6 * m); ctx.scale(s, s);
-        const so = souperi[i - 1];
-        const sv = k.hrac ? hrac : { barva: so?.barva, hrivaBarva: '#2b1d14', vzor: so?.vzor, vzhled: so?.vzhled, st: so?.st || { krasa: 4, kondice: 6, rychlost: Math.min(8, Math.round(k.vlast.rychlost)) } };
-        const jezdec = k.hrac ? hrac.jezdec : { triko: souperi[i - 1].dres, helma: souperi[i - 1].dres, vlasy: '#3b2618', kuze: '#f1c9a5', kalhoty: '#fff' };
-        nakresliKone(ctx, { ...sv, st: k.hrac ? hrac.st : sv.st }, { t, faze: fazeKone[i], beh: Math.min(1, k.v / 6), vyska: z.vyskaSkoku(k), zakopnuti: k.zakopnuti > 0 ? Math.sin((k.zakopnuti / 0.9) * Math.PI) : 0, jezdec });
+        const so = ostatni[i - 1];
+        const sv = k.hrac || so?.kamaradka ? (k.hrac ? hrac : so) : { barva: so?.barva, hrivaBarva: '#2b1d14', vzor: so?.vzor, vzhled: so?.vzhled, st: so?.st || { krasa: 4, kondice: 6, rychlost: Math.min(8, Math.round(k.vlast.rychlost)) } };
+        const jezdec = k.hrac ? hrac.jezdec : so?.kamaradka ? so.jezdec : { triko: so.dres, helma: so.dres, vlasy: '#3b2618', kuze: '#f1c9a5', kalhoty: '#fff' };
+        nakresliKone(ctx, sv, { t, faze: fazeKone[i], beh: Math.min(1, k.v / 6), vyska: z.vyskaSkoku(k), zakopnuti: k.zakopnuti > 0 ? Math.sin((k.zakopnuti / 0.9) * Math.PI) : 0, jezdec });
         ctx.restore();
         // jmenovka
         ctx.font = `800 ${Math.round(12 + 4 * m)}px system-ui`; ctx.textAlign = 'center';
-        const jm = k.hrac ? `${k.jmeno} (ty)` : k.jmeno;
+        const jm = k.hrac ? `${k.jmeno} (ty)` : so?.kamaradka ? `${k.jmeno} (${so.kamaradka})` : k.jmeno;
         const w = ctx.measureText(jm).width + 12;
-        ctx.fillStyle = k.hrac ? 'rgba(255,111,168,0.92)' : 'rgba(255,255,255,0.8)';
+        ctx.fillStyle = k.hrac ? 'rgba(255,111,168,0.92)' : so?.kamaradka ? 'rgba(142,68,173,0.9)' : 'rgba(255,255,255,0.8)';
         ctx.beginPath(); ctx.roundRect(x - w / 2, y - s * 140 - 12, w, 20, 10); ctx.fill();
-        ctx.fillStyle = k.hrac ? '#fff' : '#4a3520'; ctx.fillText(jm, x, y - s * 140 + 3);
+        ctx.fillStyle = k.hrac || so?.kamaradka ? '#fff' : '#4a3520'; ctx.fillText(jm, x, y - s * 140 + 3);
         // prach při zakopnutí
         if (k.zakopnuti > 0.85 && Math.random() < 0.6) for (let q = 0; q < 4; q++) prach.push({ x: x + 30 * s, y: y + 4, vx: (Math.random() - 0.3) * 60, vy: -Math.random() * 50, z: 0.8 });
       }
@@ -243,15 +264,27 @@ export function spustDostih(liga, hrac) {
     }
 
     // ---------- smyčka ----------
-    let posledni = performance.now(), cas = 0, hotovoUz = false;
+    let posledni = performance.now(), cas = 0, hotovoUz = false, kroku = 0, posledniPoloha = 0;
     const smycka = (ted) => {
       if (hotovoUz) return;
       const dt = Math.min(0.05, (ted - posledni) / 1000); posledni = ted; cas += dt;
       const pred = Math.ceil(z.odpocet);
-      z.krok(dt, { sprint, skok });
-      skok = false;
       const h = z.hrac;
+      if (online) {
+        // společný dostih: čas závodu podle serveru (start za 5 s od založení, z toho 3 s odpočet), pevné kroky
+        const simT = (online.spolu.ted() - (online.zavod.startAt - 3000)) / 1000;
+        if (simT < 0) {
+          if (odpocetText !== 'ceka') { odpocetText = 'ceka'; odpocetEl.textContent = 'Připravit…'; odpocetEl.classList.remove('bum', 'pryc'); }
+          kresli(cas, dt); requestAnimationFrame(smycka); return;
+        }
+        const vstup = { sprint, skok };
+        for (let n = 0; kroku * KROK < simT && n < 900 && !z.konec; n++, kroku++) { z.krok(KROK, vstup); vstup.skok = false; }
+        z.nastavVzdalene();
+        if (z.odpocet <= 0 && cas - posledniPoloha > 0.125) { posledniPoloha = cas; online.spolu.pozice(online.zavod.id, z.vzorek()); }
+      } else z.krok(dt, { sprint, skok });
+      skok = false;
       // odpočet
+      if (odpocetText === 'ceka') odpocetText = '';
       if (z.odpocet > 0) { const n = Math.ceil(z.odpocet); if (n !== pred || !odpocetText) { odpocetText = String(n); odpocetEl.textContent = n; odpocetEl.classList.remove('bum'); void odpocetEl.offsetWidth; odpocetEl.classList.add('bum'); } }
       else if (odpocetText !== 'Start') { odpocetText = 'Start'; odpocetEl.textContent = 'Start! 🏁'; odpocetEl.classList.remove('bum'); void odpocetEl.offsetWidth; odpocetEl.classList.add('bum', 'pryc'); }
       // nové události hráče
@@ -266,7 +299,7 @@ export function spustDostih(liga, hrac) {
       silaEl.parentElement.classList.toggle('vycerpany', !!h.vycerpany);
       z.kone.forEach((k, i) => { tecky[i].style.left = `${Math.min(100, (100 * k.x) / z.delka)}%`; });
       const m = z.mistoHrace();
-      mistoEl.innerHTML = `<b>${m}.</b> místo`;
+      mistoEl.innerHTML = online && h.cil !== null && z.kone.some((k) => k.vzdaleny && k.cil === null) ? `<b>${m}.</b> místo · čekáme na kamarádku…` : `<b>${m}.</b> místo`;
       kresli(cas, dt);
       if (z.konec) { hotovoUz = true; setTimeout(konec, 900); return; }
       requestAnimationFrame(smycka);
@@ -277,8 +310,14 @@ export function spustDostih(liga, hrac) {
     function konec() {
       removeEventListener('keydown', kd); removeEventListener('keyup', ku);
       const misto = z.mistoHrace();
+      if (online) {
+        online.spolu.removeEventListener('pozice', naPozici);
+        online.spolu.pozice(online.zavod.id, z.vzorek());
+        online.spolu.cil(online.zavod.id, z.hrac.cil, misto);
+      }
       el.remove();
-      hotovo({ misto, poradi: z.poradi.map((k) => ({ jmeno: k.jmeno, hrac: k.hrac, cas: k.cil })), zavod: z });
+      const majitelka = (k) => (k.vzdaleny ? ostatni[z.kone.indexOf(k) - 1]?.kamaradka : null);
+      hotovo({ misto, poradi: z.poradi.map((k) => ({ jmeno: k.jmeno, hrac: k.hrac, cas: k.cil, kamaradka: majitelka(k) })), zavod: z });
     }
   });
 }

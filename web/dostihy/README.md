@@ -101,6 +101,47 @@ Vyvážení (`node nastroje/dostihy-sampionat.mjs`), průměrný hráč σ 0,12:
 
 Takže s Herkou jde první podkovu vybojovat (hlavně bronz a stříbro), na vyšší sezóny je potřeba vychovat koně s talentem.
 
+## Spolu s kamarádkami (každá na svém tabletu)
+
+Tlačítko 👭 nahoře. Potřebuje server `vrskola-api` (soubor `server/dostihy.mjs`, cesta `/api/dostihy`); bez něj hra
+normálně funguje, jen 👭 hlásí, že server není dostupný.
+
+- **Profil**: holčička napíše jméno, server vrátí id a tajný token (tablet si je pamatuje v localStorage `dostihy-spolu`).
+  Postup hry se po každé změně (s 8s zpožděním a při uspání tabletu) **zálohuje na server**. V rodičovském nastavení je
+  **kód obnovy**: na jiném tabletu ho stačí vložit do „Obnovit“ a vrátí se profil i celý postup.
+- **Klub**: jedna založí klub a dostane 6znakový kód (bez záměnných znaků 0/O, 1/I/L), kamarádka ho napíše. V klubu je
+  nejvýš 8 holek. Vidí se koně kamarádek (vizitka: kůň, počet koní, výhry, poháry) a kdo je zrovna online.
+- **Zprávy**: psaní i rychlé zprávy a smajlíky jedním klepnutím, nejvýš 200 znaků, chat drží posledních 200 zpráv.
+  Rodiče můžou v nastavení smazat celý chat klubu. Nová zpráva mimo klub = bublina a červený odznak na 👭.
+- **Dárky**: 🎁 u kamarádky pošle 5–100 dukátů; nejvýš 300 dukátů za den. Kamarádka je dostane, hned jak má hru
+  zapnutou (dukáty přiletí do měšce). Dárky se nepočítají do „vyděláno“ ve statistice.
+- **Společný dostih**: „Pozvat na dostih“ → výběr ligy → kamarádky dostanou pozvánku (i mimo klub, kdekoli na mapě).
+  Až se přidají (nejvýš 4 holky + 3 počítačoví soupeři), zakladatelka klepne na Start a dostih začne na všech tabletech
+  naráz (server určí semínko a čas startu; 2 s „Připravit…“ a 3 s odpočet). Startovné se neplatí, výhra i odpočinek
+  koně jsou jako u obyčejného dostihu té ligy, soupeři na nikoho nečekají.
+
+Jak se dostih synchronizuje: počítačové soupeře počítá každý tablet sám, ale **stejně**. Každý kůň má vlastní generátor
+náhody ze semínka a svého pořadí a simulace běží po pevných krocích 1/60 s podle serverového času (`Zavod` v `dostihy.js`,
+`KROK`). Svého koně řídí každá sama a jeho polohu posílá ~8× za sekundu; kamarádčin kůň se kreslí 0,3 s pozadu a plynule
+mezi přijatými polohami (`pridejVzorek`, `nastavVzdalene`). Čas v cíli si každý tablet hlásí sám, pořadí je proto na
+všech tabletech stejné. Když se kamarádka odpojí, dostih skončí 30 s po mém doběhu a ona se zařadí podle poslední polohy.
+
+Server si nic nepočítá za děti: dukáty jsou dál jen na tabletu, server hlídá jen limity dárků. Data: `/data/dostihy/db.json`
+(profily s otiskem tokenu, kluby, zprávy, dárky) a `/data/dostihy/zalohy/<id>.json` (zálohy postupu, desítky kB).
+
+| API `/api/dostihy/…` | |
+|---|---|
+| `POST /hrac {jmeno}` | nový profil → `{id, token}`; dál hlavička `X-Hrac: <id>.<token>` |
+| `GET /ja`, `POST /jmeno`, `DELETE /hrac` | profil |
+| `PUT /zaloha {stav, vizitka}`, `GET /zaloha` | záloha postupu |
+| `POST /klub/novy`, `POST /klub/vstup {kod}`, `POST /klub/opustit`, `GET /klub` | klub |
+| `POST /zpravy {text}`, `DELETE /zpravy` | zprávy |
+| `POST /dar {komu, dukaty}`, `POST /dar/vyzvednout {id}` | dárky |
+| `GET /proud?hrac=<id>.<token>` | živé události (SSE): `ahoj`, `clen`, `zprava`, `smazano`, `dar`, `dekuji`, `zavod`, `pozice` |
+| `POST /zavod/novy`, `/zavod/<id>/pridat`, `/odejit`, `/start`, `/pozice`, `/cil` | společný dostih (jen v paměti, 15 min) |
+
+`/proud` a `/pozice` jsou mimo omezovač požadavků (300 za minutu na IP), protože obě holky bývají za stejnou IP.
+
 ## Úlohy
 
 | operace | obtížnost 1 | 2 | 3 | 4 | 5 |
@@ -139,7 +180,7 @@ Rozsahy jsou v `data/ukoly.json` (počty cifer `[od, do]` pro každou obtížnos
 
 Ozubené kolečko vpravo nahoře, podržet 2 s: které operace se počítají, nejnižší a nejvyšší obtížnost truhel, srdíčka,
 pauza po chybě, za jak dlouho se prázdná truhla naplní (výchozí 15 min), odpočinek koně po dostihu, jak moc soupeři čekají,
-přenos nad sloupcem, psaní tužkou / klávesnice a učení rukopisu, zvuk, statistika (podle operací a obtížností), poslední chyby, úprava postavičky, smazání postupu.
+přenos nad sloupcem, psaní tužkou / klávesnice a učení rukopisu, zvuk, hraní spolu (kód obnovy, záloha, smazání chatu, odpojení tabletu), statistika (podle operací a obtížností), poslední chyby, úprava postavičky, smazání postupu.
 Tajný kód: napsat na klávesnici `HOPHOP` = 20 dukátů (na zkoušení obchodu a dostihů).
 
 ## Soubory
@@ -157,7 +198,8 @@ Tajný kód: napsat na klávesnici `HOPHOP` = 20 dukátů (na zkoušení obchodu
 | `dostihy.js` | simulace dostihu (bez DOM, testuje a vyvažuje se v Node) |
 | `chov.js` | dědičnost hříbat (talent, kresba, vzácná barva) a partneři dne v hřebčínu |
 | `sampionat.js` | šampionát Zlatá podkova: soupeři sezóny, body, tabulka |
-| `dostihy-ui.js` | obrazovka dostihu: kreslení, tlačítka, klávesnice |
+| `dostihy-ui.js` | obrazovka dostihu: kreslení, tlačítka, klávesnice; společný dostih (kamarádky ze sítě) |
+| `spolu.js` | hraní spolu: profil, klub, zprávy, dárky, společný dostih (síť a SSE, bez DOM) |
 | `zvuky.js` | zvuky (WebAudio, ze Strážců + mince, kopyta, skok) |
 | `data/` | **vyměnitelná data**: mapa, rozsahy příkladů, obchod, dostihové ligy a šampionát, hřebčín |
 
@@ -176,4 +218,6 @@ dostihy; `-v` vypíše ukázky). Nový soubor v `data/` je potřeba zapsat i do 
 
 ```sh
 cd web && python3 -m http.server 8000   # → http://localhost:8000/dostihy/
+# i s hraním spolu (server s API):
+cd server && STATIC_DIR=../web DATA_DIR=/tmp/dostihy-data node server.mjs   # → http://localhost:8081/dostihy/index.html
 ```

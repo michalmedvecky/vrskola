@@ -30,6 +30,10 @@ export function parametry({ rychlost = 0, kondice = 0, skok = 0 }) {
   };
 }
 
+const KOD = { perfekt: 'P', cisty: 'C', pozde: 'L', zavadil: 'Z', naraz: 'N' };
+const KODY = { '-': null, ...Object.fromEntries(Object.entries(KOD).map(([a, b]) => [b, a])) };
+export const KROK = 1 / 60; // společný dostih běží po pevných krocích, aby soupeři na všech tabletech běželi stejně
+
 function rnd(seed) {
   let a = seed >>> 0;
   return () => { a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
@@ -37,9 +41,13 @@ function rnd(seed) {
 function gauss(r) { let u = 0; while (!u) u = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * r()); }
 
 // liga = { delka, prekazky, souperi: [{ jmeno, rychlost, kondice, skok }], presnost (σ odrazu soupeřů v s) }
+// Společný dostih (každá holčička na svém tabletu): kamaradky = [{ jmeno, rychlost, kondice, skok, kanon }], kanon = moje pořadí
+// v seznamu lidí. Kamarádčiny koně tu nic nepočítají, jejich polohu nastavuje síť (nastavVzdaleneho). Každý kůň má vlastní
+// generátor náhody podle semínka a svého pořadí, takže počítačoví soupeři běží na všech tabletech stejně.
 export class Zavod {
-  constructor(liga, kun, { seed = Math.floor(Math.random() * 1e9), pomoc = 0 } = {}) {
+  constructor(liga, kun, { seed = Math.floor(Math.random() * 1e9), pomoc = 0, kamaradky = [], kanon = 0 } = {}) {
     this.r = rnd(seed);
+    this.online = kamaradky.length > 0;
     this.delka = liga.delka;
     this.cas = 0;
     this.odpocet = 3; // s do startu
@@ -50,14 +58,23 @@ export class Zavod {
       const zaklad = od + ((do_ - od) * (i + 0.5)) / n;
       this.prekazky.push(Math.round(zaklad + (this.r() - 0.5) * ((do_ - od) / n) * 0.5));
     }
-    const novy = (jmeno, vlast, hrac, presnost) => ({
-      jmeno, hrac, vlast, p: parametry(vlast), forma: 1 + gauss(this.r) * 0.045, x: 0, v: 0, sila: parametry(vlast).sila, sprint: false,
+    const novy = (jmeno, vlast, hrac, presnost, poradi) => {
+      const r = rnd((seed ^ Math.imul(poradi + 1, 0x9e3779b1)) >>> 0);
+      return { r, kanon: poradi, ...novyKun(jmeno, vlast, hrac, presnost, r) };
+    };
+    const novyKun = (jmeno, vlast, hrac, presnost, r) => ({
+      jmeno, hrac, vlast, p: parametry(vlast), forma: 1 + gauss(r) * 0.045, x: 0, v: 0, sila: parametry(vlast).sila, sprint: false,
       skokOd: -9, prekazky: this.prekazky.map(() => null), zakopnuti: 0, uzamceno: 0, cil: null, presnost,
-      planOdrazu: null, chuti: this.r(), udalosti: [], skoku: 0, cistych: 0, perfekt: 0,
+      planOdrazu: null, chuti: r(), udalosti: [], skoku: 0, cistych: 0, perfekt: 0,
     });
-    this.kone = [novy(kun.jmeno, kun, true, 0), ...liga.souperi.map((s) => novy(s.jmeno, s, false, liga.presnost ?? 0.12))];
+    const lidi = kamaradky.length + 1;
+    this.kone = [
+      novy(kun.jmeno, kun, true, 0, kanon),
+      ...kamaradky.map((k) => ({ ...novy(k.jmeno, k, false, 0, k.kanon), vzdaleny: true, vzorky: [] })),
+      ...liga.souperi.map((s, j) => novy(s.jmeno, s, false, liga.presnost ?? 0.12, lidi + j)),
+    ];
     this.hrac = this.kone[0];
-    this.gumicka = liga.gumicka !== false; // šampionát: soupeři na hráče nečekají
+    this.gumicka = liga.gumicka !== false && !this.online; // šampionát a společný dostih: soupeři na nikoho nečekají
     this.pomoc = pomoc + (liga.pomoc || 0); // 0..1 navíc přizpůsobení soupeřů (rodič může zapnout pro mladší děti)
     this.poradi = [];
     this.konec = false;
@@ -81,7 +98,7 @@ export class Zavod {
     const presne = Math.abs(e) / k.p.okno;
     const perfektni = presne < 0.35;
     const sance = k.p.klopyt * (0.35 + 0.65 * presne) * (perfektni ? 0.5 : 1);
-    if (this.r() < sance) { k.prekazky[i] = 'zavadil'; return 'zavadil'; }
+    if (k.r() < sance) { k.prekazky[i] = 'zavadil'; return 'zavadil'; }
     k.prekazky[i] = perfektni ? 'perfekt' : 'cisty';
     k.cistych++;
     if (perfektni) k.perfekt++;
@@ -96,26 +113,54 @@ export class Zavod {
     const h = this.hrac;
     if (vstup.skok) { const v = this.skoc(h); if (v) h.udalosti.push({ cas: this.cas, co: v }); }
     h.sprint = !!vstup.sprint;
-    const vedouci = Math.max(...this.kone.filter((k) => !k.hrac).map((k) => k.x));
     for (const k of this.kone) {
-      if (!k.hrac) this.ridSouper(k, vedouci);
+      if (k.vzdaleny) continue;
+      if (!k.hrac) this.ridSouper(k);
       this.pohyb(k, dt);
     }
-    if (this.kone.every((k) => k.cil !== null) || (h.cil !== null && this.cas - h.cil > 12)) this.dokonci();
+    // společný dostih: na kamarádku se po mém doběhu čeká déle (a když se odpojí, doběhne aspoň podle poslední polohy)
+    if (this.kone.every((k) => k.cil !== null) || (h.cil !== null && this.cas - h.cil > (this.online ? 30 : 12))) this.dokonci();
   }
 
-  ridSouper(k, vedouci) {
+  // poloha kamarádčina koně ze sítě: { c: čas závodu, x, v, s: začátek skoku, z: zakopnutí, f: čas v cíli, p: stav překážek }
+  pridejVzorek(k, v) {
+    k.vzorky.push(v);
+    if (k.vzorky.length > 12) k.vzorky.shift();
+    if (v.p) [...v.p].forEach((c, i) => { if (i < this.prekazky.length && KODY[c] !== undefined) k.prekazky[i] = KODY[c]; });
+    if (v.f != null && k.cil === null) { k.cil = v.f; this.poradi.push(k); }
+  }
+  // vykreslí kamarádku s malým zpožděním (plynule mezi vzorky), aby necukala
+  nastavVzdalene(zpozdeni = 0.3) {
+    const t = this.cas - zpozdeni;
+    for (const k of this.kone) {
+      if (!k.vzdaleny || !k.vzorky.length) continue;
+      const vz = k.vzorky;
+      let a = vz[0], b = null;
+      for (const x of vz) { if (x.c <= t) a = x; else { b = x; break; } }
+      if (b && b.c > a.c) { const u = Math.max(0, Math.min(1, (t - a.c) / (b.c - a.c))); k.x = a.x + (b.x - a.x) * u; k.v = a.v + (b.v - a.v) * u; }
+      else { k.x = a.x + a.v * Math.min(0.6, Math.max(0, t - a.c)); k.v = a.v; }
+      k.skokOd = (a.s ?? -9) + zpozdeni;
+      k.zakopnuti = a.z || 0;
+    }
+  }
+  // co o sobě posílám ostatním
+  vzorek() {
+    const h = this.hrac;
+    return { c: +this.cas.toFixed(3), x: +h.x.toFixed(2), v: +h.v.toFixed(2), s: +h.skokOd.toFixed(3), z: +h.zakopnuti.toFixed(2), f: h.cil, p: h.prekazky.map((s) => KOD[s] || '-').join('') };
+  }
+
+  ridSouper(k) {
     if (k.cil !== null) return;
     // sprint: na začátku trochu, v poslední třetině naplno, jinak podle chuti a sil
     const zbyva = this.delka - k.x;
     const plna = k.sila / k.p.sila;
     if (zbyva < this.delka * 0.3) k.sprint = !k.vycerpany;
     else if (k.sprint) k.sprint = plna > 0.35 && !k.vycerpany;
-    else k.sprint = plna > 0.9 && this.r() < 0.02 + k.chuti * 0.02;
+    else k.sprint = plna > 0.9 && k.r() < 0.02 + k.chuti * 0.02;
     // odraz: soupeř si u každé překážky „naplánuje“ chybu odrazu podle své přesnosti
     const i = this.dalsiPrekazka(k);
     if (i >= 0 && !this.vzduchem(k)) {
-      if (k.planOdrazu?.i !== i) k.planOdrazu = { i, e: gauss(this.r) * k.presnost, nezkusi: this.r() < 0.03 };
+      if (k.planOdrazu?.i !== i) k.planOdrazu = { i, e: gauss(k.r) * k.presnost, nezkusi: k.r() < 0.03 };
       const d = this.prekazky[i] - k.x;
       if (!k.planOdrazu.nezkusi && d <= Math.max(k.v, 3) * (IDEAL_SKOKU + k.planOdrazu.e)) this.skoc(k);
     }
@@ -168,6 +213,7 @@ export class Zavod {
   dokonci() {
     this.konec = true;
     const zbytek = this.kone.filter((k) => k.cil === null).sort((a, b) => b.x - a.x);
+    this.poradi.sort((a, b) => a.cil - b.cil); // kamarádčin čas v cíli může přijít ze sítě o chvilku později
     this.poradi.push(...zbytek);
   }
 
