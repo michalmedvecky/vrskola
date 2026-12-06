@@ -58,7 +58,9 @@ for (const op of OPERACE) {
 // obchod: unikátní id, rostoucí ceny, závislost na zdraví
 const ids = new Set();
 for (const vl of obchod.vlastnosti) {
-  if (vl.veci.length !== 8) chyba(`obchod ${vl.id}: má mít 8 věcí (MAX_STUPEN)`);
+  const bezne = vl.veci.filter((x) => !x.talent), hvezdne = vl.veci.filter((x) => x.talent);
+  if (bezne.length !== 8) chyba(`obchod ${vl.id}: má mít 8 běžných věcí (MAX_STUPEN)`);
+  if (hvezdne.length && (hvezdne.length !== 2 || vl.veci.indexOf(hvezdne[0]) !== 8 || hvezdne[0].talent !== 1 || hvezdne[1].talent !== 2)) chyba(`obchod ${vl.id}: hvězdné věci mají být 9. (talent 1) a 10. (talent 2)`);
   vl.veci.forEach((x, i) => { if (ids.has(x.id)) chyba(`obchod: duplicitní id ${x.id}`); ids.add(x.id); if (i && x.cena < vl.veci[i - 1].cena) chyba(`obchod ${x.id}: cena neroste`); });
 }
 const kun = { ...VYCHOZI_KUN, koupeno: [] };
@@ -68,8 +70,70 @@ if (!dalsiVec(kun, obchod, sila).chybiZdravi) chyba('obchod: 3. věc síly má c
 kun.koupeno.push('veterinar');
 if (dalsiVec(kun, obchod, sila).chybiZdravi) chyba('obchod: se zdravím 1 má jít koupit 3. věc síly');
 if (stupne(kun, obchod).rychlost !== 2) chyba('obchod: stupně se špatně počítají');
-const celkem = obchod.vlastnosti.reduce((s, x) => s + x.veci.reduce((a, b) => a + b.cena, 0), 0);
-console.log(`Obchod: ${ids.size} věcí, všechno dohromady za ${celkem} dukátů.`);
+// hvězdné stupně jen s talentem
+{
+  const k = { ...VYCHOZI_KUN, koupeno: obchod.vlastnosti.flatMap((x) => x.veci.filter((y) => !y.talent).map((y) => y.id)), talent: {} };
+  if (!dalsiVec(k, obchod, sila).hotovo) chyba('obchod: bez talentu nemá jít koupit 9. stupeň');
+  k.talent = { rychlost: 1 };
+  const d = dalsiVec(k, obchod, sila);
+  if (!d.vec || d.vec.talent !== 1) chyba('obchod: s talentem 1 má jít koupit 9. stupeň síly');
+  k.koupeno.push(d.vec.id);
+  if (!dalsiVec(k, obchod, sila).hotovo) chyba('obchod: s talentem 1 nemá jít koupit 10. stupeň');
+  if (stupne(k, obchod).rychlost !== 9) chyba('obchod: 9. stupeň se nepočítá');
+}
+const celkem = obchod.vlastnosti.reduce((s, x) => s + x.veci.filter((y) => !y.talent).reduce((a, b) => a + b.cena, 0), 0);
+const hvezd = obchod.vlastnosti.reduce((s, x) => s + x.veci.filter((y) => y.talent).reduce((a, b) => a + b.cena, 0), 0);
+console.log(`Obchod: ${ids.size} věcí, běžné dohromady za ${celkem} dukátů, hvězdné (talent) za ${hvezd}.`);
+
+// chov: talent se dědí podle pravidel, hříbě je platný kůň
+{
+  const { narodHribe, partneriDne, moznyTalent, zakladTalentu, ZAVODNI } = await import('../web/dostihy/chov.js');
+  const chov = JSON.parse(readFileSync(new URL('../web/dostihy/data/chov.json', import.meta.url)));
+  const ids2 = new Set();
+  for (const p of chov.partneri) {
+    if (ids2.has(p.id)) chyba(`chov: duplicitní id ${p.id}`); ids2.add(p.id);
+    for (const id of Object.keys(p.talent)) if (!ZAVODNI.includes(id) || p.talent[id] > 2) chyba(`chov ${p.id}: špatný talent ${id}`);
+  }
+  for (const pohlavi of ['klisna', 'hrebec']) for (let den = 0; den < 30; den++) {
+    const dnes = partneriDne(chov, { pohlavi }, den);
+    if (dnes.length !== chov.naDen || dnes.some((p) => p.pohlavi === pohlavi)) chyba(`chov: den ${den} špatní partneři`);
+    if (!dnes.some((p) => p.cena <= 25)) chyba(`chov: den ${den} chybí levný partner`);
+  }
+  const herka = { ...VYCHOZI_KUN, koupeno: [] };
+  const max = { rychlost: 8, kondice: 8, skok: 8, krasa: 8 };
+  const top = chov.partneri.find((p) => p.id === 'zlatohrivak');
+  if (zakladTalentu(herka, top, 'rychlost', max) !== 1) chyba('chov: Herka na maximu + nejlepší partner má dát talent 1');
+  if (zakladTalentu({ talent: { rychlost: 1 } }, top, 'rychlost', max) !== 2) chyba('chov: 2. generace má dát talent 2');
+  if (Math.abs(moznyTalent(herka, top, 'skok', max).reduce((a, b) => a + b, 0) - 1) > 1e-9) chyba('chov: pravděpodobnosti talentu nedávají 1');
+  let vzacnych = 0, talentu = 0;
+  for (let i = 0; i < 3000; i++) {
+    const h = narodHribe(herka, top, max, obchod);
+    if (!h.hribe || h.koupeno.length !== 7 || !h.id) { chyba('chov: hříbě je neplatné'); break; }
+    if (h.vzacna) vzacnych++;
+    talentu += h.talent.rychlost;
+  }
+  if (vzacnych < 800 || vzacnych > 1300) chyba(`chov: od zlatého partnera má být vzácná barva asi ve třetině případů (${vzacnych}/3000)`);
+  if (v) console.log(`Chov: Herka na maximu × Zlatohřivák → vzácná barva ${Math.round(vzacnych / 30)} %, průměrný talent síly ${(talentu / 3000).toFixed(2)}`);
+}
+
+// šampionát: body, tabulka, konec sezóny
+{
+  const { novaSezona, ligaKola, zapisKolo, tabulka, konecSezony } = await import('../web/dostihy/sampionat.js');
+  const sp = JSON.parse(readFileSync(new URL('../web/dostihy/data/dostihy.json', import.meta.url))).sampionat;
+  const s = novaSezona(1);
+  for (let i = 0; i < sp.kola.length; i++) {
+    const liga = ligaKola(sp, s);
+    if (liga.pripraveni.length !== sp.souperi.length || liga.gumicka !== false) chyba('šampionát: špatná liga kola');
+    const z = new Zavod({ ...liga, souperi: liga.pripraveni }, { jmeno: 'ty', rychlost: 8, kondice: 8, skok: 8 });
+    for (let t = 0; t < 300 && !z.konec; t += 1 / 30) z.krok(1 / 30, { sprint: true, skok: Math.random() < 0.05 });
+    if (!z.konec) chyba('šampionát: dostih neskončil');
+    zapisKolo(sp, s, z.poradi.map((k) => ({ jmeno: k.jmeno, hrac: k.hrac })));
+  }
+  const t = tabulka(sp, s);
+  const soucet = t.reduce((a, x) => a + x.body, 0), cekano = sp.body.reduce((a, b) => a + b, 0) * sp.kola.length;
+  if (soucet !== cekano) chyba(`šampionát: součet bodů ${soucet} ≠ ${cekano}`);
+  if (!konecSezony(sp, s)) chyba('šampionát: po 4 kolech má být konec sezóny');
+}
 
 // mapa: všechny vesnice jsou dosažitelné z Kounic
 const mapa = cti('mapa-posazavi.json');
@@ -89,6 +153,37 @@ for (const liga of dostihy.ligy) {
   }
 }
 if (parametry({ rychlost: 8, kondice: 8, skok: 8 }).okno <= parametry({}).okno) chyba('lepší kůň musí mít delší okno pro skok');
+
+// společný dostih: počítačoví soupeři musí běžet na obou tabletech stejně, i když každá holčička jede jinak
+{
+  const { KROK } = await import('../web/dostihy/dostihy.js');
+  const liga = { ...dostihy.ligy[0], souperi: souperiLigy(dostihy.ligy[0]), gumicka: false };
+  const A = { jmeno: 'A', rychlost: 8, kondice: 8, skok: 8 }, B = { jmeno: 'B', rychlost: 3, kondice: 4, skok: 2 };
+  const za = new Zavod(liga, A, { seed: 7, kamaradky: [{ ...B, kanon: 1 }], kanon: 0 });
+  const zb = new Zavod(liga, B, { seed: 7, kamaradky: [{ ...A, kanon: 0 }], kanon: 1 });
+  for (let i = 0; i < 60 * 200 && !(za.konec && zb.konec); i++) {
+    za.krok(KROK, { sprint: i % 300 < 120, skok: i % 41 === 0 }); zb.krok(KROK, { sprint: i % 200 < 60, skok: i % 29 === 0 });
+    if (i % 8 === 0) { zb.pridejVzorek(zb.kone[1], za.vzorek()); za.pridejVzorek(za.kone[1], zb.vzorek()); }
+  }
+  const cile = (z) => z.kone.filter((k) => !k.hrac && !k.vzdaleny).map((k) => k.cil).join();
+  if (!za.konec || !zb.konec) chyba('společný dostih nedoběhl');
+  else if (cile(za) !== cile(zb)) chyba('společný dostih: soupeři na tabletech běží různě');
+  else if (za.poradi.map((k) => k.jmeno).join() !== zb.poradi.map((k) => k.jmeno).join()) chyba('společný dostih: pořadí se na tabletech liší');
+  else if (v) console.log(`  společný dostih: ${za.poradi.map((k) => k.jmeno).join(', ')}`);
+}
+
+// statek: data a efekty budov
+{
+  const { novyStatek, boxuNavic, odpocinekMene, rustHribat, hodnotaStatku } = await import('../web/dostihy/statek.js');
+  const st = JSON.parse(readFileSync(new URL('../web/dostihy/data/statek.json', import.meta.url)));
+  const ids = [...st.zvirata, ...st.ozdoby].map((x) => x.id);
+  if (new Set(ids).size !== ids.length) chyba('statek: opakuje se id zvířátka nebo ozdoby');
+  for (const b of st.budovy) if (b.urovne[0].cena !== 0) chyba(`statek: ${b.nazev} musí mít první úroveň zdarma`);
+  const plny = { budovy: Object.fromEntries(st.budovy.map((b) => [b.id, b.urovne.length - 1])), zvirata: st.zvirata.map((z) => z.id), ozdoby: st.ozdoby.map((o) => o.id) };
+  if (boxuNavic(plny) !== 3 || odpocinekMene(plny) !== 1 || rustHribat(plny, 10) !== 7) chyba('statek: efekty budov nesedí');
+  if (hodnotaStatku(novyStatek(), st) !== 0) chyba('statek: prázdný statek má mít hodnotu 0');
+  console.log(`Statek: ${st.budovy.length} stavby, ${st.zvirata.length} zvířátek, ${st.ozdoby.length} ozdob, všechno za ${hodnotaStatku(plny, st)} dukátů.`);
+}
 
 // rozpoznávání psaných číslic: model se načte a jednoduché tvary přečte správně
 {

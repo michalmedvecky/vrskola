@@ -241,6 +241,10 @@ configMapGenerator:
       - web/dostihy/cislice.js
       - web/dostihy/cislice-model.json
       - web/dostihy/dostihy.js
+      - web/dostihy/chov.js
+      - web/dostihy/sampionat.js
+      - web/dostihy/spolu.js
+      - web/dostihy/statek.js
       - web/dostihy/dostihy-ui.js
       - web/dostihy/zvuky.js
       - web/dostihy/manifest.json
@@ -252,6 +256,8 @@ configMapGenerator:
       - web/dostihy/data/ukoly.json
       - web/dostihy/data/obchod.json
       - web/dostihy/data/dostihy.json
+      - web/dostihy/data/chov.json
+      - web/dostihy/data/statek.json
   - name: vrskola-nasobilka   # samostatný trénink Malá násobilka na /nasobilka/ (tablet; rozpoznávání číslic a zvuky bere z /dostihy/)
     files:
       - web/nasobilka/index.html
@@ -310,4 +316,5 @@ configMapGenerator:
   - name: vrskola-api
     files:
       - server/server.mjs
+      - server/dostihy.mjs     # Dukáty a dostihy spolu: profily, klub, zprávy, dárky, společný dostih
       - web/sada.js
