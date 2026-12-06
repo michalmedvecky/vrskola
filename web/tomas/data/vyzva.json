@@ -111,6 +111,7 @@
         "popis": "Drak, který rozebere každou větu na kousky.",
         "hvezdy": 3
       },
+      "uhlovodiky": { "jmeno": "Řetězák", "ikona": "🐍", "popis": "Had z uhlíků. Každý článek má čtyři ruce a drží se dvojnou vazbou.", "hvezdy": 2 },
       "pujcky": {
         "jmeno": "Úrokožrout",
         "ikona": "🦈",
