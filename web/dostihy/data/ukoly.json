@@ -1,6 +1,16 @@
 {
   "nazev": "Písemné počítání do 9 cifer",
-  "popis": "Rozsahy jsou počty cifer [od, do]. Obtížnost 1–5 = počet dukátů v truhle. minPrechodu = kolikrát nejméně se přechází přes desítku (přenos / výpůjčka).",
+  "popis": "Rozsahy jsou počty cifer [od, do]. Obtížnost 1–5 = počet mincí nad truhlou, kolik dukátů dá, je v „odmeny“. minPrechodu = kolikrát nejméně se přechází přes desítku (přenos / výpůjčka).",
+  "odmeny": {
+    "popis": "dukaty = kolik dá truhla podle obtížnosti 1–5, bezChyby = bonus za příklad bez jediné chyby, pece = o kolik truhel ubere koním odpočinek a hříbatům přidá růst. Od obtížnosti prvniChybaZdarmaOd se první chyba nepočítá, od bezZamceniOd se truhla po neúspěchu nezamkne a od polovinaOd se za aspoň půlku vyřešených kroků dá půlka dukátů. podkovy = zlaté podkovičky za obtížnost (druhá měna na nejlepší věci).",
+    "dukaty": [1, 2, 4, 7, 12],
+    "bezChyby": 1,
+    "pece": [1, 1, 2, 2, 3],
+    "prvniChybaZdarmaOd": 4,
+    "bezZamceniOd": 4,
+    "polovinaOd": 4,
+    "podkovy": [0, 0, 0, 1, 2]
+  },
   "operace": {
     "+": {
       "nazev": "Sčítání pod sebou",

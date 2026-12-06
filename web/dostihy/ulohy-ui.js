@@ -1,6 +1,7 @@
 // Zobrazení úloh v panelu truhly: písemné počítání pod sebou a písemné dělení.
 // Každá číslice se kontroluje hned, za chybu ubude srdíčko a ukáže se nápověda k tomu kroku.
-// spustUlohu(el, uloha, {zivoty, prenos, psani}) → Promise<{ ok, chyby: [text] }>
+// spustUlohu(el, uloha, {zivoty, prenos, psani, prvniZdarma}) → Promise<{ ok, chyby: [text], podil: 0..1 vyřešených kroků }>
+// prvniZdarma: první chyba nestojí srdíčko (u těžkých truhel, ať se jich děti nebojí).
 // psani: true = číslice se píšou tužkou (nebo prstem) na psací plochu, jinak číselná klávesnice.
 import { zvuk } from './zvuky.js';
 import { prenosy, ZNAK, hezky } from './ulohy.js';
@@ -21,31 +22,34 @@ const zatres = (e) => { e.classList.remove('zatres'); void e.offsetWidth; e.clas
 const cif = (n, k) => Math.floor(n / 10 ** k) % 10; // k-tá číslice od jednotek
 const delka = (n) => String(n).length;
 
-export function spustUlohu(el, u, { zivoty = 2, prenos = true, psani = false } = {}) {
+export function spustUlohu(el, u, { zivoty = 2, prenos = true, psani = false, prvniZdarma = false } = {}) {
   return new Promise((hotovo) => {
     el.innerHTML = '';
     window.__dsUloha = u; // pro automatické testy
     const max = u.zivoty || zivoty;
     let zbyva = max;
     const chyby = [];
+    let podil = 0, zdarma = prvniZdarma;
     const srdce = h('div', { class: 'srdce' });
-    const ukazSrdce = () => { srdce.textContent = '❤️'.repeat(Math.max(0, zbyva)) + '🤍'.repeat(Math.max(0, max - zbyva)); };
+    const ukazSrdce = () => { srdce.textContent = (zdarma ? '🛡️' : '') + '❤️'.repeat(Math.max(0, zbyva)) + '🤍'.repeat(Math.max(0, max - zbyva)); };
     ukazSrdce();
     el.append(h('div', { class: 'uloha-hlava' }, h('div', { class: 'pokyn', html: u.pokyn || '' }), srdce));
     const telo = h('div', { class: 'uloha-telo' });
     el.append(telo);
     let skonceno = false;
-    const konec = (ok) => { if (skonceno) return; skonceno = true; setTimeout(() => hotovo({ ok, chyby }), ok ? 650 : 900); };
+    const konec = (ok) => { if (skonceno) return; skonceno = true; setTimeout(() => hotovo({ ok, chyby, podil: ok ? 1 : podil }), ok ? 650 : 900); };
+    const pokrok = (x) => { podil = Math.max(podil, x); };
     const chyba = (prvek, popis) => {
       if (skonceno) return false;
       zvuk.spatne(); if (prvek) zatres(prvek);
       chyby.push(popis);
+      if (zdarma) { zdarma = false; ukazSrdce(); zatres(srdce); return true; } // štít: první chyba bez ztráty srdíčka
       zbyva--; ukazSrdce(); zatres(srdce);
       if (zbyva <= 0) { konec(false); return false; }
       return true;
     };
     const vstup = psani && modelPripraven() ? psaciPlocha : klavesnice;
-    const ctx = { telo, chyba, konec, prenos, vstup };
+    const ctx = { telo, chyba, konec, prenos, vstup, pokrok };
     (u.typ === 'deleni' ? deleni : sloupec)(u, ctx);
   });
 }
@@ -180,7 +184,7 @@ function velikostBunky(telo, sloupcu, max = 46, radku = 0) {
 }
 
 // ---------- písemné sčítání, odčítání a násobení pod sebou ----------
-function sloupec(u, { telo, chyba, konec, prenos, vstup }) {
+function sloupec(u, { telo, chyba, konec, prenos, vstup, pokrok }) {
   const { a, b, operace } = u;
   const kroky = []; // pořadí buněk ke kontrole
   let mezisoucty = [];
@@ -275,7 +279,7 @@ function sloupec(u, { telo, chyba, konec, prenos, vstup }) {
         prenosBunky[k.sloupec + 1].textContent = pren[k.pozice + 1];
         prenosBunky[k.sloupec + 1].classList.add('ukaz');
       }
-      i++; ukaz();
+      i++; pokrok(i / kroky.length); ukaz();
       if (i >= kroky.length) { zvuk.dobre(); konec(true); }
     } else if (chyba(k.e, `${u.popis}: ${k.druh === 'mezi' ? k.nazev + ', ' : ''}číslice ${k.hodnota} (napsáno ${c})`)) {
       napoveda.textContent = '💡 ' + napovedaK(k);
@@ -285,7 +289,7 @@ function sloupec(u, { telo, chyba, konec, prenos, vstup }) {
 }
 
 // ---------- písemné dělení ----------
-function deleni(u, { telo, chyba, konec, vstup }) {
+function deleni(u, { telo, chyba, konec, vstup, pokrok }) {
   const s = String(u.delenec), n = s.length, d = u.delitel;
   const kroky = u.kroky;
   const radku = 1 + kroky.length;
@@ -357,7 +361,7 @@ function deleni(u, { telo, chyba, konec, vstup }) {
       if (!/^\d$/.test(c)) return;
       if (Number(c) === k.cislice) {
         zvuk.klik(); podil[j].textContent = c; podil[j].classList.add('hotovo');
-        faze = 'r'; ukaz();
+        faze = 'r'; pokrok((2 * j + 1) / (2 * kroky.length)); ukaz();
       } else if (chyba(podil[j], `${u.popis}: ${k.cast} : ${d} = ${k.cislice} (napsáno ${c})`)) {
         const v = Number(c) * d;
         napoveda.textContent = `💡 ${c} × ${d} = ${v}` + (v > k.cast ? ` – to je víc než ${k.cast}, zkus menší číslo.` : ` – to se vejde, ale zkus, jestli se nevejde víckrát.`);
@@ -370,7 +374,7 @@ function deleni(u, { telo, chyba, konec, vstup }) {
       if (!zadano) return;
       if (Number(zadano) === k.zbytek) {
         zvuk.klik(); napisZbytek(j);
-        j++; faze = 'q';
+        j++; faze = 'q'; pokrok(j / kroky.length);
         if (j >= kroky.length) {
           dotaz.innerHTML = `${hezky(u.delenec)} : ${d} = <b>${hezky(u.podil)}</b>`;
           if (u.zbytek) zbytekEl.innerHTML = `zbytek <b>${u.zbytek}</b>`;

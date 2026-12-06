@@ -1,6 +1,6 @@
 {
   "nazev": "Obchod s koňmi v Kounicích",
-  "popis": "Každá věc se kupuje jednou a koně natrvalo vylepší o jeden stupeň. Ceny rostou. Síla a obratnost potřebují zdravého koně: vyšší stupně se dají koupit, až když má kůň dost zdraví. Hvězdné stupně 9 a 10 (⭐) jdou koupit jen koni s vrozeným talentem z chovu.",
+  "popis": "Každá věc se kupuje jednou a koně natrvalo vylepší o jeden stupeň. Ceny rostou. Síla a obratnost potřebují zdravého koně: vyšší stupně se dají koupit, až když má kůň dost zdraví. Hvězdné stupně 9 a 10 (⭐) jdou koupit jen koni s vrozeným talentem z chovu a stojí i zlaté podkovičky (jen z těžkých truhel).",
   "vlastnosti": [
     {
       "id": "kondice",
@@ -61,14 +61,16 @@
           "nazev": "Bylinky z hřebčína",
           "ikona": "🌿",
           "cena": 70,
-          "talent": 1
+          "talent": 1,
+          "podkovy": 2
         },
         {
           "id": "hvezdna-pece",
           "nazev": "Péče hvězdné stáje",
           "ikona": "🌠",
           "cena": 95,
-          "talent": 2
+          "talent": 2,
+          "podkovy": 3
         }
       ]
     },
@@ -132,14 +134,16 @@
           "nazev": "Trénink na dostihové dráze",
           "ikona": "🏟️",
           "cena": 75,
-          "talent": 1
+          "talent": 1,
+          "podkovy": 2
         },
         {
           "id": "mistrovska-strava",
           "nazev": "Mistrovská strava",
           "ikona": "🍯",
           "cena": 100,
-          "talent": 2
+          "talent": 2,
+          "podkovy": 3
         }
       ]
     },
@@ -203,14 +207,16 @@
           "nazev": "Velký parkur",
           "ikona": "🏰",
           "cena": 75,
-          "talent": 1
+          "talent": 1,
+          "podkovy": 2
         },
         {
           "id": "olympijsky-trener",
           "nazev": "Olympijský trenér",
           "ikona": "🥇",
           "cena": 100,
-          "talent": 2
+          "talent": 2,
+          "podkovy": 3
         }
       ]
     },

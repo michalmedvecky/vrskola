@@ -6,7 +6,8 @@
 //   • klub přes kód: POST /klub/novy → {kod}, POST /klub/vstup {kod}, POST /klub/opustit, GET /klub
 //   • zprávy v klubu: POST /zpravy {text}, DELETE /zpravy (smaže celý chat klubu, v rodičovském nastavení)
 //   • dárky: POST /dar {komu, dukaty} (nejvýš 100 najednou a 300 za den), POST /dar/vyzvednout {id}
-//   • živé události: GET /proud?hrac=<id>.<token> (Server-Sent Events: klub, zprava, dar, zavod, pozice)
+//   • výzva týdne: POST /vyzva {obtiznost, pocet} (těžké truhly 4–5 se sčítají za celý klub), POST /vyzva/odmena
+//   • živé události: GET /proud?hrac=<id>.<token> (Server-Sent Events: klub, zprava, dar, vyzva, zavod, pozice)
 //   • společný dostih: POST /zavod/novy, /zavod/<id>/pridat, /odejit, /start, /pozice
 //     Server určí semínko a čas startu; soupeře (počítačové koně) počítá každý tablet sám a stejně (stejné semínko),
 //     svého koně řídí každá sama a polohu posílá ~8× za sekundu, server ji jen přepošle ostatním.
@@ -19,6 +20,9 @@ const MAX_CLENU = 8, MAX_ZPRAV = 200, MAX_TEXT = 200, MAX_DAR = 100, MAX_DAR_DEN
 const MAX_ZALOHA = 512 * 1024;
 const ZNAKY_KODU = 'ABCDEFHJKMNPRSTUVXYZ2345678'; // bez 0/O, 1/I/L, G/6, W (špatně se píše)
 const ZAVOD_PLATI_MS = 15 * 60 * 1000;
+const VYZVA_ODMENA = { dukaty: 30, podkovy: 2 }, VYZVA_NA_CLENA = 6, VYZVA_MIN = 10, VYZVA_MAX_HRAC = 80;
+// pondělí tohoto týdne (výzva klubu platí od pondělí do neděle)
+const tyden = () => { const d = new Date(); const t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())); t.setUTCDate(t.getUTCDate() - ((t.getUTCDay() + 6) % 7)); return t.toISOString().slice(0, 10); };
 
 export function dostihy({ dataDir, send }) {
   const DIR = join(dataDir, 'dostihy'), ZALOHY = join(DIR, 'zalohy'), SOUBOR = join(DIR, 'db.json');
@@ -66,6 +70,13 @@ export function dostihy({ dataDir, send }) {
   setInterval(() => { for (const set of proudy.values()) for (const res of set) res.write(': tep\n\n'); }, 20000).unref();
 
   const verejny = (id) => { const h = db.hraci[id]; return h && { id, jmeno: h.jmeno, vizitka: h.vizitka || null, online: online(id), videno: h.videno || 0 }; };
+  // klubová výzva týdne: spolu vyřešit dost těžkých truhel (obtížnost 4–5), pak si každá vyzvedne odměnu
+  function vyzvaKlubu(k) {
+    if (!k.vyzva || k.vyzva.tyden !== tyden()) k.vyzva = { tyden: tyden(), pocty: {}, vyzvednuto: [], splneno: false };
+    const v = k.vyzva, cil = Math.max(VYZVA_MIN, VYZVA_NA_CLENA * k.clenove.length);
+    const soucet = Object.values(v.pocty).reduce((a, b) => a + b, 0);
+    return { tyden: v.tyden, cil, soucet, pocty: v.pocty, splneno: v.splneno || soucet >= cil, vyzvednuto: v.vyzvednuto, odmena: VYZVA_ODMENA };
+  }
   function infoKlubu(h) {
     const k = db.kluby[h.klub];
     if (!k) return { klub: null };
@@ -74,6 +85,7 @@ export function dostihy({ dataDir, send }) {
       clenove: k.clenove.map(verejny).filter(Boolean),
       zpravy: k.zpravy.slice(-60),
       dary: k.dary.filter((d) => d.komu === h.id && !d.vyzvednuto),
+      vyzva: vyzvaKlubu(k),
       zavody: [...zavody.values()].filter((z) => z.klub === h.klub && z.stav !== 'konec').map(verejnyZavod),
     };
   }
@@ -215,6 +227,26 @@ export function dostihy({ dataDir, send }) {
       return send(res, 200, { ok: true }), true;
     }
 
+    if (m === 'POST' && cesta === '/vyzva') {
+      const { obtiznost, pocet = 1 } = await cti(req);
+      const v0 = vyzvaKlubu(k);
+      if (Number(obtiznost) < 4) return send(res, 200, v0), true;
+      const n = Math.max(1, Math.min(10, Math.floor(Number(pocet) || 1)));
+      const moje = k.vyzva.pocty[h.id] || 0;
+      k.vyzva.pocty[h.id] = Math.min(VYZVA_MAX_HRAC, moje + n);
+      const v = vyzvaKlubu(k);
+      if (v.splneno && !k.vyzva.splneno) k.vyzva.splneno = true;
+      uloz();
+      klubu(ja.klub, 'vyzva', { ...v, splneno: k.vyzva.splneno || v.splneno, prave: !v0.splneno && v.splneno });
+      return send(res, 200, v), true;
+    }
+    if (m === 'POST' && cesta === '/vyzva/odmena') {
+      const v = vyzvaKlubu(k);
+      if (!v.splneno) return send(res, 400, { chyba: 'Výzva ještě není splněná.' }), true;
+      if (k.vyzva.vyzvednuto.includes(h.id)) return send(res, 409, { chyba: 'Odměnu už máš.' }), true;
+      k.vyzva.vyzvednuto.push(h.id); uloz();
+      return send(res, 200, { ...VYZVA_ODMENA, vyzva: vyzvaKlubu(k) }), true;
+    }
     if (m === 'POST' && cesta === '/dar') {
       const { komu, dukaty, vzkaz } = await cti(req);
       const n = Math.floor(Number(dukaty));

@@ -1,6 +1,6 @@
 // Hraní spolu: profil holčičky na serveru, klub s kamarádkami, zprávy, dárky a společný dostih.
 // Jen síť a stav, žádné DOM (panely jsou v hra.js). Server: server/dostihy.mjs, cesta /api/dostihy.
-// Události (addEventListener): pripojeno, odpojeno, klub (změna členů), zprava, smazano, dar, dekuji, zavod, pozice.
+// Události (addEventListener): pripojeno, odpojeno, klub (změna členů), zprava, smazano, dar, dekuji, vyzva, zavod, pozice.
 const KLIC = 'dostihy-spolu';
 
 export class Spolu extends EventTarget {
@@ -8,7 +8,7 @@ export class Spolu extends EventTarget {
     super();
     this.api = api;
     this.ulozene = (() => { try { return JSON.parse(localStorage.getItem(KLIC)) || {}; } catch { return {}; } })();
-    this.klub = null; this.clenove = []; this.zpravy = []; this.dary = []; this.zavody = [];
+    this.klub = null; this.clenove = []; this.zpravy = []; this.dary = []; this.zavody = []; this.vyzva = null;
     this.odchylka = 0; // serverový čas − můj čas (ms), aby dostih začal na všech tabletech naráz
     this.pripojeno = false;
     this.es = null;
@@ -65,6 +65,7 @@ export class Spolu extends EventTarget {
       this.zpravy = j.zpravy || [];
       this.dary = j.dary || [];
       this.zavody = j.zavody || [];
+      this.vyzva = j.vyzva || null;
     }
     if (j.jmeno && j.jmeno !== this.ulozene.jmeno) { this.ulozene.jmeno = j.jmeno; this.uloz(); }
     this.hlas('klub');
@@ -94,6 +95,7 @@ export class Spolu extends EventTarget {
     es.addEventListener('zprava', json((z) => { if (!this.zpravy.some((x) => x.n === z.n)) this.zpravy.push(z); this.hlas('zprava', z); this.hlas('klub'); }));
     es.addEventListener('smazano', () => { this.zpravy = []; this.hlas('smazano'); this.hlas('klub'); });
     es.addEventListener('dar', json((d) => { if (!this.dary.some((x) => x.id === d.id)) this.dary.push(d); this.hlas('dar', d); }));
+    es.addEventListener('vyzva', json((v) => { this.vyzva = v; this.hlas('vyzva', v); this.hlas('klub'); }));
     es.addEventListener('dekuji', json((d) => this.hlas('dekuji', d)));
     es.addEventListener('zavod', json((z) => {
       const i = this.zavody.findIndex((x) => x.id === z.id);
@@ -120,6 +122,8 @@ export class Spolu extends EventTarget {
     try { return (await this.volej('POST', '/dar/vyzvednout', { id: dar.id })).dukaty; }
     catch (e) { if (e.status === 404 || e.status === 409) return 0; this.dary.push(dar); throw e; }
   }
+  async zapocitej(obtiznost, pocet = 1) { const v = await this.volej('POST', '/vyzva', { obtiznost, pocet }); this.vyzva = v; this.hlas('klub'); return v; }
+  async odmenaVyzvy() { const j = await this.volej('POST', '/vyzva/odmena', {}); this.vyzva = j.vyzva; this.hlas('klub'); return j; }
   async prejmenuj(jmeno) { const j = await this.volej('POST', '/jmeno', { jmeno }); this.ulozene.jmeno = j.jmeno; this.uloz(); return j; }
 
   // společný dostih
