@@ -132,9 +132,9 @@ prosba u knížete Křesomysla na Vyšehradě, požár dvorce, noční jízda do
 skok přes hradby do Vltavy, cesta domů, Šemíkova smrt a hrob před vraty. Úkoly se dělají rukama ve scéně (šipka
 ukazuje, na co klepnout / kam mířit), po každé kapitole otázka na porozumění jako dřevěné cedule ve 3D, na konci
 seřazení příběhu a zlatá podkova. Ovládání: VR paprsek + spoušť (boční tlačítko = dál), PC/tablet tažení = rozhlížení, klepnutí
-= výběr. Ve VR se jede plynule s ztmavením okrajů proti nevolnosti (jde vypnout). Hlas vypravěče jen tam, kde má
-zařízení český hlas, jinak titulky. Podrobnosti v [`web/semik/README.md`](web/semik/README.md). V k3s ConfigMapa
-`vrskola-semik`, nginx ji servíruje z `/semik/`.
+= výběr. Ve VR se jede plynule s ztmavením okrajů proti nevolnosti (jde vypnout). Všechny postavy mluví předem
+namluvenými hlasy z ElevenLabs (`web/semik/hlasy/`, záloha speechSynthesis). Podrobnosti v [`web/semik/README.md`](web/semik/README.md). V k3s ConfigMapa
+`vrskola-semik`, nginx ji servíruje z `/semik/`; hlasy jsou v ConfigMapách `vrskola-semik-hlasy-N` na `/semik/hlasy/`.
 
 ## Soubory
 

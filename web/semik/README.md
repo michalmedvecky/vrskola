@@ -31,7 +31,24 @@ vysvětlení a nový pokus. Odpověď napoprvé = podkova u kapitoly (🐴 v men
 | `svet.js` | svět: Neumětely, pole, Březové Hory, Vltava s brodem, Vyšehrad; denní doby, oheň |
 | `postavy.js` | člověk a kůň z tvarů + animace (chůze, cval, skok, plavání, poklona, ulehnutí) |
 | `text3d.js` | text na ceduli (canvas → textura) pro titulky ve VR a cedule s odpověďmi |
-| `zvuk.js` | zvuky Web Audio (kopyta, řehtání, oheň, voda, vítr, ptáci) a český hlas přes speechSynthesis |
+| `zvuk.js` | zvuky Web Audio (kopyta, řehtání, oheň, voda, vítr, ptáci) a hlasy: nahrávky z `hlasy/`, záloha speechSynthesis |
+| `hlasy/` | namluvené repliky (ElevenLabs, `<hash>.mp3`) a `seznam.json`; generuje `nastroje/semik-hlasy.mjs` |
+
+## Hlasy postav
+
+Každá replika (vypravěč, Horymír, kníže, havíři, sedlák, selka, posel, strážce, Šemík) je předem namluvená
+v ElevenLabs (`eleven_multilingual_v2`, čeština, každá postava vlastní hlas – tabulka `HLAS` ve skriptu).
+Soubor se jmenuje podle hashe textu titulku, takže hra najde nahrávku sama; když nahrávka chybí (změněný text),
+použije se speechSynthesis jako dřív. Po změně textů v `pribeh.js` stačí:
+
+```
+NODE_USE_ENV_PROXY=1 ELEVENLABS_API_KEY=… node nastroje/semik-hlasy.mjs --generuj
+```
+
+Namluví jen chybějící repliky, smaže staré a přepíše bloky `semik-hlasy` v `kustomization.yaml`
+a `deploy/deployment.yaml` (nahrávky jsou ve více ConfigMapách `vrskola-semik-hlasy-N` po ≤ 600 kB kvůli
+limitu 1 MiB; v podu je spojuje projected volume, nginx je servíruje z `/semik/hlasy/`).
+Pevné věty z `main.js`, které se mají namluvit, mají před literálem komentář `/*hlas*/`.
 
 ## API pro scénář
 

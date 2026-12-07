@@ -7,6 +7,7 @@ import { postavSvet } from './svet.js';
 import { animujCloveka, animujKone, SEDLO } from './postavy.js';
 import { cedule } from './text3d.js';
 import * as Z from './zvuk.js';
+const RADOVE = ['', 'První', 'Druhá', 'Třetí', 'Čtvrtá', 'Pátá', 'Šestá', 'Sedmá', 'Osmá', 'Devátá', 'Desátá'];
 import { KAPITOLY, vytvorHerce } from './pribeh.js';
 
 const q = new URLSearchParams(location.search);
@@ -195,7 +196,7 @@ export const R = {
   async rekni(kdo, text, mluvci = null, o = {}) {
     ukazTitulek({ kdo, text, pokyn: POKYN_DAL, styl: o.styl });
     mluvciAnim(mluvci, true);
-    const hlas = Z.mluv(text, kdo);
+    const hlas = o.hlas ? Z.mluvPostupne(o.hlas) : Z.mluv(text, kdo);
     try {
       await cekej(0.35);
       await zrusitelne((ok) => {
@@ -216,12 +217,14 @@ export const R = {
     elNadpis.querySelector('.nazev').textContent = nazev;
     elNadpis.classList.remove('skryte');
     ukazTitulek({ kdo: cislo ? `${cislo}. kapitola` : '', text: nazev, styl: 'drevo' });
+    const hlas = cislo ? Z.mluv(`${RADOVE[cislo]} kapitola. ${nazev}`) : null;
     await cekej(2.6);
+    if (hlas) await Promise.race([hlas, cekej(2)]);
     elNadpis.classList.add('skryte'); ukazTitulek(null);
   },
   async klikni(cil, pokyn, mluvci = null) {
     const cile = Array.isArray(cil) ? cil : [cil];
-    ukazTitulek({ kdo: '👉 Úkol', text: pokyn, styl: 'ukol' });
+    ukazTitulek({ kdo: '👉 Úkol', text: pokyn, styl: 'ukol' }); Z.mluv(pokyn);
     sipkaCil = cile.length === 1 ? cile[0] : null;
     void mluvci;
     try {
@@ -229,7 +232,7 @@ export const R = {
         cekani = { typ: 'klik', cile, ok };
         if (AUTO) casovace.push({ t: 0.1, ok: () => cekani?.typ === 'klik' && vyber(cile[0]), tok: token });
       });
-    } finally { sipkaCil = null; Z.zvuk.klik(); ukazTitulek(null); }
+    } finally { sipkaCil = null; Z.zvuk.klik(); Z.umlkni(); ukazTitulek(null); }
   },
   async otazka(text, moznosti) {
     otazkyStat.celkem++;
@@ -257,14 +260,15 @@ export const R = {
         t.userData.nastav({ text: m.t, ikona: m.ikona, styl: 'spatne' }); t.userData.vyrazena = true; Z.zvuk.spatne();
         const x0 = t.position.clone();
         await tween(0.5, (k) => { t.position.copy(x0).addScaledVector(t.userData.vpravo, Math.sin(k * 30) * 0.04 * (1 - k)); });
-        await R.rekni('Ještě jednou', m.proc || 'To nebylo ono. Zkus to znovu.', null, { styl: 'spatne' });
-        ukazTitulek({ kdo: '❓ Otázka', text, styl: 'otazka' });
+        await R.rekni('Ještě jednou', m.proc || /*hlas*/'To nebylo ono. Zkus to znovu.', null, { styl: 'spatne' });
+        ukazTitulek({ kdo: '❓ Otázka', text, styl: 'otazka' }); Z.mluv(text);
         await tween(0.4, (k) => { t.material.opacity = 1 - k * 0.65; });
       }
     } finally { tabule.forEach((t) => { scene.remove(t); t.geometry.dispose(); }); }
   },
   async serad(polozky) {
-    ukazTitulek({ kdo: '🧩 Seřaď příběh', text: 'Klepej na obrázky v tom pořadí, jak šly v pověsti po sobě. Co bylo první?', styl: 'otazka' });
+    const RADA = /*hlas*/'Klepej na obrázky v tom pořadí, jak šly v pověsti po sobě. Co bylo první?';
+    ukazTitulek({ kdo: '🧩 Seřaď příběh', text: RADA, styl: 'otazka' }); Z.mluv(RADA);
     const poradi = polozky.map((p, i) => ({ ...p, i })).sort(() => Math.random() - 0.5);
     const tabule = postavTabule(poradi.map((p) => ({ text: p.t, ikona: p.ikona })), 2.7, 0.95, 0.92, 0.5, -0.45);
     let dalsi = 0, chyby = 0;
@@ -282,12 +286,12 @@ export const R = {
           const s0 = t.scale.x;
           await tween(0.5, (k) => { t.position.lerpVectors(z0, cil, hladce(k)); t.scale.setScalar(s0 + (0.62 - s0) * k); });
           dalsi++;
-          if (dalsi < polozky.length) ukazTitulek({ kdo: '🧩 Seřaď příběh', text: 'Výborně! A co se stalo potom?', styl: 'otazka' });
+          if (dalsi < polozky.length) { const t2 = /*hlas*/'Výborně! A co se stalo potom?'; ukazTitulek({ kdo: '🧩 Seřaď příběh', text: t2, styl: 'otazka' }); Z.mluv(t2); }
         } else {
           chyby++; Z.zvuk.spatne();
           const x0 = t.position.clone();
           await tween(0.45, (k) => t.position.copy(x0).addScaledVector(t.userData.vpravo, Math.sin(k * 30) * 0.04 * (1 - k)));
-          ukazTitulek({ kdo: '🧩 Seřaď příběh', text: 'Tohle přišlo až později. Co se stalo dřív?', styl: 'spatne' });
+          const t2 = /*hlas*/'Tohle přišlo až později. Co se stalo dřív?'; ukazTitulek({ kdo: '🧩 Seřaď příběh', text: t2, styl: 'spatne' }); Z.mluv(t2);
         }
       }
       await cekej(0.8);
@@ -296,7 +300,10 @@ export const R = {
   },
   // Výzva „Šemíku, hop!“ – stačí zmáčknout spoušť / klepnout, nebo to opravdu zavolat (když prohlížeč umí rozpoznat řeč).
   async hop() {
-    ukazTitulek({ kdo: '📣 Teď!', text: 'Zavolej s Horymírem: „Šemíku, hop!“', pokyn: { pc: '▶ klepni, nebo to nahlas zavolej', vr: '▶ zmáčkni spoušť' }, styl: 'ukol' });
+    const VYZVA = /*hlas*/'Zavolej s Horymírem: „Šemíku, hop!“';
+    ukazTitulek({ kdo: '📣 Teď!', text: VYZVA, pokyn: { pc: '▶ klepni, nebo to nahlas zavolej', vr: '▶ zmáčkni spoušť' }, styl: 'ukol' });
+    // nejdřív výzvu doříct, ať rozpoznávání řeči neslyší „hop“ z reproduktoru
+    const hl = Z.mluv(VYZVA); if (hl) await Promise.race([hl, cekej(4)]);
     let rozp = null;
     try {
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;

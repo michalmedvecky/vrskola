@@ -1,10 +1,11 @@
 // Zvuky z Web Audio (žádné soubory): kopyta, řehtání, oheň, vítr, šplouchnutí, cinknutí, ptáci.
-// Hlas vypravěče: speechSynthesis, jen když má zařízení český hlas (jinak jen titulky).
+// Hlasy: předem namluvené nahrávky z ElevenLabs v hlasy/<hash>.mp3 (nastroje/semik-hlasy.mjs).
+// Když nahrávka chybí nebo se nenačte, záloha je speechSynthesis (jen s českým hlasem), jinak jen titulky.
 let ac = null, master = null;
 export let ztlumeno = false;
 export let hlasZapnut = true;
-export function nastavZtlumeni(v) { ztlumeno = v; if (master) master.gain.value = v ? 0 : 0.9; if (v) window.speechSynthesis?.cancel(); }
-export function nastavHlas(v) { hlasZapnut = v; if (!v) window.speechSynthesis?.cancel(); }
+export function nastavZtlumeni(v) { ztlumeno = v; if (master) master.gain.value = v ? 0 : 0.9; if (v) umlkni(); }
+export function nastavHlas(v) { hlasZapnut = v; if (!v) umlkni(); }
 
 function kontext() {
   if (!ac) {
@@ -14,9 +15,9 @@ function kontext() {
   if (ac.state === 'suspended') ac.resume();
   return ac;
 }
-export function odemkni() { kontext(); nactiHlasy(); }
+export function odemkni() { kontext(); nactiHlasy(); nactiSeznam(); }
 const poHlasech = [];
-export function pripravHlasy(fn) { if (fn) poHlasech.push(fn); nactiHlasy(); }
+export function pripravHlasy(fn) { if (fn) poHlasech.push(fn); nactiHlasy(); nactiSeznam(); }
 
 let sumBuf = null;
 function sum() {
@@ -142,6 +143,38 @@ const TVURCI = {
 export function ztisVse() { for (const k of Object.keys(TVURCI)) if (smycky[k]) hlasitost(k, 0, 0.6); }
 
 // ---------- hlas ----------
+// Stejný hash počítá nastroje/semik-hlasy.mjs (FNV-1a 32 bit přes UTF-16 jednotky).
+export function hashTextu(text) {
+  const t = text.replace(/\s+/g, ' ').trim();
+  let h = 0x811c9dc5;
+  for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
+  return h.toString(16).padStart(8, '0');
+}
+let seznam = null, seznamSlib = null;
+const data = new Map(); // hash → Promise<ArrayBuffer> (nedekódované mp3, ať to nezabere moc paměti)
+function stahni(hash) {
+  if (!data.has(hash)) {
+    const p = fetch(`hlasy/${hash}.mp3`).then((r) => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); });
+    p.catch(() => data.delete(hash));
+    data.set(hash, p);
+  }
+  return data.get(hash);
+}
+function nactiSeznam() {
+  if (!seznamSlib) {
+    seznamSlib = fetch('hlasy/seznam.json').then((r) => (r.ok ? r.json() : {})).catch(() => ({})).then((s) => {
+      seznam = s || {};
+      if (Object.keys(seznam).length) poHlasech.forEach((f) => f());
+      // potichu si stáhnout všechny nahrávky dopředu (po dvou), ať se pak v brýlích nečeká
+      const fronta = Object.keys(seznam);
+      const dalsi = () => { const h = fronta.shift(); if (h) stahni(h).catch(() => {}).finally(dalsi); };
+      dalsi(); dalsi();
+    });
+  }
+  return seznamSlib;
+}
+export const maNahravky = () => !!seznam && Object.keys(seznam).length > 0;
+
 let ceskyHlas = null;
 function nactiHlasy() {
   if (!('speechSynthesis' in window)) return;
@@ -151,11 +184,10 @@ function nactiHlasy() {
   };
   vyber(); if (!nactiHlasy.hotovo) { nactiHlasy.hotovo = true; speechSynthesis.addEventListener?.('voiceschanged', () => { vyber(); poHlasech.forEach((f) => f()); }); }
 }
-export const maHlas = () => !!ceskyHlas;
+export const maHlas = () => maNahravky() || !!ceskyHlas;
 const VYSKY = { 'Vypravěč': [1, 0.95], Horymír: [0.8, 0.95], Šemík: [0.55, 0.85], 'Kníže Křesomysl': [0.65, 0.9], Havíř: [0.9, 1.05], Sedlák: [1.0, 1.0], Selka: [1.35, 1.0], Strážce: [0.85, 1.0], Posel: [1.1, 1.05] };
-// Vrátí Promise, která skončí, když hlas domluví (nebo hned, když hlas není).
-export function mluv(text, kdo = 'Vypravěč') {
-  if (!hlasZapnut || ztlumeno || !ceskyHlas) return null;
+function mluvSyntezou(text, kdo) {
+  if (!ceskyHlas) return null;
   return new Promise((ok) => {
     try {
       speechSynthesis.cancel();
@@ -168,4 +200,47 @@ export function mluv(text, kdo = 'Vypravěč') {
     } catch { ok(false); }
   });
 }
-export function umlkni() { window.speechSynthesis?.cancel(); }
+let hraje = null, hlasGain = null, generace = 0;
+function prehraj(hash, text, kdo) {
+  const muj = ++generace;
+  return new Promise((ok) => {
+    const a = kontext();
+    if (!a) { ok(false); return; }
+    stahni(hash).then((b) => a.decodeAudioData(b.slice(0))).then((buf) => {
+      if (muj !== generace) { ok(false); return; }
+      if (!hlasGain) { hlasGain = a.createGain(); hlasGain.gain.value = 1.25; hlasGain.connect(master); }
+      const src = a.createBufferSource(); src.buffer = buf; src.connect(hlasGain);
+      src.onended = () => { if (hraje === src) hraje = null; ok(true); };
+      hraje = src; src.start();
+    }).catch(() => {
+      if (muj !== generace) { ok(false); return; }
+      const z = mluvSyntezou(text, kdo); if (z) z.then(ok); else ok(false);
+    });
+  });
+}
+// Vrátí Promise, která skončí, když hlas domluví (nebo null, když hlas není).
+export function mluv(text, kdo = 'Vypravěč') {
+  if (!hlasZapnut || ztlumeno) return null;
+  umlkni();
+  const hash = hashTextu(text);
+  window.__hlasy?.push({ text, kdo, hash, nahravka: !!seznam?.[hash] }); // jen pro testy
+  if (seznam && seznam[hash]) return prehraj(hash, text, kdo);
+  return mluvSyntezou(text, kdo);
+}
+// Několik replik po sobě jako jedna (např. závěrečné hodnocení složené z pevné věty a počtu).
+export function mluvPostupne(texty, kdo = 'Vypravěč') {
+  if (!hlasZapnut || ztlumeno) return null;
+  return (async () => {
+    for (const t of texty) {
+      const p = mluv(t, kdo); if (!p) return false;
+      const muj = generace;
+      if (!(await p) || muj !== generace) return false;
+    }
+    return true;
+  })();
+}
+export function umlkni() {
+  generace++;
+  if (hraje) { const h = hraje; hraje = null; try { h.onended = null; h.stop(); } catch { /* už dohrál */ } }
+  window.speechSynthesis?.cancel();
+}

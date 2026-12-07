@@ -322,6 +322,167 @@ configMapGenerator:
       - web/semik/zvuk.js
       - web/semik/manifest.json
       - web/semik/ikona.svg
+  # Hlasy postav (ElevenLabs, mp3) rozdělené do více ConfigMap kvůli limitu 1 MiB, servírují se z /semik/hlasy/.
+  # Blok přepisuje nastroje/semik-hlasy.mjs – ručně neupravovat.
+  # >>> semik-hlasy
+  - name: vrskola-semik-hlasy-1
+    files:
+      - web/semik/hlasy/seznam.json
+      - web/semik/hlasy/01e6e728.mp3
+      - web/semik/hlasy/022c9e08.mp3
+      - web/semik/hlasy/02939347.mp3
+      - web/semik/hlasy/05a55154.mp3
+      - web/semik/hlasy/06aa12f9.mp3
+      - web/semik/hlasy/0707d203.mp3
+      - web/semik/hlasy/07aeba21.mp3
+      - web/semik/hlasy/0a26deea.mp3
+      - web/semik/hlasy/0ccca1b8.mp3
+      - web/semik/hlasy/0d52b173.mp3
+      - web/semik/hlasy/0d97e294.mp3
+      - web/semik/hlasy/0e0d4854.mp3
+      - web/semik/hlasy/0ece0590.mp3
+      - web/semik/hlasy/0f0965b5.mp3
+      - web/semik/hlasy/11ab315f.mp3
+      - web/semik/hlasy/15c3cf33.mp3
+  - name: vrskola-semik-hlasy-2
+    files:
+      - web/semik/hlasy/15f31c82.mp3
+      - web/semik/hlasy/16343311.mp3
+      - web/semik/hlasy/16515dba.mp3
+      - web/semik/hlasy/1701f1da.mp3
+      - web/semik/hlasy/17f8c93f.mp3
+      - web/semik/hlasy/18b386f7.mp3
+      - web/semik/hlasy/1cb7df57.mp3
+      - web/semik/hlasy/204e3f08.mp3
+      - web/semik/hlasy/2080fb06.mp3
+      - web/semik/hlasy/2150b25a.mp3
+      - web/semik/hlasy/24e3aadf.mp3
+      - web/semik/hlasy/2605e505.mp3
+      - web/semik/hlasy/283bbc84.mp3
+      - web/semik/hlasy/2faafacd.mp3
+      - web/semik/hlasy/30532ca3.mp3
+      - web/semik/hlasy/34ae454e.mp3
+      - web/semik/hlasy/34c8a292.mp3
+  - name: vrskola-semik-hlasy-3
+    files:
+      - web/semik/hlasy/3bf62b4c.mp3
+      - web/semik/hlasy/403df037.mp3
+      - web/semik/hlasy/40e75a2d.mp3
+      - web/semik/hlasy/4242d886.mp3
+      - web/semik/hlasy/4668641c.mp3
+      - web/semik/hlasy/475f5ea5.mp3
+      - web/semik/hlasy/47c67781.mp3
+      - web/semik/hlasy/4c5d0cc3.mp3
+      - web/semik/hlasy/509591bb.mp3
+      - web/semik/hlasy/5135f37f.mp3
+      - web/semik/hlasy/54effad8.mp3
+      - web/semik/hlasy/5630e5d8.mp3
+      - web/semik/hlasy/5983d30a.mp3
+      - web/semik/hlasy/5d16a42b.mp3
+      - web/semik/hlasy/5ecd3f38.mp3
+      - web/semik/hlasy/5f1b2fb2.mp3
+  - name: vrskola-semik-hlasy-4
+    files:
+      - web/semik/hlasy/6030ba3b.mp3
+      - web/semik/hlasy/6170a390.mp3
+      - web/semik/hlasy/63be2ae1.mp3
+      - web/semik/hlasy/65f2041f.mp3
+      - web/semik/hlasy/664f6ab5.mp3
+      - web/semik/hlasy/675387d5.mp3
+      - web/semik/hlasy/6cf0f234.mp3
+      - web/semik/hlasy/6dc6dcc1.mp3
+      - web/semik/hlasy/70221681.mp3
+      - web/semik/hlasy/7096fd17.mp3
+      - web/semik/hlasy/7194db87.mp3
+      - web/semik/hlasy/74131c8e.mp3
+      - web/semik/hlasy/76276597.mp3
+      - web/semik/hlasy/76e3954d.mp3
+      - web/semik/hlasy/7748df0d.mp3
+      - web/semik/hlasy/77ca2081.mp3
+      - web/semik/hlasy/7b2db544.mp3
+  - name: vrskola-semik-hlasy-5
+    files:
+      - web/semik/hlasy/7b7124ea.mp3
+      - web/semik/hlasy/7e7c589d.mp3
+      - web/semik/hlasy/86aabade.mp3
+      - web/semik/hlasy/8c5159c8.mp3
+      - web/semik/hlasy/968d629d.mp3
+      - web/semik/hlasy/999471bb.mp3
+      - web/semik/hlasy/99fe2427.mp3
+      - web/semik/hlasy/9a35f6ce.mp3
+      - web/semik/hlasy/9aa70d0f.mp3
+      - web/semik/hlasy/9b29e987.mp3
+      - web/semik/hlasy/9d01d0ba.mp3
+      - web/semik/hlasy/9d6db87c.mp3
+      - web/semik/hlasy/9db67d72.mp3
+      - web/semik/hlasy/9e335024.mp3
+      - web/semik/hlasy/9e80c67c.mp3
+      - web/semik/hlasy/9e9f6f95.mp3
+      - web/semik/hlasy/a1fcd767.mp3
+      - web/semik/hlasy/a33a2c7f.mp3
+      - web/semik/hlasy/a49523fe.mp3
+  - name: vrskola-semik-hlasy-6
+    files:
+      - web/semik/hlasy/a7126a9f.mp3
+      - web/semik/hlasy/a7dfda78.mp3
+      - web/semik/hlasy/a964c440.mp3
+      - web/semik/hlasy/aa2dde46.mp3
+      - web/semik/hlasy/abf66cc2.mp3
+      - web/semik/hlasy/ac2a6251.mp3
+      - web/semik/hlasy/b1753a0b.mp3
+      - web/semik/hlasy/b82b5228.mp3
+      - web/semik/hlasy/ba55781e.mp3
+      - web/semik/hlasy/baad79a6.mp3
+      - web/semik/hlasy/bb9b3cbf.mp3
+      - web/semik/hlasy/bd7071a7.mp3
+      - web/semik/hlasy/bf190058.mp3
+      - web/semik/hlasy/bfce8274.mp3
+  - name: vrskola-semik-hlasy-7
+    files:
+      - web/semik/hlasy/c0c9bae9.mp3
+      - web/semik/hlasy/c1786f61.mp3
+      - web/semik/hlasy/c1c74949.mp3
+      - web/semik/hlasy/c21c716e.mp3
+      - web/semik/hlasy/c2a1569e.mp3
+      - web/semik/hlasy/c2c48ec8.mp3
+      - web/semik/hlasy/c3c33ac0.mp3
+      - web/semik/hlasy/c4ff1c5e.mp3
+      - web/semik/hlasy/c58f5a1f.mp3
+      - web/semik/hlasy/c65c9939.mp3
+      - web/semik/hlasy/cf2c8b80.mp3
+      - web/semik/hlasy/d0d5e0f8.mp3
+      - web/semik/hlasy/d3fb1a54.mp3
+      - web/semik/hlasy/d433b6e8.mp3
+      - web/semik/hlasy/d4f5fc2d.mp3
+      - web/semik/hlasy/d78e81e7.mp3
+      - web/semik/hlasy/d8293e4c.mp3
+  - name: vrskola-semik-hlasy-8
+    files:
+      - web/semik/hlasy/d9769f21.mp3
+      - web/semik/hlasy/dcd98dcb.mp3
+      - web/semik/hlasy/dda81fa4.mp3
+      - web/semik/hlasy/e01e0631.mp3
+      - web/semik/hlasy/e36c4826.mp3
+      - web/semik/hlasy/e45c41a9.mp3
+      - web/semik/hlasy/e58b560c.mp3
+      - web/semik/hlasy/e6ba2175.mp3
+      - web/semik/hlasy/e8437c3f.mp3
+      - web/semik/hlasy/e9fc5ff7.mp3
+      - web/semik/hlasy/ed619f03.mp3
+      - web/semik/hlasy/ee58fd1b.mp3
+      - web/semik/hlasy/f1677dea.mp3
+      - web/semik/hlasy/f2b8794d.mp3
+      - web/semik/hlasy/f3e01d2f.mp3
+      - web/semik/hlasy/f849637a.mp3
+  - name: vrskola-semik-hlasy-9
+    files:
+      - web/semik/hlasy/fb2da313.mp3
+      - web/semik/hlasy/fc4bdb61.mp3
+      - web/semik/hlasy/fc81aa93.mp3
+      - web/semik/hlasy/fc949122.mp3
+      - web/semik/hlasy/fe77aae9.mp3
+      - web/semik/hlasy/ffa9c8b0.mp3
+  # <<< semik-hlasy
   - name: vrskola-nginx
     files:
       - deploy/default.conf

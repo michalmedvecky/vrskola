@@ -515,7 +515,8 @@ export const KAPITOLY = [
       const st = R.stat;
       await R.tween(1.4, (k) => { zlataPodkova.position.set(6.9, 1.0 + k * 1.3, 27.6); zlataPodkova.rotation.y = k * Math.PI * 4; zlataPodkova.scale.setScalar(0.3 + k * 0.7); });
       if (!zlataPodkova.userData.toci) { zlataPodkova.userData.toci = true; R.S.animace.push((dt) => { if (zlataPodkova.visible) zlataPodkova.rotation.y += dt; }); }
-      await R.rekni('🏅 Zlatá podkova', st.celkem > 1 ? `Máš za sebou celou pověst o Šemíkovi! Na ${st.spravne} z ${st.celkem} otázek byla tvoje odpověď správná hned napoprvé.` : 'Máš za sebou celou pověst o Šemíkovi!', null, { styl: 'dobre' });
+      const konec = 'Máš za sebou celou pověst o Šemíkovi!', vysledek = `Na ${st.spravne} z ${st.celkem} otázek byla tvoje odpověď správná hned napoprvé.`;
+      await R.rekni('🏅 Zlatá podkova', st.celkem > 1 ? `${konec} ${vysledek}` : konec, null, { styl: 'dobre', hlas: st.celkem > 1 ? [konec, vysledek] : null });
       await R.rekni('', 'Tady pověst končí. Šemík a Horymír ti děkují za společnou cestu.');
     },
   },
