@@ -17,6 +17,8 @@ details { margin: 6px 0 10px; }
 summary { font-weight: 800; cursor: pointer; font-size: 17px; }
 #kapitoly { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; }
 #kapitoly button { text-align: left; padding: 8px 10px; border-radius: 10px; border: 2px solid #b08a5a; background: #fffaf0; font-weight: 700; font-size: 15px; color: var(--hneda); }
+.smazat { padding: 6px 12px; border-radius: 10px; border: 2px solid #b08a5a; background: #fffaf0; color: var(--hneda); font-weight: 700; font-size: 14px; cursor: pointer; }
+.smazat.potvrd { background: #c0392b; border-color: #8e2a1f; color: #fff; }
 #kapitoly button:disabled { opacity: .45; cursor: default; }
 .volba { display: flex; gap: 8px; align-items: center; font-size: 15px; margin: 6px 0; }
 .mala { font-size: 14px; opacity: .8; line-height: 1.4; margin: 6px 0; }

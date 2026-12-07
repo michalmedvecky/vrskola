@@ -14,6 +14,7 @@ const q = new URLSearchParams(location.search);
 const RYCHLE = q.has('rychle') ? Number(q.get('rychle')) || 6 : 1; // jen pro testy: zrychlí čas
 const AUTO = q.has('auto');                                          // jen pro testy: sám kliká a odpovídá
 const KLIC = 'semik-v1';
+let maVR = false; // prohlížeč umí immersive-vr (Quest)
 const ulozeno = (() => { try { return JSON.parse(localStorage.getItem(KLIC)) || {}; } catch { return {}; } })();
 const uloz = () => { try { localStorage.setItem(KLIC, JSON.stringify(ulozeno)); } catch { /* nic */ } };
 ulozeno.podkovy ??= {}; ulozeno.hotovo ??= 0;
@@ -492,6 +493,9 @@ function nakresliMenu() {
   $('#pokracuj').hidden = !(posledni > 0 && posledni < KAPITOLY.length);
   $('#pokracuj').textContent = `▶ Pokračovat: ${posledni + 1}. ${KAPITOLY[Math.min(posledni, KAPITOLY.length - 1)]?.nazev || ''}`;
   $('#kapitoly').innerHTML = KAPITOLY.map((k, i) => `<button data-k="${i}" ${i > Math.max(hotovo, posledni) && !q.has('vse') ? 'disabled' : ''}>${i + 1}. ${k.nazev}${ulozeno.podkovy[i] ? ' 🐴' : ''}</button>`).join('');
+  $('#vrOdZacatku').hidden = !(maVR && posledni > 0 && posledni < KAPITOLY.length);
+  $('#vr').textContent = maVR && posledni > 0 && posledni < KAPITOLY.length ? `🥽 Pokračovat ve VR: ${posledni + 1}. kapitola` : '🥽 Hrát ve VR';
+  const smaz = $('#smazat'); smaz.hidden = !(hotovo || posledni || ulozeno.zlata); smaz.classList.remove('potvrd'); smaz.textContent = '🗑 Smazat postup';
   $('#podkovy').textContent = ulozeno.zlata ? '🏅 Zlatá podkova získána!' : '';
   $('#hlasInfo').textContent = Z.maHlas() ? '' : 'Tohle zařízení nemá český hlas – texty si přečti v titulcích.';
 }
@@ -535,7 +539,22 @@ window.__semik = { R, S, H, hraj, doMenu, stav: () => ({ cekani: cekani?.typ, ti
 
 $('#zacni').addEventListener('click', () => { ulozeno.kapitola = 0; hraj(0); });
 $('#pokracuj').addEventListener('click', () => hraj(ulozeno.kapitola || 0));
-$('#kapitoly').addEventListener('click', (e) => { const b = e.target.closest('[data-k]'); if (b) hraj(Number(b.dataset.k)); });
+// na Questu (umí VR) spustí kapitola rovnou VR, jinak hraje na obrazovce
+$('#kapitoly').addEventListener('click', (e) => { const b = e.target.closest('[data-k]'); if (!b) return; const k = Number(b.dataset.k); if (maVR) doVR(k).catch((er) => { console.error(er); hraj(k); }); else hraj(k); });
+$('#vrOdZacatku').addEventListener('click', () => { ulozeno.kapitola = 0; uloz(); doVR(0).catch((e) => console.error(e)); });
+// smazání postupu na dvě klepnutí (bez systémového dialogu, ten ve VR prohlížeči ruší)
+let smazTimer = null;
+$('#smazat').addEventListener('click', () => {
+  const b = $('#smazat');
+  if (!b.classList.contains('potvrd')) {
+    b.classList.add('potvrd'); b.textContent = 'Opravdu smazat podkovy i kapitoly? Klepni znovu';
+    clearTimeout(smazTimer); smazTimer = setTimeout(() => nakresliMenu(), 4000);
+    return;
+  }
+  clearTimeout(smazTimer);
+  for (const k of Object.keys(ulozeno)) delete ulozeno[k];
+  ulozeno.podkovy = {}; ulozeno.hotovo = 0; uloz(); nakresliMenu();
+});
 $('#domenu').addEventListener('click', doMenu);
 $('#zvuk').addEventListener('click', () => { Z.nastavZtlumeni(!Z.ztlumeno); $('#zvuk').textContent = Z.ztlumeno ? '🔇' : '🔊'; });
 $('#pohodli').checked = ulozeno.pohodli !== false;
@@ -554,6 +573,7 @@ async function doVR(od) {
 if (navigator.xr?.isSessionSupported) {
   navigator.xr.isSessionSupported('immersive-vr').then((ok) => {
     if (!ok) return;
+    maVR = true; nakresliMenu();
     $('#vr').hidden = false;
     $('#vr').addEventListener('click', () => doVR(ulozeno.kapitola && ulozeno.kapitola < KAPITOLY.length ? ulozeno.kapitola : 0).catch((e) => console.error(e)));
   }).catch(() => {});
