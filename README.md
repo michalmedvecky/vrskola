@@ -123,6 +123,19 @@ Na Questu stejně jako Zlomková výprava: tabule s hrou a 3D klávesnice na pal
 Data jsou vyměnitelná (`web/soustavy/data/`), podrobnosti v [`web/soustavy/README.md`](web/soustavy/README.md).
 V k3s jsou to ConfigMapy `vrskola-soustavy` a `vrskola-soustavy-data`, nginx je servíruje z `/soustavy/`.
 
+## Šemík a Horymír – pověst ve 3D (VR na Questu, i PC a tablet, `/semik/`)
+
+Celá pověst o vladykovi Horymírovi a jeho koni Šemíkovi jako 3D zážitek pro devítileté dítě ve `web/semik/`
+(bez serveru, bez obrázků: svět i postavy se kreslí z tvarů v prohlížeči). Dítě je nejmladší pomocník ve stáji
+v Neumětelích: krmí a češe Šemíka, sedí před Horymírem v sedle a projede s ním 9 kapitol – havíři rozkopávají pole,
+prosba u knížete Křesomysla na Vyšehradě, požár dvorce, noční jízda do Březových Hor, soud, poslední přání,
+skok přes hradby do Vltavy, cesta domů, Šemíkova smrt a hrob před vraty. Úkoly se dělají rukama ve scéně (šipka
+ukazuje, na co klepnout / kam mířit), po každé kapitole otázka na porozumění jako dřevěné cedule ve 3D, na konci
+seřazení příběhu a zlatá podkova. Ovládání: VR paprsek + spoušť (boční tlačítko = dál), PC/tablet tažení = rozhlížení, klepnutí
+= výběr. Ve VR se jede plynule s ztmavením okrajů proti nevolnosti (jde vypnout). Hlas vypravěče jen tam, kde má
+zařízení český hlas, jinak titulky. Podrobnosti v [`web/semik/README.md`](web/semik/README.md). V k3s ConfigMapa
+`vrskola-semik`, nginx ji servíruje z `/semik/`.
+
 ## Soubory
 
 | Cesta | Co to je |
@@ -141,6 +154,7 @@ V k3s jsou to ConfigMapy `vrskola-soustavy` a `vrskola-soustavy-data`, nginx je 
 | `web/zoo/` | hra Slovní zoo, slovní druhy (vlastní README) |
 | `web/soustavy/` | hra Dvojvrch, soustavy rovnic pro přijímačky (vlastní README) |
 | `web/tomas/` | Tomášova mise, doučení 8. třídy: poměr, měřítko, procenta, CERMAT, větná skladba, bonusy, souhrn pro rodiče (vlastní README) |
+| `web/semik/` | Šemík a Horymír, pověst prožitá ve 3D / VR (vlastní README) |
 | `kustomization.yaml`, `deploy/` | nasazení do k3s |
 
 Lokálně: `cd web && python3 -m http.server 8000` → http://localhost:8000/ (WebXR v headsetu potřebuje https).

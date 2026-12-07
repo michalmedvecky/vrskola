@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#3b2a1a">
+<title>Šemík – pověst ve 3D</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="ikona.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="ikona.svg">
+<link rel="stylesheet" href="styl.css">
+</head>
+<body>
+<div id="scena"></div>
+
+<div id="menu">
+  <div class="karta">
+    <div class="podnadpis">Stará česká pověst, kterou prožiješ</div>
+    <h1>Šemík a Horymír</h1>
+    <p class="uvod">Posaď se do sedla k vladykovi Horymírovi a jeho věrnému koni Šemíkovi. Projeď Neumětely,
+      navštiv knížete na Vyšehradě a zažij slavný skok do Vltavy.</p>
+    <div class="tlacitka">
+      <button id="vr" class="hlavni" hidden>🥽 Hrát ve VR</button>
+      <button id="zacni" class="hlavni">▶ Začít příběh</button>
+      <button id="pokracuj" hidden></button>
+    </div>
+    <details>
+      <summary>Kapitoly</summary>
+      <div id="kapitoly"></div>
+    </details>
+    <label class="volba"><input type="checkbox" id="pohodli"> Ve VR při jízdě ztmavit okraje (proti nevolnosti)</label>
+    <p class="mala" id="podkovy"></p>
+    <p class="mala">Ovládání: na tabletu a počítači se rozhlížíš tažením prstem nebo myší a klepeš na věci, které svítí šipkou.
+      Ve VR míříš paprskem z ovladače a mačkáš spoušť.</p>
+    <p class="mala" id="hlasInfo"></p>
+  </div>
+</div>
+
+<div id="lista" class="skryte">
+  <button id="domenu" aria-label="Menu">☰</button>
+  <button id="zvuk" aria-label="Zvuk">🔊</button>
+</div>
+<div id="rozhlizeni" class="skryte-pri-vr">👆 Rozhlížej se tažením</div>
+
+<div id="nadpis" class="skryte"><div class="cislo"></div><div class="nazev"></div></div>
+
+<div id="titulky" class="skryte">
+  <div class="kdo"></div>
+  <div class="text"></div>
+  <div class="pokyn"></div>
+</div>
+
+<script type="module" src="main.js"></script>
+</body>
+</html>

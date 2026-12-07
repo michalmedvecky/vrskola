@@ -310,6 +310,18 @@ configMapGenerator:
       - web/tomas/data/finance.json
       - web/tomas/data/ukoly.json
       - web/tomas/data/vyzva.json
+  - name: vrskola-semik   # samostatný 3D zážitek Šemík a Horymír na /semik/ (pověst ve VR na Questu, i PC/tablet; three.js z /three.module.min.js)
+    files:
+      - web/semik/index.html
+      - web/semik/styl.css
+      - web/semik/main.js
+      - web/semik/svet.js
+      - web/semik/postavy.js
+      - web/semik/pribeh.js
+      - web/semik/text3d.js
+      - web/semik/zvuk.js
+      - web/semik/manifest.json
+      - web/semik/ikona.svg
   - name: vrskola-nginx
     files:
       - deploy/default.conf

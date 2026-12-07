@@ -116,6 +116,9 @@ spec:
             - name: tomas-data
               mountPath: /usr/share/nginx/tomas-data
               readOnly: true
+            - name: semik
+              mountPath: /usr/share/nginx/semik
+              readOnly: true
             - name: nginx-conf
               mountPath: /etc/nginx/conf.d
               readOnly: true
@@ -194,6 +197,9 @@ spec:
         - name: tomas-data
           configMap:
             name: vrskola-tomas-data
+        - name: semik
+          configMap:
+            name: vrskola-semik
         - name: nginx-conf
           configMap:
             name: vrskola-nginx
