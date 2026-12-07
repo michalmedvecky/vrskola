@@ -119,6 +119,9 @@ spec:
             - name: semik
               mountPath: /usr/share/nginx/semik
               readOnly: true
+            - name: semik-hlasy
+              mountPath: /usr/share/nginx/semik-hlasy
+              readOnly: true
             - name: nginx-conf
               mountPath: /etc/nginx/conf.d
               readOnly: true
@@ -200,6 +203,29 @@ spec:
         - name: semik
           configMap:
             name: vrskola-semik
+        - name: semik-hlasy   # všechny ConfigMapy s hlasy Šemíka v jedné složce
+          projected:
+            sources:
+              # >>> semik-hlasy (přepisuje nastroje/semik-hlasy.mjs)
+              - configMap:
+                  name: vrskola-semik-hlasy-1
+              - configMap:
+                  name: vrskola-semik-hlasy-2
+              - configMap:
+                  name: vrskola-semik-hlasy-3
+              - configMap:
+                  name: vrskola-semik-hlasy-4
+              - configMap:
+                  name: vrskola-semik-hlasy-5
+              - configMap:
+                  name: vrskola-semik-hlasy-6
+              - configMap:
+                  name: vrskola-semik-hlasy-7
+              - configMap:
+                  name: vrskola-semik-hlasy-8
+              - configMap:
+                  name: vrskola-semik-hlasy-9
+              # <<< semik-hlasy
         - name: nginx-conf
           configMap:
             name: vrskola-nginx
