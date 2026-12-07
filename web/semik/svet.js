@@ -1,0 +1,510 @@
+// 3D svět pověsti: Neumětely (Horymírův dvorec s palisádou, stáj, stodola, pole), Březové Hory (šachty havířů),
+// Vltava s brodem a skála Vyšehradu s hradbami a knížecí síní. Všechno z jednoduchých tvarů, kreslí se v prohlížeči.
+// Mapa (metry, +x = východ, +z = jih):
+//   Neumětely (0, 0) · pole na východ od dvorce · Březové Hory (−150, −90) · Vltava x 108–140 · Vyšehrad skála (178, −40), výška 24.
+import * as THREE from '../three.module.min.js';
+
+export const VYSEHRAD = new THREE.Vector3(178, 24, -40);
+export const B = new THREE.Vector3(-150, 0, -90);
+export const REKA = { x0: 108, x1: 140 };
+
+let seed = 7;
+const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+const mat = (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.9, flatShading: true, ...o });
+function box(w, h, d, color, x, y, z, rodic, o) {
+  const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), typeof color === 'object' ? color : mat(color, o));
+  m.position.set(x, y, z); rodic.add(m); return m;
+}
+function texturaCanvas(w, h, kresli, opak = [1, 1]) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h; kresli(c.getContext('2d'), w, h);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(...opak);
+  return t;
+}
+const trámy = (barva, linka) => (g, w, h) => {
+  g.fillStyle = barva; g.fillRect(0, 0, w, h);
+  for (let y = 0; y < h; y += 16) { g.fillStyle = linka; g.fillRect(0, y, w, 3); g.globalAlpha = 0.15; g.fillStyle = '#fff'; g.fillRect(0, y + 4, w, 2); g.globalAlpha = 1; }
+  for (let i = 0; i < 40; i++) { g.globalAlpha = 0.12; g.fillStyle = '#000'; g.fillRect(rnd() * w, rnd() * h, 20 + rnd() * 40, 1); g.globalAlpha = 1; }
+};
+
+// Střecha jako hranol (sedlová), osa hřebene podél x.
+function strecha(w, d, vyska, color, rodic, x, y, z, rotY = 0) {
+  const tvar = new THREE.Shape(); tvar.moveTo(-d / 2 - 0.4, 0); tvar.lineTo(0, vyska); tvar.lineTo(d / 2 + 0.4, 0); tvar.closePath();
+  const geo = new THREE.ExtrudeGeometry(tvar, { depth: w + 0.8, bevelEnabled: false }); geo.translate(0, 0, -(w + 0.8) / 2); geo.rotateY(Math.PI / 2);
+  const m = new THREE.Mesh(geo, typeof color === 'object' ? color : mat(color)); m.position.set(x, y, z); m.rotation.y = rotY; rodic.add(m); return m;
+}
+
+export function postavSvet(scene) {
+  const S = { scene, obj: {}, ohne: [], animace: [], body: {} };
+  const svet = new THREE.Group(); scene.add(svet);
+
+  // ---------- obloha, světlo, mlha ----------
+  const nebeMat = new THREE.ShaderMaterial({
+    side: THREE.BackSide, depthWrite: false, fog: false,
+    uniforms: { horni: { value: new THREE.Color(0x5ea8e8) }, obzor: { value: new THREE.Color(0xd6ecf8) } },
+    vertexShader: 'varying vec3 vP; void main(){ vP = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
+    fragmentShader: 'uniform vec3 horni; uniform vec3 obzor; varying vec3 vP; void main(){ float h = clamp(vP.y*1.6, 0.0, 1.0); gl_FragColor = vec4(mix(obzor, horni, pow(h, 0.7)), 1.0); }',
+  });
+  const nebe = new THREE.Mesh(new THREE.SphereGeometry(700, 24, 12), nebeMat); nebe.renderOrder = -10; scene.add(nebe);
+  S.nebe = nebe;
+  const hvGeo = new THREE.BufferGeometry(), hv = [];
+  for (let i = 0; i < 900; i++) { const a = rnd() * Math.PI * 2, e = Math.asin(0.08 + rnd() * 0.92); hv.push(Math.cos(e) * Math.cos(a) * 650, Math.sin(e) * 650, Math.cos(e) * Math.sin(a) * 650); }
+  hvGeo.setAttribute('position', new THREE.Float32BufferAttribute(hv, 3));
+  const hvezdy = new THREE.Points(hvGeo, new THREE.PointsMaterial({ color: 0xffffff, size: 2.2, sizeAttenuation: false, transparent: true, opacity: 0, fog: false, depthWrite: false }));
+  scene.add(hvezdy);
+  const disk = (barva, vel) => { const s = new THREE.Mesh(new THREE.CircleGeometry(vel, 24), new THREE.MeshBasicMaterial({ color: barva, fog: false, transparent: true })); return s; };
+  const slunceDisk = disk(0xfff3c4, 22), mesic = disk(0xf2f4ff, 14);
+  scene.add(slunceDisk, mesic);
+  scene.fog = new THREE.Fog(0xd6ecf8, 80, 520);
+  const hemi = new THREE.HemisphereLight(0xdfefff, 0x4a6a32, 1.5); scene.add(hemi);
+  const slunce = new THREE.DirectionalLight(0xfff0d0, 1.8); slunce.position.set(-120, 200, 80); scene.add(slunce);
+  const ohnoveSvetlo = new THREE.PointLight(0xff8a30, 0, 60, 1.6); scene.add(ohnoveSvetlo);
+  S.ohnoveSvetlo = ohnoveSvetlo;
+
+  const CASY = {
+    den: { horni: 0x5ea8e8, obzor: 0xd6ecf8, hemi: 1.5, slunce: 1.8, sBarva: 0xfff0d0, hv: 0, sY: 0.75, mY: -1, mlhaD: 520 },
+    vecer: { horni: 0x40508f, obzor: 0xf2a56e, hemi: 0.95, slunce: 1.1, sBarva: 0xffa060, hv: 0.1, sY: 0.06, mY: -1, mlhaD: 420 },
+    noc: { horni: 0x060b22, obzor: 0x1b2a50, hemi: 0.45, slunce: 0.35, sBarva: 0x9fb4ff, hv: 1, sY: -1, mY: 0.5, mlhaD: 260 },
+    usvit: { horni: 0x6a7fc8, obzor: 0xffc79a, hemi: 1.0, slunce: 1.0, sBarva: 0xffc890, hv: 0.15, sY: 0.05, mY: -0.2, mlhaD: 380 },
+  };
+  const ted = { ...CASY.den, horni: new THREE.Color(CASY.den.horni), obzor: new THREE.Color(CASY.den.obzor), sBarva: new THREE.Color(CASY.den.sBarva) };
+  let cil = null, cilT = 0, cilD = 1;
+  const pouzijCas = () => {
+    nebeMat.uniforms.horni.value.copy(ted.horni); nebeMat.uniforms.obzor.value.copy(ted.obzor);
+    scene.fog.color.copy(ted.obzor); scene.fog.far = ted.mlhaD;
+    hemi.intensity = ted.hemi; slunce.intensity = ted.slunce; slunce.color.copy(ted.sBarva);
+    hvezdy.material.opacity = ted.hv;
+    const sy = ted.sY, my = ted.mY;
+    slunceDisk.position.set(-300, Math.max(-60, sy * 420), 450); slunceDisk.lookAt(0, 0, 0); slunceDisk.material.opacity = sy > -0.05 ? 1 : 0;
+    slunceDisk.material.color.copy(ted.sBarva).lerp(new THREE.Color(0xffffff), 0.4);
+    mesic.position.set(300, Math.max(-60, my * 420), -350); mesic.lookAt(0, 0, 0); mesic.material.opacity = my > -0.05 ? 1 : 0;
+    if (sy > 0) slunce.position.set(-120, 60 + sy * 200, 80); else slunce.position.set(120, 200, -100);
+  };
+  S.cas = (nazev, trvani = 0) => {
+    const c = CASY[nazev]; S.casNazev = nazev;
+    cil = { ...c, horni: new THREE.Color(c.horni), obzor: new THREE.Color(c.obzor), sBarva: new THREE.Color(c.sBarva) };
+    cilT = 0; cilD = Math.max(0.001, trvani);
+    if (!trvani) krokCasu(1);
+  };
+  const z = {};
+  function krokCasu(dt) {
+    if (!cil) return;
+    cilT = Math.min(1, cilT + dt / cilD);
+    if (!z.start) z.start = { ...ted, horni: ted.horni.clone(), obzor: ted.obzor.clone(), sBarva: ted.sBarva.clone() };
+    const k = cilT, s = z.start, L = (a, b) => a + (b - a) * k;
+    ted.horni.copy(s.horni).lerp(cil.horni, k); ted.obzor.copy(s.obzor).lerp(cil.obzor, k); ted.sBarva.copy(s.sBarva).lerp(cil.sBarva, k);
+    for (const kl of ['hemi', 'slunce', 'hv', 'sY', 'mY', 'mlhaD']) ted[kl] = L(s[kl], cil[kl]);
+    pouzijCas();
+    if (cilT >= 1) { cil = null; z.start = null; }
+  }
+  pouzijCas();
+
+  // ---------- země ----------
+  const zemGeo = new THREE.PlaneGeometry(1100, 1100, 110, 110); zemGeo.rotateX(-Math.PI / 2);
+  const barvy = [], pos = zemGeo.attributes.position, c0 = new THREE.Color(0x6aa84f), c1 = new THREE.Color(0x8cbf5a), c2 = new THREE.Color(0x5a9a48), cr = new THREE.Color(0xb59a6a);
+  for (let i = 0; i < pos.count; i++) {
+    const x = pos.getX(i), zz = pos.getZ(i);
+    const n = Math.sin(x * 0.05) * Math.cos(zz * 0.043) + Math.sin(x * 0.013 + zz * 0.02) * 0.6;
+    const c = c0.clone().lerp(n > 0 ? c1 : c2, Math.min(1, Math.abs(n) * 0.6));
+    if (x > REKA.x0 - 4 && x < REKA.x1 + 4) c.lerp(cr, 0.6);
+    barvy.push(c.r, c.g, c.b);
+  }
+  zemGeo.setAttribute('color', new THREE.Float32BufferAttribute(barvy, 3));
+  const zem = new THREE.Mesh(zemGeo, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1 }));
+  svet.add(zem);
+
+  // vzdálené kopce na obzoru
+  const kopecGeo = new THREE.ConeGeometry(1, 1, 7); const kopecMat = mat(0x5f8f55);
+  const kopce = new THREE.InstancedMesh(kopecGeo, kopecMat, 46); const dm = new THREE.Object3D();
+  for (let i = 0; i < 46; i++) {
+    const a = (i / 46) * Math.PI * 2 + rnd() * 0.1, r = 420 + rnd() * 80, s = 50 + rnd() * 70;
+    dm.position.set(Math.cos(a) * r, 0, Math.sin(a) * r); dm.scale.set(s, 25 + rnd() * 45, s); dm.rotation.y = rnd() * 3; dm.updateMatrix(); kopce.setMatrixAt(i, dm.matrix);
+  }
+  svet.add(kopce);
+
+  // ---------- Vltava ----------
+  const vlnyTex = texturaCanvas(128, 128, (g, w, h) => {
+    g.fillStyle = '#3f7fae'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 60; i++) { g.strokeStyle = `rgba(255,255,255,${0.08 + rnd() * 0.18})`; g.lineWidth = 2; const x = rnd() * w, y = rnd() * h; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + 8, y - 3, x + 16, y); g.stroke(); }
+  }, [3, 80]);
+  const voda = new THREE.Mesh(new THREE.PlaneGeometry(REKA.x1 - REKA.x0, 1100), new THREE.MeshStandardMaterial({ map: vlnyTex, roughness: 0.25, metalness: 0.15, transparent: true, opacity: 0.94 }));
+  voda.rotation.x = -Math.PI / 2; voda.position.set((REKA.x0 + REKA.x1) / 2, 0.06, 0); svet.add(voda);
+  S.animace.push((dt) => { vlnyTex.offset.y -= dt * 0.012; });
+  // brod: mělčina s kameny
+  const brod = new THREE.Mesh(new THREE.PlaneGeometry(REKA.x1 - REKA.x0, 9), new THREE.MeshStandardMaterial({ color: 0x8fb7c9, roughness: 0.4, transparent: true, opacity: 0.9 }));
+  brod.rotation.x = -Math.PI / 2; brod.position.set((REKA.x0 + REKA.x1) / 2, 0.08, 104); svet.add(brod);
+  const kamGeo = new THREE.DodecahedronGeometry(0.5, 0), kamMat = mat(0x8d8a84);
+  const kameny = new THREE.InstancedMesh(kamGeo, kamMat, 60);
+  for (let i = 0; i < 60; i++) {
+    const naBrehu = i < 30;
+    dm.position.set(naBrehu ? (rnd() < 0.5 ? REKA.x0 - 1 - rnd() * 3 : REKA.x1 + 1 + rnd() * 3) : REKA.x0 + rnd() * (REKA.x1 - REKA.x0), 0.05, naBrehu ? -200 + rnd() * 400 : 100 + rnd() * 8);
+    const s = 0.3 + rnd() * 1.1; dm.scale.set(s, s * 0.6, s); dm.rotation.set(rnd(), rnd(), rnd()); dm.updateMatrix(); kameny.setMatrixAt(i, dm.matrix);
+  }
+  svet.add(kameny);
+
+  // ---------- cesty ----------
+  const cestaMat = new THREE.MeshStandardMaterial({ color: 0xb8976a, roughness: 1, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+  function cesta(body, sirka = 3.4) {
+    const krivka = new THREE.CatmullRomCurve3(body.map(([x, zz]) => new THREE.Vector3(x, 0, zz)));
+    const n = Math.max(8, Math.round(krivka.getLength() / 3)), v = [], idx = [];
+    for (let i = 0; i <= n; i++) {
+      const p = krivka.getPointAt(i / n), t = krivka.getTangentAt(i / n), nor = new THREE.Vector3(-t.z, 0, t.x).multiplyScalar(sirka / 2);
+      v.push(p.x + nor.x, 0.03, p.z + nor.z, p.x - nor.x, 0.03, p.z - nor.z);
+      if (i) { const a = (i - 1) * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
+    }
+    const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(v, 3)); geo.setIndex(idx); geo.computeVertexNormals();
+    const m = new THREE.Mesh(geo, cestaMat); svet.add(m); return krivka;
+  }
+  const CESTY = [
+    [[0, 17], [0, 34], [25, 52], [70, 78], [REKA.x0 - 6, 104], [REKA.x1 + 8, 104], [200, 88], [252, 52], [262, 10], [262, -40]],
+    [[0, 34], [-35, 42], [-90, 25], [-130, -40], [-150, -78]],
+    [[REKA.x0 - 2, -40], [80, -36], [42, -16], [30, 12], [14, 28], [0, 31], [0, 17]],
+  ];
+  CESTY.forEach((c) => cesta(c));
+  const blizkoCesty = (x, zz) => CESTY.some((c) => c.some(([a, b], i) => {
+    if (!i) return false; const [pa, pb] = c[i - 1]; const dx = a - pa, dz = b - pb, L = dx * dx + dz * dz;
+    const t = Math.max(0, Math.min(1, ((x - pa) * dx + (zz - pb) * dz) / L)); const ex = pa + dx * t - x, ez = pb + dz * t - zz; return ex * ex + ez * ez < 40;
+  }));
+
+  // ---------- stromy (instancované kvůli Questu) ----------
+  const kmenGeo = new THREE.CylinderGeometry(0.18, 0.28, 2.2, 5); kmenGeo.translate(0, 1.1, 0);
+  const korunaGeo = new THREE.IcosahedronGeometry(1.7, 0); korunaGeo.translate(0, 3.4, 0);
+  const smrkGeo = new THREE.ConeGeometry(1.5, 5.5, 7); smrkGeo.translate(0, 4.2, 0);
+  const pozice = [];
+  const volno = (x, zz) => {
+    if (Math.hypot(x, zz) < 34) return false;
+    if (x > 20 && x < 88 && zz > -36 && zz < 36) return false;
+    if (x > REKA.x0 - 7 && x < REKA.x1 + 7) return false;
+    if (Math.hypot(x - VYSEHRAD.x, zz - VYSEHRAD.z) < 52) return false;
+    if (x > 205 && x < 275 && zz > -60 && zz < -20) return false;
+    if (Math.hypot(x - B.x, zz - B.z) < 38) return false;
+    return !blizkoCesty(x, zz);
+  };
+  for (let i = 0; i < 2600 && pozice.length < 520; i++) {
+    const x = (rnd() - 0.5) * 760, zz = (rnd() - 0.5) * 760;
+    if (Math.hypot(x, zz) > 380 || !volno(x, zz)) continue;
+    const smrk = Math.hypot(x - B.x, zz - B.z) < 140 ? rnd() < 0.8 : rnd() < 0.25;
+    pozice.push([x, zz, 0.7 + rnd() * 0.7, smrk]);
+  }
+  const listnate = pozice.filter((p) => !p[3]), jehlicnate = pozice.filter((p) => p[3]);
+  const kmeny = new THREE.InstancedMesh(kmenGeo, mat(0x6b4a2b), pozice.length);
+  const koruny = new THREE.InstancedMesh(korunaGeo, mat(0x4f8f3a), listnate.length);
+  const smrky = new THREE.InstancedMesh(smrkGeo, mat(0x2f6b3a), jehlicnate.length);
+  const zelene = [0x4f8f3a, 0x5c9c3e, 0x3f7f35, 0x6aa548].map((c) => new THREE.Color(c));
+  pozice.forEach(([x, zz, s], i) => { dm.position.set(x, 0, zz); dm.scale.setScalar(s); dm.rotation.set(0, rnd() * 6, 0); dm.updateMatrix(); kmeny.setMatrixAt(i, dm.matrix); });
+  listnate.forEach(([x, zz, s], i) => { dm.position.set(x, 0, zz); dm.scale.set(s, s * (0.9 + rnd() * 0.3), s); dm.rotation.set(0, rnd() * 6, 0); dm.updateMatrix(); koruny.setMatrixAt(i, dm.matrix); koruny.setColorAt(i, zelene[i % 4]); });
+  jehlicnate.forEach(([x, zz, s], i) => { dm.position.set(x, 0, zz); dm.scale.set(s, s * (0.9 + rnd() * 0.4), s); dm.rotation.set(0, rnd() * 6, 0); dm.updateMatrix(); smrky.setMatrixAt(i, dm.matrix); });
+  svet.add(kmeny, koruny, smrky);
+
+  // ---------- Neumětely ----------
+  const N = new THREE.Group(); svet.add(N);
+  const kladyTex = texturaCanvas(128, 128, trámy('#8a5a32', '#4a2c16'), [3, 1]);
+  const drevoMat = new THREE.MeshStandardMaterial({ map: kladyTex, roughness: 0.95 });
+  const doskyTex = texturaCanvas(128, 128, (g, w, h) => { g.fillStyle = '#6a4424'; g.fillRect(0, 0, w, h); for (let x = 0; x < w; x += 18) { g.fillStyle = '#3d2412'; g.fillRect(x, 0, 2, h); } }, [4, 1]);
+  const doskyMat = new THREE.MeshStandardMaterial({ map: doskyTex, roughness: 0.95 });
+  const doskyStajMat = new THREE.MeshStandardMaterial({ map: doskyTex, roughness: 0.95, side: THREE.DoubleSide });
+  const doskaVrataMat = new THREE.MeshStandardMaterial({ map: doskyTex, roughness: 0.95 });
+  const doskaSirokaMat = new THREE.MeshStandardMaterial({ map: doskyTex, roughness: 0.95 });
+  const doskyTex2 = doskyTex.clone(); doskyTex2.repeat.set(1.2, 1); doskyTex2.needsUpdate = true; doskaVrataMat.map = doskyTex2;
+  const doskyTex3 = doskyTex.clone(); doskyTex3.repeat.set(6, 1); doskyTex3.needsUpdate = true; doskaSirokaMat.map = doskyTex3;
+  const doskyMatLokalni = doskyMat;
+  const doskovaStrecha = mat(0x5d3f24);
+  const doskyStrechy = mat(0x6e5332), slama = mat(0xc9a95a);
+  // palisáda s vraty na jihu
+  const R = 18, kulGeo = new THREE.CylinderGeometry(0.2, 0.22, 3.4, 6); kulGeo.translate(0, 1.7, 0);
+  const spicGeo = new THREE.ConeGeometry(0.2, 0.5, 6); spicGeo.translate(0, 3.65, 0);
+  const pocet = Math.round((2 * Math.PI * R) / 0.4), kul = [], palisada = new THREE.Group(); N.add(palisada);
+  for (let i = 0; i < pocet; i++) {
+    const a = (i / pocet) * Math.PI * 2; const x = Math.sin(a) * R, zz = Math.cos(a) * R;
+    if (zz > 0 && Math.abs(x) < 2.6) continue; // vrata
+    kul.push([x, zz, 0.9 + rnd() * 0.2]);
+  }
+  const kuly = new THREE.InstancedMesh(kulGeo, mat(0x7a5634), kul.length), spice = new THREE.InstancedMesh(spicGeo, mat(0x6a4a2c), kul.length);
+  kul.forEach(([x, zz, s], i) => { dm.position.set(x, 0, zz); dm.scale.set(1, s, 1); dm.rotation.set(0, rnd() * 3, 0); dm.updateMatrix(); kuly.setMatrixAt(i, dm.matrix); spice.setMatrixAt(i, dm.matrix); });
+  palisada.add(kuly, spice);
+  // vrata
+  const vrata = new THREE.Group(); vrata.position.set(0, 0, R); N.add(vrata);
+  box(0.4, 4.6, 0.4, 0x5a3a1e, -2.6, 2.3, 0, vrata); box(0.4, 4.6, 0.4, 0x5a3a1e, 2.6, 2.3, 0, vrata); box(6, 0.45, 0.5, 0x5a3a1e, 0, 4.4, 0, vrata);
+  const strisk = strecha(6.4, 1.6, 0.8, doskovaStrecha, vrata, 0, 4.6, 0);
+  void strisk;
+  const kridla = [];
+  for (const s of [-1, 1]) {
+    const k = new THREE.Group(); k.position.set(2.4 * s, 0, 0); vrata.add(k);
+    const d = box(2.3, 3.2, 0.14, doskaVrataMat, -1.15 * s, 1.7, 0, k);
+    box(2.2, 0.18, 0.18, 0x3d2412, -1.15 * s, 0.7, 0.1, k); box(2.2, 0.18, 0.18, 0x3d2412, -1.15 * s, 2.7, 0.1, k);
+    void d; k.rotation.y = s * 1.75; kridla.push(k);
+  }
+  S.obj.vrata = vrata; S.obj.kridla = kridla;
+  S.zavriVrata = (zavrit) => { kridla[0].rotation.y = zavrit ? 0 : -1.75; kridla[1].rotation.y = zavrit ? 0 : 1.75; };
+  // dům
+  const dum = new THREE.Group(); dum.position.set(0, 0, -8); N.add(dum);
+  const steny = box(10, 3.2, 6, drevoMat, 0, 1.6, 0, dum);
+  strecha(10, 6, 2.8, doskyStrechy, dum, 0, 3.2, 0);
+  box(1.2, 2.1, 0.12, 0x3d2412, 0, 1.05, 3.02, dum);
+  for (const x of [-3, 3]) box(0.9, 0.7, 0.1, 0x1a1208, x, 1.9, 3.03, dum);
+  box(0.8, 1.6, 0.8, 0x6f6a64, 3.5, 4.3, -1, dum); // komín
+  void steny;
+  // stáj (otevřená na východ), Šemíkovo místo
+  const staj = new THREE.Group(); staj.position.set(-10, 0, 2); N.add(staj);
+  box(0.3, 3.4, 8, doskyStajMat, -3.6, 1.7, 0, staj);
+  box(4, 3, 0.3, doskyStajMat, -1.6, 1.5, -4, staj); box(4, 3, 0.3, doskyStajMat, -1.6, 1.5, 4, staj);
+  const stajStrecha = box(4.8, 0.2, 8.8, doskovaStrecha, -1.5, 3.25, 0, staj); stajStrecha.rotation.z = 0.2;
+  for (const zz of [-3.9, 3.9]) box(0.25, 3, 0.25, 0x5a3a1e, 0.4, 1.5, zz, staj);
+  const zlab = box(0.8, 0.6, 3, 0x5a3a1e, -3, 0.6, 0, staj); void zlab;
+  box(0.6, 0.25, 2.8, slama, -3, 0.95, 0, staj);
+  const podestylka = new THREE.Mesh(new THREE.PlaneGeometry(4, 7.6), new THREE.MeshStandardMaterial({ color: 0xd6b864, roughness: 1, polygonOffset: true, polygonOffsetFactor: -1 }));
+  podestylka.rotation.x = -Math.PI / 2; podestylka.position.set(-1.6, 0.035, 0); staj.add(podestylka);
+  S.body.stajKun = new THREE.Vector3(-11, 0, 2);
+  S.body.stajHrac = new THREE.Vector3(-6.2, 0, 2.6);
+  // sud s košíkem jablek
+  const sud = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.3, 0.9, 10), mat(0x7a4a24)); sud.position.set(-8.1, 0.45, 4.1); N.add(sud);
+  const kosik = new THREE.Group(); kosik.position.set(-8.1, 0.9, 4.1); N.add(kosik);
+  kosik.add(new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.2, 0.18, 10, 1, true), mat(0xa47a3a, { side: THREE.DoubleSide })));
+  const jablka = [];
+  for (let i = 0; i < 5; i++) { const j = new THREE.Mesh(new THREE.SphereGeometry(0.075, 8, 6), mat(0xd62828, { roughness: 0.5 })); j.position.set(Math.cos(i * 1.3) * 0.13, 0.08, Math.sin(i * 1.3) * 0.13); kosik.add(j); jablka.push(j); }
+  const terc = (g, r, y = 0) => { const m = new THREE.Mesh(new THREE.SphereGeometry(r, 8, 6), new THREE.MeshBasicMaterial()); m.visible = false; m.position.y = y; g.add(m); };
+  terc(kosik, 0.45, 0.05);
+  S.obj.kosik = kosik; S.obj.jablka = jablka;
+  // kartáč na zdi
+  const kartac = new THREE.Group(); kartac.position.set(-9.45, 1.3, 5.6); N.add(kartac);
+  box(0.35, 0.08, 0.14, 0x8a5a2a, 0, 0, 0, kartac); box(0.32, 0.06, 0.12, 0xd8c8a0, 0, -0.06, 0, kartac);
+  terc(kartac, 0.4); S.obj.kartac = kartac;
+  // stodola (shoří)
+  const stodola = new THREE.Group(); stodola.position.set(10, 0, -1); N.add(stodola);
+  const stodSteny = box(7, 4.2, 8, doskaSirokaMat, 0, 2.1, 0, stodola);
+  const stodStrecha = strecha(7, 8, 3.4, slama, stodola, 0, 4.2, 0, Math.PI / 2);
+  box(0.12, 3.2, 3, 0x3d2412, -3.52, 1.6, 0, stodola);
+  const spalena = new THREE.Group(); spalena.visible = false; stodola.add(spalena);
+  const uhel = mat(0x2a2420);
+  for (const [x, zz] of [[-3.4, -3.8], [3.4, -3.8], [-3.4, 3.8], [3.4, 3.8], [0, -3.8], [0, 3.8]]) { const t = box(0.3, 2 + rnd() * 2, 0.3, uhel, x, 1.4, zz, spalena); t.rotation.z = (rnd() - 0.5) * 0.4; }
+  box(7, 0.3, 8, uhel, 0, 0.15, 0, spalena);
+  S.spalStodolu = (spalit) => { stodSteny.visible = !spalit; stodStrecha.visible = !spalit; spalena.visible = spalit; };
+  // studna, kupky sena, špalek
+  const studna = new THREE.Group(); studna.position.set(4.5, 0, 7); N.add(studna);
+  studna.add(new THREE.Mesh(new THREE.CylinderGeometry(0.9, 1, 0.9, 12, 1, true), mat(0x8d8a84, { side: THREE.DoubleSide }))); studna.children[0].position.y = 0.45;
+  box(0.15, 2.2, 0.15, 0x5a3a1e, -0.9, 1.1, 0, studna); box(0.15, 2.2, 0.15, 0x5a3a1e, 0.9, 1.1, 0, studna); strecha(2.2, 1.4, 0.7, doskovaStrecha, studna, 0, 2.2, 0);
+  for (const [x, zz] of [[11, 10], [7.5, 12], [13.5, 6.5]]) {
+    const k = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.3, 1.6, 9), slama); k.position.set(x, 0.8, zz); N.add(k);
+    const v = new THREE.Mesh(new THREE.ConeGeometry(1.15, 1.2, 9), slama); v.position.set(x, 2.2, zz); N.add(v);
+  }
+  box(0.6, 0.6, 0.6, 0x7a5634, -4, 0.3, 9, N);
+  // pole na východ: obilí, zoraná pole, louka
+  const pole = new THREE.Group(); svet.add(pole);
+  const brazdyTex = texturaCanvas(64, 64, (g, w, h) => { g.fillStyle = '#7a5532'; g.fillRect(0, 0, w, h); for (let y = 0; y < h; y += 8) { g.fillStyle = '#5c3e22'; g.fillRect(0, y, w, 3); } }, [1, 12]);
+  const zlatyTex = texturaCanvas(64, 64, (g, w, h) => { g.fillStyle = '#d9b44a'; g.fillRect(0, 0, w, h); for (let y = 0; y < h; y += 6) { g.fillStyle = '#c49a36'; g.fillRect(0, y, w, 2); } }, [1, 16]);
+  const zoranaMat = new THREE.MeshStandardMaterial({ map: brazdyTex, roughness: 1, polygonOffset: true, polygonOffsetFactor: -1 });
+  const zlataMat = new THREE.MeshStandardMaterial({ map: zlatyTex, roughness: 1, polygonOffset: true, polygonOffsetFactor: -1 });
+  const pruhy = [[-28, -7, zlataMat], [-5, 5, zoranaMat], [7, 28, zlataMat]];
+  for (const [z0, z1, m] of pruhy) { const p = new THREE.Mesh(new THREE.PlaneGeometry(56, z1 - z0), m); p.rotation.x = -Math.PI / 2; p.position.set(52, 0.04, (z0 + z1) / 2); pole.add(p); }
+  const klasGeo = new THREE.ConeGeometry(0.22, 1.0, 4); klasGeo.translate(0, 0.5, 0);
+  const klasy = [];
+  const diryMista = [[36, -10], [44, -13], [38, 10], [62, 20], [60, -20]];
+  for (let i = 0; i < 2600; i++) {
+    const x = 25 + rnd() * 54, zz = rnd() < 0.5 ? -27 + rnd() * 19 : 8 + rnd() * 19;
+    if (diryMista.some(([a, b]) => Math.hypot(x - a, zz - b) < 2.6)) continue;
+    klasy.push([x, zz]);
+  }
+  const klasMesh = new THREE.InstancedMesh(klasGeo, mat(0xe0bb52), klasy.length);
+  const zluta = [0xe0bb52, 0xd4ab3e, 0xeac766].map((c) => new THREE.Color(c));
+  klasy.forEach(([x, zz], i) => { dm.position.set(x, 0, zz); const s = 0.8 + rnd() * 0.5; dm.scale.set(s, s, s); dm.rotation.set((rnd() - 0.5) * 0.2, rnd() * 3, (rnd() - 0.5) * 0.2); dm.updateMatrix(); klasMesh.setMatrixAt(i, dm.matrix); klasMesh.setColorAt(i, zluta[i % 3]); });
+  pole.add(klasMesh);
+  // díry, které vykopali havíři (zpočátku skryté)
+  const diry = diryMista.map(([x, zz]) => {
+    const d = new THREE.Group(); d.position.set(x, 0, zz); d.visible = false; pole.add(d);
+    const j = new THREE.Mesh(new THREE.CircleGeometry(1.1, 12), new THREE.MeshBasicMaterial({ color: 0x150d06, polygonOffset: true, polygonOffsetFactor: -3 })); j.rotation.x = -Math.PI / 2; j.position.y = 0.06; d.add(j);
+    const hlina = new THREE.Mesh(new THREE.ConeGeometry(1.3, 0.9, 8), mat(0x6a4526)); hlina.position.set(1.9, 0.45, 0.4); d.add(hlina);
+    const hlina2 = new THREE.Mesh(new THREE.ConeGeometry(0.8, 0.5, 7), mat(0x7a5532)); hlina2.position.set(-1.6, 0.25, -0.9); d.add(hlina2);
+    return d;
+  });
+  S.obj.diry = diry;
+  // hrob Šemíka před vraty (zpočátku skrytý)
+  const hrob = new THREE.Group(); hrob.position.set(6, 0, 25); hrob.visible = false; svet.add(hrob);
+  const mohyla = new THREE.Mesh(new THREE.SphereGeometry(1.1, 12, 6, 0, Math.PI * 2, 0, Math.PI / 2), mat(0x6a5236)); mohyla.scale.set(1, 0.4, 1.7); hrob.add(mohyla);
+  const kamen = new THREE.Mesh(new THREE.BoxGeometry(1.3, 1.6, 0.5), mat(0xa8a196)); kamen.position.set(0, 0.8, -2.3); hrob.add(kamen);
+  const hlavaKamen = new THREE.Group(); hlavaKamen.position.set(0, 1.55, -2.3); hlavaKamen.scale.setScalar(1.7); hrob.add(hlavaKamen);
+  const kmat = mat(0xb5aea2);
+  const kk = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.24, 0.6, 7), kmat); kk.rotation.x = -0.4; kk.position.set(0, 0.25, 0); hlavaKamen.add(kk);
+  const kh = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.24, 0.5), kmat); kh.position.set(0, 0.5, -0.22); kh.rotation.x = 0.5; hlavaKamen.add(kh);
+  for (const s of [-1, 1]) { const u = new THREE.Mesh(new THREE.ConeGeometry(0.04, 0.14, 4), kmat); u.position.set(0.07 * s, 0.68, -0.08); hlavaKamen.add(u); }
+  const kytice = new THREE.Group(); kytice.visible = false; hrob.add(kytice);
+  for (let i = 0; i < 9; i++) {
+    const st = new THREE.Mesh(new THREE.CylinderGeometry(0.01, 0.01, 0.35, 3), mat(0x3a7a2a)); const kv = new THREE.Mesh(new THREE.SphereGeometry(0.07, 6, 4), mat([0xffd23f, 0xff6b6b, 0xffffff, 0x9b5de5][i % 4]));
+    const x = (i - 4) * 0.13, zz = -0.2 + Math.sin(i * 2.3) * 0.3; st.position.set(x, 0.55, zz); kv.position.set(x, 0.74, zz); kytice.add(st, kv);
+  }
+  S.obj.hrob = hrob; S.obj.kytice = kytice; S.body.hrob = new THREE.Vector3(6, 0, 25);
+  // košík s kvítím u cesty
+  const kvitiKosik = new THREE.Group(); kvitiKosik.position.set(2.5, 0, 28.5); kvitiKosik.visible = false; svet.add(kvitiKosik);
+  kvitiKosik.add(new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.22, 0.25, 10), mat(0xa47a3a))); kvitiKosik.children[0].position.y = 0.13;
+  for (let i = 0; i < 7; i++) { const kv = new THREE.Mesh(new THREE.SphereGeometry(0.08, 6, 4), mat([0xffd23f, 0xff6b6b, 0xffffff, 0x9b5de5][i % 4])); kv.position.set(Math.cos(i) * 0.15, 0.32, Math.sin(i) * 0.15); kvitiKosik.add(kv); }
+  terc(kvitiKosik, 0.6, 0.2); S.obj.kvitiKosik = kvitiKosik;
+
+  // ---------- Březové Hory ----------
+  const BH = new THREE.Group(); BH.position.copy(B); svet.add(BH);
+  const horyMat = mat(0x6d7a5a);
+  for (const [x, zz, r, h] of [[-40, -55, 34, 30], [5, -70, 40, 38], [45, -50, 28, 24], [-70, -10, 30, 26], [-30, -95, 45, 44]]) {
+    const k = new THREE.Mesh(new THREE.ConeGeometry(r, h, 9), horyMat); k.position.set(x, h / 2 - 1, zz); k.rotation.y = rnd() * 3; BH.add(k);
+  }
+  const haldaMat = mat(0x8c8a86);
+  const sachty = [], chalupy = [];
+  for (const [x, zz] of [[-12, -12], [13, -5], [-3, 12]]) {
+    const s = new THREE.Group(); s.position.set(x, 0, zz); BH.add(s);
+    const jam = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.05, 2.2), new THREE.MeshBasicMaterial({ color: 0x0c0804 })); jam.position.y = 0.06; s.add(jam);
+    for (const [a, b] of [[-1.2, 0], [1.2, 0], [0, -1.2], [0, 1.2]]) box(a ? 0.25 : 2.6, 0.3, a ? 2.6 : 0.25, 0x5a3a1e, a, 0.15, b, s);
+    for (const sx of [-1, 1]) for (const sz of [-1, 1]) { const n = box(0.18, 4.6, 0.18, 0x6b4a2b, sx * 1.4, 2.1, sz * 1.4, s); n.rotation.z = -sx * 0.16; n.rotation.x = sz * 0.16; }
+    box(0.25, 0.25, 2.2, 0x5a3a1e, 0, 4.3, 0, s);
+    const kolo = new THREE.Mesh(new THREE.TorusGeometry(0.75, 0.08, 5, 14), mat(0x5a3a1e)); kolo.position.set(0, 4.3, 0); kolo.rotation.y = Math.PI / 2; s.add(kolo);
+    const lano = box(0.03, 3.8, 0.03, 0xc8b27a, 0, 2.4, 0.75, s); void lano;
+    const halda = new THREE.Mesh(new THREE.ConeGeometry(3.2, 2.6, 8), haldaMat); halda.position.set(3.8, 1.3, -2); s.add(halda);
+    sachty.push(s);
+  }
+  for (const [x, zz, r] of [[20, 14, 0.3], [-22, 8, -0.4], [8, 26, 0.1], [-16, -26, 0.8], [26, -18, -0.9]]) {
+    const ch = new THREE.Group(); ch.position.set(x, 0, zz); ch.rotation.y = r; BH.add(ch);
+    box(3.4, 2.2, 3, drevoMat, 0, 1.1, 0, ch); strecha(3.4, 3, 2, doskyStrechy, ch, 0, 2.2, 0);
+    box(0.8, 1.6, 0.1, 0x3d2412, 0, 0.8, 1.52, ch);
+    chalupy.push(ch);
+  }
+  const vozik = new THREE.Group(); vozik.position.set(6, 0, 2); BH.add(vozik);
+  box(1.2, 0.6, 0.8, 0x6b4a2b, 0, 0.6, 0, vozik);
+  for (const [a, b] of [[-0.45, -0.42], [0.45, -0.42], [-0.45, 0.42], [0.45, 0.42]]) { const k = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.08, 10), mat(0x3d2412)); k.rotation.x = Math.PI / 2; k.position.set(a, 0.2, b); vozik.add(k); }
+  for (let i = 0; i < 5; i++) { const r = new THREE.Mesh(new THREE.DodecahedronGeometry(0.18, 0), mat(i % 2 ? 0xd0d4d8 : 0x9a9690, { metalness: i % 2 ? 0.7 : 0 })); r.position.set((i - 2) * 0.2, 0.95, (i % 2) * 0.15 - 0.07); vozik.add(r); }
+  S.obj.sachty = sachty; S.obj.chalupy = chalupy;
+  const spaleneChalupy = [];
+  chalupy.forEach((ch) => {
+    const sp = new THREE.Group(); sp.visible = false; ch.add(sp);
+    for (const [x, zz] of [[-1.6, -1.4], [1.6, -1.4], [-1.6, 1.4], [1.6, 1.4]]) { const t = box(0.22, 1 + rnd() * 1.4, 0.22, uhel, x, 0.8, zz, sp); t.rotation.z = (rnd() - 0.5) * 0.5; }
+    box(3.4, 0.25, 3, uhel, 0, 0.12, 0, sp);
+    spaleneChalupy.push(sp);
+  });
+  S.spalHavirum = (spalit) => chalupy.forEach((ch, i) => { ch.children.forEach((c) => { if (c !== spaleneChalupy[i]) c.visible = !spalit; }); spaleneChalupy[i].visible = spalit; });
+
+  // ---------- Vyšehrad ----------
+  const V = new THREE.Group(); svet.add(V);
+  const skalaGeo = new THREE.CylinderGeometry(38, 44, 24, 30, 4); const sp = skalaGeo.attributes.position;
+  for (let i = 0; i < sp.count; i++) {
+    const x = sp.getX(i), y = sp.getY(i), zz = sp.getZ(i); const r = Math.hypot(x, zz);
+    if (r > 30 && y < 11.9) { const k = 1 + (Math.sin(i * 12.9898) * 0.5) * 0.06; sp.setX(i, x * k); sp.setZ(i, zz * k); sp.setY(i, y + Math.cos(i * 7.1) * 0.8); }
+  }
+  skalaGeo.computeVertexNormals();
+  const skala = new THREE.Mesh(skalaGeo, mat(0x8a7d6c)); skala.position.set(VYSEHRAD.x, 12, VYSEHRAD.z); V.add(skala);
+  const temeno = new THREE.Mesh(new THREE.CircleGeometry(37.6, 30), new THREE.MeshStandardMaterial({ color: 0x77a352, roughness: 1 })); temeno.rotation.x = -Math.PI / 2; temeno.position.set(VYSEHRAD.x, 24.03, VYSEHRAD.z); V.add(temeno);
+  const nadvori = new THREE.Mesh(new THREE.CircleGeometry(20, 24), new THREE.MeshStandardMaterial({ color: 0xb8a27a, roughness: 1, polygonOffset: true, polygonOffsetFactor: -1 })); nadvori.rotation.x = -Math.PI / 2; nadvori.position.set(VYSEHRAD.x, 24.06, VYSEHRAD.z + 2); V.add(nadvori);
+  // rampa od východu
+  const rampa = new THREE.BufferGeometry();
+  const rx0 = 214, rx1 = 262, rz0 = VYSEHRAD.z - 5, rz1 = VYSEHRAD.z + 5;
+  const rv = [rx0, 24, rz0, rx0, 24, rz1, rx1, 0, rz1, rx1, 0, rz0, rx0, 0, rz0, rx0, 0, rz1];
+  rampa.setAttribute('position', new THREE.Float32BufferAttribute(rv, 3));
+  rampa.setIndex([0, 1, 2, 0, 2, 3, 0, 3, 4, 1, 5, 2, 0, 4, 5, 0, 5, 1]); rampa.computeVertexNormals();
+  V.add(new THREE.Mesh(rampa, new THREE.MeshStandardMaterial({ color: 0x9a8c78, roughness: 1, flatShading: true, side: THREE.DoubleSide })));
+  const rampaCesta = new THREE.Mesh(new THREE.PlaneGeometry(Math.hypot(rx1 - rx0, 24), 4.2), new THREE.MeshStandardMaterial({ color: 0xb8976a, roughness: 1, polygonOffset: true, polygonOffsetFactor: -2 }));
+  rampaCesta.rotation.order = 'ZXY'; rampaCesta.rotation.x = -Math.PI / 2; rampaCesta.rotation.z = 0; rampaCesta.position.set((rx0 + rx1) / 2, 12.04, VYSEHRAD.z);
+  rampaCesta.rotateOnWorldAxis(new THREE.Vector3(0, 0, 1), Math.atan2(24, rx1 - rx0)); V.add(rampaCesta);
+  // hradby kolem nádvoří, brána na východě
+  const RH = 31, kamTex = texturaCanvas(128, 64, (g, w, h) => {
+    g.fillStyle = '#9b9285'; g.fillRect(0, 0, w, h);
+    for (let y = 0; y < h; y += 16) for (let x = (y / 16) % 2 ? -16 : 0; x < w; x += 32) { g.strokeStyle = '#6e665b'; g.lineWidth = 2; g.strokeRect(x, y, 32, 16); g.fillStyle = `rgba(0,0,0,${rnd() * 0.12})`; g.fillRect(x + 1, y + 1, 30, 14); }
+  }, [1, 1]);
+  const zedMat = new THREE.MeshStandardMaterial({ map: kamTex, roughness: 0.95 });
+  const segGeo = new THREE.BoxGeometry(1, 1, 1);
+  const segmenty = [], cimbury = [];
+  const nSeg = 64;
+  for (let i = 0; i < nSeg; i++) {
+    const a = (i / nSeg) * Math.PI * 2; if (Math.abs(Math.atan2(Math.sin(a), Math.cos(a))) < 0.13) continue; // brána na východě (a = 0 → +x)
+    const x = VYSEHRAD.x + Math.cos(a) * RH, zz = VYSEHRAD.z + Math.sin(a) * RH, len = (2 * Math.PI * RH) / nSeg + 0.15;
+    segmenty.push([x, zz, a, len]);
+    cimbury.push([x, zz, a]);
+  }
+  const zdi = new THREE.InstancedMesh(segGeo, zedMat, segmenty.length);
+  segmenty.forEach(([x, zz, a, len], i) => { dm.position.set(x, 24 + 1.9, zz); dm.rotation.set(0, -a + Math.PI / 2, 0); dm.scale.set(len, 3.8, 1.3); dm.updateMatrix(); zdi.setMatrixAt(i, dm.matrix); });
+  const cimb = new THREE.InstancedMesh(segGeo, zedMat, cimbury.length);
+  cimbury.forEach(([x, zz, a], i) => { dm.position.set(x, 24 + 4.2, zz); dm.rotation.set(0, -a + Math.PI / 2, 0); dm.scale.set(1.2, 0.9, 1.3); dm.updateMatrix(); cimb.setMatrixAt(i, dm.matrix); });
+  V.add(zdi, cimb);
+  const vezMat = zedMat, strVez = mat(0x8a3a2a);
+  for (let i = 0; i < 8; i++) {
+    const a = (i / 8) * Math.PI * 2 + (i === 0 ? 0.2 : 0); if (i === 0) continue;
+    const x = VYSEHRAD.x + Math.cos(a) * RH, zz = VYSEHRAD.z + Math.sin(a) * RH;
+    const v = new THREE.Mesh(new THREE.CylinderGeometry(2.2, 2.4, 7.5, 10), vezMat); v.position.set(x, 24 + 3.75, zz); V.add(v);
+    const s = new THREE.Mesh(new THREE.ConeGeometry(2.8, 3.2, 10), strVez); s.position.set(x, 24 + 9.1, zz); V.add(s);
+  }
+  for (const s of [-1, 1]) {
+    const x = VYSEHRAD.x + RH, zz = VYSEHRAD.z + s * 4.6;
+    const v = new THREE.Mesh(new THREE.BoxGeometry(4, 8.5, 4), vezMat); v.position.set(x, 24 + 4.25, zz); V.add(v);
+    const st = new THREE.Mesh(new THREE.ConeGeometry(3.2, 3.4, 4), strVez); st.position.set(x, 24 + 10.2, zz); st.rotation.y = Math.PI / 4; V.add(st);
+  }
+  box(1.6, 1.6, 5.4, zedMat, VYSEHRAD.x + RH, 24 + 6.6, VYSEHRAD.z, V);
+  const brana = box(0.5, 5.2, 7.4, doskaVrataMat, VYSEHRAD.x + RH, 24 + 2.6, VYSEHRAD.z, V); brana.visible = false;
+  S.zavriBranu = (z) => { brana.visible = z; };
+  // knížecí síň na severu nádvoří (otevřená k jihu)
+  const sin = new THREE.Group(); sin.position.set(VYSEHRAD.x, 24, VYSEHRAD.z - 20); V.add(sin);
+  box(15, 0.5, 9, 0x7a6a58, 0, 0.25, 0, sin);
+  box(15, 5.5, 0.4, drevoMat, 0, 3, -4.3, sin);
+  box(0.4, 5.5, 8.6, drevoMat, -7.3, 3, 0, sin); box(0.4, 5.5, 8.6, drevoMat, 7.3, 3, 0, sin);
+  for (const x of [-7.3, -3.6, 0, 3.6, 7.3]) { const s = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.32, 5.2, 8), mat(0x6a4424)); s.position.set(x, 2.9, 4.3); sin.add(s); }
+  box(15.6, 0.5, 9.6, 0x5a3a1e, 0, 5.75, 0, sin);
+  strecha(15.6, 9.6, 3.6, mat(0x8a3a2a), sin, 0, 6, 0);
+  const koberec = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 9), mat(0xa61b1b)); koberec.rotation.x = -Math.PI / 2; koberec.position.set(0, 0.52, 1.5); sin.add(koberec);
+  // trůn
+  const trun = new THREE.Group(); trun.position.set(0, 0.5, -2.6); sin.add(trun);
+  box(2.4, 0.3, 1.8, 0x7a6a58, 0, 0.15, 0, trun); box(1.3, 0.55, 0.9, 0x6a3a1a, 0, 0.58, -0.1, trun); box(1.1, 0.12, 0.8, 0xb71c1c, 0, 0.9, -0.1, trun);
+  box(1.3, 1.9, 0.2, 0x6a3a1a, 0, 1.6, -0.55, trun); box(0.9, 0.5, 0.05, 0xd4a017, 0, 2.2, -0.43, trun, { metalness: 0.6, roughness: 0.3 });
+  for (const s of [-1, 1]) box(0.15, 0.4, 0.9, 0x6a3a1a, 0.6 * s, 0.95, -0.1, trun);
+  S.body.trun = new THREE.Vector3(VYSEHRAD.x, 24 + 0.85, VYSEHRAD.z - 22.6);
+  // prapory
+  const praporMat = new THREE.MeshStandardMaterial({ color: 0xb71c1c, side: THREE.DoubleSide, roughness: 0.8 });
+  for (const x of [-5.5, 5.5]) { const p = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 3), praporMat); p.position.set(x, 3.4, -4.05); sin.add(p); const z2 = new THREE.Mesh(new THREE.CircleGeometry(0.4, 12), mat(0xffc107, { metalness: 0.5 })); z2.position.set(x, 3.8, -4.03); sin.add(z2); }
+  // domky a ohrada v hradišti
+  for (const [x, zz, r] of [[-14, 14, 0.3], [12, 16, -0.5], [-20, -2, 1.2], [18, -10, -1.0], [-4, 22, 0]]) {
+    const d = new THREE.Group(); d.position.set(VYSEHRAD.x + x, 24, VYSEHRAD.z + zz); d.rotation.y = r; V.add(d);
+    box(4.5, 2.6, 3.5, drevoMat, 0, 1.3, 0, d); strecha(4.5, 3.5, 2.2, doskyStrechy, d, 0, 2.6, 0);
+  }
+  // truhla se stříbrem (havíři ji přinesou knížeti)
+  const truhla = new THREE.Group(); truhla.visible = false; V.add(truhla);
+  box(1.1, 0.6, 0.7, 0x6a3a1a, 0, 0.3, 0, truhla);
+  for (const x of [-0.45, 0.45]) box(0.08, 0.62, 0.72, 0xb08a2a, x, 0.31, 0, truhla, { metalness: 0.6 });
+  const vicko = new THREE.Group(); vicko.position.set(0, 0.6, 0.35); truhla.add(vicko);
+  box(1.12, 0.18, 0.72, 0x7a4220, 0, 0.09, -0.36, vicko);
+  const leskMat = new THREE.MeshStandardMaterial({ color: 0xe8ecf0, metalness: 0.9, roughness: 0.25, emissive: 0x333333 });
+  const zlatoMat = new THREE.MeshStandardMaterial({ color: 0xffcc33, metalness: 0.9, roughness: 0.25, emissive: 0x443300 });
+  const poklad = new THREE.Group(); poklad.visible = false; truhla.add(poklad);
+  for (let i = 0; i < 18; i++) { const m = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.02, 10), i % 3 ? leskMat : zlatoMat); m.position.set((rnd() - 0.5) * 0.9, 0.58 + rnd() * 0.08, (rnd() - 0.5) * 0.5); m.rotation.set(rnd(), rnd(), rnd()); poklad.add(m); }
+  S.obj.truhla = truhla; S.obj.truhlaVicko = vicko; S.obj.poklad = poklad;
+  S.body.nadvori = new THREE.Vector3(VYSEHRAD.x, 24.05, VYSEHRAD.z);
+
+  // ---------- oheň ----------
+  const plamenGeo = new THREE.ConeGeometry(1, 2, 6, 1, true); plamenGeo.translate(0, 1, 0);
+  const plamenMat = [0xff5a1a, 0xff9a2a, 0xffd25a].map((c) => new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, fog: false }));
+  const kourMat = new THREE.MeshBasicMaterial({ color: 0x3a3632, transparent: true, opacity: 0.35, depthWrite: false });
+  const kourGeo = new THREE.IcosahedronGeometry(1, 0);
+  S.ohen = (kde, vel = 1) => {
+    const g = new THREE.Group(); g.position.copy(kde); svet.add(g);
+    const plameny = [];
+    for (let i = 0; i < 7; i++) {
+      const p = new THREE.Mesh(plamenGeo, plamenMat[i % 3]); const a = rnd() * 6, r = rnd() * 1.4 * vel;
+      p.position.set(Math.cos(a) * r, 0, Math.sin(a) * r); p.userData.z = { s: (0.6 + rnd() * 0.8) * vel, f: rnd() * 10 }; g.add(p); plameny.push(p);
+    }
+    const kour = [];
+    for (let i = 0; i < 6; i++) { const k = new THREE.Mesh(kourGeo, kourMat); k.userData.t = i / 6; g.add(k); kour.push(k); }
+    const o = { g, plameny, kour, vel, sila: 0, cilSila: 1 };
+    S.ohne.push(o);
+    return o;
+  };
+  S.zhasniVse = () => { for (const o of S.ohne) svet.remove(o.g); S.ohne = []; ohnoveSvetlo.intensity = 0; };
+
+  S.aktualizuj = (dt, cas, kamera) => {
+    krokCasu(dt);
+    for (const f of S.animace) f(dt, cas);
+    // oheň: plameny se třepotají, kouř stoupá, jedno společné světlo u nejbližšího ohně
+    let nejbl = null, nd = 1e9;
+    for (const o of S.ohne) {
+      o.sila += (o.cilSila - o.sila) * Math.min(1, dt * 0.8);
+      for (const p of o.plameny) { const z2 = p.userData.z; const s = z2.s * o.sila; p.scale.set(s * (0.8 + Math.sin(cas * 13 + z2.f) * 0.15), s * (1.4 + Math.sin(cas * 9 + z2.f * 2) * 0.4), s * 0.8); p.rotation.y = cas * 0.5 + z2.f; }
+      for (const k of o.kour) {
+        k.userData.t = (k.userData.t + dt * 0.12) % 1; const t = k.userData.t;
+        k.position.set(Math.sin(t * 6 + k.id) * o.vel, 2 * o.vel + t * 14 * o.vel, Math.cos(t * 5 + k.id) * o.vel * 0.6);
+        k.scale.setScalar((0.6 + t * 2.4) * o.vel * o.sila); k.visible = o.sila > 0.05;
+      }
+      if (kamera) { const d = o.g.position.distanceToSquared(kamera); if (d < nd) { nd = d; nejbl = o; } }
+    }
+    if (nejbl) { ohnoveSvetlo.position.copy(nejbl.g.position).add(new THREE.Vector3(0, 2.5, 0)); ohnoveSvetlo.intensity = (40 + Math.sin(cas * 17) * 8) * nejbl.sila; ohnoveSvetlo.distance = 70; }
+    else ohnoveSvetlo.intensity = 0;
+  };
+  return S;
+}

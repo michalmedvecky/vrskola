@@ -1,0 +1,559 @@
+// Šemík – pověst o Horymírovi a jeho koni, kterou dítě prožije ve 3D (Quest přes WebXR, i na PC a tabletu).
+// Tady je „režisér“: renderer, hráč (kamera), ovládání, titulky, výběr předmětů a API R, kterým se píše příběh
+// (pribeh.js). Celý zážitek je 3D scéna; na PC/tabletu se rozhlíží tažením a klepe se na předměty,
+// ve VR se míří paprskem z ovladače a mačká spoušť.
+import * as THREE from '../three.module.min.js';
+import { postavSvet } from './svet.js';
+import { animujCloveka, animujKone, SEDLO } from './postavy.js';
+import { cedule } from './text3d.js';
+import * as Z from './zvuk.js';
+import { KAPITOLY, vytvorHerce } from './pribeh.js';
+
+const q = new URLSearchParams(location.search);
+const RYCHLE = q.has('rychle') ? Number(q.get('rychle')) || 6 : 1; // jen pro testy: zrychlí čas
+const AUTO = q.has('auto');                                          // jen pro testy: sám kliká a odpovídá
+const KLIC = 'semik-v1';
+const ulozeno = (() => { try { return JSON.parse(localStorage.getItem(KLIC)) || {}; } catch { return {}; } })();
+const uloz = () => { try { localStorage.setItem(KLIC, JSON.stringify(ulozeno)); } catch { /* nic */ } };
+ulozeno.podkovy ??= {}; ulozeno.hotovo ??= 0;
+
+// ---------- renderer, scéna, hráč ----------
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(2, window.devicePixelRatio));
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.xr.enabled = true;
+renderer.xr.setFoveation?.(1);
+document.getElementById('scena').appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(70, window.innerWidth / window.innerHeight, 0.05, 1500);
+const hrac = new THREE.Group(); hrac.add(camera); scene.add(hrac);
+const S = postavSvet(scene);
+const H = vytvorHerce(scene);
+const herci = Object.values(H).flatMap((h) => (Array.isArray(h) ? h : [h]));
+const VYSKA_OCI = 1.35;           // dítě
+let pcYaw = 0, pcPitch = 0;
+const veVR = () => renderer.xr.isPresenting;
+
+addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
+
+// zatmívání (koule kolem hlavy, funguje i ve VR) a tunel proti nevolnosti při jízdě
+const zatmeni = new THREE.Mesh(new THREE.SphereGeometry(0.3, 12, 8), new THREE.MeshBasicMaterial({ color: 0x000000, side: THREE.BackSide, transparent: true, opacity: 1, depthTest: false, depthWrite: false, fog: false }));
+zatmeni.renderOrder = 999; camera.add(zatmeni);
+const tunelTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'); const gr = g.createRadialGradient(64, 64, 28, 64, 64, 64); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(0,0,0,1)'); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(c); })();
+const tunel = new THREE.Mesh(new THREE.PlaneGeometry(0.62, 0.62), new THREE.MeshBasicMaterial({ map: tunelTex, transparent: true, opacity: 0, depthTest: false, depthWrite: false, fog: false }));
+tunel.position.z = -0.2; tunel.renderOrder = 998; camera.add(tunel);
+
+// titulky ve VR: pergamen pod pohledem, líně sleduje hlavu
+const hud = new THREE.Group(); scene.add(hud);
+const titulek3d = cedule({ w: 1.25, h: 0.4, styl: 'pergamen', vzdy: true }); hud.add(titulek3d); hud.visible = false;
+
+// ---------- HTML vrstva (menu, titulky na PC) ----------
+const $ = (s) => document.querySelector(s);
+const elTit = $('#titulky'), elKdo = $('#titulky .kdo'), elText = $('#titulky .text'), elPokyn = $('#titulky .pokyn');
+const elNadpis = $('#nadpis');
+
+let titulekStav = null;
+function ukazTitulek(o) {
+  titulekStav = o;
+  if (!o) { elTit.classList.add('skryte'); hud.visible = false; return; }
+  elTit.classList.remove('skryte');
+  elTit.dataset.styl = o.styl || '';
+  elKdo.textContent = o.kdo || ''; elKdo.style.display = o.kdo ? '' : 'none';
+  elText.textContent = o.text || '';
+  elPokyn.textContent = o.pokyn ? (veVR() ? o.pokyn.vr : o.pokyn.pc) : '';
+  titulek3d.userData.nastav({ nadpis: o.kdo, text: o.text, pokyn: o.pokyn ? o.pokyn.vr : '', styl: o.styl });
+  hud.visible = veVR();
+}
+const POKYN_DAL = { pc: '▶ Dál (klepni nebo mezerník)', vr: '▶ spoušť = dál' };
+
+// ---------- čas, tweeny, rušení ----------
+const ZRUSENO = Symbol('zruseno');
+let token = 0;
+const casovace = [], tweeny = [];
+function zrusitelne(fn) {
+  const muj = token;
+  return new Promise((ok, ko) => { fn((v) => (muj === token ? ok(v) : ko(ZRUSENO)), ko); });
+}
+const cekej = (s) => zrusitelne((ok) => casovace.push({ t: s, ok, tok: token }));
+function tween(s, fn, ease = (k) => k) {
+  return zrusitelne((ok) => tweeny.push({ t: 0, d: Math.max(0.0001, s), fn, ease, ok, tok: token }));
+}
+const hladce = (k) => k * k * (3 - 2 * k);
+
+// ---------- čekání na hráče ----------
+let cekani = null;        // { typ: 'dal'|'klik'|'volba', cile, ok }
+const vybiratelne = () => (cekani?.cile || []);
+function vyber(cil) {
+  if (!cekani) return;
+  if (cekani.typ === 'dal') { const c = cekani; cekani = null; Z.zvuk.klik(); c.ok(); return; }
+  if (cil) { const c = cekani; cekani = null; c.ok(cil); }
+  else if (cekani.typ === 'klik') { napovedaSipkou(); }
+}
+function najdiCil(ray) {
+  const cile = vybiratelne(); if (!cile.length) return null;
+  const zasahy = ray.intersectObjects(cile, true);
+  for (const z of zasahy) {
+    let o = z.object;
+    while (o && !cile.includes(o)) o = o.parent;
+    if (o && o.visible !== false) return o;
+  }
+  return null;
+}
+
+// šipka nad cílem
+const sipka = new THREE.Group(); scene.add(sipka); sipka.visible = false;
+{
+  const zlata = new THREE.MeshBasicMaterial({ color: 0xffc93c, fog: false });
+  const k = new THREE.Mesh(new THREE.ConeGeometry(0.22, 0.45, 12), zlata); k.rotation.x = Math.PI; sipka.add(k);
+  const kr = new THREE.Mesh(new THREE.TorusGeometry(0.3, 0.035, 6, 24), zlata); kr.rotation.x = Math.PI / 2; kr.position.y = 0.35; sipka.add(kr);
+}
+let sipkaCil = null, sipkaTrhnuti = 0;
+function napovedaSipkou() { sipkaTrhnuti = 1; }
+const box3 = new THREE.Box3();
+
+// ---------- ovládání PC / tablet ----------
+const el = renderer.domElement;
+let tah = null, mys = new THREE.Vector2(9, 9), mysAktivni = false;
+el.addEventListener('pointerdown', (e) => { tah = { x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY, pohyb: 0 }; el.setPointerCapture(e.pointerId); });
+el.addEventListener('pointermove', (e) => {
+  mys.set((e.clientX / innerWidth) * 2 - 1, -(e.clientY / innerHeight) * 2 + 1); mysAktivni = e.pointerType === 'mouse';
+  if (!tah) return;
+  const dx = e.clientX - tah.x, dy = e.clientY - tah.y; tah.x = e.clientX; tah.y = e.clientY; tah.pohyb += Math.abs(dx) + Math.abs(dy);
+  const k = e.pointerType === 'touch' ? 0.006 : 0.005;
+  pcYaw += dx * k; pcPitch = Math.max(-1.2, Math.min(1.2, pcPitch + dy * k));
+  if (tah.pohyb > 30) $('#rozhlizeni')?.classList.add('skryte');
+});
+el.addEventListener('pointerup', (e) => {
+  if (tah && tah.pohyb < 12) {
+    mys.set((e.clientX / innerWidth) * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
+    const rc = new THREE.Raycaster(); rc.setFromCamera(mys, camera);
+    vyber(najdiCil(rc));
+  }
+  tah = null;
+});
+addEventListener('keydown', (e) => {
+  if (e.code === 'Space' || e.code === 'Enter') { if (cekani?.typ === 'dal') { e.preventDefault(); vyber(null); } }
+  if (e.code === 'ArrowLeft') pcYaw += 0.15; if (e.code === 'ArrowRight') pcYaw -= 0.15;
+  if (e.code === 'ArrowUp') pcPitch = Math.min(1.2, pcPitch + 0.1); if (e.code === 'ArrowDown') pcPitch = Math.max(-1.2, pcPitch - 0.1);
+  if (e.code === 'Escape' && hraBezi) doMenu();
+});
+
+// ---------- ovládání VR ----------
+const ovladace = [];
+for (let i = 0; i < 2; i++) {
+  const c = renderer.xr.getController(i);
+  const paprsek = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3(0, 0, -1)]), new THREE.LineBasicMaterial({ color: 0xffd27a, transparent: true, opacity: 0.8 }));
+  paprsek.scale.z = 6; c.add(paprsek);
+  c.addEventListener('selectstart', () => { const rc = paprsekZ(c); vyber(najdiCil(rc)); vibruj(i); });
+  c.addEventListener('squeezestart', () => { if (cekani?.typ === 'dal') vyber(null); });
+  c.addEventListener('connected', (e) => { ovladace[i].zdroj = e.data; });
+  hrac.add(c);
+  const grip = renderer.xr.getControllerGrip(i);
+  const ruka = new THREE.Mesh(new THREE.SphereGeometry(0.035, 10, 8), new THREE.MeshStandardMaterial({ color: 0xf0c8a0, roughness: 0.7 }));
+  grip.add(ruka); hrac.add(grip);
+  ovladace.push({ c, paprsek, zdroj: null });
+}
+function paprsekZ(c) {
+  const rc = new THREE.Raycaster(); const m = new THREE.Matrix4().extractRotation(c.matrixWorld);
+  rc.ray.origin.setFromMatrixPosition(c.matrixWorld); rc.ray.direction.set(0, 0, -1).applyMatrix4(m); rc.far = 60;
+  return rc;
+}
+function vibruj(i, sila = 0.3, ms = 30) { ovladace[i]?.zdroj?.gamepad?.hapticActuators?.[0]?.pulse?.(sila, ms); }
+
+// ---------- hráč: kde stojí, na koni ----------
+let jizda = null;            // { kun, vpredu }
+let vrZakladVysky = null;
+function kamDivat(od, na) { return Math.atan2(-(na.x - od.x), -(na.z - od.z)); }
+function hlavaYaw() {
+  if (!veVR()) return 0;
+  const e = new THREE.Euler().setFromQuaternion(camera.quaternion, 'YXZ'); return e.y;
+}
+function postavHrace(pos, divatSeNa) {
+  jizda = null;
+  hrac.position.copy(pos);
+  const yaw = divatSeNa ? kamDivat(pos, divatSeNa) : hrac.rotation.y;
+  hrac.rotation.set(0, yaw - hlavaYaw(), 0);
+  pcYaw = 0; pcPitch = divatSeNa ? Math.max(-0.5, Math.min(0.4, Math.atan2(divatSeNa.y - (pos.y + VYSKA_OCI), Math.hypot(divatSeNa.x - pos.x, divatSeNa.z - pos.z)))) : 0;
+}
+function nasedni(k) { jizda = { kun: k }; vrZakladVysky = veVR() ? camera.position.y : null; pcYaw = 0; pcPitch = -0.12; }
+const sedloSvet = new THREE.Vector3();
+
+// ---------- jednotné API pro příběh ----------
+const otazkyStat = { spravne: 0, celkem: 0 };
+function mluvciAnim(m, zap) {
+  if (!m) return;
+  const u = m.userData;
+  if (u.typ === 'kun') { if (zap) { u.predMluvou = u.rezim; if (u.rezim === 'stoj' || u.rezim === 'lezi') u.rezim = u.rezim === 'lezi' ? 'lezi' : 'kyvne'; } else if (u.predMluvou) { u.rezim = u.predMluvou; u.predMluvou = null; } return; }
+  if (zap) { u.predMluvou = u.rezim; if (u.rezim === 'stoj') u.rezim = 'mluv'; } else if (u.predMluvou) { if (u.rezim === 'mluv') u.rezim = u.predMluvou; u.predMluvou = null; }
+}
+
+export const R = {
+  S, H, VYSKA_OCI,
+  cekej: (s) => cekej(s),
+  tween,
+  hladce,
+  async rekni(kdo, text, mluvci = null, o = {}) {
+    ukazTitulek({ kdo, text, pokyn: POKYN_DAL, styl: o.styl });
+    mluvciAnim(mluvci, true);
+    const hlas = Z.mluv(text, kdo);
+    try {
+      await cekej(0.35);
+      await zrusitelne((ok) => {
+        cekani = { typ: 'dal', cile: [], ok };
+        if (AUTO) casovace.push({ t: 0.05, ok: () => cekani?.typ === 'dal' && vyber(null), tok: token });
+        if (hlas) hlas.then(() => casovace.push({ t: 1.0, ok: () => { if (cekani?.typ === 'dal' && cekani.ok === ok) vyber(null); }, tok: token }));
+      });
+    } finally { mluvciAnim(mluvci, false); Z.umlkni(); }
+  },
+  // titulek bez čekání (během jízdy); zmizí sám
+  titulek(kdo, text, s = 4) {
+    ukazTitulek({ kdo, text }); Z.mluv(text, kdo);
+    const muj = titulekStav; casovace.push({ t: s, ok: () => { if (titulekStav === muj) ukazTitulek(null); }, tok: token });
+  },
+  skryjTitulek() { ukazTitulek(null); },
+  async nadpis(cislo, nazev) {
+    elNadpis.querySelector('.cislo').textContent = cislo ? `${cislo}. kapitola` : '';
+    elNadpis.querySelector('.nazev').textContent = nazev;
+    elNadpis.classList.remove('skryte');
+    ukazTitulek({ kdo: cislo ? `${cislo}. kapitola` : '', text: nazev, styl: 'drevo' });
+    await cekej(2.6);
+    elNadpis.classList.add('skryte'); ukazTitulek(null);
+  },
+  async klikni(cil, pokyn, mluvci = null) {
+    const cile = Array.isArray(cil) ? cil : [cil];
+    ukazTitulek({ kdo: '👉 Úkol', text: pokyn, styl: 'ukol' });
+    sipkaCil = cile.length === 1 ? cile[0] : null;
+    void mluvci;
+    try {
+      return await zrusitelne((ok) => {
+        cekani = { typ: 'klik', cile, ok };
+        if (AUTO) casovace.push({ t: 0.1, ok: () => cekani?.typ === 'klik' && vyber(cile[0]), tok: token });
+      });
+    } finally { sipkaCil = null; Z.zvuk.klik(); ukazTitulek(null); }
+  },
+  async otazka(text, moznosti) {
+    otazkyStat.celkem++;
+    ukazTitulek({ kdo: '❓ Otázka', text, styl: 'otazka' });
+    Z.mluv(text, 'Vypravěč');
+    const poradi = [...moznosti].sort(() => Math.random() - 0.5);
+    const tabule = postavTabule(poradi.map((m) => ({ text: m.t, ikona: m.ikona })), 2.3, 1.25);
+    let napoprve = true;
+    try {
+      for (;;) {
+        const t = await zrusitelne((ok) => {
+          cekani = { typ: 'volba', cile: tabule.filter((x) => !x.userData.vyrazena), ok };
+          if (AUTO) casovace.push({ t: 0.1, ok: () => cekani?.typ === 'volba' && vyber(tabule[poradi.findIndex((m) => m.ok)]), tok: token });
+        });
+        const m = poradi[tabule.indexOf(t)];
+        if (m.ok) {
+          t.userData.nastav({ text: m.t, ikona: m.ikona, styl: 'dobre' }); Z.zvuk.dobre();
+          if (napoprve) { otazkyStat.spravne++; Z.zvuk.podkova(); }
+          tabule.forEach((x) => { if (x !== t) x.visible = false; });
+          await tween(0.5, (k) => t.scale.setScalar(1 + Math.sin(k * Math.PI) * 0.15));
+          await R.rekni(napoprve ? '✔ Správně! 🐴' : '✔ Teď je to správně!', m.proc || m.t, null, { styl: 'dobre' });
+          return napoprve;
+        }
+        napoprve = false;
+        t.userData.nastav({ text: m.t, ikona: m.ikona, styl: 'spatne' }); t.userData.vyrazena = true; Z.zvuk.spatne();
+        const x0 = t.position.clone();
+        await tween(0.5, (k) => { t.position.copy(x0).addScaledVector(t.userData.vpravo, Math.sin(k * 30) * 0.04 * (1 - k)); });
+        await R.rekni('Ještě jednou', m.proc || 'To nebylo ono. Zkus to znovu.', null, { styl: 'spatne' });
+        ukazTitulek({ kdo: '❓ Otázka', text, styl: 'otazka' });
+        await tween(0.4, (k) => { t.material.opacity = 1 - k * 0.65; });
+      }
+    } finally { tabule.forEach((t) => { scene.remove(t); t.geometry.dispose(); }); }
+  },
+  async serad(polozky) {
+    ukazTitulek({ kdo: '🧩 Seřaď příběh', text: 'Klepej na obrázky v tom pořadí, jak šly v pověsti po sobě. Co bylo první?', styl: 'otazka' });
+    const poradi = polozky.map((p, i) => ({ ...p, i })).sort(() => Math.random() - 0.5);
+    const tabule = postavTabule(poradi.map((p) => ({ text: p.t, ikona: p.ikona })), 2.7, 0.95, 0.92, 0.5, -0.45);
+    let dalsi = 0, chyby = 0;
+    try {
+      while (dalsi < polozky.length) {
+        const t = await zrusitelne((ok) => {
+          cekani = { typ: 'volba', cile: tabule.filter((x) => !x.userData.hotovo), ok };
+          if (AUTO) casovace.push({ t: 0.1, ok: () => cekani?.typ === 'volba' && vyber(tabule[poradi.findIndex((p) => p.i === dalsi)]), tok: token });
+        });
+        const p = poradi[tabule.indexOf(t)];
+        if (p.i === dalsi) {
+          Z.zvuk.dobre(); t.userData.hotovo = true;
+          t.userData.nastav({ text: `${dalsi + 1}. ${p.t}`, ikona: p.ikona, styl: 'dobre' });
+          const z0 = t.position.clone(), cil = t.userData.radaPozice(dalsi, polozky.length);
+          const s0 = t.scale.x;
+          await tween(0.5, (k) => { t.position.lerpVectors(z0, cil, hladce(k)); t.scale.setScalar(s0 + (0.62 - s0) * k); });
+          dalsi++;
+          if (dalsi < polozky.length) ukazTitulek({ kdo: '🧩 Seřaď příběh', text: 'Výborně! A co se stalo potom?', styl: 'otazka' });
+        } else {
+          chyby++; Z.zvuk.spatne();
+          const x0 = t.position.clone();
+          await tween(0.45, (k) => t.position.copy(x0).addScaledVector(t.userData.vpravo, Math.sin(k * 30) * 0.04 * (1 - k)));
+          ukazTitulek({ kdo: '🧩 Seřaď příběh', text: 'Tohle přišlo až později. Co se stalo dřív?', styl: 'spatne' });
+        }
+      }
+      await cekej(0.8);
+      return chyby;
+    } finally { tabule.forEach((t) => scene.remove(t)); }
+  },
+  // Výzva „Šemíku, hop!“ – stačí zmáčknout spoušť / klepnout, nebo to opravdu zavolat (když prohlížeč umí rozpoznat řeč).
+  async hop() {
+    ukazTitulek({ kdo: '📣 Teď!', text: 'Zavolej s Horymírem: „Šemíku, hop!“', pokyn: { pc: '▶ klepni, nebo to nahlas zavolej', vr: '▶ zmáčkni spoušť' }, styl: 'ukol' });
+    let rozp = null;
+    try {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (SR && !AUTO) {
+        rozp = new SR(); rozp.lang = 'cs-CZ'; rozp.interimResults = true; rozp.continuous = true;
+        rozp.onresult = (e) => { for (const r of e.results) if (/hop/i.test(r[0].transcript) && cekani?.typ === 'dal') vyber(null); };
+        rozp.onerror = () => {}; rozp.start();
+      }
+    } catch { rozp = null; }
+    try {
+      await zrusitelne((ok) => { cekani = { typ: 'dal', cile: [], ok }; if (AUTO) casovace.push({ t: 0.05, ok: () => cekani?.typ === 'dal' && vyber(null), tok: token }); });
+    } finally { try { rozp?.stop(); } catch { /* nic */ } ukazTitulek(null); }
+  },
+  async prechod(fn, s = 0.6) {
+    await tween(s, (k) => { zatmeni.material.opacity = Math.max(zatmeni.material.opacity, k); });
+    zatmeni.material.opacity = 1;
+    await fn?.();
+    await cekej(0.15);
+    await tween(s, (k) => { zatmeni.material.opacity = 1 - k; });
+    zatmeni.material.opacity = 0;
+  },
+  stuj(pos, divatSeNa) { postavHrace(pos, divatSeNa); },
+  nasedni(k) { nasedni(k); },
+  sesedni(pos, divatSeNa) { postavHrace(pos, divatSeNa); },
+  jizda: () => jizda,
+  otoc(o, na) { o.rotation.y = kamDivat(o.position, na); },
+  async otocPlynule(o, na, s = 0.6) {
+    const y0 = o.rotation.y; let y1 = kamDivat(o.position, na);
+    while (y1 - y0 > Math.PI) y1 -= Math.PI * 2; while (y1 - y0 < -Math.PI) y1 += Math.PI * 2;
+    await tween(s, (k) => { o.rotation.y = y0 + (y1 - y0) * hladce(k); });
+  },
+  // Pohyb postavy nebo koně po křivce bodů [x,y,z]. rychlost m/s, rezim animace během pohybu.
+  async jed(o, body, { rychlost = 6, rezim = null, konec = 'stoj', otacet = true, zrychleni = true } = {}) {
+    const pts = [o.position.clone(), ...body.map((b) => (b.isVector3 ? b.clone() : new THREE.Vector3(...b)))];
+    const krivka = new THREE.CatmullRomCurve3(pts, false, 'centripetal');
+    const delka = krivka.getLength();
+    if (delka < 0.01) return;
+    const u = o.userData;
+    u.rezim = rezim || (u.typ === 'kun' ? (rychlost > 7 ? 'cval' : rychlost > 3.5 ? 'klus' : 'krok') : rychlost > 2.5 ? 'beh' : 'chuze');
+    u.rychlost = rychlost;
+    let s = 0;
+    await zrusitelne((ok) => {
+      tweeny.push({ t: 0, d: 1e9, tok: token, ok, ease: (k) => k, fn: null, krok: (dt) => {
+        const v = zrychleni ? rychlost * Math.min(1, 0.35 + s / 6) * Math.min(1, 0.3 + (delka - s) / 5) : rychlost;
+        s = Math.min(delka, s + v * dt);
+        const k = s / delka; const p = krivka.getPointAt(k);
+        o.position.copy(p);
+        if (otacet) { const t = krivka.getTangentAt(Math.min(0.999, k)); if (Math.abs(t.x) + Math.abs(t.z) > 0.01) { let cil = Math.atan2(-t.x, -t.z), y = o.rotation.y; while (cil - y > Math.PI) cil -= Math.PI * 2; while (cil - y < -Math.PI) cil += Math.PI * 2; o.rotation.y = y + (cil - y) * Math.min(1, dt * 6); } }
+        return s >= delka;
+      } });
+    });
+    u.rezim = konec; u.rychlost = 0;
+  },
+  // obecný pohyb s vlastní funkcí (skok)
+  async drah(s, fn) { await tween(s, fn); },
+  rychle: RYCHLE, auto: AUTO,
+  vibruj: () => { vibruj(0, 0.8, 120); vibruj(1, 0.8, 120); },
+  stat: otazkyStat,
+  ulozeno, uloz,
+  tunel: (v) => { tunelCil = v; },
+  // na PC/tabletu natočí pohled nahoru/dolů (ve VR se dívá hráč sám)
+  pohled: (pitch) => { if (!veVR()) pcPitch = pitch; },
+};
+let tunelCil = 0;
+
+// tabule s odpověďmi ve 3D před hráčem
+function postavTabule(polozky, vzdal, rozestup, w = 1.15, h = 0.55, dy = -0.1) {
+  camera.updateMatrixWorld();
+  const oko = new THREE.Vector3().setFromMatrixPosition(camera.matrixWorld);
+  const e = new THREE.Euler().setFromQuaternion(new THREE.Quaternion().setFromRotationMatrix(camera.matrixWorld), 'YXZ');
+  const vpred = new THREE.Vector3(-Math.sin(e.y), 0, -Math.cos(e.y)), vpravo = new THREE.Vector3(Math.cos(e.y), 0, -Math.sin(e.y));
+  const n = polozky.length;
+  // na úzké obrazovce (tablet na výšku) se tabule dají pod sebe
+  const podSebou = !veVR() && innerWidth < innerHeight * 0.9 && n <= 3;
+  return polozky.map((p, i) => {
+    const t = cedule({ w, h, styl: 'drevo', vzdy: true, px: 640 });
+    t.userData.nastav({ text: p.text, ikona: p.ikona, styl: 'drevo' });
+    const off = i - (n - 1) / 2;
+    const stred = oko.clone().addScaledVector(vpred, vzdal);
+    if (podSebou) t.position.copy(stred).addScaledVector(vpravo, 0).add(new THREE.Vector3(0, -off * (h + 0.12) + dy, 0));
+    else t.position.copy(stred).addScaledVector(vpravo, off * rozestup).add(new THREE.Vector3(0, dy - Math.abs(off) * 0.04, 0));
+    t.lookAt(oko.x, t.position.y, oko.z);
+    t.userData.vpravo = vpravo; t.userData.zaklad = t.position.clone(); t.userData.faze = i;
+    t.userData.radaPozice = (j, celkem) => stred.clone().addScaledVector(vpravo, (j - (celkem - 1) / 2) * (w * 0.74)).add(new THREE.Vector3(0, dy + h + 0.1, 0)).addScaledVector(vpred, 0.15);
+    t.scale.setScalar(0.85 * (podSebou ? Math.min(1, innerWidth / innerHeight * 1.25) : 1));
+    scene.add(t);
+    tween(0.35, (k) => t.scale.setScalar((0.85 + 0.15 * hladce(k)) * (podSebou ? Math.min(1, innerWidth / innerHeight * 1.25) : 1)));
+    return t;
+  });
+}
+
+// ---------- smyčka ----------
+const hodiny = new THREE.Clock();
+let cas = 0, hover = null;
+const tmpV = new THREE.Vector3(), tmpQ = new THREE.Quaternion();
+renderer.setAnimationLoop(() => {
+  const dtReal = Math.min(0.05, hodiny.getDelta()), dt = dtReal * RYCHLE;
+  cas += dt;
+  // časovače a tweeny (rušené když token nesouhlasí)
+  for (let i = casovace.length - 1; i >= 0; i--) {
+    const c = casovace[i]; if (c.tok !== token) { casovace.splice(i, 1); continue; }
+    c.t -= dt; if (c.t <= 0) { casovace.splice(i, 1); c.ok(); }
+  }
+  for (let i = tweeny.length - 1; i >= 0; i--) {
+    const t = tweeny[i]; if (t.tok !== token) { tweeny.splice(i, 1); continue; }
+    if (t.krok) { if (t.krok(dt)) { tweeny.splice(i, 1); t.ok(); } continue; }
+    t.t += dt; const k = Math.min(1, t.t / t.d); t.fn(t.ease(k));
+    if (k >= 1) { tweeny.splice(i, 1); t.ok(); }
+  }
+  // postavy
+  for (const h of herci) {
+    if (!h.visible) continue;
+    if (h.userData.typ === 'kun') {
+      animujKone(h, dt);
+      if (h.userData.uder) {
+        h.userData.uder = false;
+        const d = h.position.distanceTo(hrac.position);
+        if (d < 45) { const sila = Math.max(0.15, 1 - d / 45) * (jizda?.kun === h ? 0.9 : 0.7); (h.position.y > 20 ? Z.zvuk.kopytoKamen : Z.zvuk.kopyto)(sila); }
+      }
+    } else animujCloveka(h, dt, cas);
+  }
+  // hráč na koni: sedí vpředu v sedle, otáčí se s koněm (bez houpání, ať se ve VR nedělá zle)
+  if (jizda) {
+    const k = jizda.kun;
+    k.updateMatrixWorld();
+    sedloSvet.copy(SEDLO).add(new THREE.Vector3(0, 0, -0.3)).applyMatrix4(k.matrixWorld);
+    const oci = sedloSvet.y + 0.72;
+    hrac.rotation.y = k.rotation.y;
+    if (veVR()) {
+      if (vrZakladVysky == null) vrZakladVysky = camera.position.y;
+      hrac.position.set(sedloSvet.x, Math.max(0.35 - vrZakladVysky + 0.3, oci - vrZakladVysky), sedloSvet.z);
+    } else {
+      const hup = k.userData.rezim === 'cval' ? Math.sin(k.userData.krokFaze * 2) * 0.03 : 0;
+      hrac.position.set(sedloSvet.x, Math.max(0.3, oci - VYSKA_OCI + hup), sedloSvet.z);
+    }
+  }
+  if (!veVR()) camera.position.set(0, VYSKA_OCI, 0), camera.rotation.set(pcPitch, pcYaw, 0, 'YXZ');
+  // tunel proti nevolnosti: jen ve VR při rychlé jízdě
+  const tunelChci = veVR() && jizda && jizda.kun.userData.rychlost > 3 && ulozeno.pohodli !== false ? 0.85 : tunelCil;
+  tunel.material.opacity += (tunelChci - tunel.material.opacity) * Math.min(1, dtReal * 3);
+  // titulky ve VR
+  if (veVR() && hud.visible) {
+    camera.getWorldPosition(tmpV); camera.getWorldQuaternion(tmpQ);
+    const e = new THREE.Euler().setFromQuaternion(tmpQ, 'YXZ');
+    const cil = tmpV.clone().add(new THREE.Vector3(-Math.sin(e.y) * 1.35, -0.5, -Math.cos(e.y) * 1.35));
+    if (hud.position.distanceTo(cil) > 3) hud.position.copy(cil); else hud.position.lerp(cil, Math.min(1, dtReal * 2.5));
+    hud.lookAt(tmpV);
+  }
+  // šipka nad cílem úkolu
+  if (sipkaCil && sipkaCil.visible !== false) {
+    box3.setFromObject(sipkaCil);
+    sipka.visible = true; sipkaTrhnuti = Math.max(0, sipkaTrhnuti - dtReal * 1.5);
+    sipka.position.set((box3.min.x + box3.max.x) / 2, box3.max.y + 0.45 + Math.sin(cas * 4) * 0.12 + sipkaTrhnuti * 0.5, (box3.min.z + box3.max.z) / 2);
+    sipka.rotation.y = cas * 2;
+    const vel = Math.max(1, sipka.position.distanceTo(hrac.position) / 8); sipka.scale.setScalar(vel * (1 + sipkaTrhnuti * 0.6));
+  } else sipka.visible = false;
+  // zvýraznění pod paprskem / myší
+  let novyHover = null;
+  if (vybiratelne().length) {
+    if (veVR()) { for (const o of ovladace) { const c = najdiCil(paprsekZ(o.c)); if (c) { novyHover = c; break; } } }
+    else if (mysAktivni) { const rc = new THREE.Raycaster(); rc.setFromCamera(mys, camera); novyHover = najdiCil(rc); }
+  }
+  if (novyHover !== hover) {
+    if (hover?.userData.nastav) hover.scale.multiplyScalar(1 / 1.08);
+    if (novyHover?.userData.nastav) novyHover.scale.multiplyScalar(1.08);
+    hover = novyHover; el.style.cursor = hover ? 'pointer' : '';
+  }
+  for (const o of ovladace) o.paprsek.visible = veVR() && !!cekani;
+  // jemné vznášení tabulí s odpověďmi
+  S.aktualizuj(dt, cas, hrac.position);
+  if (!hraBezi) menuKamera(dtReal);
+  renderer.render(scene, camera);
+});
+
+// ---------- menu ----------
+let hraBezi = false, menuUhel = 0.6;
+function menuKamera(dt) {
+  menuUhel += dt * 0.05;
+  const p = new THREE.Vector3(Math.sin(menuUhel) * 34, 4, Math.cos(menuUhel) * 34);
+  hrac.position.copy(p); hrac.rotation.set(0, kamDivat(p, new THREE.Vector3(0, 0, 0)), 0);
+  if (!veVR()) { pcYaw = 0; pcPitch = -0.12; }
+}
+function nakresliMenu() {
+  const hotovo = ulozeno.hotovo || 0;
+  const posledni = ulozeno.kapitola || 0;
+  $('#pokracuj').hidden = !(posledni > 0 && posledni < KAPITOLY.length);
+  $('#pokracuj').textContent = `▶ Pokračovat: ${posledni + 1}. ${KAPITOLY[Math.min(posledni, KAPITOLY.length - 1)]?.nazev || ''}`;
+  $('#kapitoly').innerHTML = KAPITOLY.map((k, i) => `<button data-k="${i}" ${i > Math.max(hotovo, posledni) && !q.has('vse') ? 'disabled' : ''}>${i + 1}. ${k.nazev}${ulozeno.podkovy[i] ? ' 🐴' : ''}</button>`).join('');
+  $('#podkovy').textContent = ulozeno.zlata ? '🏅 Zlatá podkova získána!' : '';
+  $('#hlasInfo').textContent = Z.maHlas() ? '' : 'Tohle zařízení nemá český hlas – texty si přečti v titulcích.';
+}
+function doMenu() {
+  token++; cekani = null; hraBezi = false;
+  Z.ztisVse(); Z.umlkni();
+  for (const h of herci) h.userData.predMluvou = null;
+  ukazTitulek(null); elNadpis.classList.add('skryte');
+  zatmeni.material.opacity = 0; jizda = null;
+  vychoziScena();
+  $('#menu').classList.remove('skryte'); $('#lista').classList.add('skryte');
+  nakresliMenu();
+}
+function vychoziScena() {
+  S.cas('den'); S.zhasniVse(); S.spalStodolu(false); S.spalHavirum(false); S.zavriVrata(false); S.zavriBranu(false);
+  S.obj.hrob.visible = false; S.obj.diry.forEach((d) => (d.visible = false));
+  for (const h of herci) h.visible = false;
+  H.semik.visible = true; H.semik.position.set(4, 0, 2); H.semik.rotation.y = 0.8; H.semik.userData.rezim = 'zere';
+  H.horymir.visible = true; H.horymir.position.set(5.5, 0, 0.5); H.horymir.rotation.y = 2.2; H.horymir.userData.rezim = 'stoj';
+}
+async function hraj(od) {
+  Z.odemkni();
+  token++; const muj = token;
+  hraBezi = true; zatmeni.material.opacity = 1;
+  $('#menu').classList.add('skryte'); $('#lista').classList.remove('skryte');
+  try {
+    for (let i = od; i < KAPITOLY.length; i++) {
+      ulozeno.kapitola = i; uloz();
+      const pred = otazkyStat.spravne, predC = otazkyStat.celkem;
+      await KAPITOLY[i].hraj(R, i + 1);
+      if (otazkyStat.celkem > predC && otazkyStat.spravne - pred === otazkyStat.celkem - predC) ulozeno.podkovy[i] = 1;
+      ulozeno.hotovo = Math.max(ulozeno.hotovo || 0, i + 1); uloz();
+    }
+    ulozeno.kapitola = 0; ulozeno.zlata = true; uloz();
+    if (muj === token) doMenu();
+  } catch (e) {
+    if (e !== ZRUSENO) { console.error(e); if (muj === token) doMenu(); }
+  }
+}
+window.__semik = { R, S, H, hraj, doMenu, stav: () => ({ cekani: cekani?.typ, titulek: titulekStav, ulozeno, hraBezi, stat: otazkyStat }), scene, camera, hrac };
+
+$('#zacni').addEventListener('click', () => { ulozeno.kapitola = 0; hraj(0); });
+$('#pokracuj').addEventListener('click', () => hraj(ulozeno.kapitola || 0));
+$('#kapitoly').addEventListener('click', (e) => { const b = e.target.closest('[data-k]'); if (b) hraj(Number(b.dataset.k)); });
+$('#domenu').addEventListener('click', doMenu);
+$('#zvuk').addEventListener('click', () => { Z.nastavZtlumeni(!Z.ztlumeno); $('#zvuk').textContent = Z.ztlumeno ? '🔇' : '🔊'; });
+$('#pohodli').checked = ulozeno.pohodli !== false;
+$('#pohodli').addEventListener('change', (e) => { ulozeno.pohodli = e.target.checked; uloz(); });
+
+// VR tlačítko
+async function doVR(od) {
+  Z.odemkni();
+  const session = await navigator.xr.requestSession('immersive-vr', { optionalFeatures: ['local-floor'] });
+  renderer.xr.setReferenceSpaceType('local-floor');
+  await renderer.xr.setSession(session);
+  document.body.classList.add('vr');
+  session.addEventListener('end', () => { document.body.classList.remove('vr'); hud.visible = false; vrZakladVysky = null; if (titulekStav) ukazTitulek(titulekStav); });
+  if (!hraBezi) hraj(od);
+}
+if (navigator.xr?.isSessionSupported) {
+  navigator.xr.isSessionSupported('immersive-vr').then((ok) => {
+    if (!ok) return;
+    $('#vr').hidden = false;
+    $('#vr').addEventListener('click', () => doVR(ulozeno.kapitola && ulozeno.kapitola < KAPITOLY.length ? ulozeno.kapitola : 0).catch((e) => console.error(e)));
+  }).catch(() => {});
+}
+
+vychoziScena();
+nakresliMenu();
+zatmeni.material.opacity = 0;
+Z.pripravHlasy(nakresliMenu);
+if (q.has('kapitola')) hraj(Math.max(0, Number(q.get('kapitola')) - 1));

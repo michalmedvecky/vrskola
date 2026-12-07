@@ -1,0 +1,10 @@
+{
+  "name": "Šemík a Horymír – pověst ve 3D",
+  "short_name": "Šemík",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "background_color": "#3b2a1a",
+  "theme_color": "#3b2a1a",
+  "icons": [{ "src": "ikona.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

@@ -1,0 +1,48 @@
+# Šemík a Horymír – pověst ve 3D
+
+Stará česká pověst (podle Jiráskových Starých pověstí českých), kterou devítileté dítě prožije ve 3D:
+na Questu 2 přes WebXR, na počítači a tabletu v prohlížeči. Žádný server, žádné soubory s obrázky ani modely:
+krajina, stavby, Šemík i lidé se skládají z jednoduchých tvarů (three.js z `/three.module.min.js`).
+Všechny postavy jsou vymyšlené, nepředstavují nikoho skutečného.
+
+## Kapitoly (`pribeh.js`)
+
+1. **Horymír a Šemík** – stáj v Neumětelích: nakrm Šemíka jablkem, učeš ho kartáčem, Šemík se na povel ukloní.
+2. **Zlato a stříbro** – havíři kopou v obilí, dítě je obejde (klepne na ně), sedláci se bojí hladu.
+3. **U knížete na Vyšehradě** – jízda na Šemíkovi přes brod na Vyšehrad, havíři přinesou truhlu stříbra, kníže dá za pravdu jim.
+4. **Požár v Neumětelích** – v noci havíři zapálí stodolu, útěk na Šemíkovi.
+5. **Noční jízda** – do Březových Hor a zpátky za jedinou noc (svítání).
+6. **Soud** – žaloba havířů, rozsudek, poslední přání, dítě přivede Šemíka.
+7. **Šemíku, hop!** – tři kola po nádvoří, výzva „Šemíku, hop!“ (spoušť / klepnutí, kde to prohlížeč umí, i nahlas),
+   skok přes hradby do Vltavy, plavání, cesta domů.
+8. **Věrný Šemík** – Šemík promluví, zemře, hrob před vraty, kytička, kníže odpouští.
+9. **Celý příběh** – seřazení pěti událostí, dnešní Šemíkův hrob a zlatá podkova.
+
+Každá kapitola si připraví scénu sama, takže jde začít odkudkoli (menu → Kapitoly; odemykají se postupně,
+`?vse` odemkne všechny). Po každé kapitole otázka na porozumění: tři dřevěné cedule ve scéně, po chybě
+vysvětlení a nový pokus. Odpověď napoprvé = podkova u kapitoly (🐴 v menu).
+
+## Soubory
+
+| Soubor | Co dělá |
+|---|---|
+| `main.js` | renderer, hráč, ovládání (VR/PC/tablet), titulky, zatmívání, API `R` pro příběh, menu |
+| `pribeh.js` | postavy a scénář všech kapitol (texty, úkoly, jízdy, otázky) |
+| `svet.js` | svět: Neumětely, pole, Březové Hory, Vltava s brodem, Vyšehrad; denní doby, oheň |
+| `postavy.js` | člověk a kůň z tvarů + animace (chůze, cval, skok, plavání, poklona, ulehnutí) |
+| `text3d.js` | text na ceduli (canvas → textura) pro titulky ve VR a cedule s odpověďmi |
+| `zvuk.js` | zvuky Web Audio (kopyta, řehtání, oheň, voda, vítr, ptáci) a český hlas přes speechSynthesis |
+
+## API pro scénář
+
+`R.rekni(kdo, text, mluvci)` čeká na „dál“; `R.titulek(kdo, text, s)` nečeká; `R.klikni(cil|[cile], pokyn)`
+ukáže šipku a čeká na výběr; `R.otazka(text, [{t, ikona, ok, proc}])`; `R.serad([{t, ikona}])`; `R.hop()`;
+`R.jed(postava, body, {rychlost, rezim})` pohyb po křivce; `R.nasedni(kun)` / `R.stuj(pos, divatSeNa)`;
+`R.prechod(fn)` zatmění; `R.cekej(s)`, `R.tween(s, fn)`.
+
+## Testování
+
+`cd web && python3 -m http.server 8000` → http://localhost:8000/semik/. Parametry jen pro testy:
+`?auto` (sám kliká a odpovídá správně), `?rychle=5` (zrychlí čas), `?kapitola=7` (rovnou začne kapitolou),
+`?vse` (odemkne kapitoly). Háček `window.__semik` (`hraj(i)`, `stav()`, `R`, `S`, `H`).
+Postup se ukládá v `localStorage` pod `semik-v1`.
