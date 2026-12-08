@@ -1,0 +1,131 @@
+{
+ "poznamka": "Fotky pojmů – Wikimedia Commons, autoři a licence u každé fotky (nastroje/muzikal-fotky.py).",
+ "fotky": {
+  "narodni-divadlo": {
+   "soubor": "narodni-divadlo.webp",
+   "hesla": "Národní divad",
+   "autor": "uživatel Wikimedia Commons (viz zdroj)",
+   "licence": "CC BY-SA 3.0",
+   "zdroj": "https://commons.wikimedia.org/wiki/File:Praha,_Nov%C3%A9_m%C4%9Bsto,_N%C3%A1rodn%C3%AD_divadlo,_Star%C3%A1_a_nov%C3%A1_budova.JPG"
+  },
+  "stavovske-divadlo": {
+   "soubor": "stavovske-divadlo.webp",
+   "hesla": "Stavovsk",
+   "autor": "VitVit",
+   "licence": "CC BY-SA 4.0",
+   "zdroj": "https://commons.wikimedia.org/wiki/File:Stavovsk%C3%A9_divadlo_3.jpg"
+  },
+  "rudolfinum": {
+   "soubor": "rudolfinum.webp",
+   "hesla": "Rudolfin|filharmoni",
+   "autor": "Aconcagua",
+   "licence": "CC BY-SA 3.0",
+   "zdroj": "https://commons.wikimedia.org/wiki/File:Rudolfinum_Prague.jpg"
+  },
+  "karlin": {
+   "soubor": "karlin.webp",
+   "hesla": "Karlín",
+   "autor": "Frettie",
+   "licence": "CC BY 3.0",
+   "zdroj": "https://commons.wikimedia.org/wiki/File:Overview_of_Karl%C3%ADn_Theatre_in_Karl%C3%ADn,_Prague.jpg"
+  },
+  "semafor": {
+   "soubor": "semafor.webp",
+   "hesla": "Semafor",
+   "autor": "Ludek",
+   "licence": "CC BY-SA 3.0",
+   "zdroj": "https://commons.wikimedia.org/wiki/File:Divadlo_Semafor_v_pasazi_Alfa.jpg"
+  },
+  "osvobozene-divadlo": {
+   "soubor": "osvobozene-divadlo.webp",
+   "hesla": "Osvobozen|Voskovec|Werich",
+   "autor": "neznámý autor",
+   "licence": "volné dílo",
+   "zdroj": "https://commons.wikimedia.org/wiki/File:Voskovec_a_Werich.jpg"
+  },
+  "prazske-jaro": {
+   "soubor": "prazske-jaro.webp",
+   "hesla": "Pražské jaro",
+   "autor": "VitVit",
+   "licence": "CC BY-SA 4.0",
+   "zdroj": "https://commons.wikimedia.org/wiki/File:Praha,_Obecn%C3%AD_d%C5%AFm_Smetanova_s%C3%AD%C5%88_2.jpg"
+  },
+  "broadway": {
+   "soubor": "broadway.webp",
+   "hesla": "Broadway|^muzikál$",
+   "autor": "Broadway Tour",
+   "licence": "CC BY-SA 2.0",
+   "zdroj": "https://commons.wikimedia.org/wiki/File:Godspell_@_Circle_in_the_Square_Theatre_on_Broadway_-_6285401014.jpg"
+  },
+  "west-end": {
+   "soubor": "west-end.webp",
+   "hesla": "West End",
+   "autor": "Tony Emptage",
+   "licence": "CC BY-SA 2.0",
+   "zdroj": "https://commons.wikimedia.org/wiki/File:Lyceum_Theatre,_West_End_-_geograph.org.uk_-_2082481.jpg"
+  },
+  "opera": {
+   "soubor": "opera.webp",
+   "hesla": "^opera$|Státní opera",
+   "autor": "Virreoh",
+   "licence": "CC BY 4.0",
+   "zdroj": "https://commons.wikimedia.org/wiki/File:State_Opera,_Prague.jpg"
+  },
+  "smycce": {
+   "soubor": "smycce.webp",
+   "hesla": "smyčc|housl",
+   "autor": "Daniel Jason Karjadi ; cropped by Eugenio Hansen, OFS",
+   "licence": "CC BY-SA 2.0",
+   "zdroj": "https://commons.wikimedia.org/wiki/File:Violin_by_Daniel_Jason_Karjadi.jpg"
+  },
+  "drevene": {
+   "soubor": "drevene.webp",
+   "hesla": "dřevěn|hoboj|klarinet|flétn|fagot",
+   "autor": "Hustvedt, Editor/Bearbeiter der Version vom 11.März 2022 = User:Gisbert K",
+   "licence": "CC BY-SA 3.0",
+   "zdroj": "https://commons.wikimedia.org/wiki/File:Oboe_modern.jpg"
+  },
+  "zestove": {
+   "soubor": "zestove.webp",
+   "hesla": "žesť|lesní roh|trubk|pozoun|tuba",
+   "autor": "BenP",
+   "licence": "CC BY 2.5",
+   "zdroj": "https://commons.wikimedia.org/wiki/File:French_horn_front.png"
+  },
+  "bici": {
+   "soubor": "bici.webp",
+   "hesla": "bicí|tympán",
+   "autor": "Jorge Royan",
+   "licence": "CC BY-SA 3.0",
+   "zdroj": "https://commons.wikimedia.org/wiki/File:Munich_-_A_standard_set_of_timpani_Percussion_-_5647.jpg"
+  },
+  "dirigent": {
+   "soubor": "dirigent.webp",
+   "hesla": "dirigent|taktovk",
+   "autor": "Uatema",
+   "licence": "CC BY-SA 3.0",
+   "zdroj": "https://commons.wikimedia.org/wiki/File:Conductor_Tetiana_Kalinichenko.jpg"
+  },
+  "orchestriste": {
+   "soubor": "orchestriste.webp",
+   "hesla": "orchestřišt",
+   "autor": "Pjotr Mahhonin",
+   "licence": "CC BY-SA 4.0",
+   "zdroj": "https://commons.wikimedia.org/wiki/File:Orchestra_Pit_in_the_Opera_and_Ballet_Theater_in_Minsk_12_May_2014.jpg"
+  },
+  "kvarteto": {
+   "soubor": "kvarteto.webp",
+   "hesla": "kvartet",
+   "autor": "neznámý autor",
+   "licence": "CC0",
+   "zdroj": "https://commons.wikimedia.org/wiki/File:EFFE_String_Quartet_-_quartetto_d%27archi_di_Torino_all%27evento_Bvlgari_Aeterna_Shanghai_2024.jpg"
+  },
+  "symfonie": {
+   "soubor": "symfonie.webp",
+   "hesla": "^symfonie$|symfonick\\w* orchestr",
+   "autor": "Saruwine",
+   "licence": "CC BY 4.0",
+   "zdroj": "https://commons.wikimedia.org/wiki/File:Helsinki_Music_Centre_Concert_Hall_2.jpg"
+  }
+ }
+}

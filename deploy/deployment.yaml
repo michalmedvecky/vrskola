@@ -125,6 +125,9 @@ spec:
             - name: muzikal-portrety
               mountPath: /usr/share/nginx/muzikal-portrety
               readOnly: true
+            - name: muzikal-fotky
+              mountPath: /usr/share/nginx/muzikal-fotky
+              readOnly: true
             - name: muzikal-ukazky
               mountPath: /usr/share/nginx/muzikal-ukazky
               readOnly: true
@@ -227,6 +230,9 @@ spec:
         - name: muzikal-portrety
           configMap:
             name: vrskola-muzikal-portrety
+        - name: muzikal-fotky
+          configMap:
+            name: vrskola-muzikal-fotky
         - name: muzikal-ukazky   # hudební ukázky v jedné složce
           projected:
             sources:

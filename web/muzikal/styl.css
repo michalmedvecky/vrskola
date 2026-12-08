@@ -192,7 +192,7 @@ a { color: var(--zlata); }
 /* editor not */
 .editor { touch-action: none; user-select: none; -webkit-user-select: none; }
 .editor .noty-box { cursor: crosshair; }
-.editor .noty-box .osnova { max-width: 520px; }
+.editor .noty-box .osnova { max-width: 520px; max-height: max(340px, 70vh); }
 @media (max-width: 560px) {
   .editor .noty-box { touch-action: pan-x; padding: 4px 0; }
   .editor .noty-box .osnova { max-width: none; width: calc(var(--n, 2) * 52px + 150px); min-width: 100%; }
@@ -553,3 +553,7 @@ a { color: var(--zlata); }
 .zk-karta-volby button { border: none; border-radius: 10px; color: #fff; padding: 10px; font-weight: 800; display: flex; gap: 8px; align-items: center; text-align: left; }
 .zk-karta-volby button.spatne { opacity: .35; } .zk-karta-volby button.spravne { outline: 3px solid #fff; }
 .zk-karta-vysl { width: 100%; }
+.zk-kredit { position: absolute; right: 8px; bottom: 6px; z-index: 3; font-size: 9px; color: #fff; opacity: .7; background: #0006; border-radius: 6px; padding: 1px 6px; max-width: 70%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none; }
+.zk-karta-foto .zk-kredit { top: 8px; left: 8px; right: auto; bottom: auto; z-index: 2; }
+.zk-hudba .zk-kredit, .zk-poznej .zk-kredit { bottom: 10px; }
+.zk-av.ma-foto[class*="f-"] .zk-vrstva { display: none; }

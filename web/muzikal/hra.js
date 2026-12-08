@@ -2,7 +2,7 @@
 // Logika je v jadro.js (postup), ulohy.js (úlohy), osnova.js (noty), zvuk.js, mikrofon.js a sync.js (server).
 import * as J from './jadro.js';
 import { vytvorUlohu, zkontrolujZapis, zkontrolujCarky, zkontrolujDiktat, zkontrolujTap, odchylkaZpevu } from './ulohy.js';
-import { osnova, zZapisu, naMelodii, geometrie } from './osnova.js';
+import { osnova, zZapisu, naMelodii, geometrie, S as MEZERA } from './osnova.js';
 import { midi, jmenoOkt, zKroku, krok, stupnice, rodToniny, PISMENA } from './hudba.js';
 import * as Z from './zvuk.js';
 import * as M from './mikrofon.js';
@@ -417,7 +417,8 @@ const RENDERERY = {
           return { n: [t], h: u.hodnota, barva: barvy ? barvy[i] : i < dano ? 'dane' : undefined };
         });
       }
-      const o = osnova({ klic: u.klicOsnovy, prvky, minSirka: akord ? 200 : 120 + N * 30 });
+      const g0 = geometrie(u.klicOsnovy, 0);
+      const o = osnova({ klic: u.klicOsnovy, prvky, minSirka: akord ? 200 : 120 + N * 30, rozsah: [g0.k0 - 5, g0.k0 + 14] });
       ed.innerHTML = o.svg; ed._o = o; ed.style.setProperty('--n', akord ? 2 : N);
       nahled.textContent = duch ? jmenoOkt(duch) : '';
     };
@@ -426,7 +427,11 @@ const RENDERERY = {
       const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
       const p = pt.matrixTransform(svg.getScreenCTM().inverse());
       const g = geometrie(u.klicOsnovy, Number(svg.dataset.horni));
-      const k = Math.max(g.k0 - 7, Math.min(g.k0 + 15, g.k(p.y)));
+      // hystereze: tón se změní, až když myš/prst ujede kus za polovinu kroku (žádné poskakování na hraně linky)
+      const presne = g.k0 + (g.dole - p.y) / (MEZERA / 2);
+      let k = Math.round(presne);
+      if (duch && Math.abs(presne - krok(duch)) < 0.75) k = krok(duch);
+      k = Math.max(g.k0 - 5, Math.min(g.k0 + 14, k));
       let i = 0;
       if (!akord) { const s = ed._o.sloupce; let best = 1e9; s.forEach((c, j) => { const d = Math.abs(c.x - p.x); if (d < best) { best = d; i = j; } }); }
       return { ...zKroku(k, posuvka), i };
