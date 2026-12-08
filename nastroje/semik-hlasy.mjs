@@ -75,7 +75,7 @@ export function posbirejRepliky() {
   let n = 0;
   for (const m of pribeh.matchAll(new RegExp(`zacni\\(R, n, ${LIT}`, 'g'))) { n++; pridej('', `${RADOVE[n]} kapitola. ${str(m[1])}`); }
   // pevné věty z enginu (main.js) – označené komentářem /*hlas*/ před literálem
-  for (const m of main.matchAll(new RegExp(`/\\*hlas\\*/\\s*${LIT}`, 'g'))) pridej('', str(m[1]));
+  for (const zdroj of [main, pribeh]) for (const m of zdroj.matchAll(new RegExp(`/\\*hlas\\*/\\s*${LIT}`, 'g'))) pridej('', str(m[1]));
   // závěr: počet otázek správně napoprvé
   const otazek = (pribeh.match(/R\.otazka\(/g) || []).length;
   pridej('', 'Máš za sebou celou pověst o Šemíkovi!');

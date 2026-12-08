@@ -77,6 +77,9 @@ export function oblecKone(g, gltf) {
   for (const k of ['telo']) if (u[k]) u[k].visible = false;
   u.model = { mixer, akce, aktivni: null, rezim: null, smycka: 0 };
   u.hlava = hlava || u.hlava;
+  u.huba = kost(/BN_UP_Lip_030/) || null; // horní pysk: sem letí jablko
+  u.hrbet = hrbet;
+  u.telo3d = null; m.traverse((o) => { if (o.isSkinnedMesh && (!u.telo3d || o.geometry.attributes.position.count > u.telo3d.geometry.attributes.position.count)) u.telo3d = o; });
 }
 
 export function animujModel(g, dt) {
