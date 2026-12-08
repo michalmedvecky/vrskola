@@ -71,9 +71,12 @@ zatmeni.renderOrder = 999; camera.add(zatmeni);
 const tunelTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'); const gr = g.createRadialGradient(64, 64, 28, 64, 64, 64); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(0,0,0,1)'); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(c); })();
 const tunel = new THREE.Mesh(new THREE.PlaneGeometry(0.62, 0.62), new THREE.MeshBasicMaterial({ map: tunelTex, transparent: true, opacity: 0, depthTest: false, depthWrite: false, fog: false }));
 tunel.position.z = -0.2; tunel.renderOrder = 998; camera.add(tunel);
+// mrknutí při otočení po krocích (ve VR na koni)
+const mrk = new THREE.Mesh(new THREE.SphereGeometry(0.25, 12, 8), new THREE.MeshBasicMaterial({ color: 0x000000, side: THREE.BackSide, transparent: true, opacity: 0, depthTest: false, depthWrite: false, fog: false }));
+mrk.renderOrder = 997; camera.add(mrk);
 
-// titulky ve VR: pergamen pod pohledem, líně sleduje hlavu
-const hud = new THREE.Group(); scene.add(hud);
+// titulky ve VR: pergamen pod pohledem, líně sleduje natočení hlavy
+const hud = new THREE.Group(); hrac.add(hud); // jede s hráčem (i na koni), jinak by při jízdě ujížděl a skákal
 const titulek3d = cedule({ w: 1.25, h: 0.4, styl: 'pergamen', vzdy: true }); hud.add(titulek3d); hud.visible = false;
 
 // ---------- HTML vrstva (menu, titulky na PC) ----------
@@ -204,8 +207,9 @@ function postavHrace(pos, divatSeNa) {
   hrac.rotation.set(0, yaw - hlavaYaw(), 0);
   pcYaw = 0; pcPitch = divatSeNa ? Math.max(-0.5, Math.min(0.4, Math.atan2(divatSeNa.y - (pos.y + VYSKA_OCI), Math.hypot(divatSeNa.x - pos.x, divatSeNa.z - pos.z)))) : 0;
 }
-function nasedni(k) { jizda = { kun: k }; vrZakladVysky = veVR() ? camera.position.y : null; pcYaw = 0; pcPitch = -0.12; }
+function nasedni(k) { jizda = { kun: k, nova: true }; vrZakladVysky = veVR() ? camera.position.y : null; pcYaw = 0; pcPitch = -0.12; }
 const sedloSvet = new THREE.Vector3();
+const KROK_OTOCENI = Math.PI / 6, OSA_Y = new THREE.Vector3(0, 1, 0);
 
 // ---------- jednotné API pro příběh ----------
 const otazkyStat = { spravne: 0, celkem: 0 };
@@ -357,6 +361,7 @@ export const R = {
   nasedni(k) { nasedni(k); },
   sesedni(pos, divatSeNa) { postavHrace(pos, divatSeNa); },
   jizda: () => jizda,
+  veVR: () => veVR(),
   otoc(o, na) { o.rotation.y = kamDivat(o.position, na); },
   async otocPlynule(o, na, s = 0.6) {
     const y0 = o.rotation.y; let y1 = kamDivat(o.position, na);
@@ -453,13 +458,21 @@ renderer.setAnimationLoop(() => {
       }
     } else animujCloveka(h, dt, cas);
   }
-  // hráč na koni: sedí vpředu v sedle, otáčí se s koněm (bez houpání, ať se ve VR nedělá zle)
+  // hráč na koni: sedí vpředu v sedle bez houpání; na PC se otáčí s koněm plynule, ve VR po krocích
   if (jizda) {
     const k = jizda.kun;
     k.updateMatrixWorld();
     sedloSvet.copy(SEDLO).add(new THREE.Vector3(0, 0, -0.3)).applyMatrix4(k.matrixWorld);
     const oci = sedloSvet.y + 0.72;
-    hrac.rotation.y = k.rotation.y;
+    if (!veVR() || jizda.nova || ulozeno.pohodli === false) { hrac.rotation.y = k.rotation.y; jizda.nova = false; }
+    else {
+      // ve VR se jezdec neotáčí plynule s koněm (to dělá nejvíc zle), ale po krocích 30° s mrknutím
+      let d = k.rotation.y - hrac.rotation.y; d = Math.atan2(Math.sin(d), Math.cos(d));
+      if (Math.abs(d) > KROK_OTOCENI) {
+        hrac.rotation.y += d; mrk.material.opacity = 1;
+        hud.position.applyAxisAngle(OSA_Y, -d); hud.rotation.y -= d; // titulek zůstane ve světě, kde byl
+      }
+    }
     if (veVR()) {
       if (vrZakladVysky == null) vrZakladVysky = camera.position.y;
       hrac.position.set(sedloSvet.x, Math.max(0.35 - vrZakladVysky + 0.3, oci - vrZakladVysky), sedloSvet.z);
@@ -472,13 +485,14 @@ renderer.setAnimationLoop(() => {
   // tunel proti nevolnosti: jen ve VR při rychlé jízdě
   const tunelChci = veVR() && jizda && jizda.kun.userData.rychlost > 3 && ulozeno.pohodli !== false ? 0.85 : tunelCil;
   tunel.material.opacity += (tunelChci - tunel.material.opacity) * Math.min(1, dtReal * 3);
+  mrk.material.opacity = Math.max(0, mrk.material.opacity - dtReal * 7); mrk.visible = mrk.material.opacity > 0.01;
   // titulky ve VR
   if (veVR() && hud.visible) {
-    camera.getWorldPosition(tmpV); camera.getWorldQuaternion(tmpQ);
-    const e = new THREE.Euler().setFromQuaternion(tmpQ, 'YXZ');
-    const cil = tmpV.clone().add(new THREE.Vector3(-Math.sin(e.y) * 1.35, -0.5, -Math.cos(e.y) * 1.35));
+    // vše v souřadnicích hráče (hud je jeho dítě), takže jízda titulkem necuká
+    const e = new THREE.Euler().setFromQuaternion(camera.quaternion, 'YXZ');
+    const cil = camera.position.clone().add(new THREE.Vector3(-Math.sin(e.y) * 1.35, -0.5, -Math.cos(e.y) * 1.35));
     if (hud.position.distanceTo(cil) > 3) hud.position.copy(cil); else hud.position.lerp(cil, Math.min(1, dtReal * 2.5));
-    hud.lookAt(tmpV);
+    camera.getWorldPosition(tmpV); hud.lookAt(tmpV);
   }
   // šipka nad cílem úkolu
   if (sipkaCil && sipkaCil.visible !== false) {
