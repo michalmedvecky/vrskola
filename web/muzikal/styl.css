@@ -528,3 +528,28 @@ a { color: var(--zlata); }
 .zk-profil-body b { display: inline; }
 .zk-reel-ucet { flex-wrap: wrap; } .zk-reel-ucet b { white-space: nowrap; }
 .zk-reel.hotovo .zk-reel-dole { opacity: .3; }
+
+/* ---------- karusel jako Instagram ---------- */
+.zk-karta.insta { padding: 0; overflow: hidden; aspect-ratio: 4 / 5; display: flex; align-items: flex-end; color: #fff; }
+.zk-karta-foto { position: absolute; inset: 0; } .zk-karta-foto .zk-foto { position: absolute; inset: 0; width: 100%; height: 100%; }
+.zk-karta-foto.portret img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; }
+.zk-karta.insta::after { content: ''; position: absolute; inset: 0; background: linear-gradient(transparent 30%, #000c 85%); pointer-events: none; }
+.zk-karta.insta:not(.ma-foto)::after { background: linear-gradient(#0003, #000a); }
+.zk-karta-obsah { position: relative; z-index: 1; padding: 22px 20px; width: 100%; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.zk-karta.insta:not(.ma-foto) .zk-karta-obsah { align-items: center; text-align: center; margin: auto 0; }
+.zk-karta.obalka, .zk-karta.kviz { align-items: center; } .zk-karta.obalka::after, .zk-karta.kviz::after { display: none; }
+.zk-karta-obsah h3 { margin: 0; font-size: 1.9em; line-height: 1.05; color: #fde047; text-shadow: 0 3px 14px #000; }
+.zk-karta-obsah h3.velky { font-size: 2.3em; color: #fff; }
+.zk-karta-emoji { font-size: 64px; filter: drop-shadow(0 6px 14px #0008); line-height: 1; }
+.zk-karta-roky { background: #fff; color: #1a0610; font-weight: 800; border-radius: 99px; padding: 2px 10px; font-size: .85em; }
+.zk-karta-veta { margin: 4px 0 0; font-size: 1.05em; line-height: 1.35; text-shadow: 0 2px 8px #000; }
+.zk-stitky { display: flex; flex-wrap: wrap; gap: 6px; } .zk-stitky span { background: #ffffffe6; color: #46178f; font-weight: 800; border-radius: 10px; padding: 4px 9px; font-size: .88em; transform: rotate(-1.5deg); box-shadow: 0 3px 10px #0006; }
+.zk-stitky span:nth-child(even) { transform: rotate(1.5deg); background: #fde047; color: #1a0610; }
+.zk-karta-avatary { display: flex; gap: 6px; justify-content: center; } .zk-karta-avatary .zk-av { width: 46px; height: 46px; border: 2px solid #fff; }
+.zk-karta-hraj { display: inline-flex; align-items: center; gap: 8px; background: #fff; color: #1a0610; border: none; border-radius: 99px; padding: 8px 14px; font-weight: 800; box-shadow: 0 6px 18px #0008; margin-top: 4px; }
+.zk-swipe { margin-top: 10px; font-weight: 800; animation: zk-swipe 1.2s ease-in-out infinite; }
+@keyframes zk-swipe { 50% { transform: translateX(12px); } }
+.zk-karta-volby { display: grid; gap: 8px; width: 100%; margin-top: 8px; }
+.zk-karta-volby button { border: none; border-radius: 10px; color: #fff; padding: 10px; font-weight: 800; display: flex; gap: 8px; align-items: center; text-align: left; }
+.zk-karta-volby button.spatne { opacity: .35; } .zk-karta-volby button.spravne { outline: 3px solid #fff; }
+.zk-karta-vysl { width: 100%; }

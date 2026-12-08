@@ -263,28 +263,107 @@ function postFakt() {
   return el;
 }
 
-// Karusel: karty lekce, posouvání do strany. Dojetí na konec = lekce přečtená.
+// Karusel jako na Instagramu: lekce se rozseká na krátké karty (jedna karta = jeden skladatel / pojem / divadlo),
+// skladatel má fotku přes celou kartu, díla jako štítky a tlačítko s ukázkou; na konci rychlý kvíz. Dojetí na konec = lekce přečtená.
+const textBez = (h) => h.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+function rozsekej(html) {
+  // dělí se u <br>, jinak před tučným heslem, které začíná nový úsek (předchází tečka, čárka, dvojtečka…), ne uprostřed věty
+  let kusy;
+  if (html.includes('<br>')) kusy = html.split(/<br\s*\/?>/);
+  else { // bez lookbehind (starší Safari)
+    kusy = ['']; const casti = html.split(/(?=<b>)/);
+    for (const c of casti) { const pred = kusy[kusy.length - 1]; if (!pred.trim() || /[.:,;)]\s*$/.test(pred)) kusy.push(c); else kusy[kusy.length - 1] += c; }
+  }
+  const out = [];
+  for (const k of kusy.map((x) => x.trim()).filter(Boolean)) {
+    if (!k.startsWith('<b>') && out.length) out[out.length - 1].zbytek += ' ' + k;
+    else if (!k.startsWith('<b>')) out.push({ klic: '', zbytek: k, uvod: true });
+    else {
+      const m = /^<b>(.*?)<\/b>\s*(.*)$/s.exec(k);
+      out.push(m ? { klic: textBez(m[1]), zbytek: m[2] } : { klic: '', zbytek: k });
+    }
+  }
+  return out;
+}
+const najdiSkladatele = (klic) => skladatele().find((x) => { const p = prijmeni(x.jmeno); return klic.includes(p) || klic === x.jmeno; });
+const EMOJI_POJMU = [[/opereta/i, '💃'], [/opera/i, '🎭'], [/muzikál/i, '🎤'], [/libreto/i, '📜'], [/předehra|ouvertura/i, '🎼'], [/divadlo|semafor/i, '🏛️'], [/rudolfinum/i, '🎻'], [/jaro|festival/i, '🌸'],
+  [/smyčc/i, '🎻'], [/dřev/i, '🪈'], [/žesť/i, '🎺'], [/bicí/i, '🥁'], [/dirigent/i, '🪄'], [/orchestřišt/i, '🕳️'], [/symfonie|symfonická/i, '🎼'], [/koncert/i, '🎹'], [/sonáta/i, '🎹'], [/kvartet/i, '4️⃣'], [/árie/i, '🎙️'], [/kantáta|oratorium/i, '⛪'],
+  [/baroko/i, '🎻'], [/klasicismus/i, '🎹'], [/romantismus/i, '🌹'], [/století/i, '🎷']];
+const emojiPojmu = (k) => (EMOJI_POJMU.find(([re]) => re.test(k)) || [0, '✨'])[1];
+function kartaKarusel(it, i, n, tid) {
+  const s = najdiSkladatele(it.klic), src = portret(s), dila = [...it.zbytek.matchAll(/<i>(.*?)<\/i>/g)].map((m) => textBez(m[1]));
+  const roky = /\(([^)]*\d{4}[^)]*)\)/.exec(it.zbytek)?.[1];
+  let veta = it.zbytek.replace(/^\s*\([^)]*\d{4}[^)]*\)\s*/, '').replace(/^[–:,\s-]+/, '').replace(/[,\s]+$/, '');
+  if (s && dila.length) veta = `💡 ${X.esc(nahodny(s.fakta))}`; // u skladatele místo zbytku věty jeden úderný fakt
+  const uk = s ? ukazkaSkladatele(s.id)[0] : null;
+  const ep = EPOCHA[it.klic.toLowerCase()] || (s ? EPOCHA[s.epocha] : null);
+  const zEpochy = !s && ep ? skladatele().filter((x) => it.zbytek.includes(prijmeni(x.jmeno)) || it.zbytek.includes(x.jmeno.split(' ')[0] + ' ' + prijmeni(x.jmeno))) : [];
+  const pozadi = src ? `<div class="zk-karta-foto portret f-${filtrPro(it.klic)}"><img src="${src}" alt="" loading="lazy"><i class="zk-vrstva"></i></div>`
+    : `<div class="zk-karta-foto">${foto(motivPro({ tid, epocha: s?.epocha || (ep ? it.klic.toLowerCase() : undefined), text: it.klic + ' ' + textBez(it.zbytek) }), it.klic + i)}</div>`;
+  return `<section class="zk-karta insta ${src ? 'ma-foto' : ''}">${pozadi}<span class="zk-poradi">${i + 1}/${n}</span>
+    <div class="zk-karta-obsah">
+      ${src ? '' : `<span class="zk-karta-emoji">${s ? (ep?.e || '🎼') : ep ? ep.e : emojiPojmu(it.klic)}</span>`}
+      <h3>${X.esc(it.klic)}</h3>${roky ? `<span class="zk-karta-roky">${X.esc(roky)}</span>` : ''}
+      ${zEpochy.length ? `<div class="zk-karta-avatary">${zEpochy.map((x) => `${av(x)}`).join('')}</div>` : ''}
+      ${dila.length && s ? `<div class="zk-stitky">${dila.slice(0, 5).map((d) => `<span>${X.esc(d)}</span>`).join('')}</div>` : ''}
+      ${veta ? `<p class="zk-karta-veta">${veta}</p>` : ''}
+      ${uk ? `<button class="zk-karta-hraj" data-uk="${uk.id}">${EQ}<span>▶ ${X.esc(uk.dilo)}</span></button>` : ''}
+    </div></section>`;
+}
 function postKarusel(tid) {
   const t = X.kurz().tema(tid), u = UCTY.lekce, id = 'l' + tid;
-  const n = t.lekce.length, ulozeno = !!stavZ().ulozene[id];
+  const lekce = nahodny(t.lekce.filter((c) => !(stavZ().karusely || {})[tid + c.nadpis]) .concat(t.lekce).slice(0, t.lekce.length));
+  const vse = rozsekej(lekce.text), polozky = vse.filter((x) => x.klic), uvod = vse.find((x) => x.uvod);
+  const ulozeno = !!stavZ().ulozene[id];
+  // kvíz na konec: ke kterému heslu patří věta?
+  const q = nahodny(polozky), jine = zamichej(polozky.filter((x) => x !== q)).slice(0, 2), moz = zamichej([q, ...jine]);
+  const qs = najdiSkladatele(q.klic), qd = [...q.zbytek.matchAll(/<i>(.*?)<\/i>/g)].map((m) => textBez(m[1]));
+  const napoveda = qs && qd.length >= 2 ? `Kdo složil ${zamichej(qd).slice(0, 2).join(' a ')}?`
+    : textBez(q.zbytek).replace(/^\s*\([^)]*\d{4}[^)]*\)\s*/, '').replace(/^[–:,\s-]+/, '').replace(new RegExp(q.klic.split(' ').pop().replace(/[.*+?^${}()|[\]\\]/g, ''), 'gi'), '…').slice(0, 120);
+  const n = polozky.length + 2;
   const el = prvek(`<article class="zk-post">${hlavickaPostu(u)}
-    <div class="zk-karusel-obal"><button class="zk-sipka l" aria-label="předchozí">‹</button><button class="zk-sipka p" aria-label="další">›</button><div class="zk-karusel">${t.lekce.map((c, i) => `<section class="zk-karta" style="${grad(i % 2 ? ['#3a1c33', '#5a1430'] : ['#2a1424', '#3a145a'])}"><span class="zk-poradi">${i + 1}/${n}</span><h3>${X.esc(c.nadpis)}</h3><div>${c.text}</div></section>`).join('')}</div></div>
-    <div class="zk-body">${t.lekce.map((_, i) => `<i class="${i ? '' : 'a'}"></i>`).join('')}</div>
+    <div class="zk-karusel-obal"><button class="zk-sipka l" aria-label="předchozí">‹</button><button class="zk-sipka p" aria-label="další">›</button><div class="zk-karusel">
+      <section class="zk-karta insta obalka" style="${grad(['#46178f', '#be185d'])}"><span class="zk-poradi">1/${n}</span><div class="zk-karta-obsah"><span class="zk-karta-emoji">${t.ikona}</span><small>${X.esc(t.nazev)}</small><h3 class="velky">${X.esc(lekce.nadpis)}</h3>${uvod ? `<p>${X.esc(textBez(uvod.zbytek))}</p>` : ''}<p>${polozky.length} karet · na konci kvíz o ⚡ 300 bodů</p><span class="zk-swipe">posuň ➜</span></div></section>
+      ${polozky.map((it, i) => kartaKarusel(it, i + 1, n, tid)).join('')}
+      <section class="zk-karta insta kviz" style="${grad(['#1368ce', '#46178f'])}"><span class="zk-poradi">${n}/${n}</span><div class="zk-karta-obsah"><span class="zk-karta-emoji">🎯</span><h3>${qs && qd.length >= 2 ? 'Kvíz!' : 'Co je to?'}</h3><p class="zk-karta-veta">${qs && qd.length >= 2 ? X.esc(napoveda) : `„${X.esc(napoveda)}${napoveda.length >= 120 ? '…' : ''}“`}</p>
+        <div class="zk-karta-volby">${moz.map((x, k) => `<button data-k="${k}" style="background:${DLAZDICE[k][0]}"><span>${DLAZDICE[k][1]}</span>${X.esc(x.klic)}</button>`).join('')}</div><div class="zk-karta-vysl"></div></div></section>
+    </div></div>
+    <div class="zk-body">${Array.from({ length: n }, (_, i) => `<i class="${i ? '' : 'a'}"></i>`).join('')}</div>
     ${akcePostu(ulozeno, id)}
-    <div class="zk-popis"><b>${u.jmeno}</b> ${t.ikona} ${X.esc(t.nazev)} v ${n} kartách – posouvej doleva ➡️ <span class="zk-tag">#lekce #prijimacky</span></div>
+    <div class="zk-popis"><b>${u.jmeno}</b> ${t.ikona} ${X.esc(lekce.nadpis)} v ${polozky.length} kartách – posouvej doleva ➡️ a na konci dej kvíz! <span class="zk-tag">#lekce #prijimacky #${tid}</span></div>
   </article>`);
   const kar = el.querySelector('.zk-karusel'), body = [...el.querySelectorAll('.zk-body i')];
   el.querySelector('.zk-sipka.l').addEventListener('click', () => kar.scrollBy({ left: -kar.clientWidth, behavior: 'smooth' }));
   el.querySelector('.zk-sipka.p').addEventListener('click', () => kar.scrollBy({ left: kar.clientWidth, behavior: 'smooth' }));
+  let hudba = null;
+  el.querySelectorAll('.zk-karta-hraj').forEach((b) => b.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (hudba?.hraje() && b.classList.contains('hraje')) { hudba.zastav(); return; }
+    el.querySelectorAll('.zk-karta-hraj').forEach((c) => c.classList.remove('hraje'));
+    const uk = UKAZKY.find((x) => x.id === b.dataset.uk); b.classList.add('hraje'); poslech(uk);
+    hudba = U.hraj(uk, { priKonci: () => b.classList.remove('hraje') });
+  }));
   kar.addEventListener('scroll', () => {
     const i = Math.round(kar.scrollLeft / kar.clientWidth);
     body.forEach((b, k) => b.classList.toggle('a', k === i));
     if (i === n - 1) {
-      const ts = X.J.tema(X.st(), tid);
-      if (!ts.lekce) { ts.lekce = { kdy: X.J.dnes(), spravne: 0, otazek: 0 }; X.uloz(); X.bublina('📖 Lekce přečtená'); }
+      const ts = X.J.tema(X.st(), tid), z = stavZ();
+      z.karusely = z.karusely || {}; z.karusely[tid + lekce.nadpis] = X.J.dnes();
+      if (!ts.lekce) { ts.lekce = { kdy: X.J.dnes(), spravne: 0, otazek: 0 }; X.bublina('📖 Lekce přečtená'); }
+      X.uloz();
     }
   }, { passive: true });
-  zapojLajk(el, { id, typ: 'lekce', ucet: u.jmeno, av: u.av, g: u.g, emoji: t.ikona, hlavni: t.nazev, text: t.lekce.map((c) => c.nadpis).join(' · '), odpoved: '', vysv: '', tid });
+  el.querySelectorAll('.zk-karta-volby button').forEach((b) => b.addEventListener('click', (e) => {
+    const box = el.querySelector('.zk-karta-volby'); if (box.dataset.hotovo) return; box.dataset.hotovo = 1;
+    const k = Number(b.dataset.k), ok = moz[k] === q;
+    box.querySelectorAll('button').forEach((c, j) => { c.disabled = true; c.classList.add(moz[j] === q ? 'spravne' : 'spatne'); });
+    el.querySelector('.zk-karta-vysl').innerHTML = `<div class="kh-pruh ${ok ? 'ok' : 'ne'}">${ok ? '✔ Správně! +300 ⚡' : `✘ Je to ${X.esc(q.klic)}`}</div>`;
+    const ulohaU = { tid, did: tid === 'skladatele' ? 'fakta' : /divadl/i.test(lekce.nadpis) ? 'divadlo' : /nástroj/i.test(lekce.nadpis) ? 'nastroje' : 'prehled', typ: 'volba', zadani: `Karusel ${lekce.nadpis}: ${napoveda}` };
+    X.zapisVysledek(ulohaU, ok ? 'ok' : 'spatne', { odpoved: moz[k].klic, spravne: q.klic });
+    if (ok) { pridejBody(300, b); konfety(b, 50); Z.znelka.dobre(); } else Z.znelka.spatne();
+    X.uloz(); e.stopPropagation();
+  }));
+  zapojLajk(el, { id, typ: 'lekce', ucet: u.jmeno, av: u.av, g: u.g, emoji: t.ikona, hlavni: lekce.nadpis, text: polozky.map((x) => x.klic).join(' · '), odpoved: textBez(lekce.text).slice(0, 300), vysv: '', tid });
   return el;
 }
 
