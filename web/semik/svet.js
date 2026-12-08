@@ -26,6 +26,79 @@ const trámy = (barva, linka) => (g, w, h) => {
   for (let i = 0; i < 40; i++) { g.globalAlpha = 0.12; g.fillStyle = '#000'; g.fillRect(rnd() * w, rnd() * h, 20 + rnd() * 40, 1); g.globalAlpha = 1; }
 };
 
+// Ohraná svislá prkna se suky a spárami (barva + výšková mapa pro reliéf), kreslená do canvasu.
+const prknaCache = {};
+export function prknaTex(seed = 1) {
+  if (prknaCache[seed]) return prknaCache[seed];
+  const W = 512, c = document.createElement('canvas'), b = document.createElement('canvas'); c.width = b.width = W; c.height = b.height = W;
+  const g = c.getContext('2d'), h = b.getContext('2d');
+  let r = seed * 9301 + 49297; const nah = () => ((r = (r * 9301 + 49297) % 233280) / 233280);
+  const pocet = 6, sir = W / pocet;
+  for (let i = 0; i < pocet; i++) {
+    const x0 = i * sir, ton = 0.75 + nah() * 0.35;
+    g.fillStyle = `rgb(${110 * ton},${84 * ton},${60 * ton})`; g.fillRect(x0, 0, sir, W);
+    h.fillStyle = '#b0b0b0'; h.fillRect(x0, 0, sir, W);
+    for (let k = 0; k < 50; k++) { // letokruhy
+      const x = x0 + nah() * sir, a = 0.05 + nah() * 0.2, sv = nah() < 0.5 ? 0 : 255;
+      g.strokeStyle = `rgba(${sv ? 170 : 40},${sv ? 140 : 28},${sv ? 105 : 18},${a})`; g.lineWidth = 0.6 + nah() * 1.6;
+      h.strokeStyle = `rgba(${sv},${sv},${sv},${a})`; h.lineWidth = g.lineWidth;
+      g.beginPath(); h.beginPath(); g.moveTo(x, 0); h.moveTo(x, 0);
+      for (let y = 0; y <= W; y += 16) { const xx = x + Math.sin(y * 0.012 + k) * 3 + (nah() - 0.5); g.lineTo(xx, y); h.lineTo(xx, y); }
+      g.stroke(); h.stroke();
+    }
+    if (nah() < 0.7) { // suk
+      const x = x0 + sir * (0.25 + nah() * 0.5), y = nah() * W, rr = 4 + nah() * 7;
+      const gr = g.createRadialGradient(x, y, 1, x, y, rr); gr.addColorStop(0, 'rgba(35,20,10,.95)'); gr.addColorStop(1, 'rgba(35,20,10,0)');
+      g.fillStyle = gr; g.beginPath(); g.ellipse(x, y, rr * 0.8, rr * 1.4, 0, 0, 7); g.fill();
+      h.fillStyle = 'rgba(60,60,60,.8)'; h.beginPath(); h.ellipse(x, y, rr * 0.5, rr, 0, 0, 7); h.fill();
+    }
+    g.fillStyle = 'rgba(15,9,5,.95)'; g.fillRect(x0, 0, 3, W); h.fillStyle = '#000'; h.fillRect(x0, 0, 4, W); // spára
+    const sp = g.createLinearGradient(0, W, 0, W * 0.6); sp.addColorStop(0, 'rgba(40,30,15,.5)'); sp.addColorStop(1, 'rgba(40,30,15,0)'); g.fillStyle = sp; g.fillRect(x0, 0, sir, W);
+  }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; const tb = new THREE.CanvasTexture(b);
+  for (const x of [t, tb]) { x.wrapS = x.wrapT = THREE.RepeatWrapping; x.anisotropy = 4; }
+  return (prknaCache[seed] = { t, tb });
+}
+function prknaMat(opak, barva = 0xffffff, seed = 1, o = {}) {
+  const { t, tb } = prknaTex(seed); const m = new THREE.MeshStandardMaterial({ map: t.clone(), bumpMap: tb.clone(), bumpScale: 2, roughness: 0.92, color: barva, ...o });
+  m.map.repeat.set(...opak); m.bumpMap.repeat.set(...opak); m.map.needsUpdate = m.bumpMap.needsUpdate = true; return m;
+}
+// Sláma: tisíce stébel do canvasu.
+let slamaCache = null;
+function slamaTex() {
+  if (slamaCache) return slamaCache;
+  const c = document.createElement('canvas'); c.width = c.height = 512; const g = c.getContext('2d');
+  g.fillStyle = '#8a6a2e'; g.fillRect(0, 0, 512, 512);
+  for (let i = 0; i < 5000; i++) {
+    const x = rnd() * 512, y = rnd() * 512, a = rnd() * Math.PI, l = 9 + rnd() * 30, sv = 150 + rnd() * 90;
+    g.strokeStyle = `rgba(${sv + 40},${sv},${sv * 0.45},${0.35 + rnd() * 0.6})`; g.lineWidth = 0.6 + rnd() * 1.4;
+    g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); g.stroke();
+  }
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
+  return (slamaCache = t);
+}
+function slamaMat(opak, o = {}) { const t = slamaTex().clone(); t.repeat.set(...opak); t.needsUpdate = true; return new THREE.MeshStandardMaterial({ map: t, bumpMap: t, bumpScale: 1, roughness: 1, ...o }); }
+
+// Tráva: desítky tisíc stébel v jednom volání (instancing), vlní se ve větru. body = [[x, z], …]
+function trava(body, cas) {
+  const g = new THREE.PlaneGeometry(0.035, 0.34, 1, 3); g.translate(0, 0.17, 0);
+  const pos = g.attributes.position; for (let i = 0; i < pos.count; i++) pos.setX(i, pos.getX(i) * (1 - pos.getY(i) / 0.36));
+  const m = new THREE.MeshStandardMaterial({ color: 0x8fb04a, side: THREE.DoubleSide, roughness: 0.9 });
+  m.onBeforeCompile = (sh) => {
+    sh.uniforms.cas = cas;
+    sh.vertexShader = 'uniform float cas;\nvarying float vV;\n' + sh.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
+      vV = position.y / 0.34; vec4 wp = instanceMatrix * vec4(0.,0.,0.,1.); float k = position.y * position.y * 6.0;
+      transformed.x += sin(cas*1.7 + wp.x*0.6 + wp.z*0.4) * 0.05 * k; transformed.z += cos(cas*1.3 + wp.x*0.3) * 0.03 * k;`);
+    sh.fragmentShader = 'varying float vV;\n' + sh.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\n diffuseColor.rgb *= mix(0.5, 1.15, vV);');
+  };
+  const im = new THREE.InstancedMesh(g, m, body.length); const d = new THREE.Object3D(), c = new THREE.Color();
+  body.forEach(([x, z], i) => {
+    d.position.set(x, 0, z); d.rotation.set((rnd() - 0.5) * 0.4, rnd() * Math.PI, (rnd() - 0.5) * 0.4); d.scale.setScalar(0.6 + rnd() * 0.9); d.updateMatrix();
+    im.setMatrixAt(i, d.matrix); im.setColorAt(i, c.setHSL(0.21 + rnd() * 0.06, 0.5, 0.42 + rnd() * 0.16));
+  });
+  return im;
+}
+
 // Střecha jako hranol (sedlová), osa hřebene podél x.
 function strecha(w, d, vyska, color, rodic, x, y, z, rotY = 0) {
   const tvar = new THREE.Shape(); tvar.moveTo(-d / 2 - 0.4, 0); tvar.lineTo(0, vyska); tvar.lineTo(d / 2 + 0.4, 0); tvar.closePath();
@@ -199,16 +272,13 @@ export function postavSvet(scene) {
   const N = new THREE.Group(); svet.add(N);
   const kladyTex = texturaCanvas(128, 128, trámy('#8a5a32', '#4a2c16'), [3, 1]);
   const drevoMat = new THREE.MeshStandardMaterial({ map: kladyTex, roughness: 0.95 });
-  const doskyTex = texturaCanvas(128, 128, (g, w, h) => { g.fillStyle = '#6a4424'; g.fillRect(0, 0, w, h); for (let x = 0; x < w; x += 18) { g.fillStyle = '#3d2412'; g.fillRect(x, 0, 2, h); } }, [4, 1]);
-  const doskyMat = new THREE.MeshStandardMaterial({ map: doskyTex, roughness: 0.95 });
-  const doskyStajMat = new THREE.MeshStandardMaterial({ map: doskyTex, roughness: 0.95, side: THREE.DoubleSide });
-  const doskaVrataMat = new THREE.MeshStandardMaterial({ map: doskyTex, roughness: 0.95 });
-  const doskaSirokaMat = new THREE.MeshStandardMaterial({ map: doskyTex, roughness: 0.95 });
-  const doskyTex2 = doskyTex.clone(); doskyTex2.repeat.set(1.2, 1); doskyTex2.needsUpdate = true; doskaVrataMat.map = doskyTex2;
-  const doskyTex3 = doskyTex.clone(); doskyTex3.repeat.set(6, 1); doskyTex3.needsUpdate = true; doskaSirokaMat.map = doskyTex3;
+  const doskyMat = prknaMat([4, 1], 0xb8a898, 1);
+  const doskyStajMat = prknaMat([2.4, 1], 0xb8a898, 1, { side: THREE.DoubleSide });
+  const doskaVrataMat = prknaMat([0.6, 1], 0xb8a898, 2);
+  const doskaSirokaMat = prknaMat([3, 1], 0xb8a898, 3);
   const doskyMatLokalni = doskyMat;
   const doskovaStrecha = mat(0x5d3f24);
-  const doskyStrechy = mat(0x6e5332), slama = mat(0xc9a95a);
+  const doskyStrechy = mat(0x6e5332), slama = slamaMat([1, 2], { color: 0xe0c880 });
   // palisáda s vraty na jihu
   const R = 18, kulGeo = new THREE.CylinderGeometry(0.2, 0.22, 3.4, 6); kulGeo.translate(0, 1.7, 0);
   const spicGeo = new THREE.ConeGeometry(0.2, 0.5, 6); spicGeo.translate(0, 3.65, 0);
@@ -218,7 +288,8 @@ export function postavSvet(scene) {
     if (zz > 0 && Math.abs(x) < 2.6) continue; // vrata
     kul.push([x, zz, 0.9 + rnd() * 0.2]);
   }
-  const kuly = new THREE.InstancedMesh(kulGeo, mat(0x7a5634), kul.length), spice = new THREE.InstancedMesh(spicGeo, mat(0x6a4a2c), kul.length);
+  const kulMat = prknaMat([0.35, 1.2], 0xa89482, 4), spicMat = prknaMat([0.35, 0.3], 0x8a7868, 4);
+  const kuly = new THREE.InstancedMesh(kulGeo, kulMat, kul.length), spice = new THREE.InstancedMesh(spicGeo, spicMat, kul.length);
   kul.forEach(([x, zz, s], i) => { dm.position.set(x, 0, zz); dm.scale.set(1, s, 1); dm.rotation.set(0, rnd() * 3, 0); dm.updateMatrix(); kuly.setMatrixAt(i, dm.matrix); spice.setMatrixAt(i, dm.matrix); });
   palisada.add(kuly, spice);
   // vrata
@@ -251,7 +322,7 @@ export function postavSvet(scene) {
   for (const zz of [-3.9, 3.9]) box(0.25, 3, 0.25, 0x5a3a1e, 0.4, 1.5, zz, staj);
   const zlab = box(0.8, 0.6, 3, 0x5a3a1e, -3, 0.6, 0, staj); void zlab;
   box(0.6, 0.25, 2.8, slama, -3, 0.95, 0, staj);
-  const podestylka = new THREE.Mesh(new THREE.PlaneGeometry(4, 7.6), new THREE.MeshStandardMaterial({ color: 0xd6b864, roughness: 1, polygonOffset: true, polygonOffsetFactor: -1 }));
+  const podestylka = new THREE.Mesh(new THREE.PlaneGeometry(4, 7.6), slamaMat([2, 3.8], { polygonOffset: true, polygonOffsetFactor: -1 }));
   podestylka.rotation.x = -Math.PI / 2; podestylka.position.set(-1.6, 0.035, 0); staj.add(podestylka);
   S.body.stajKun = new THREE.Vector3(-11, 0, 2);
   S.body.stajHrac = new THREE.Vector3(-6.2, 0, 2.6);
@@ -336,6 +407,26 @@ export function postavSvet(scene) {
   kvitiKosik.add(new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.22, 0.25, 10), mat(0xa47a3a))); kvitiKosik.children[0].position.y = 0.13;
   for (let i = 0; i < 7; i++) { const kv = new THREE.Mesh(new THREE.SphereGeometry(0.08, 6, 4), mat([0xffd23f, 0xff6b6b, 0xffffff, 0x9b5de5][i % 4])); kv.position.set(Math.cos(i) * 0.15, 0.32, Math.sin(i) * 0.15); kvitiKosik.add(kv); }
   terc(kvitiKosik, 0.6, 0.2); S.obj.kvitiKosik = kvitiKosik;
+
+  // tráva kolem dvorce a na dvoře (mimo budovy, cesty a pole); vítr ji čeří
+  {
+    N.updateMatrixWorld(true);
+    const krabice = N.children.filter((o) => o !== palisada).map((o) => new THREE.Box3().setFromObject(o).expandByScalar(0.25));
+    const naCeste = (x, zz) => CESTY.some((c) => c.some(([a2, b2], i) => {
+      if (!i) return false; const [pa, pb] = c[i - 1]; const dx = a2 - pa, dz = b2 - pb, L = dx * dx + dz * dz;
+      const t = Math.max(0, Math.min(1, ((x - pa) * dx + (zz - pb) * dz) / L)); const ex = pa + dx * t - x, ez = pb + dz * t - zz; return ex * ex + ez * ez < 4.4;
+    }));
+    const body = [], v = new THREE.Vector3();
+    for (let pokus = 0; body.length < 40000 && pokus < 300000; pokus++) {
+      const a2 = rnd() * Math.PI * 2, r = Math.sqrt(rnd()) * 42, x = Math.cos(a2) * r, zz = 5 + Math.sin(a2) * r;
+      if (r > 22 && rnd() > (42 - r) / 20) continue; // k okraji řidne, ať nemá ostrou hranu
+      if (x > 22 || naCeste(x, zz)) continue;
+      v.set(x, 0.1, zz); if (krabice.some((k) => k.containsPoint(v))) continue;
+      body.push([x, zz]);
+    }
+    const vitr = { value: 0 }; S.animace.push((dt) => { vitr.value += dt; });
+    svet.add(trava(body, vitr));
+  }
 
   // ---------- Březové Hory ----------
   const BH = new THREE.Group(); BH.position.copy(B); svet.add(BH);
