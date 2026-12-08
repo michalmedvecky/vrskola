@@ -1,9 +1,10 @@
 // 3D svět pověsti: Neumětely (Horymírův dvorec s palisádou, stáj, stodola, pole), Březové Hory (šachty havířů),
-// Vltava s brodem a skála Vyšehradu s hradbami a knížecí síní. Všechno z jednoduchých tvarů, kreslí se v prohlížeči.
+// Vltava s brodem a skála Vyšehradu (skutečný tvar z výškopisu ČÚZK) s valem, palisádou a knížecí síní. Všechno z jednoduchých tvarů, kreslí se v prohlížeči.
 // Mapa (metry, +x = východ, +z = jih):
 //   Neumětely (0, 0) · pole na východ od dvorce · Březové Hory (−150, −90) · Vltava x 108–140 · Vyšehrad skála (178, −40), výška 24.
 import * as THREE from '../three.module.min.js';
 import { postavModel, dilyModelu, blizkeModely, instancuj, rozrizni, obalModelu } from './modely.js';
+import { TEREN } from './vysehrad-teren.js';
 
 export const VYSEHRAD = new THREE.Vector3(178, 24, -40);
 export const B = new THREE.Vector3(-150, 0, -90);
@@ -470,59 +471,61 @@ export function postavSvet(scene) {
 
   // ---------- Vyšehrad ----------
   const V = new THREE.Group(); svet.add(V);
-  const skalaGeo = new THREE.CylinderGeometry(38, 44, 24, 30, 4); const sp = skalaGeo.attributes.position;
-  for (let i = 0; i < sp.count; i++) {
-    const x = sp.getX(i), y = sp.getY(i), zz = sp.getZ(i); const r = Math.hypot(x, zz);
-    if (r > 30 && y < 11.9) { const k = 1 + (Math.sin(i * 12.9898) * 0.5) * 0.06; sp.setX(i, x * k); sp.setZ(i, zz * k); sp.setY(i, y + Math.cos(i * 7.1) * 0.8); }
+  // skutečný tvar skály nad Vltavou (výškopis ČÚZK DMR 5G, převedený nastroje/semik-vysehrad.py): temeno 24 m, sráz k řece
+  {
+    const T = TEREN, n = T.n, h = Uint8Array.from(atob(T.data), (c) => c.charCodeAt(0));
+    const g = new THREE.PlaneGeometry(T.krok * (n - 1), T.krok * (n - 1), n - 1, n - 1); g.rotateX(-Math.PI / 2);
+    g.translate(T.x0 + T.krok * (n - 1) / 2, 0, T.z0 + T.krok * (n - 1) / 2);
+    const p = g.attributes.position;
+    for (let i = 0; i < p.count; i++) p.setY(i, h[i] / 10 - (h[i] ? 0 : 0.05)); // okraj kousek pod zemí, ať nebliká
+    g.computeVertexNormals();
+    const tr = new THREE.Color(0x6aa84f), tr2 = new THREE.Color(0x7aae55), sk = new THREE.Color(0x8a7d6c), sk2 = new THREE.Color(0x6f6456), cesta = new THREE.Color(0xb8976a), c = new THREE.Color(), nn = g.attributes.normal, bv = [];
+    for (let i = 0; i < p.count; i++) {
+      const strm = 1 - nn.getY(i), sum = Math.sin(p.getX(i) * 0.9) * Math.cos(p.getZ(i) * 0.7) * 0.5 + 0.5;
+      c.copy(tr).lerp(tr2, sum * 0.6).lerp(sk, Math.min(1, Math.max(0, (strm - 0.12) * 4))).lerp(sk2, Math.min(1, Math.max(0, (strm - 0.45) * 3)) * sum);
+      const x = p.getX(i), dz = Math.abs(p.getZ(i) - VYSEHRAD.z); if (x > 206 && x < 266 && dz < 3.2) c.lerp(cesta, Math.min(1, (3.2 - dz) / 1.2)); // cesta po náspu
+      bv.push(c.r, c.g, c.b);
+    }
+    g.setAttribute('color', new THREE.Float32BufferAttribute(bv, 3));
+    const t = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1 })); t.receiveShadow = true; V.add(t);
   }
-  skalaGeo.computeVertexNormals();
-  const skala = new THREE.Mesh(skalaGeo, mat(0x8a7d6c)); skala.position.set(VYSEHRAD.x, 12, VYSEHRAD.z); V.add(skala);
-  const temeno = new THREE.Mesh(new THREE.CircleGeometry(37.6, 30), new THREE.MeshStandardMaterial({ color: 0x77a352, roughness: 1 })); temeno.rotation.x = -Math.PI / 2; temeno.position.set(VYSEHRAD.x, 24.03, VYSEHRAD.z); V.add(temeno);
   const nadvori = new THREE.Mesh(new THREE.CircleGeometry(20, 24), new THREE.MeshStandardMaterial({ color: 0xb8a27a, roughness: 1, polygonOffset: true, polygonOffsetFactor: -1 })); nadvori.rotation.x = -Math.PI / 2; nadvori.position.set(VYSEHRAD.x, 24.06, VYSEHRAD.z + 2); V.add(nadvori);
-  // rampa od východu
-  const rampa = new THREE.BufferGeometry();
-  const rx0 = 214, rx1 = 262, rz0 = VYSEHRAD.z - 5, rz1 = VYSEHRAD.z + 5;
-  const rv = [rx0, 24, rz0, rx0, 24, rz1, rx1, 0, rz1, rx1, 0, rz0, rx0, 0, rz0, rx0, 0, rz1];
-  rampa.setAttribute('position', new THREE.Float32BufferAttribute(rv, 3));
-  rampa.setIndex([0, 1, 2, 0, 2, 3, 0, 3, 4, 1, 5, 2, 0, 4, 5, 0, 5, 1]); rampa.computeVertexNormals();
-  V.add(new THREE.Mesh(rampa, new THREE.MeshStandardMaterial({ color: 0x9a8c78, roughness: 1, flatShading: true, side: THREE.DoubleSide })));
+  // cesta od východu po náspu (násep je součást terénu)
+  const rx0 = 214, rx1 = 262;
   const rampaCesta = new THREE.Mesh(new THREE.PlaneGeometry(Math.hypot(rx1 - rx0, 24), 4.2), new THREE.MeshStandardMaterial({ color: 0xb8976a, roughness: 1, polygonOffset: true, polygonOffsetFactor: -2 }));
   rampaCesta.rotation.order = 'ZXY'; rampaCesta.rotation.x = -Math.PI / 2; rampaCesta.rotation.z = 0; rampaCesta.position.set((rx0 + rx1) / 2, 12.04, VYSEHRAD.z);
   rampaCesta.rotateOnWorldAxis(new THREE.Vector3(0, 0, 1), Math.atan2(24, rx1 - rx0)); V.add(rampaCesta);
-  // hradby kolem nádvoří, brána na východě
-  const RH = 31, kamTex = texturaCanvas(128, 64, (g, w, h) => {
-    g.fillStyle = '#9b9285'; g.fillRect(0, 0, w, h);
-    for (let y = 0; y < h; y += 16) for (let x = (y / 16) % 2 ? -16 : 0; x < w; x += 32) { g.strokeStyle = '#6e665b'; g.lineWidth = 2; g.strokeRect(x, y, 32, 16); g.fillStyle = `rgba(0,0,0,${rnd() * 0.12})`; g.fillRect(x + 1, y + 1, 30, 14); }
-  }, [1, 1]);
-  const zedMat = new THREE.MeshStandardMaterial({ map: kamTex, roughness: 0.95 });
-  const segGeo = new THREE.BoxGeometry(1, 1, 1);
-  const segmenty = [], cimbury = [];
-  const nSeg = 64;
-  for (let i = 0; i < nSeg; i++) {
-    const a = (i / nSeg) * Math.PI * 2; if (Math.abs(Math.atan2(Math.sin(a), Math.cos(a))) < 0.13) continue; // brána na východě (a = 0 → +x)
-    const x = VYSEHRAD.x + Math.cos(a) * RH, zz = VYSEHRAD.z + Math.sin(a) * RH, len = (2 * Math.PI * RH) / nSeg + 0.15;
-    segmenty.push([x, zz, a, len]);
-    cimbury.push([x, zz, a]);
+  // hradiště: hliněný val s dřevěnou palisádou a strážními věžemi, brána na východě (kamenné hradby přišly až o staletí později)
+  const RH = 31, BRANA = 0.13;
+  const valGeo = new THREE.LatheGeometry([[RH + 3.2, -0.3], [RH + 1.4, 1.6], [RH - 0.6, 1.7], [RH - 3, -0.1]].map(([r, y]) => new THREE.Vector2(r, y)), 72, Math.PI / 2 + BRANA, Math.PI * 2 - 2 * BRANA);
+  const valTex = texturaCanvas(256, 64, (g, w, h) => {
+    g.fillStyle = '#6f7a42'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 900; i++) { g.fillStyle = rnd() < 0.5 ? 'rgba(92,70,40,0.35)' : 'rgba(120,150,70,0.35)'; g.fillRect(rnd() * w, rnd() * h, 2 + rnd() * 4, 1 + rnd() * 2); }
+  }, [24, 1]);
+  const val = new THREE.Mesh(valGeo, new THREE.MeshStandardMaterial({ map: valTex, roughness: 1, side: THREE.DoubleSide })); val.position.set(VYSEHRAD.x, 24, VYSEHRAD.z); val.receiveShadow = true; V.add(val);
+  // kůly na valu (po načtení modelů je nahradí opravdové kůly)
+  const kulyV = [];
+  for (let i = 0, nK = Math.round((2 * Math.PI * (RH + 0.6)) / 0.42); i < nK; i++) {
+    const a = (i / nK) * Math.PI * 2; if (Math.abs(Math.atan2(Math.sin(a), Math.cos(a))) < BRANA + 0.02) continue;
+    kulyV.push([VYSEHRAD.x + Math.cos(a) * (RH + 0.6), VYSEHRAD.z + Math.sin(a) * (RH + 0.6), 0.75 + rnd() * 0.1]);
   }
-  const zdi = new THREE.InstancedMesh(segGeo, zedMat, segmenty.length);
-  segmenty.forEach(([x, zz, a, len], i) => { dm.position.set(x, 24 + 1.9, zz); dm.rotation.set(0, -a + Math.PI / 2, 0); dm.scale.set(len, 3.8, 1.3); dm.updateMatrix(); zdi.setMatrixAt(i, dm.matrix); });
-  const cimb = new THREE.InstancedMesh(segGeo, zedMat, cimbury.length);
-  cimbury.forEach(([x, zz, a], i) => { dm.position.set(x, 24 + 4.2, zz); dm.rotation.set(0, -a + Math.PI / 2, 0); dm.scale.set(1.2, 0.9, 1.3); dm.updateMatrix(); cimb.setMatrixAt(i, dm.matrix); });
-  V.add(zdi, cimb);
-  const vezMat = zedMat, strVez = mat(0x8a3a2a);
-  for (let i = 0; i < 8; i++) {
-    const a = (i / 8) * Math.PI * 2 + (i === 0 ? 0.2 : 0); if (i === 0) continue;
-    const x = VYSEHRAD.x + Math.cos(a) * RH, zz = VYSEHRAD.z + Math.sin(a) * RH;
-    const v = new THREE.Mesh(new THREE.CylinderGeometry(2.2, 2.4, 7.5, 10), vezMat); v.position.set(x, 24 + 3.75, zz); V.add(v);
-    const s = new THREE.Mesh(new THREE.ConeGeometry(2.8, 3.2, 10), strVez); s.position.set(x, 24 + 9.1, zz); V.add(s);
-  }
-  for (const s of [-1, 1]) {
-    const x = VYSEHRAD.x + RH, zz = VYSEHRAD.z + s * 4.6;
-    const v = new THREE.Mesh(new THREE.BoxGeometry(4, 8.5, 4), vezMat); v.position.set(x, 24 + 4.25, zz); V.add(v);
-    const st = new THREE.Mesh(new THREE.ConeGeometry(3.2, 3.4, 4), strVez); st.position.set(x, 24 + 10.2, zz); st.rotation.y = Math.PI / 4; V.add(st);
-  }
-  box(1.6, 1.6, 5.4, zedMat, VYSEHRAD.x + RH, 24 + 6.6, VYSEHRAD.z, V);
-  const brana = box(0.5, 5.2, 7.4, doskaVrataMat, VYSEHRAD.x + RH, 24 + 2.6, VYSEHRAD.z, V); brana.visible = false;
+  const kulyVal = new THREE.InstancedMesh(kulGeo, kulMat, kulyV.length), spiceVal = new THREE.InstancedMesh(spicGeo, spicMat, kulyV.length);
+  kulyV.forEach(([x, zz, s2], i) => { dm.position.set(x, 24 + 1.55, zz); dm.scale.set(1, s2, 1); dm.rotation.set(0, rnd() * 3, 0); dm.updateMatrix(); kulyVal.setMatrixAt(i, dm.matrix); spiceVal.setMatrixAt(i, dm.matrix); });
+  V.add(kulyVal, spiceVal);
+  // dřevěné strážní věže na valu
+  const trámMat = mat(0x5a3a1e), strVez = slamaMat([1, 1], { color: 0xc8a868 });
+  const vez = (x, zz, vys, sir, rot) => {
+    const g = new THREE.Group(); g.position.set(x, 24, zz); g.rotation.y = rot; V.add(g);
+    for (const sx of [-1, 1]) for (const sz of [-1, 1]) box(0.32, vys, 0.32, trámMat, sx * sir / 2, vys / 2, sz * sir / 2, g);
+    box(sir + 0.6, 0.25, sir + 0.6, doskyMat, 0, vys - 2.2, 0, g);                  // ochoz
+    for (const [px, pz, w, d] of [[0, sir / 2 + 0.3, sir + 0.6, 0.12], [0, -sir / 2 - 0.3, sir + 0.6, 0.12], [sir / 2 + 0.3, 0, 0.12, sir + 0.6], [-sir / 2 - 0.3, 0, 0.12, sir + 0.6]]) box(w, 1.1, d, doskyMat, px, vys - 1.6, pz, g);
+    const st = new THREE.Mesh(new THREE.ConeGeometry(sir * 0.95, 2.2, 4), strVez); st.position.y = vys + 1.1; st.rotation.y = Math.PI / 4; g.add(st);
+    return g;
+  };
+  for (let i = 1; i < 8; i++) { const a = (i / 8) * Math.PI * 2; vez(VYSEHRAD.x + Math.cos(a) * (RH + 0.6), VYSEHRAD.z + Math.sin(a) * (RH + 0.6), 8.2, 2.6, -a); }
+  for (const s2 of [-1, 1]) vez(VYSEHRAD.x + RH + 0.6, VYSEHRAD.z + s2 * 4.4, 8.8, 3, 0);
+  box(1.2, 1.2, 6.4, trámMat, VYSEHRAD.x + RH + 0.6, 24 + 6.0, VYSEHRAD.z, V); // trám nad branou
+  const brana = box(0.5, 5.2, 5.6, doskaVrataMat, VYSEHRAD.x + RH, 24 + 2.6, VYSEHRAD.z, V); brana.visible = false;
   S.zavriBranu = (z) => { brana.visible = z; };
   // knížecí síň na severu nádvoří (otevřená k jihu)
   const sin = new THREE.Group(); sin.position.set(VYSEHRAD.x, 24, VYSEHRAD.z - 20); V.add(sin);
@@ -629,6 +632,9 @@ export function postavSvet(scene) {
       const mm = kul.map(([x, zz, s]) => new THREE.Matrix4().compose(new THREE.Vector3(x, 0, zz), new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), Math.random() * 6.3), new THREE.Vector3(1.1, s, 1.1)));
       instancuj(palisada, d, mm);
       kuly.visible = false; spice.visible = false;
+      const mv = kulyV.map(([x, zz, s2]) => new THREE.Matrix4().compose(new THREE.Vector3(x, 24 + 1.5, zz), new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), Math.random() * 6.3), new THREE.Vector3(1.1, s2, 1.1)));
+      instancuj(V, d, mv);
+      kulyVal.visible = false; spiceVal.visible = false;
     });
     // opuštěná chalupa u Březových Hor (lidé nechali pole a šli kopat)
     zkus('chalupa', (gl) => dej(BH, postavModel(gl, { sirka: 6.5 }), -34, 0, 22, 0.6));
