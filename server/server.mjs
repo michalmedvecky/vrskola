@@ -60,6 +60,9 @@ mkdirSync(DATA_DIR, { recursive: true });
 // Dukáty a dostihy spolu (profily, klub, zprávy, dárky, společný dostih) – samostatný modul vedle tohoto souboru
 const { dostihy } = await import(pathToFileURL(resolve(HERE, 'dostihy.mjs')).href);
 const dostihyApi = dostihy({ dataDir: DATA_DIR, send: (...a) => send(...a) });
+// Příprava na talentovky (muzikál): synchronizace postupu mezi zařízeními pod kódem
+const { muzikal } = await import(pathToFileURL(resolve(HERE, 'muzikal.mjs')).href);
+const muzikalApi = muzikal({ dataDir: DATA_DIR, send: (...a) => send(...a) });
 const SCORES_FILE = join(DATA_DIR, 'vysledky.json'), KEY_FILE = join(DATA_DIR, 'klic');
 const SECRET = (() => {
   if (existsSync(KEY_FILE)) return readFileSync(KEY_FILE, 'utf8').trim();
@@ -232,6 +235,7 @@ const server = http.createServer(async (req, res) => {
     if (limited(ip)) return send(res, 429, { chyba: 'moc požadavků, zkus to za chvíli' });
 
     if (await dostihyApi.obsluz(req, res, url, path)) return;
+    if (await muzikalApi.obsluz(req, res, url, path)) return;
     if (req.method === 'GET' && path === '/api/pohadky'){
       if (!POHADKY_SEZNAM) return send(res, 404, { chyba: 'pohádky nejsou nastavené' });
       try {

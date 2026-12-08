@@ -310,6 +310,31 @@ configMapGenerator:
       - web/tomas/data/finance.json
       - web/tomas/data/ukoly.json
       - web/tomas/data/vyzva.json
+  - name: vrskola-muzikal   # Cesta na jeviště: příprava na teoretickou část talentovek (muzikálové herectví) na /muzikal/, PC + telefon + VR
+    files:
+      - web/muzikal/index.html
+      - web/muzikal/styl.css
+      - web/muzikal/hra.js
+      - web/muzikal/jadro.js
+      - web/muzikal/hudba.js
+      - web/muzikal/osnova.js
+      - web/muzikal/ulohy.js
+      - web/muzikal/zvuk.js
+      - web/muzikal/mikrofon.js
+      - web/muzikal/sync.js
+      - web/muzikal/kresby.js
+      - web/muzikal/text3d.js
+      - web/muzikal/vr.js
+      - web/muzikal/noty.woff2        # podmnožina písma Bravura (SIL OFL) pro notový zápis
+      - web/muzikal/noty-LICENCE.txt
+      - web/muzikal/manifest.json
+      - web/muzikal/ikona.svg
+  - name: vrskola-muzikal-data   # lekce, pojmy, skladatelé a cíl (datum zkoušky 13. 1. 2027), servíruje se z /muzikal/data/
+    files:
+      - web/muzikal/data/kurz.json
+      - web/muzikal/data/nazvoslovi.json
+      - web/muzikal/data/dejiny.json
+      - web/muzikal/data/cil.json
   - name: vrskola-semik   # samostatný 3D zážitek Šemík a Horymír na /semik/ (pověst ve VR na Questu, i PC/tablet; three.js z /three.module.min.js)
     files:
       - web/semik/index.html
@@ -564,4 +589,5 @@ configMapGenerator:
     files:
       - server/server.mjs
       - server/dostihy.mjs     # Dukáty a dostihy spolu: profily, klub, zprávy, dárky, společný dostih
+      - server/muzikal.mjs     # Příprava na talentovky: jeden postup na telefonu, PC i v Questu (kód)
       - web/sada.js
