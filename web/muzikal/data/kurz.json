@@ -1,0 +1,361 @@
+{
+  "oddily": [
+    { "id": "test", "nazev": "Písemný test z hudební nauky", "popis": "45–60 minut, noty, stupnice, intervaly, akordy, takt a diktát", "barva": "zlata" },
+    { "id": "nauka", "nazev": "Nauka, rytmus a sluch", "popis": "pojmy, italské názvy, tleskání, zpěv a poznávání sluchem", "barva": "ruzova" },
+    { "id": "dejiny", "nazev": "Dějiny a kultura", "popis": "skladatelé a všeobecný přehled", "barva": "modra" }
+  ],
+  "temata": [
+    {
+      "id": "noty", "oddil": "test", "nazev": "Noty a pomlky", "ikona": "🎵", "vaha": 1.3,
+      "pozadavek": "Čitelné a správné psaní not a pomlk (i jejich hodnot) v houslovém a basovém klíči, včetně not s béčky a křížky.",
+      "lekce": [
+        { "nadpis": "Osnova a dva klíče", "text": "Noty píšeme do <b>osnovy</b> – pět linek a čtyři mezery. Linky počítáme <b>zdola</b>. Klíč na začátku řekne, který tón kde leží.<ul><li><b>Houslový klíč (G)</b> se točí kolem 2. linky: tam leží <b>g¹</b>.</li><li><b>Basový klíč (F)</b> má dvě tečky kolem 4. linky: tam leží <b>f</b> (malé).</li></ul>Mezi nimi leží <b>c¹</b> – v houslovém na 1. pomocné lince pod osnovou, v basovém na 1. pomocné lince nad ní.", "noty": { "klic": "g", "zapis": "c1 d1 e1 f1 g1 a1 h1 c2", "popisky": true }, "zvuk": { "zapis": "c1 d1 e1 f1 g1 a1 h1 c2", "tempo": 120 } },
+        { "nadpis": "Basový klíč", "text": "V basovém klíči leží na spodní lince <b>G</b> (velké), na prostřední <b>d</b>, na horní <b>a</b>. Pomůcka pro linky zdola: <b>G – H – d – f – a</b> („<i>Gustav Hraje Do Flašinetu Arie</i>“), mezery: <b>A – c – e – g</b>.", "noty": { "klic": "f", "zapis": "G-1 A-1 H-1 c0 d0 e0 f0 g0 a0 h0 c1", "popisky": true } },
+        { "nadpis": "Linky v houslovém klíči", "text": "Linky zdola: <b>e¹ – g¹ – h¹ – d² – f²</b> („<i>Eva Gustovala Hrušky, Daniel Fíky</i>“). Mezery: <b>f¹ – a¹ – c² – e²</b> – dohromady slovo <b>FACE</b>. Nad osnovou pokračuje g², a², h²…", "noty": { "klic": "g", "zapis": "e1 g1 h1 d2 f2 | f1 a1 c2 e2", "popisky": true } },
+        { "nadpis": "Křížky a béčka", "text": "<b>Křížek ♯</b> tón zvýší o půltón a přidá <b>-is</b>: c → cis, f → fis. <b>Béčko ♭</b> sníží o půltón a přidá <b>-es</b>: d → des, g → ges. Výjimky: <b>e → es</b>, <b>a → as</b>, <b>h → b</b>. <b>Odrážka ♮</b> posuvku ruší. Posuvka se píše <b>před</b> notu, na stejnou linku nebo mezeru.", "noty": { "klic": "g", "zapis": "cis1 fis1 gis1 | es1 as1 b1 | des2 h1", "popisky": true }, "otazka": { "text": "Jak se jmenuje tón h snížený béčkem?", "moznosti": ["b", "hes", "his", "bes"], "spravne": 0, "vysvetleni": "h + béčko = b. Je to jedna ze tří výjimek (es, as, b)." } },
+        { "nadpis": "Hodnoty not", "text": "<b>Celá</b> (prázdná bez nožičky) = 4 doby, <b>půlová</b> (prázdná s nožičkou) = 2 doby, <b>čtvrťová</b> (plná s nožičkou) = 1 doba, <b>osminová</b> (s praporkem) = ½ doby, <b>šestnáctinová</b> (dva praporky) = ¼ doby. <b>Tečka</b> za notou prodlouží notu o polovinu: půlová s tečkou = 3 doby.<br>Nožička: noty pod 3. linkou mají nožičku <b>nahoru vpravo</b>, od 3. linky výš <b>dolů vlevo</b>.", "noty": { "klic": "g", "zapis": "g1/1 | g1/2 g1/4 g1/8 g1/16 g1/16 | g1/2. g1/4" } },
+        { "nadpis": "Pomlky", "text": "Pomlka = ticho stejné délky jako nota. <b>Celá pomlka visí</b> pod 4. linkou, <b>půlová sedí</b> na 3. lince (pomůcka: celá je těžší, tak visí). Čtvrťová je klikatá, osminová má jeden „háček“, šestnáctinová dva.", "noty": { "klic": "g", "zapis": "r/1 | r/2 r/4 r/8 r/16 r/16" }, "otazka": { "text": "Která pomlka visí pod 4. linkou?", "moznosti": ["celá", "půlová", "čtvrťová", "osminová"], "spravne": 0, "vysvetleni": "Celá pomlka visí, půlová sedí na 3. lince." } }
+      ],
+      "dovednosti": [
+        { "id": "g-urci", "nazev": "Přečti notu v houslovém klíči", "gen": "notaUrci", "klic": "g", "posuvky": false },
+        { "id": "g-zapis", "nazev": "Napiš notu v houslovém klíči", "gen": "notaZapis", "klic": "g", "posuvky": false },
+        { "id": "f-urci", "nazev": "Přečti notu v basovém klíči", "gen": "notaUrci", "klic": "f", "posuvky": false },
+        { "id": "f-zapis", "nazev": "Napiš notu v basovém klíči", "gen": "notaZapis", "klic": "f", "posuvky": false },
+        { "id": "posuvky", "nazev": "Noty s křížky a béčky", "geny": ["notaUrci", "notaZapis"], "klic": "oba", "posuvky": true },
+        { "id": "hodnoty", "nazev": "Hodnoty not a pomlk", "gen": "hodnoty" }
+      ]
+    },
+    {
+      "id": "stupnice", "oddil": "test", "nazev": "Stupnice", "ikona": "🪜", "vaha": 1.3,
+      "pozadavek": "Určení nebo zápis stupnic od pevně stanoveného tónu dle sluchu; praktická orientace ve všech durových a mollových stupnicích s křížky a béčky.",
+      "lekce": [
+        { "nadpis": "Durová stupnice", "text": "Stupnice má 8 tónů (stupňů I–VIII). Durová stupnice má <b>půltóny mezi III.–IV. a VII.–VIII.</b> stupněm, jinde celé tóny. Schéma: <b>1 – 1 – ½ – 1 – 1 – 1 – ½</b>. C dur hraje jen bílé klávesy.", "noty": { "klic": "g", "zapis": "c1 d1 e1 f1 g1 a1 h1 c2", "popisky": true }, "zvuk": { "zapis": "c1 d1 e1 f1 g1 a1 h1 c2", "tempo": 132 } },
+        { "nadpis": "Křížkové tóniny", "text": "Každá další křížková tónina začíná o <b>kvintu výš</b>: C – G – D – A – E – H – Fis – Cis. Křížky přibývají v pořadí <b>fis, cis, gis, dis, ais, eis, his</b>.<br>Pomůcka: <i>„<b>G</b>ustav <b>D</b>ostal <b>A</b>uto, <b>E</b>va <b>H</b>ned <b>Fi</b>čela <b>Ci</b>zinou“</i>. Poslední křížek je vždy <b>VII. stupeň</b> – o půltón pod tónikou (G dur: fis).", "noty": { "klic": "g", "predz": 2, "zapis": "d1 e1 fis1 g1 a1 h1 cis2 d2", "popisky": true } },
+        { "nadpis": "Béčkové tóniny", "text": "Béčkové tóniny jdou o <b>kvartu výš</b> (o kvintu dolů): C – F – B – Es – As – Des – Ges – Ces. Béčka přibývají v pořadí <b>b, es, as, des, ges, ces, fes</b> (obráceně než křížky). Předposlední béčko = jméno tóniny (3 béčka b, es, as → <b>Es</b> dur). Jen F dur (1 béčko) si musíš pamatovat.", "noty": { "klic": "g", "predz": -3, "zapis": "es1 f1 g1 as1 b1 c2 d2 es2", "popisky": true } },
+        { "nadpis": "Mollové stupnice", "text": "Mollová <b>přirozená (aiolská)</b> má půltóny mezi <b>II.–III. a V.–VI.</b> Každá moll má <b>paralelní dur</b> se stejným předznamenáním – leží o <b>malou tercii výš</b> (a moll ↔ C dur, e moll ↔ G dur, d moll ↔ F dur).<ul><li><b>Harmonická</b> moll: zvýšený VII. stupeň (a moll: gis).</li><li><b>Melodická</b> moll: nahoru zvýšený VI. a VII. (fis, gis), dolů jako přirozená.</li></ul>", "noty": { "klic": "g", "zapis": "a1 h1 c2 d2 e2 f2 gis2 a2", "popisky": true }, "zvuk": { "zapis": "a1 h1 c2 d2 e2 f2 gis2 a2", "tempo": 132 } },
+        { "nadpis": "Dur, nebo moll – sluchem", "text": "Dur zní <b>jasně a vesele</b>, moll <b>smutně, tmavě</b>. Rozhoduje <b>tercie</b> od tóniky: v dur velká (c–e), v moll malá (c–es). Harmonická moll má navíc „orientální“ skok mezi VI. a VII. stupněm (f–gis).", "zvuk": { "zapis": "c1 d1 e1 f1 g1 a1 h1 c2 r/2 c1 d1 es1 f1 g1 as1 b1 c2", "tempo": 150 } }
+      ],
+      "dovednosti": [
+        { "id": "predz", "nazev": "Tónina a předznamenání", "gen": "predznamenani" },
+        { "id": "tony", "nazev": "Tóny a stupně stupnice", "gen": "tonyStupnice" },
+        { "id": "zapis", "nazev": "Zapiš stupnici", "gen": "stupniceZapis" },
+        { "id": "urci", "nazev": "Urči stupnici z not", "gen": "stupniceUrci" },
+        { "id": "sluch", "nazev": "Dur, nebo moll? (sluchem)", "gen": "stupniceSluch", "zvuk": true }
+      ]
+    },
+    {
+      "id": "intervaly", "oddil": "test", "nazev": "Intervaly", "ikona": "💞", "vaha": 1.3,
+      "pozadavek": "Určení nebo zápis základních intervalů od pevně stanoveného tónu dle sluchu; rozpoznání čistých, velkých a malých intervalů.",
+      "lekce": [
+        { "nadpis": "Co je interval", "text": "Interval = vzdálenost dvou tónů. Jméno má podle počtu stupňů (oba krajní počítáme): <b>prima</b> 1, <b>sekunda</b> 2, <b>tercie</b> 3, <b>kvarta</b> 4, <b>kvinta</b> 5, <b>sexta</b> 6, <b>septima</b> 7, <b>oktáva</b> 8. Od c: c–d sekunda, c–e tercie, c–g kvinta.", "noty": { "klic": "g", "zapis": "[c1] [c1 d1] [c1 e1] [c1 f1] [c1 g1] [c1 a1] [c1 h1] [c1 c2]" } },
+        { "nadpis": "Čisté, velké, malé", "text": "<b>Čisté</b> jsou prima, kvarta, kvinta, oktáva. <b>Velké a malé</b> jsou sekunda, tercie, sexta, septima. Pomůcka: <b>od c v C dur jsou všechny intervaly čisté nebo velké</b>. Malý = o půltón menší než velký.<table class='tab'><tr><th>interval</th><th>půltónů</th><th>od c</th></tr><tr><td>m2 / v2</td><td>1 / 2</td><td>des / d</td></tr><tr><td>m3 / v3</td><td>3 / 4</td><td>es / e</td></tr><tr><td>č4</td><td>5</td><td>f</td></tr><tr><td>č5</td><td>7</td><td>g</td></tr><tr><td>m6 / v6</td><td>8 / 9</td><td>as / a</td></tr><tr><td>m7 / v7</td><td>10 / 11</td><td>b / h</td></tr><tr><td>č8</td><td>12</td><td>c</td></tr></table>" },
+        { "nadpis": "Jak postavit interval od tónu", "text": "1) Napočítej <b>stupně</b> (písmena): od e tercie → e, f, <b>g</b>. 2) Zkontroluj <b>půltóny</b>: e–g jsou 3 půltóny = malá tercie. Chceš velkou (4)? → <b>gis</b>. Písmeno se nemění, upravíš jen křížek/béčko.<br>Pomůcka: představ si durovou stupnici od dolního tónu – její tóny jsou čisté a velké intervaly (E dur: e, fis, <b>gis</b>, a, h, cis, dis).", "noty": { "klic": "g", "zapis": "[e1 g1]/2 [e1 gis1]/2", "popisky": false }, "otazka": { "text": "Velká tercie od d je…", "moznosti": ["fis", "f", "es", "e"], "spravne": 0, "vysvetleni": "d, e, f → tercie. d–f = 3 půltóny (malá), velká je o půltón víc: fis." } },
+        { "nadpis": "Intervaly sluchem – písničky", "text": "Pomůže začátek známé melodie:<ul><li><b>m2</b> – Čelisti, „Pro Elišku“ (e–dis)</li><li><b>v2</b> – „Bratře Kubo“, „Happy Birthday“ (po opakovaném tónu)</li><li><b>m3</b> – kukačka „ku-kuk“, „Greensleeves“</li><li><b>v3</b> – „Oh, When the Saints“</li><li><b>č4</b> – svatební pochod „Here Comes the Bride“</li><li><b>č5</b> – „Twinkle, Twinkle, Little Star“ (Ah vous dirai-je, maman)</li><li><b>v6</b> – „My Bonnie“</li><li><b>m7</b> – původní znělka Star Treku</li><li><b>č8</b> – „Somewhere Over the Rainbow“</li></ul>Hlavně: <b>čisté znějí prázdně, velké jasně, malé tmavě, septimy a sekundy ostře</b>.", "zvuk": { "zapis": "c1/2 g1/2 r/2 c1/2 e1/2 r/2 c1/2 es1/2 r/2 c1/2 c2/2", "tempo": 100 } }
+      ],
+      "dovednosti": [
+        { "id": "urci", "nazev": "Urči interval z not", "gen": "intervalUrci" },
+        { "id": "zapis", "nazev": "Postav interval od tónu", "gen": "intervalZapis" },
+        { "id": "pocty", "nazev": "Půltóny a druhy intervalů", "typ": "teorie" },
+        { "id": "sluch", "nazev": "Interval sluchem", "gen": "intervalSluch", "zvuk": true }
+      ],
+      "otazky": [
+        { "text": "Kolik půltónů má velká tercie?", "moznosti": ["4", "3", "5", "2"], "spravne": 0, "vysvetleni": "Velká tercie = 4 půltóny (c–e). Malá = 3." },
+        { "text": "Kolik půltónů má čistá kvinta?", "moznosti": ["7", "5", "6", "8"], "spravne": 0, "vysvetleni": "Čistá kvinta = 7 půltónů (c–g)." },
+        { "text": "Kolik půltónů má čistá kvarta?", "moznosti": ["5", "4", "6", "7"], "spravne": 0, "vysvetleni": "Čistá kvarta = 5 půltónů (c–f)." },
+        { "text": "Kolik půltónů má malá septima?", "moznosti": ["10", "11", "9", "8"], "spravne": 0, "vysvetleni": "Malá septima = 10 půltónů (c–b). Velká = 11 (c–h)." },
+        { "text": "Kolik půltónů má malá sexta?", "moznosti": ["8", "9", "7", "10"], "spravne": 0, "vysvetleni": "Malá sexta = 8 půltónů (c–as), velká 9 (c–a)." },
+        { "text": "Které intervaly mohou být čisté?", "moznosti": ["prima, kvarta, kvinta, oktáva", "sekunda, tercie, sexta, septima", "jen kvinta a oktáva", "tercie a sexta"], "spravne": 0, "vysvetleni": "Čisté jsou 1, 4, 5, 8. Velké/malé jsou 2, 3, 6, 7." },
+        { "text": "Který interval vznikne mezi c a g?", "moznosti": ["čistá kvinta", "čistá kvarta", "velká sexta", "velká tercie"], "spravne": 0, "vysvetleni": "c, d, e, f, g = 5 stupňů → kvinta; 7 půltónů → čistá." },
+        { "text": "Interval o 12 půltónech se jmenuje…", "moznosti": ["čistá oktáva", "velká septima", "čistá prima", "velká nona"], "spravne": 0, "vysvetleni": "Oktáva = stejný tón o 8 stupňů výš, 12 půltónů." },
+        { "text": "Malá sekunda je totéž co…", "moznosti": ["půltón", "celý tón", "tercie", "kvarta"], "spravne": 0, "vysvetleni": "Malá sekunda = 1 půltón (e–f, h–c)." },
+        { "text": "Velká sekunda je totéž co…", "moznosti": ["celý tón", "půltón", "malá tercie", "tritón"], "spravne": 0, "vysvetleni": "Velká sekunda = 2 půltóny = celý tón." },
+        { "text": "Mezi kterými bílými klávesami je jen půltón?", "moznosti": ["e–f a h–c", "c–d a f–g", "d–e a a–h", "g–a a c–d"], "spravne": 0, "vysvetleni": "Mezi e–f a h–c není černá klávesa, proto je to půltón." },
+        { "text": "Interval o 6 půltónech (tritón) je…", "moznosti": ["zvětšená kvarta / zmenšená kvinta", "čistá kvinta", "velká sexta", "malá tercie"], "spravne": 0, "vysvetleni": "6 půltónů = tritón: zvětšená kvarta (c–fis) nebo zmenšená kvinta (c–ges)." }
+      ]
+    },
+    {
+      "id": "kvintakordy", "oddil": "test", "nazev": "Kvintakordy a obraty", "ikona": "🎹", "vaha": 1.3,
+      "pozadavek": "Určení nebo zápis durových a mollových kvintakordů a jejich obratů od pevně stanoveného tónu dle sluchu; znalost čtyř druhů kvintakordu.",
+      "lekce": [
+        { "nadpis": "Kvintakord = dvě tercie", "text": "Kvintakord vznikne ze dvou tercií nad sebou. Krajní tóny tvoří <b>kvintu</b>. Čtyři druhy:<ul><li><b>durový</b>: velká + malá tercie (c – e – g)</li><li><b>mollový</b>: malá + velká (c – es – g)</li><li><b>zvětšený</b>: velká + velká (c – e – gis)</li><li><b>zmenšený</b>: malá + malá (c – es – ges)</li></ul>", "noty": { "klic": "g", "zapis": "[c1 e1 g1]/2 [c1 es1 g1]/2 [c1 e1 gis1]/2 [c1 es1 ges1]/2" }, "zvuk": { "zapis": "[c1 e1 g1]/2 [c1 es1 g1]/2 [c1 e1 gis1]/2 [c1 es1 ges1]/2", "tempo": 60 } },
+        { "nadpis": "Obraty", "text": "Když nejnižší tón přeložíme o oktávu nahoru, vznikne <b>obrat</b>:<ul><li><b>Sextakord</b> (1. obrat): dole je tercie akordu. Od basu tercie + sexta (e – g – c).</li><li><b>Kvartsextakord</b> (2. obrat): dole je kvinta. Od basu kvarta + sexta (g – c – e).</li></ul>Jak poznat obrat v notách: <b>kde je kvarta, tam je kořen nahoře nad ní</b>. Samé tercie = základní tvar.", "noty": { "klic": "g", "zapis": "[c1 e1 g1]/2 [e1 g1 c2]/2 [g1 c2 e2]/2" }, "zvuk": { "zapis": "[c1 e1 g1]/2 [e1 g1 c2]/2 [g1 c2 e2]/2", "tempo": 60 } },
+        { "nadpis": "Stavíme od daného tónu", "text": "Zadání „postav <b>mollový sextakord od e</b>“ znamená: <b>e je nejnižší tón</b> (bas).<ul><li>durový: v3 + č5 → zákl.; m3 + m6 → sextakord; č4 + v6 → kvartsextakord</li><li>mollový: m3 + č5 → zákl.; v3 + v6 → sextakord; č4 + m6 → kvartsextakord</li></ul>Mollový sextakord od e: v3 (gis) + v6 (cis) → <b>e – gis – cis</b> (je to cis moll v 1. obratu).", "noty": { "klic": "g", "zapis": "[e1 gis1 cis2]/1", "popisky": false } },
+        { "nadpis": "Dur a moll sluchem", "text": "Durový kvintakord zní <b>jasně, stabilně</b>, mollový <b>smutně</b>. Zvětšený zní <b>napjatě, „pohádkově“</b>, zmenšený <b>úzkostně, jako by spadl</b>. Poslouchej prostřední tón – rozhoduje tercie.", "zvuk": { "zapis": "[d1 fis1 a1]/2 r/4 [d1 f1 a1]/2 r/4 [g1 h1 d2]/2 r/4 [g1 b1 d2]/2", "tempo": 70 } }
+      ],
+      "dovednosti": [
+        { "id": "urci", "nazev": "Urči akord a obrat z not", "gen": "akordUrci", "akordy": ["dur", "moll", "dur6", "moll6", "dur64", "moll64", "zv", "zm"] },
+        { "id": "zapis", "nazev": "Postav kvintakord nebo obrat od tónu", "gen": "akordZapis", "akordy": ["dur", "moll", "dur6", "moll6", "dur64", "moll64", "zv", "zm"] },
+        { "id": "teorie", "nazev": "Druhy a stavba kvintakordů", "typ": "teorie" },
+        { "id": "sluch", "nazev": "Dur, nebo moll akord? (sluchem)", "gen": "akordSluch", "akordy": ["dur", "moll"], "zvuk": true },
+        { "id": "sluch4", "nazev": "Čtyři druhy kvintakordu sluchem", "gen": "akordSluch", "akordy": ["dur", "moll", "zv", "zm"], "zvuk": true }
+      ],
+      "otazky": [
+        { "text": "Z jakých tercií se skládá durový kvintakord (zdola)?", "moznosti": ["velká + malá", "malá + velká", "velká + velká", "malá + malá"], "spravne": 0, "vysvetleni": "Dur: dole velká tercie (c–e), nahoře malá (e–g)." },
+        { "text": "Z jakých tercií se skládá mollový kvintakord (zdola)?", "moznosti": ["malá + velká", "velká + malá", "malá + malá", "velká + velká"], "spravne": 0, "vysvetleni": "Moll: dole malá tercie (a–c), nahoře velká (c–e)." },
+        { "text": "Zvětšený kvintakord tvoří…", "moznosti": ["dvě velké tercie", "dvě malé tercie", "velká a malá tercie", "kvarta a sexta"], "spravne": 0, "vysvetleni": "Zvětšený: v3 + v3, krajní tóny tvoří zvětšenou kvintu (c–e–gis)." },
+        { "text": "Zmenšený kvintakord tvoří…", "moznosti": ["dvě malé tercie", "dvě velké tercie", "malá a velká tercie", "tercie a kvarta"], "spravne": 0, "vysvetleni": "Zmenšený: m3 + m3, krajní tóny tvoří zmenšenou kvintu (h–d–f)." },
+        { "text": "Jak se jmenuje 1. obrat kvintakordu?", "moznosti": ["sextakord", "kvartsextakord", "septakord", "kvintsextakord"], "spravne": 0, "vysvetleni": "1. obrat = sextakord (dole tercie akordu), 2. obrat = kvartsextakord." },
+        { "text": "Jak se jmenuje 2. obrat kvintakordu?", "moznosti": ["kvartsextakord", "sextakord", "terckvartakord", "sekundakord"], "spravne": 0, "vysvetleni": "2. obrat = kvartsextakord: od basu kvarta a sexta (g–c–e)." },
+        { "text": "Které tóny tvoří C dur kvintakord?", "moznosti": ["c – e – g", "c – es – g", "c – f – a", "c – e – a"], "spravne": 0, "vysvetleni": "C dur: c, e, g (I., III. a V. stupeň)." },
+        { "text": "Které tóny tvoří a moll kvintakord?", "moznosti": ["a – c – e", "a – cis – e", "a – c – es", "a – d – f"], "spravne": 0, "vysvetleni": "a moll: a, c, e." },
+        { "text": "e – g – c je…", "moznosti": ["C dur sextakord", "e moll kvintakord", "C dur kvartsextakord", "a moll sextakord"], "spravne": 0, "vysvetleni": "Kvarta g–c → kořen je c (nad kvartou). Dole je tercie e → 1. obrat = sextakord C dur." },
+        { "text": "Krajní tóny durového kvintakordu tvoří…", "moznosti": ["čistou kvintu", "velkou sextu", "malou septimu", "čistou kvartu"], "spravne": 0, "vysvetleni": "Proto se mu říká KVINTakord." }
+      ]
+    },
+    {
+      "id": "septakord", "oddil": "test", "nazev": "Dominantní septakord", "ikona": "🌙", "vaha": 1.3,
+      "pozadavek": "Určení nebo zápis dominantního septakordu a jeho obratů od pevně stanoveného tónu dle sluchu.",
+      "lekce": [
+        { "nadpis": "Septakord = čtyři tóny", "text": "<b>Dominantní septakord (D⁷)</b> má 4 tóny: <b>durový kvintakord + malá septima</b> (od basu v3, č5, m7). Stavíme ho na <b>V. stupni</b> (dominantě) tóniny. V C dur: <b>g – h – d – f</b>. Zní napjatě a „chce“ se rozvést do tóniky (C dur).", "noty": { "klic": "g", "zapis": "[g1 h1 d2 f2]/2 [c2 e2 g2]/2" }, "zvuk": { "zapis": "[g1 h1 d2 f2]/2 [c2 e2 g2]/2", "tempo": 60 } },
+        { "nadpis": "Tři obraty D⁷", "text": "<ul><li><b>Základní tvar D⁷</b>: g – h – d – f (samé tercie)</li><li><b>Kvintsextakord D⁶₅</b> (1. obrat): h – d – f – g</li><li><b>Terckvartakord D⁴₃</b> (2. obrat): d – f – g – h</li><li><b>Sekundakord D²</b> (3. obrat): f – g – h – d</li></ul>Jak poznat obrat: najdi <b>sekundu</b> (g–f nebo f–g). <b>Horní tón sekundy je kořen</b> (g). Jména říkají intervaly od basu: kvint-sext, terc-kvart, sekunda.", "noty": { "klic": "g", "zapis": "[g1 h1 d2 f2]/2 [h1 d2 f2 g2]/2 [d1 f1 g1 h1]/2 [f1 g1 h1 d2]/2" } },
+        { "nadpis": "D⁷ od daného tónu", "text": "Od basu:<ul><li>D⁷: v3 + č5 + m7</li><li>D⁶₅: m3 + zm5 + m6</li><li>D⁴₃: m3 + č4 + v6</li><li>D²: v2 + zv4 + v6</li></ul>Bezpečný postup: urči, který tón akordu je v basu, najdi kořen, postav D⁷ v základním tvaru (dur kvintakord + m7) a přeskládej.<br>Příklad: <b>D⁷ v G dur</b> → V. stupeň d → d – fis – a – c.", "noty": { "klic": "g", "predz": 1, "zapis": "[d1 fis1 a1 c2]/1", "popisky": false }, "otazka": { "text": "Na kterém stupni stupnice stavíme dominantní septakord?", "moznosti": ["V.", "IV.", "I.", "VII."], "spravne": 0, "vysvetleni": "Dominanta = V. stupeň (v C dur g)." } },
+        { "nadpis": "D⁷ sluchem", "text": "Oproti durovému kvintakordu má D⁷ navíc „kousavou“ septimu – zní <b>nehotově, jako otázka</b>. Když po něm zazní tónika, ucho si oddychne.", "zvuk": { "zapis": "[g1 h1 d2]/2 r/4 [g1 h1 d2 f2]/2 [c2 e2 g2]/2", "tempo": 70 } }
+      ],
+      "dovednosti": [
+        { "id": "tonina", "nazev": "D⁷ v tónině", "gen": "d7Tonina" },
+        { "id": "urci", "nazev": "Urči D⁷ a obrat z not", "gen": "akordUrci", "akordy": ["D7", "D65", "D43", "D2"] },
+        { "id": "zapis", "nazev": "Postav D⁷ nebo obrat od tónu", "gen": "akordZapis", "akordy": ["D7", "D65", "D43", "D2"] },
+        { "id": "teorie", "nazev": "Stavba a obraty D⁷", "typ": "teorie" },
+        { "id": "sluch", "nazev": "D⁷, nebo kvintakord? (sluchem)", "gen": "akordSluch", "akordy": ["D7", "dur", "moll"], "zvuk": true }
+      ],
+      "otazky": [
+        { "text": "Z čeho se skládá dominantní septakord v základním tvaru?", "moznosti": ["durový kvintakord + malá septima", "mollový kvintakord + malá septima", "durový kvintakord + velká septima", "zmenšený kvintakord + malá septima"], "spravne": 0, "vysvetleni": "D⁷ = dur kvintakord (v3 + m3) + další malá tercie → od basu malá septima." },
+        { "text": "Jak se jmenuje 1. obrat D⁷?", "moznosti": ["kvintsextakord", "terckvartakord", "sekundakord", "sextakord"], "spravne": 0, "vysvetleni": "1. obrat = kvintsextakord (D⁶₅), 2. = terckvartakord, 3. = sekundakord." },
+        { "text": "Jak se jmenuje 2. obrat D⁷?", "moznosti": ["terckvartakord", "kvintsextakord", "sekundakord", "kvartsextakord"], "spravne": 0, "vysvetleni": "2. obrat: od basu tercie a kvarta → terckvartakord." },
+        { "text": "Jak se jmenuje 3. obrat D⁷?", "moznosti": ["sekundakord", "terckvartakord", "kvintsextakord", "septakord"], "spravne": 0, "vysvetleni": "3. obrat: septima je v basu, nad ní sekunda → sekundakord." },
+        { "text": "Které tóny tvoří D⁷ v C dur?", "moznosti": ["g – h – d – f", "c – e – g – h", "g – h – d – fis", "f – a – c – es"], "spravne": 0, "vysvetleni": "Dominanta C dur je g: g, h, d + malá septima f." },
+        { "text": "Které tóny tvoří D⁷ v F dur?", "moznosti": ["c – e – g – b", "c – e – g – h", "f – a – c – es", "g – h – d – f"], "spravne": 0, "vysvetleni": "V. stupeň F dur je c: c, e, g + malá septima b." },
+        { "text": "Které tóny tvoří D⁷ v G dur?", "moznosti": ["d – fis – a – c", "d – f – a – c", "d – fis – a – cis", "g – h – d – f"], "spravne": 0, "vysvetleni": "V. stupeň G dur je d: d, fis, a + c." },
+        { "text": "Kam se D⁷ obvykle rozvádí?", "moznosti": ["do tóniky (I. stupeň)", "do subdominanty (IV.)", "do dominanty", "nikam, je klidný"], "spravne": 0, "vysvetleni": "Dominanta je napětí, tónika uvolnění: G⁷ → C." },
+        { "text": "Jak v notách najdeš kořen obratu D⁷?", "moznosti": ["horní tón sekundy", "dolní tón sekundy", "nejvyšší tón", "nejnižší tón"], "spravne": 0, "vysvetleni": "V každém obratu je sekunda (septima–kořen). Kořen je její horní tón." },
+        { "text": "V harmonické a moll je D⁷…", "moznosti": ["e – gis – h – d", "e – g – h – d", "g – h – d – f", "e – gis – h – dis"], "spravne": 0, "vysvetleni": "V moll se D⁷ staví z harmonické moll (zvýšený VII. stupeň gis)." }
+      ]
+    },
+    {
+      "id": "takt", "oddil": "test", "nazev": "Takt a taktové čáry", "ikona": "🥢", "vaha": 1.2,
+      "pozadavek": "Rozpoznání taktu, doplnění taktových čar.",
+      "lekce": [
+        { "nadpis": "Co je takt", "text": "Takt dělí hudbu na stejně dlouhé úseky oddělené <b>taktovou čarou</b>. Na začátku je <b>označení taktu</b>: horní číslo = <b>kolik dob</b>, dolní = <b>jaká nota je doba</b> (4 = čtvrťová, 8 = osminová, 2 = půlová). Na konci skladby je dvojitá (závěrečná) čára.", "noty": { "klic": "g", "takt": "3/4", "zapis": "c1 d1 e1 | f1/2 e1 | d1/2. ||" } },
+        { "nadpis": "Druhy taktů", "text": "<ul><li><b>2/4</b> – pochod: TĚŽ-ká, leh-ká</li><li><b>3/4</b> – valčík: RAZ-dva-tři</li><li><b>4/4</b> – nejčastější (pop, muzikál), značí se i <b>C</b></li><li><b>3/8, 6/8</b> – houpavé, doba je osmina; 6/8 = 2 skupiny po 3</li><li><b>2/2</b> (alla breve) – dvě půlové doby</li></ul>První doba taktu je <b>přízvučná</b> (těžká)." },
+        { "nadpis": "Jak doplnit taktové čáry", "text": "Sečti hodnoty v <b>dobách</b> od začátku. Ve 3/4 dáš čáru vždy, když součet dojde na 3 (pak 6, 9…).<br>Čtvrťová = 1, půlová = 2, půlová s tečkou = 3, celá = 4, osminová = ½, čtvrťová s tečkou = 1½. Ve 3/8 a 6/8 počítej v osminách (osmina = 1).", "noty": { "klic": "g", "takt": "3/4", "zapis": "g1/2 a1 | h1/8 a1/8 g1/2 | d2/2. ||" }, "otazka": { "text": "Kolik čtvrťových dob má půlová nota s tečkou?", "moznosti": ["3", "2", "4", "1,5"], "spravne": 0, "vysvetleni": "Půlová = 2, tečka přidá polovinu (1) → 3 doby." } },
+        { "nadpis": "Jak poznat takt", "text": "Spočítej, kolik dob je v jednom taktu mezi čarami. 3 čtvrtě → 3/4. Pokud jsou noty seskupené po třech osminách, je to spíš 6/8 nebo 3/8. Součet 4 čtvrtí může být 4/4 i 2/2 – v testu se obvykle ptají na 2/4, 3/4, 4/4, 3/8 a 6/8." }
+      ],
+      "dovednosti": [
+        { "id": "doby", "nazev": "Kolik dob? (počítání hodnot)", "gen": "dobySoucet" },
+        { "id": "urci", "nazev": "Jaký je to takt?", "gen": "taktUrci" },
+        { "id": "carky", "nazev": "Doplň taktové čáry", "gen": "taktCarky" },
+        { "id": "doplnit", "nazev": "Co chybí do plného taktu", "gen": "taktDoplnit" }
+      ]
+    },
+    {
+      "id": "diktat", "oddil": "test", "nazev": "Hudební diktát", "ikona": "🎼", "vaha": 1.3,
+      "pozadavek": "Zápis předehrané jednoduché melodie dle sluchu.",
+      "lekce": [
+        { "nadpis": "Jak na diktát", "text": "U zkoušky ti řeknou tóninu a první tón a melodii zahrají několikrát.<ol><li><b>1. poslech:</b> jen poslouchej. Jde melodie nahoru, dolů? Kolik je tónů? Kde končí (často na tónice)?</li><li><b>2. poslech:</b> zapiš si obrys – šipky nahoru/dolů, skoky.</li><li><b>3.–4. poslech:</b> doplň přesné tóny. Krok = vedlejší tón stupnice, skok = počítej interval.</li><li>Nakonec <b>rytmus</b> a taktové čáry.</li></ol>", "zvuk": { "zapis": "c1 d1 e1 c1 | e1 f1 g1/2 ||", "tempo": 90 } },
+        { "nadpis": "Krok, nebo skok?", "text": "Většina tónů v jednoduché melodii jde <b>krokem</b> (sekunda). Skoky bývají po tónech <b>kvintakordu</b> (c – e – g – c). Když zpíváš melodii v duchu na stupně (1, 2, 3…), poznáš, kde jsi. Tónika (1) zní jako „domov“.", "noty": { "klic": "g", "takt": "4/4", "zapis": "c1 e1 g1 e1 | d1 f1 e1/2 ||", "popisky": true }, "zvuk": { "zapis": "c1 e1 g1 e1 d1 f1 e1/2", "tempo": 90 } },
+        { "nadpis": "Trénink v aplikaci", "text": "Melodii si přehraj (▶), pak ji naťukej na klaviatuře. Noty se samy zapisují do osnovy. Rytmus je předepsaný, hledáš tóny. Můžeš si přehrát melodii vícekrát – u zkoušky ji ale uslyšíš jen pár krát, tak se snaž zvládnout to na 3 poslechy." }
+      ],
+      "dovednosti": [
+        { "id": "smer", "nazev": "Kam jde melodie?", "gen": "melodieSmer", "zvuk": true },
+        { "id": "kratky", "nazev": "Diktát – 4 tóny", "gen": "diktat", "delka": 4, "zvuk": true },
+        { "id": "dlouhy", "nazev": "Diktát – 6–8 tónů", "gen": "diktat", "delka": 8, "zvuk": true },
+        { "id": "rytmus", "nazev": "Rytmus melodie", "gen": "melodieRytmus", "zvuk": true }
+      ]
+    },
+    {
+      "id": "ton", "oddil": "nauka", "nazev": "Tón a tónová soustava", "ikona": "🔔", "vaha": 1,
+      "pozadavek": "Vysvětlení pojmu vlastnosti tónů, tónová soustava a její rozdělení na oktávy v G a F klíči.",
+      "lekce": [
+        { "nadpis": "Čtyři vlastnosti tónu", "text": "<b>Tón</b> vzniká pravidelným chvěním (kmitáním), <b>hluk</b> nepravidelným. Tón má 4 vlastnosti:<ul><li><b>Výška</b> – podle frekvence (počet kmitů za sekundu, Hz). Komorní <b>a¹ = 440 Hz</b>.</li><li><b>Délka</b> (trvání) – jak dlouho zní; v notách hodnota noty.</li><li><b>Síla</b> (hlasitost) – podle rozkmitu (amplitudy); v notách dynamika (p, f).</li><li><b>Barva</b> – podle vyšších (alikvotních) tónů; proto zní housle jinak než flétna.</li></ul>" },
+        { "nadpis": "Tónová soustava", "text": "Oktáva má <b>12 půltónů</b>. Základní (kmenové) tóny: <b>c d e f g a h</b>. Odvozené tóny vzniknou křížkem (-is) nebo béčkem (-es). Stejná klávesa může mít dvě jména (cis = des) – to je <b>enharmonická záměna</b>.<br>Mezi e–f a h–c je <b>půltón</b>, mezi ostatními sousedními kmenovými tóny <b>celý tón</b>." },
+        { "nadpis": "Oktávy a jejich jména", "text": "Od nejnižší: <b>subkontra</b> (C₂), <b>kontra</b> (C₁), <b>velká</b> (C), <b>malá</b> (c), <b>jednočárkovaná</b> (c¹), <b>dvoučárkovaná</b> (c²), <b>tříčárkovaná</b> (c³), <b>čtyřčárkovaná</b> (c⁴), <b>pětičárkovaná</b> (c⁵).<br>Klavír sahá od A₂ (subkontra) po c⁵. Houslový klíč čte hlavně oktávu jednočárkovanou a dvoučárkovanou, basový velkou a malou.", "noty": { "klic": "f", "zapis": "C-1 G-1 c0 g0 c1", "popisky": true } },
+        { "nadpis": "Oktávy v osnově", "text": "<b>Houslový klíč:</b> c¹ na 1. pomocné lince dole, c² ve 3. mezeře, c³ na 2. pomocné lince nahoře.<br><b>Basový klíč:</b> C (velké) na 2. pomocné lince dole, c (malé) ve 2. mezeře, c¹ na 1. pomocné lince nahoře.", "noty": { "klic": "g", "zapis": "c1 c2 c3", "popisky": true } }
+      ],
+      "dovednosti": [
+        { "id": "pojmy", "nazev": "Vlastnosti tónu a soustava", "typ": "teorie" },
+        { "id": "oktava", "nazev": "Ve které oktávě je nota?", "gen": "oktavaUrci" },
+        { "id": "enharm", "nazev": "Enharmonická záměna a půltóny", "gen": "enharmonie" }
+      ],
+      "otazky": [
+        { "text": "Které jsou čtyři vlastnosti tónu?", "moznosti": ["výška, délka, síla, barva", "výška, rychlost, takt, barva", "frekvence, rytmus, melodie, harmonie", "délka, tempo, dynamika, akord"], "spravne": 0, "vysvetleni": "Výška (frekvence), délka (trvání), síla (hlasitost) a barva." },
+        { "text": "Výška tónu závisí na…", "moznosti": ["frekvenci (počtu kmitů za sekundu)", "amplitudě (rozkmitu)", "délce trvání", "alikvotních tónech"], "spravne": 0, "vysvetleni": "Čím víc kmitů za sekundu, tím vyšší tón." },
+        { "text": "Síla tónu závisí na…", "moznosti": ["amplitudě (velikosti rozkmitu)", "frekvenci", "barvě", "délce"], "spravne": 0, "vysvetleni": "Větší rozkmit = hlasitější tón." },
+        { "text": "Barva tónu závisí na…", "moznosti": ["vyšších (alikvotních) tónech", "frekvenci základního tónu", "hlasitosti", "délce"], "spravne": 0, "vysvetleni": "Každý nástroj má jiný poměr alikvot – proto zní jinak." },
+        { "text": "Komorní a¹ má frekvenci…", "moznosti": ["440 Hz", "220 Hz", "261 Hz", "880 Hz"], "spravne": 0, "vysvetleni": "Ladička a¹ = 440 Hz, podle ní se ladí orchestr." },
+        { "text": "Čím se liší tón od hluku?", "moznosti": ["tón má pravidelné kmity, hluk nepravidelné", "tón je tišší", "hluk je vyšší", "tón je kratší"], "spravne": 0, "vysvetleni": "Pravidelné chvění = tón (má výšku), nepravidelné = hluk." },
+        { "text": "Kolik půltónů má oktáva?", "moznosti": ["12", "8", "7", "10"], "spravne": 0, "vysvetleni": "7 bílých + 5 černých kláves = 12 půltónů." },
+        { "text": "Enharmonická záměna je…", "moznosti": ["stejný tón s jiným jménem (cis = des)", "převrácení intervalu", "změna taktu", "přechod z dur do moll"], "spravne": 0, "vysvetleni": "Stejná klávesa, dvě jména: fis = ges, dis = es." },
+        { "text": "Jak se jmenuje nejnižší oktáva na klavíru?", "moznosti": ["subkontra", "kontra", "velká", "malá"], "spravne": 0, "vysvetleni": "Klavír začíná tónem A₂ v subkontra oktávě." },
+        { "text": "Seřaď: která oktáva je hned pod jednočárkovanou?", "moznosti": ["malá", "velká", "dvoučárkovaná", "kontra"], "spravne": 0, "vysvetleni": "… velká, malá, jednočárkovaná, dvoučárkovaná …" },
+        { "text": "Kmenové (základní) tóny jsou…", "moznosti": ["c d e f g a h", "c d e f g a b", "do re mi fa sol la si", "a b c d e f g"], "spravne": 0, "vysvetleni": "V češtině je 7. tón h, b je snížené h." },
+        { "text": "Houslový klíč se jinak jmenuje…", "moznosti": ["G klíč", "F klíč", "C klíč", "altový klíč"], "spravne": 0, "vysvetleni": "Určuje polohu g¹ na 2. lince." },
+        { "text": "Basový klíč se jinak jmenuje…", "moznosti": ["F klíč", "G klíč", "C klíč", "tenorový klíč"], "spravne": 0, "vysvetleni": "Určuje polohu f (malého) na 4. lince." }
+      ]
+    },
+    {
+      "id": "nazvoslovi", "oddil": "nauka", "nazev": "Italské názvosloví", "ikona": "🇮🇹", "vaha": 1,
+      "pozadavek": "Základní italské hudební názvosloví – tempové, dynamické a přednesové označení.",
+      "lekce": [
+        { "nadpis": "Tempo – od nejpomalejšího", "text": "<b>Grave</b> (vážně, velmi pomalu) – <b>Largo</b> (široce) – <b>Lento</b> (pomalu) – <b>Adagio</b> (zvolna) – <b>Andante</b> (krokem) – <b>Moderato</b> (mírně) – <b>Allegretto</b> (dosti rychle) – <b>Allegro</b> (rychle, vesele) – <b>Vivace</b> (živě) – <b>Presto</b> (velmi rychle) – <b>Prestissimo</b> (co nejrychleji)." },
+        { "nadpis": "Změny tempa", "text": "<b>accelerando</b> (accel.) – zrychlovat · <b>ritardando</b> (rit.) a <b>rallentando</b> (rall.) – zpomalovat · <b>ritenuto</b> – hned zdržet · <b>a tempo</b> – zpět v původním tempu · <b>rubato</b> – volně, pružně · <b>fermata</b> 𝄐 – prodloužit podle uvážení." },
+        { "nadpis": "Dynamika", "text": "<b>pp</b> pianissimo (velmi slabě) · <b>p</b> piano (slabě) · <b>mp</b> mezzopiano (středně slabě) · <b>mf</b> mezzoforte (středně silně) · <b>f</b> forte (silně) · <b>ff</b> fortissimo (velmi silně) · <b>crescendo</b> (cresc., &lt;) – zesilovat · <b>decrescendo / diminuendo</b> (&gt;) – zeslabovat · <b>sforzato</b> (sfz) – náhlý důraz · <b>subito</b> – náhle." },
+        { "nadpis": "Přednes a způsob hry", "text": "<b>legato</b> – vázaně · <b>staccato</b> – krátce, odraženě (tečka nad notou) · <b>tenuto</b> – podržet plnou délku · <b>cantabile</b> – zpěvně · <b>dolce</b> – sladce, něžně · <b>espressivo</b> – výrazně · <b>con brio</b> – s ohněm, svěže · <b>maestoso</b> – vznešeně · <b>grazioso</b> – půvabně · <b>scherzando</b> – žertovně · <b>agitato</b> – rozrušeně · <b>marcato</b> – důrazně · <b>leggiero</b> – lehce · <b>tranquillo</b> – klidně · <b>a cappella</b> – zpěv bez doprovodu · <b>da capo (D.C.)</b> – od začátku · <b>fine</b> – konec · <b>tutti</b> – všichni · <b>solo</b> – sám." },
+        { "nadpis": "Malá slovíčka", "text": "<b>molto</b> – velmi · <b>poco</b> – trochu · <b>poco a poco</b> – postupně · <b>più</b> – více · <b>meno</b> – méně · <b>non troppo</b> – ne příliš · <b>sempre</b> – stále · <b>con</b> – s · <b>senza</b> – bez · <b>assai</b> – velmi. Příklad: <i>Allegro ma non troppo</i> = rychle, ale ne příliš; <i>più mosso</i> = pohyblivěji." }
+      ],
+      "dovednosti": [
+        { "id": "tempo", "nazev": "Tempová označení", "gen": "slovnik", "druhy": ["tempo", "zmena"] },
+        { "id": "poradi", "nazev": "Seřaď tempa", "gen": "poradiTemp" },
+        { "id": "dynamika", "nazev": "Dynamika a značky", "gen": "slovnik", "druhy": ["dynamika"] },
+        { "id": "prednes", "nazev": "Přednesová označení", "gen": "slovnik", "druhy": ["prednes", "ostatni"] }
+      ]
+    },
+    {
+      "id": "rytmus", "oddil": "nauka", "nazev": "Rytmus a tleskání", "ikona": "👏", "vaha": 1.2,
+      "pozadavek": "Reprodukce předehraných rytmických cvičení, rytmizace zahrané melodie, zopakovat zatleskané dvoutaktí, zatleskat jednoduché rytmické ukázky z listu.",
+      "lekce": [
+        { "nadpis": "Doba a tempo", "text": "<b>Doba</b> je pravidelný puls, jako tikání hodin nebo krok. Tempo říká, jak rychle doby jdou (metronom: dob za minutu). Než začneš tleskat, <b>chyť dobu</b> – klidně si poklepávej nohou." },
+        { "nadpis": "Počítání nahlas", "text": "Čtvrťové = „raz, dva, tři, čtyři“. Osminy = „raz-a, dva-a“. Půlová nota trvá „raz-dva“. U zkoušky ti zatleskají <b>dvoutaktí</b> – ty ho zopakuješ ve stejném tempu. Pomáhá si v duchu přeříkat slabiky: <i>ta</i> (čtvrťová), <i>ti-ti</i> (dvě osminy), <i>tá-a</i> (půlová).", "noty": { "jednaLinka": true, "takt": "4/4", "zapis": "h1 h1/8 h1/8 h1/2 | h1/8 h1/8 h1/8 h1/8 h1 r/4 ||" }, "zvukRytmus": { "zapis": "h1 h1/8 h1/8 h1/2 h1/8 h1/8 h1/8 h1/8 h1 r/4", "tempo": 80 } },
+        { "nadpis": "Jak tleskat v aplikaci", "text": "Ťukej na velké tlačítko 👏 (na počítači i <b>mezerník</b>). Nejdřív zazní <b>4 cvaknutí</b> odpočtu, pak tleskáš. Aplikace porovná, jestli sedí počet úderů a jejich rozestupy. Malé kolísání nevadí, tempo se toleruje.<br>Na Questu ve VR se tleská opravdu – <b>tlesknutím ovladačů</b>." },
+        { "nadpis": "Tečka a synkopa", "text": "<b>Čtvrťová s tečkou + osminová</b> = „tá-a-ti“ (1½ + ½). <b>Synkopa</b> = důraz mimo dobu (osmina – čtvrťová – osmina: „ti-tá-ti“). Tyhle rytmy se u zkoušek objevují často.", "noty": { "jednaLinka": true, "takt": "2/4", "zapis": "h1/4. h1/8 h1 | h1/8 h1 h1/8 h1/2 ||" }, "zvukRytmus": { "zapis": "h1/4. h1/8 h1 h1/8 h1 h1/8 h1/2", "tempo": 76 } }
+      ],
+      "dovednosti": [
+        { "id": "opakuj", "nazev": "Zopakuj zatleskané dvoutaktí", "gen": "tapOpakuj", "zvuk": true },
+        { "id": "list", "nazev": "Zatleskej z listu", "gen": "tapList" },
+        { "id": "poznej", "nazev": "Který rytmus slyšíš?", "gen": "rytmusPoznej", "zvuk": true },
+        { "id": "rytmizace", "nazev": "Rytmizace melodie", "gen": "melodieRytmus", "zvuk": true }
+      ]
+    },
+    {
+      "id": "sluch", "oddil": "nauka", "nazev": "Sluch a zpěv", "ikona": "👂", "vaha": 1.2,
+      "pozadavek": "Správná reprodukce předehraných tónů, rozpoznání základních intervalů, přenášení tónů z jiných oktáv do své hlasové polohy, analýza tónorodu a počtu předehraných tónů, zazpívání souzvuku či tónu ze souzvuku, rozpoznat dur a moll kvintakord.",
+      "lekce": [
+        { "nadpis": "Zopakuj tón", "text": "Komise zahraje tón, ty ho zazpíváš (třeba na „la“ nebo „ná“). Když je tón moc vysoko nebo nízko, <b>přeneseš ho do své polohy</b> – zazpíváš stejný tón o oktávu níž/výš. To je v pořádku a správně.<br>V aplikaci zpíváš do <b>mikrofonu</b>, ukazatel ukáže, jestli jsi trefil. Bez mikrofonu se ohodnotíš sám." },
+        { "nadpis": "Kolik tónů zní?", "text": "Souzvuk 2–4 tónů. Poslouchej <b>nejvyšší a nejnižší</b> tón, pak se snaž „vyzpívat“ ty mezi. Pomáhá si souzvuk rozložit v hlavě zdola nahoru.", "zvuk": { "zapis": "[c1 g1]/2 r/4 [c1 e1 g1]/2 r/4 [c1 e1 g1 c2]/2", "tempo": 60 } },
+        { "nadpis": "Zazpívej tón ze souzvuku", "text": "Komise zahraje souzvuk a řekne „zazpívej horní“ (nebo dolní, prostřední). <b>Horní tón</b> se slyší nejsnáz, <b>dolní</b> drží základ. Zkus si ho tiše broukat, než nahlas zazpíváš." },
+        { "nadpis": "Tónorod", "text": "<b>Tónorod</b> = dur, nebo moll. U melodie poslouchej celkovou náladu a hlavně <b>tercii nad tónikou</b>. Veselá = dur, smutná = moll." }
+      ],
+      "dovednosti": [
+        { "id": "vyssi", "nazev": "Který tón je vyšší?", "gen": "vyssiTon", "zvuk": true },
+        { "id": "pocet", "nazev": "Kolik tónů zní v souzvuku?", "gen": "pocetTonu", "zvuk": true },
+        { "id": "tonorod", "nazev": "Tónorod melodie (dur/moll)", "gen": "tonorod", "zvuk": true },
+        { "id": "intervaly", "nazev": "Čisté, velké, malé – sluchem", "gen": "intervalSluch", "jen": ["c4", "c5", "c8", "v3", "m3", "v2", "m2", "v6", "m6"], "zvuk": true },
+        { "id": "zpivej", "nazev": "Zazpívej předehraný tón", "gen": "zpev", "co": "ton", "zvuk": true },
+        { "id": "souzvuk", "nazev": "Zazpívej tón ze souzvuku", "gen": "zpev", "co": "souzvuk", "zvuk": true }
+      ]
+    },
+    {
+      "id": "hlasy", "oddil": "nauka", "nazev": "Pěvecké hlasy", "ikona": "🎤", "vaha": 0.8,
+      "pozadavek": "Znalost pěveckých hlasů – soprán, mezzosoprán, alt, tenor, baryton, bas.",
+      "lekce": [
+        { "nadpis": "Šest hlasů", "text": "Ženské (od nejvyššího): <b>soprán – mezzosoprán – alt</b>. Mužské: <b>tenor – baryton – bas</b>. Dětský hlas se dělí na <b>soprán a alt</b>. Mužský hlas zní o oktávu níž než ženský stejného jména.<table class='tab'><tr><th>hlas</th><th>přibližný rozsah</th></tr><tr><td>soprán</td><td>c¹ – c³</td></tr><tr><td>mezzosoprán</td><td>a – a²</td></tr><tr><td>alt</td><td>f – f²</td></tr><tr><td>tenor</td><td>c – c²</td></tr><tr><td>baryton</td><td>A – a¹</td></tr><tr><td>bas</td><td>E – e¹</td></tr></table>" },
+        { "nadpis": "Hlasy v divadle", "text": "V opeře a muzikálu má hlas i „povahu“: <b>tenor</b> bývá hrdina a milovník, <b>soprán</b> hrdinka, <b>baryton</b> soupeř, otec nebo šibal, <b>bas</b> král, kněz, nebo komická postava, <b>mezzosoprán a alt</b> svůdnice, matky, čarodějnice.<br>Příklady: Jeník v Prodané nevěstě – tenor, Kecal – bas, Královna noci v Kouzelné flétně – koloraturní soprán, Carmen – mezzosoprán." },
+        { "nadpis": "Sbor a zvláštnosti", "text": "Smíšený sbor = <b>S A T B</b> (soprán, alt, tenor, bas). <b>Kontratenor</b> – muž zpívající falzetem v altové poloze. <b>Koloratura</b> – rychlé ozdobné běhy ve vysokém sopránu. V muzikálu se navíc zpívá technikou <b>belting</b> – silný hrudní hlas ve vyšší poloze." }
+      ],
+      "dovednosti": [
+        { "id": "poradi", "nazev": "Pořadí a rozdělení hlasů", "typ": "teorie" },
+        { "id": "rozsah", "nazev": "Rozsahy hlasů", "gen": "hlasRozsah" }
+      ],
+      "otazky": [
+        { "text": "Který ženský hlas je nejvyšší?", "moznosti": ["soprán", "mezzosoprán", "alt", "tenor"], "spravne": 0, "vysvetleni": "Soprán – mezzosoprán – alt (od nejvyššího)." },
+        { "text": "Který ženský hlas je nejnižší?", "moznosti": ["alt", "mezzosoprán", "soprán", "baryton"], "spravne": 0, "vysvetleni": "Alt je nejnižší ženský hlas." },
+        { "text": "Který mužský hlas je nejvyšší?", "moznosti": ["tenor", "baryton", "bas", "alt"], "spravne": 0, "vysvetleni": "Tenor – baryton – bas (od nejvyššího)." },
+        { "text": "Který mužský hlas je nejnižší?", "moznosti": ["bas", "baryton", "tenor", "alt"], "spravne": 0, "vysvetleni": "Bas je nejnižší." },
+        { "text": "Který hlas leží mezi tenorem a basem?", "moznosti": ["baryton", "alt", "mezzosoprán", "kontratenor"], "spravne": 0, "vysvetleni": "Tenor – BARYTON – bas." },
+        { "text": "Který hlas leží mezi sopránem a altem?", "moznosti": ["mezzosoprán", "baryton", "tenor", "kontraalt"], "spravne": 0, "vysvetleni": "Soprán – MEZZOSOPRÁN – alt." },
+        { "text": "Zkratka SATB u sboru znamená…", "moznosti": ["soprán, alt, tenor, bas", "sólo, a cappella, tutti, bas", "soprán, alt, tenor, baryton", "sbor, árie, tenor, balet"], "spravne": 0, "vysvetleni": "Smíšený čtyřhlasý sbor." },
+        { "text": "Jaký hlas má Kecal v Prodané nevěstě?", "moznosti": ["bas", "tenor", "baryton", "alt"], "spravne": 0, "vysvetleni": "Dohazovač Kecal je basová (buffo) role." },
+        { "text": "Jaký hlas má Jeník v Prodané nevěstě?", "moznosti": ["tenor", "bas", "baryton", "soprán"], "spravne": 0, "vysvetleni": "Jeník je tenorová role milovníka." },
+        { "text": "Královna noci (Kouzelná flétna) je role pro…", "moznosti": ["koloraturní soprán", "alt", "mezzosoprán", "kontratenor"], "spravne": 0, "vysvetleni": "Slavná árie se šplhá až k f³." },
+        { "text": "Kontratenor je…", "moznosti": ["muž zpívající falzetem v altové poloze", "nejnižší bas", "dětský soprán", "žena s hlubokým hlasem"], "spravne": 0, "vysvetleni": "Kontratenor zpívá ve výšce altu, typicky v barokní hudbě." },
+        { "text": "Belting je…", "moznosti": ["silný hrudní zpěv ve vyšší poloze, typický pro muzikál", "zpěv bez doprovodu", "ozdobné běhy v opeře", "šeptaný zpěv"], "spravne": 0, "vysvetleni": "Belting slyšíš v mnoha muzikálových písních." },
+        { "text": "Carmen (Bizet) je role pro…", "moznosti": ["mezzosoprán", "soprán", "tenor", "bas"], "spravne": 0, "vysvetleni": "Carmen je slavná mezzosopránová role." }
+      ]
+    },
+    {
+      "id": "skladatele", "oddil": "dejiny", "nazev": "Skladatelé a jejich díla", "ikona": "🎩", "vaha": 1.2,
+      "pozadavek": "Základní orientace v díle českých a světových skladatelů: Smetana, Dvořák, Janáček, Bach, Mozart, Beethoven, Verdi, Gershwin, Bernstein, Webber, Svoboda apod.",
+      "lekce": [
+        { "nadpis": "Hudební epochy", "text": "<b>Baroko</b> (asi 1600–1750) – Bach, Händel, Vivaldi: polyfonie, fuga, varhany.<br><b>Klasicismus</b> (1750–1820) – Haydn, Mozart, Beethoven: symfonie, sonáta, jasná forma.<br><b>Romantismus</b> (1820–1900) – Smetana, Dvořák, Verdi, Čajkovskij: city, národní hudba, velká opera.<br><b>20. století</b> – Janáček, Gershwin, Bernstein: nové harmonie, jazz, <b>muzikál</b>." },
+        { "nadpis": "Čeští skladatelé", "text": "<b>Bedřich Smetana</b> (1824–1884) – zakladatel české národní hudby: opera <i>Prodaná nevěsta</i>, cyklus <i>Má vlast</i> (Vyšehrad, <b>Vltava</b>…), opera <i>Libuše</i>, <i>Dalibor</i>. Na konci života ohluchl.<br><b>Antonín Dvořák</b> (1841–1904) – <i>Symfonie č. 9 „Z Nového světa“</i> (napsaná v Americe), opera <i>Rusalka</i> (árie Měsíčku na nebi hlubokém), <i>Slovanské tance</i>, <i>Stabat Mater</i>.<br><b>Leoš Janáček</b> (1854–1928) – opery <i>Její pastorkyňa</i> (Jenůfa), <i>Příhody lišky Bystroušky</i>, <i>Káťa Kabanová</i>, <i>Sinfonietta</i>, <i>Glagolská mše</i>. Inspirace <b>nápěvky mluvy</b>, Brno, Hukvaldy." },
+        { "nadpis": "Světoví klasici", "text": "<b>J. S. Bach</b> (1685–1750) – baroko, varhaník, Lipsko: <i>Braniborské koncerty</i>, <i>Matoušovy pašije</i>, <i>Dobře temperovaný klavír</i>, <i>Toccata a fuga d moll</i>.<br><b>W. A. Mozart</b> (1756–1791) – klasicismus, zázračné dítě ze Salcburku: <i>Don Giovanni</i> (premiéra 1787 v Praze ve <b>Stavovském divadle</b>), <i>Figarova svatba</i>, <i>Kouzelná flétna</i>, <i>Malá noční hudba</i>, <i>Requiem</i>.<br><b>L. van Beethoven</b> (1770–1827) – z Bonnu, žil ve Vídni, ohluchl: 9 symfonií (5. „Osudová“, 9. s <b>Ódou na radost</b> – hymna EU), sonáta <i>Měsíční svit</i>, <i>Pro Elišku</i>, opera <i>Fidelio</i>.<br><b>Giuseppe Verdi</b> (1813–1901) – italská opera: <i>Nabucco</i>, <i>Rigoletto</i>, <i>La traviata</i>, <i>Aida</i>, <i>Otello</i>." },
+        { "nadpis": "Muzikál a 20. století", "text": "<b>George Gershwin</b> (1898–1937, USA) – spojil jazz a klasiku: <i>Rhapsody in Blue</i>, opera <i>Porgy a Bess</i> (Summertime), <i>Američan v Paříži</i>.<br><b>Leonard Bernstein</b> (1918–1990, USA) – dirigent a skladatel: muzikál <b>West Side Story</b> (1957, příběh Romea a Julie v New Yorku), <i>Candide</i>, <i>On the Town</i>.<br><b>Andrew Lloyd Webber</b> (* 1948, Anglie) – <i>Jesus Christ Superstar</i>, <i>Evita</i>, <i>Cats</i>, <i>Fantom opery</i>, <i>Josef a jeho úžasný pestrobarevný plášť</i>.<br><b>Karel Svoboda</b> (1938–2007) – muzikály <i>Dracula</i>, <i>Monte Cristo</i>, <i>Golem</i>; filmová hudba <i>Tři oříšky pro Popelku</i>, znělka <i>Včelka Mája</i>, písně pro Karla Gotta." }
+      ],
+      "dovednosti": [
+        { "id": "dilo", "nazev": "Kdo složil toto dílo?", "gen": "skladatelDilo" },
+        { "id": "autor", "nazev": "Které dílo patří skladateli?", "gen": "skladatelAutor" },
+        { "id": "epocha", "nazev": "Epocha a země", "gen": "skladatelEpocha" },
+        { "id": "fakta", "nazev": "Zajímavosti ze života", "gen": "skladatelFakta" }
+      ]
+    },
+    {
+      "id": "kultura", "oddil": "dejiny", "nazev": "Hudba a kultura – přehled", "ikona": "🎭", "vaha": 1,
+      "pozadavek": "Všeobecný vědomostní, orientační test se zaměřením na oblast hudby a kultury.",
+      "lekce": [
+        { "nadpis": "Opera, opereta, muzikál", "text": "<b>Opera</b> – vše se zpívá, doprovází orchestr (árie, recitativ, sbor). <b>Opereta</b> – lehčí, zpěv střídá mluvené slovo, tance (Strauss: Netopýr). <b>Muzikál</b> – zpěv, mluvené slovo, tanec, pop/rock/jazz; centrum <b>Broadway</b> (New York) a <b>West End</b> (Londýn). <b>Libreto</b> = text opery či muzikálu. <b>Předehra (ouvertura)</b> = orchestrální úvod." },
+        { "nadpis": "Divadla a festivaly v Česku", "text": "<b>Národní divadlo</b> – „Národ sobě“, otevřeno 1881 (a po požáru znovu 1883) Smetanovou <i>Libuší</i>. <b>Stavovské divadlo</b> – premiéra Mozartova <i>Dona Giovanniho</i> (1787). <b>Rudolfinum</b> – sídlo České filharmonie. <b>Pražské jaro</b> – festival, zahajuje se 12. května Smetanovou <i>Mou vlastí</i>. <b>Hudební divadlo Karlín</b> – velké muzikály. <b>Semafor</b> – Suchý a Šlitr. <b>Osvobozené divadlo</b> – Voskovec, Werich a skladatel Jaroslav Ježek." },
+        { "nadpis": "Nástroje a orchestr", "text": "Symfonický orchestr: <b>smyčcové</b> (housle, viola, violoncello, kontrabas), <b>dřevěné dechové</b> (flétna, hoboj, klarinet, fagot), <b>žesťové</b> (lesní roh, trubka, pozoun, tuba), <b>bicí</b> (tympány…), harfa. Orchestr řídí <b>dirigent</b> taktovkou. Při divadle hraje orchestr v <b>orchestřišti</b>." },
+        { "nadpis": "Hudební formy", "text": "<b>Symfonie</b> – velká skladba pro orchestr, obvykle 4 věty. <b>Koncert</b> – sólový nástroj + orchestr. <b>Sonáta</b> – pro 1–2 nástroje. <b>Kvarteto</b> – 4 hráči (smyčcové: 2 housle, viola, cello). <b>Symfonická báseň</b> – orchestrální skladba s příběhem (Vltava). <b>Árie</b> – sólový zpěv v opeře. <b>Kantáta, oratorium</b> – pro zpěv a orchestr, nehraje se jako divadlo." }
+      ],
+      "dovednosti": [
+        { "id": "divadlo", "nazev": "Opera, muzikál a divadlo", "typ": "teorie", "stitek": "divadlo" },
+        { "id": "nastroje", "nazev": "Nástroje a formy", "typ": "teorie", "stitek": "nastroje" },
+        { "id": "prehled", "nazev": "Všeobecný přehled", "typ": "teorie", "stitek": "prehled" }
+      ],
+      "otazky": [
+        { "stitek": "divadlo", "text": "Kde stojí slavné divadelní ulice s muzikály Broadway a West End?", "moznosti": ["New York a Londýn", "Londýn a Paříž", "Los Angeles a Vídeň", "Chicago a Berlín"], "spravne": 0, "vysvetleni": "Broadway je v New Yorku, West End v Londýně." },
+        { "stitek": "divadlo", "text": "Libreto je…", "moznosti": ["text opery nebo muzikálu", "orchestrální úvod", "sólová píseň", "seznam hudebníků"], "spravne": 0, "vysvetleni": "Libreto = slova, která se zpívají a mluví." },
+        { "stitek": "divadlo", "text": "Předehra (ouvertura) je…", "moznosti": ["orchestrální úvod před začátkem děje", "závěrečný sbor", "přestávka", "sólo dirigenta"], "spravne": 0, "vysvetleni": "Ouvertura často představí hlavní melodie díla." },
+        { "stitek": "divadlo", "text": "Árie je…", "moznosti": ["sólový zpěv v opeře", "zpěv celého sboru", "mluvená scéna", "tanec"], "spravne": 0, "vysvetleni": "Recitativ je zpívaná řeč, árie je „píseň“ postavy." },
+        { "stitek": "divadlo", "text": "Recitativ je…", "moznosti": ["zpívaná řeč, která posouvá děj", "sólo houslí", "předehra", "závěrečná píseň"], "spravne": 0, "vysvetleni": "Recitativ napodobuje řeč, árie vyjadřuje city." },
+        { "stitek": "divadlo", "text": "Čím se liší opereta od opery?", "moznosti": ["je lehčí a zpěv střídá mluvené slovo", "nemá orchestr", "zpívá se jen anglicky", "je vždy smutná"], "spravne": 0, "vysvetleni": "Opereta (Netopýr, Veselá vdova) je zábavná a má mluvené dialogy." },
+        { "stitek": "divadlo", "text": "Kterým dílem bylo otevřeno Národní divadlo?", "moznosti": ["Smetanova Libuše", "Prodaná nevěsta", "Dvořákova Rusalka", "Mozartův Don Giovanni"], "spravne": 0, "vysvetleni": "Libuše byla napsána ke slavnostním příležitostem národa." },
+        { "stitek": "divadlo", "text": "Nápis nad oponou Národního divadla zní…", "moznosti": ["Národ sobě", "Pravda vítězí", "Ars longa", "Bůh a vlast"], "spravne": 0, "vysvetleni": "Divadlo bylo postaveno ze sbírek lidí." },
+        { "stitek": "divadlo", "text": "Ve kterém pražském divadle měl premiéru Mozartův Don Giovanni?", "moznosti": ["Stavovské divadlo", "Národní divadlo", "Rudolfinum", "Divadlo Semafor"], "spravne": 0, "vysvetleni": "Premiéra 29. 10. 1787, dirigoval sám Mozart." },
+        { "stitek": "divadlo", "text": "Divadlo Semafor založili…", "moznosti": ["Jiří Suchý a Jiří Šlitr", "Voskovec a Werich", "Svěrák a Smoljak", "Hašler a Ježek"], "spravne": 0, "vysvetleni": "Semafor (1959) – Suchý a Šlitr." },
+        { "stitek": "divadlo", "text": "Skladatel Osvobozeného divadla Voskovce a Wericha byl…", "moznosti": ["Jaroslav Ježek", "Karel Svoboda", "Jiří Šlitr", "Bohuslav Martinů"], "spravne": 0, "vysvetleni": "Ježkovy písně (Klobouk ve křoví, Ezop a brabenec) zná každý." },
+        { "stitek": "divadlo", "text": "Česká divadelní cena za herecký výkon (i v muzikálu) se jmenuje…", "moznosti": ["Cena Thálie", "Český lev", "Anděl", "Tony"], "spravne": 0, "vysvetleni": "Thálie je múza komedie. Americké muzikály mají cenu Tony." },
+        { "stitek": "divadlo", "text": "Nejprestižnější americká cena pro divadlo a muzikál je…", "moznosti": ["Tony", "Oscar", "Grammy", "Emmy"], "spravne": 0, "vysvetleni": "Oscar je film, Grammy hudba, Emmy televize, Tony divadlo." },
+        { "stitek": "divadlo", "text": "Muzikál West Side Story vychází z příběhu…", "moznosti": ["Romea a Julie", "Hamleta", "Popelky", "Krásky a zvířete"], "spravne": 0, "vysvetleni": "Bernstein přenesl Shakespearův příběh do New Yorku 50. let." },
+        { "stitek": "divadlo", "text": "Muzikál Bídníci (Les Misérables) vychází z románu…", "moznosti": ["Victora Huga", "Alexandra Dumase", "Julese Verna", "Charlese Dickense"], "spravne": 0, "vysvetleni": "Román Bídníci napsal Victor Hugo. Hudba Claude-Michel Schönberg." },
+        { "stitek": "divadlo", "text": "Muzikál Monte Cristo (Karel Svoboda) vychází z románu…", "moznosti": ["Alexandra Dumase", "Victora Huga", "Karla Čapka", "Waltera Scotta"], "spravne": 0, "vysvetleni": "Hrabě Monte Cristo – Alexandre Dumas." },
+        { "stitek": "divadlo", "text": "Kde je v Praze velká scéna pro muzikály v bývalé čtvrti s divadlem z 19. století?", "moznosti": ["Hudební divadlo Karlín", "Divadlo Na Zábradlí", "Švandovo divadlo", "Divadlo Járy Cimrmana"], "spravne": 0, "vysvetleni": "V Karlíně se hrají velké muzikály a operety." },
+        { "stitek": "divadlo", "text": "Opona, portál, proscénium, provaziště… kde to všechno najdeš?", "moznosti": ["na jevišti divadla", "v orchestru", "v hudebním nástroji", "v notách"], "spravne": 0, "vysvetleni": "Provaziště je prostor nad jevištěm pro kulisy." },
+        { "stitek": "nastroje", "text": "Do které skupiny patří violoncello?", "moznosti": ["smyčcové", "dřevěné dechové", "žesťové", "bicí"], "spravne": 0, "vysvetleni": "Housle, viola, violoncello, kontrabas = smyčce." },
+        { "stitek": "nastroje", "text": "Do které skupiny patří klarinet?", "moznosti": ["dřevěné dechové", "žesťové", "smyčcové", "bicí"], "spravne": 0, "vysvetleni": "Flétna, hoboj, klarinet, fagot (i saxofon) = dřevěné dechové." },
+        { "stitek": "nastroje", "text": "Do které skupiny patří lesní roh?", "moznosti": ["žesťové", "dřevěné dechové", "smyčcové", "drnkací"], "spravne": 0, "vysvetleni": "Lesní roh, trubka, pozoun, tuba = žestě." },
+        { "stitek": "nastroje", "text": "Tympány jsou…", "moznosti": ["laditelné bicí nástroje", "malé housle", "druh varhan", "dechový nástroj"], "spravne": 0, "vysvetleni": "Tympány (kotle) mají určitou výšku tónu." },
+        { "stitek": "nastroje", "text": "Nejhlubší smyčcový nástroj je…", "moznosti": ["kontrabas", "violoncello", "viola", "fagot"], "spravne": 0, "vysvetleni": "Housle – viola – violoncello – kontrabas." },
+        { "stitek": "nastroje", "text": "Kolik vět má obvykle klasická symfonie?", "moznosti": ["4", "2", "3", "7"], "spravne": 0, "vysvetleni": "Rychlá – pomalá – menuet/scherzo – rychlé finále." },
+        { "stitek": "nastroje", "text": "Smyčcové kvarteto tvoří…", "moznosti": ["2 housle, viola, violoncello", "4 housle", "housle, flétna, klavír, cello", "klavír a 3 zpěváci"], "spravne": 0, "vysvetleni": "Klasické obsazení smyčcového kvarteta." },
+        { "stitek": "nastroje", "text": "Symfonická báseň je…", "moznosti": ["orchestrální skladba vyprávějící příběh nebo obraz", "báseň zhudebněná pro sbor", "symfonie pro zpěv", "krátká píseň"], "spravne": 0, "vysvetleni": "Například Smetanova Vltava." },
+        { "stitek": "nastroje", "text": "Koncert (jako hudební forma) je skladba pro…", "moznosti": ["sólový nástroj a orchestr", "sbor bez doprovodu", "klavír sólo", "dva zpěváky"], "spravne": 0, "vysvetleni": "Např. houslový koncert: sólové housle + orchestr." },
+        { "stitek": "nastroje", "text": "Fuga je typická forma epochy…", "moznosti": ["baroka", "klasicismu", "romantismu", "rocku"], "spravne": 0, "vysvetleni": "Mistrem fugy byl J. S. Bach." },
+        { "stitek": "nastroje", "text": "Na co hraje varhaník?", "moznosti": ["na varhany (píšťaly, manuály a pedál)", "na housle", "na trubku", "na kytaru"], "spravne": 0, "vysvetleni": "Varhany mají klaviatury pro ruce (manuály) i pro nohy (pedál)." },
+        { "stitek": "nastroje", "text": "A cappella znamená…", "moznosti": ["zpěv bez nástrojového doprovodu", "zpěv v kapli s varhanami", "hra na kytaru", "sólo bubeníka"], "spravne": 0, "vysvetleni": "Jen hlasy, žádné nástroje." },
+        { "stitek": "prehled", "text": "Festival Pražské jaro se tradičně zahajuje…", "moznosti": ["Smetanovou Mou vlastí", "Dvořákovou Novosvětskou", "Beethovenovou Ódou na radost", "Janáčkovou Sinfoniettou"], "spravne": 0, "vysvetleni": "12. května, v den výročí Smetanovy smrti." },
+        { "stitek": "prehled", "text": "Hymna Evropské unie je melodie z…", "moznosti": ["Beethovenovy 9. symfonie (Óda na radost)", "Mozartovy Kouzelné flétny", "Dvořákovy Novosvětské", "Verdiho Aidy"], "spravne": 0, "vysvetleni": "Óda na radost z finále 9. symfonie." },
+        { "stitek": "prehled", "text": "Česká hymna Kde domov můj pochází z…", "moznosti": ["divadelní hry Fidlovačka (hudba F. Škroup)", "Smetanovy Libuše", "Dvořákovy Rusalky", "Janáčkovy opery"], "spravne": 0, "vysvetleni": "Píseň složil František Škroup do hry J. K. Tyla Fidlovačka (1834)." },
+        { "stitek": "prehled", "text": "Sídlem České filharmonie je…", "moznosti": ["Rudolfinum", "Národní divadlo", "Obecní dům", "Stavovské divadlo"], "spravne": 0, "vysvetleni": "Dvořákova síň v Rudolfinu." },
+        { "stitek": "prehled", "text": "Který spisovatel napsal Romea a Julii?", "moznosti": ["William Shakespeare", "Molière", "Karel Čapek", "Victor Hugo"], "spravne": 0, "vysvetleni": "Shakespeare, Anglie, přelom 16. a 17. století." },
+        { "stitek": "prehled", "text": "Kdo napsal hru R.U.R., ve které poprvé zaznělo slovo robot?", "moznosti": ["Karel Čapek", "Václav Havel", "Jan Werich", "Jaroslav Hašek"], "spravne": 0, "vysvetleni": "Slovo robot vymyslel bratr Josef Čapek." },
+        { "stitek": "prehled", "text": "Kdo je autorem obrazu Mona Lisa?", "moznosti": ["Leonardo da Vinci", "Michelangelo", "Alfons Mucha", "Vincent van Gogh"], "spravne": 0, "vysvetleni": "Visí v pařížském Louvru." },
+        { "stitek": "prehled", "text": "Alfons Mucha je známý jako…", "moznosti": ["malíř a grafik secese (plakáty, Slovanská epopej)", "skladatel oper", "režisér filmů", "operní pěvec"], "spravne": 0, "vysvetleni": "Slavné jsou jeho divadelní plakáty pro Sarah Bernhardt." },
+        { "stitek": "prehled", "text": "Ema Destinnová byla…", "moznosti": ["slavná česká operní pěvkyně (sopranistka)", "skladatelka", "tanečnice", "malířka"], "spravne": 0, "vysvetleni": "Je na české dvoutisícikorunové bankovce." },
+        { "stitek": "prehled", "text": "Karel Gott byl…", "moznosti": ["populární zpěvák, „Zlatý slavík“", "dirigent České filharmonie", "skladatel muzikálů", "operní bas"], "spravne": 0, "vysvetleni": "Zpíval mj. písně Karla Svobody (Lady Carneval, Včelka Mája)." },
+        { "stitek": "prehled", "text": "Grammy je ocenění za…", "moznosti": ["hudbu (nahrávky)", "film", "divadlo", "literaturu"], "spravne": 0, "vysvetleni": "Americké hudební ceny." },
+        { "stitek": "prehled", "text": "Jak se jmenuje múza tance?", "moznosti": ["Terpsichoré", "Thálie", "Euterpé", "Kalliopé"], "spravne": 0, "vysvetleni": "Thálie – komedie, Euterpé – hudba, Terpsichoré – tanec." },
+        { "stitek": "prehled", "text": "Balet Labutí jezero složil…", "moznosti": ["Petr Iljič Čajkovskij", "Antonín Dvořák", "Giuseppe Verdi", "Leonard Bernstein"], "spravne": 0, "vysvetleni": "Čajkovskij složil i Louskáčka a Šípkovou Růženku." },
+        { "stitek": "prehled", "text": "Operu Carmen složil…", "moznosti": ["Georges Bizet", "Giuseppe Verdi", "W. A. Mozart", "Giacomo Puccini"], "spravne": 0, "vysvetleni": "Francouz Bizet, premiéra 1875." },
+        { "stitek": "prehled", "text": "Čtvero ročních období složil…", "moznosti": ["Antonio Vivaldi", "J. S. Bach", "W. A. Mozart", "Joseph Haydn"], "spravne": 0, "vysvetleni": "Benátčan Vivaldi, baroko." },
+        { "stitek": "prehled", "text": "Oratorium Mesiáš (s „Hallelujah“) složil…", "moznosti": ["Georg Friedrich Händel", "J. S. Bach", "Ludwig van Beethoven", "Giuseppe Verdi"], "spravne": 0, "vysvetleni": "Händel, baroko, premiéra v Dublinu 1742." },
+        { "stitek": "prehled", "text": "Operu Bohéma a Tosca složil…", "moznosti": ["Giacomo Puccini", "Giuseppe Verdi", "Georges Bizet", "Richard Wagner"], "spravne": 0, "vysvetleni": "Puccini složil i Madame Butterfly a Turandot." },
+        { "stitek": "prehled", "text": "Muzikál Kočky (Cats) vychází z básní…", "moznosti": ["T. S. Eliota", "Shakespeara", "Jana Nerudy", "Edgara Allana Poea"], "spravne": 0, "vysvetleni": "Old Possum's Book of Practical Cats; hudba Andrew Lloyd Webber." },
+        { "stitek": "prehled", "text": "Hudbu k muzikálu Lví král (písně) složil…", "moznosti": ["Elton John", "Andrew Lloyd Webber", "Leonard Bernstein", "Karel Svoboda"], "spravne": 0, "vysvetleni": "Texty Tim Rice, hudba Elton John, další hudba Hans Zimmer." },
+        { "stitek": "prehled", "text": "Hip-hopový muzikál o otci zakladateli USA se jmenuje…", "moznosti": ["Hamilton", "Chicago", "Evita", "Mamma Mia!"], "spravne": 0, "vysvetleni": "Lin-Manuel Miranda, 2015." },
+        { "stitek": "prehled", "text": "Muzikál Mamma Mia! je postavený na písních skupiny…", "moznosti": ["ABBA", "Queen", "The Beatles", "Olympic"], "spravne": 0, "vysvetleni": "Švédská ABBA." },
+        { "stitek": "prehled", "text": "Muzikál We Will Rock You je postavený na písních skupiny…", "moznosti": ["Queen", "ABBA", "Rolling Stones", "Kabát"], "spravne": 0, "vysvetleni": "Freddie Mercury a Queen." },
+        { "stitek": "prehled", "text": "Které muzikály napsal Karel Svoboda?", "moznosti": ["Dracula, Monte Cristo, Golem", "Cats, Evita, Fantom opery", "Bídníci, Miss Saigon", "Hamilton, Chicago"], "spravne": 0, "vysvetleni": "Dracula (1995) patří k nejúspěšnějším českým muzikálům." }
+      ]
+    }
+  ]
+}

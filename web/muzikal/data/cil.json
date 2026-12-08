@@ -1,0 +1,28 @@
+{
+  "jmeno": "Tomáš",
+  "zkouska": "2027-01-13",
+  "start": "2026-12-08",
+  "cilPripravenosti": 85,
+  "rezervaDnu": 3,
+  "sen": {
+    "nazev": "Muzikálové herectví",
+    "skola": "konzervatoř",
+    "text": "Teoretická zkouška: písemný test z hudební nauky (45–60 min), nauka s rytmem a sluchem, dějiny hudby a kultury."
+  },
+  "plakaty": {
+    "noty": { "nazev": "Klíč k srdci", "podtitul": "muzikál o dvou klíčích a jedné notě", "emoji": "🗝️", "barva": "#c2410c" },
+    "stupnice": { "nazev": "Po schodech ke hvězdám", "podtitul": "osm stupňů ke slávě", "emoji": "🪜", "barva": "#7c3aed" },
+    "intervaly": { "nazev": "Vzdálenost lásky", "podtitul": "od sekundy po oktávu", "emoji": "💞", "barva": "#db2777" },
+    "kvintakordy": { "nazev": "Tři tóny pro Popelku", "podtitul": "dur, moll a dva obraty", "emoji": "👠", "barva": "#0e7490" },
+    "septakord": { "nazev": "Sedmý sen", "podtitul": "dominanta, která chce domů", "emoji": "🌙", "barva": "#4338ca" },
+    "takt": { "nazev": "Taktovka", "podtitul": "raz, dva, tři – a znovu", "emoji": "🥢", "barva": "#b45309" },
+    "diktat": { "nazev": "Melodie z ulice", "podtitul": "co slyšíš, to zapíšeš", "emoji": "🎼", "barva": "#15803d" },
+    "ton": { "nazev": "Komorní A", "podtitul": "440 kmitů za sekundu", "emoji": "🔔", "barva": "#0369a1" },
+    "nazvoslovi": { "nazev": "Allegro con amore", "podtitul": "italsky, prosím", "emoji": "🇮🇹", "barva": "#be123c" },
+    "rytmus": { "nazev": "Tleskej, Tomáši!", "podtitul": "step, tlesk a dupot", "emoji": "👏", "barva": "#a16207" },
+    "sluch": { "nazev": "Ozvěna", "podtitul": "slyším, zpívám, poznám", "emoji": "👂", "barva": "#047857" },
+    "hlasy": { "nazev": "Od sopránu po bas", "podtitul": "šest hlasů, jeden sbor", "emoji": "🎤", "barva": "#9333ea" },
+    "skladatele": { "nazev": "Večer skladatelů", "podtitul": "od Bacha po Svobodu", "emoji": "🎩", "barva": "#1e3a8a" },
+    "kultura": { "nazev": "Velká premiéra", "podtitul": "divadlo, opera a muzikál", "emoji": "🎭", "barva": "#991b1b" }
+  }
+}

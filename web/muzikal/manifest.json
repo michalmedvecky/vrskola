@@ -1,0 +1,10 @@
+{
+  "name": "Cesta na jeviště",
+  "short_name": "Jeviště",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#170a14",
+  "theme_color": "#170a14",
+  "icons": [{ "src": "ikona.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

@@ -1,0 +1,25 @@
+# Cesta na jeviště – příprava na teoretickou část talentovek (muzikálové herectví)
+
+Aplikace na `/muzikal/` pro PC, telefon a Quest (WebXR). Provede Tomáše vším, co chce konzervatoř u teoretické
+zkoušky oboru muzikál (13. 1. 2027): písemný test z hudební nauky, nauka s rytmem a sluchem, dějiny hudby a kultury.
+
+- **Cesta na jeviště** (hlavní obrazovka): start, kde je teď, kolik chybí do cíle 85 %, kolik % denně, kolik dní
+  zbývá, a bílá čárka s tím, kde by měl být podle plánu. Opona na obrázku se otvírá s připraveností.
+- **14 témat** (`data/kurz.json`): každé má lekci (teorie s notami a zvukem), trénink po 8 úlohách a „Před porotou“
+  (od 60 %, 6 úloh, 1 chyba). Za téma na 85 % + porotu je plakát muzikálu (`data/cil.json`, vymyšlené tituly).
+- **Úlohy** (`ulohy.js`): výběr, zápis not do osnovy (myš/prst), taktové čáry, diktát na klaviatuře,
+  tleskání (tlačítko/mezerník, vyhodnocení s tolerancí tempa), zpěv do mikrofonu (autokorelace, `mikrofon.js`).
+- **Generálka**: zkouška nanečisto (písemná + ústní část) se skóre do grafu.
+- **Pro rodiče**: souhrn, doporučení, chyby, tisk, záloha.
+- **Synchronizace** (`sync.js` + `server/muzikal.mjs`): postup je pod 8místným kódem na serveru, na dalším zařízení
+  se kód zadá v „Pro rodiče“. Při souběhu server vrátí 409 a klient stavy sloučí (`jadro.js → sluc`).
+- **VR jeviště** (`vr.js`): porota u stolu, opona se otvírá podle připravenosti, nad ní zlatá kolejnice (start,
+  plán, teď, cíl). Ladička = sluch (lucerny s odpověďmi), buben = rytmus (tleská se ovladači k sobě nebo spouští),
+  klavír = diktát (melodie se zahraje paličkami, noty se kreslí na 3D osnovu). Plakáty visí na bočních stěnách.
+  Náhled bez headsetu: `?vrnahled=1`.
+
+Notové písmo: podmnožina Bravura (`noty.woff2`, SIL OFL, viz `noty-LICENCE.txt`). Zvuk je syntetizovaný (Web Audio).
+Postavy poroty (Maestro Fermáta, Madam Koloratura, Režisér Rubato) jsou vymyšlené.
+
+Kontrola: `node nastroje/muzikal-test.mjs`. Lokálně: `PORT=8099 DATA_DIR=/tmp/m STATIC_DIR=web node server/server.mjs`
+a otevřít `http://localhost:8099/muzikal/index.html`.

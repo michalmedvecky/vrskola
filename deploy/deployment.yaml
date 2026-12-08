@@ -116,6 +116,12 @@ spec:
             - name: tomas-data
               mountPath: /usr/share/nginx/tomas-data
               readOnly: true
+            - name: muzikal
+              mountPath: /usr/share/nginx/muzikal
+              readOnly: true
+            - name: muzikal-data
+              mountPath: /usr/share/nginx/muzikal-data
+              readOnly: true
             - name: semik
               mountPath: /usr/share/nginx/semik
               readOnly: true
@@ -206,6 +212,12 @@ spec:
         - name: tomas-data
           configMap:
             name: vrskola-tomas-data
+        - name: muzikal
+          configMap:
+            name: vrskola-muzikal
+        - name: muzikal-data
+          configMap:
+            name: vrskola-muzikal-data
         - name: semik
           configMap:
             name: vrskola-semik
