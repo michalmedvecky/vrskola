@@ -62,7 +62,7 @@ async function zacni(R, n, nazev, priprav) {
 }
 
 // hlava koně ve světě (kam letí jablko)
-function hlavaKone() { const p = new THREE.Vector3(); H.semik.userData.hlava.getWorldPosition(p); return p; }
+function hlavaKone() { const p = new THREE.Vector3(), u = H.semik.userData; (u.huba || u.hlava).getWorldPosition(p); return p; }
 
 // body kruhu po nádvoří Vyšehradu
 function kruh(stred, r, od, kolik = 12, plny = 1) {
@@ -113,14 +113,11 @@ export const KAPITOLY = [
         await R.cekej(1.2); H.semik.userData.rezim = 'stoj'; zvuk.frkne();
       }
       await R.rekni('Horymír', 'Chutnalo mu! Teď ho učeš kartáčem. Visí na sloupku u stáje.', H.horymir);
-      await R.klikni(S.obj.kartac, 'Vezmi kartáč a učeš Šemíka.');
-      {
-        const k = S.obj.kartac, z0 = k.position.clone();
-        await R.tween(0.5, (t) => k.position.lerpVectors(z0, V(-11.4, 1.55, 2.62), R.hladce(t)));
-        for (let i = 0; i < 3; i++) { zvuk.sustot(); await R.tween(0.55, (t) => k.position.set(-11.4 + t * 1.3, 1.55 - Math.sin(t * Math.PI) * 0.12, 2.62)); }
-        await R.tween(0.4, (t) => k.position.lerpVectors(V(-10.1, 1.55, 2.62), z0, R.hladce(t)));
-        zvuk.rehtani();
-      }
+      await R.klikni(S.obj.kartac, 'Vezmi kartáč ze sloupku.');
+      H.semik.userData.rezim = 'stoj';
+      await R.kartacuj(H.semik, S.obj.kartac, /*hlas*/'Šemík má na boku bláto. Vydrhni ho kartáčem, jezdi po srsti sem a tam.');
+      H.semik.userData.rezim = 'kyvne'; zvuk.rehtani();
+      await R.cekej(1.2); H.semik.userData.rezim = 'stoj';
       await R.rekni('Horymír', 'Vidíš, jak je spokojený. Šemíku, ukaž, že mi rozumíš. Pokloň se!', H.horymir);
       H.semik.userData.rezim = 'poklona'; zvuk.frkne();
       await R.cekej(2.2);
@@ -248,7 +245,7 @@ export const KAPITOLY = [
       await R.rekni('', 'Jednou v noci, když všichni spali, se k Neumětelům připlížili rozzlobení havíři.');
       await R.rekni('', 'Nesli hořící louče...');
       for (const h of H.haviri) { h.userData.nastroj.visible = false; }
-      const louce = H.haviri.map((h) => { const s = new THREE.Mesh(new THREE.SphereGeometry(0.12, 6, 4), new THREE.MeshBasicMaterial({ color: 0xffa040 })); s.position.set(0, -0.5, 0); h.userData.ruce[1].add(s); return s; });
+      const louce = H.haviri.map((h) => { const s = new THREE.Mesh(new THREE.SphereGeometry(0.12, 6, 4), new THREE.MeshBasicMaterial({ color: 0xffa040 })); const r = h.userData.ruka; s.position.set(0, r ? 0.05 : -0.5, 0); (r || h.userData.ruce[1]).add(s); return s; });
       await Promise.all(H.haviri.map((h, i) => R.jed(h, [V(-1 + i * 0.8, 0, 22), V(0 + i, 0, 14), V(5 + i * 0.7, 0, 5 + i * 0.4)], { rychlost: 3.4 })));
       H.haviri.forEach((h) => { R.otoc(h, V(10, 0, -1)); h.userData.rezim = 'ukazuj'; });
       await R.rekni('Havíř', 'Tohle máš za to, Horymíre!', H.haviri[0]);

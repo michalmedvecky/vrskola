@@ -4,6 +4,9 @@ import * as THREE from '../three.module.min.js';
 import { animujModel } from './kun3d.js';
 import { animujModelCloveka, pozujKostru } from './modely.js';
 
+// kde je hráčova hlava (main.js ji každý snímek nastaví): postavy se za ní otáčejí
+export const KAMERA = { p: new THREE.Vector3(), platna: false };
+
 const mat = (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.85, flatShading: true, ...o });
 const cache = {};
 function m(color, o) { const k = color + JSON.stringify(o || {}); return cache[k] || (cache[k] = mat(color, o)); }
@@ -72,11 +75,14 @@ export function clovek(o = {}) {
     vo.rotation.x = Math.PI; vo.position.set(0, o.vousy === 'dlouhe' ? -0.05 : 0.0, -0.08); vo.scale.z = 0.6; hlava.add(vo);
     const kn = mesh(new THREE.BoxGeometry(0.16, 0.03, 0.03), o.vousyBarva ?? o.vlasy ?? 0x5a3a1a); kn.position.set(0, 0.07, -0.15); hlava.add(kn);
   }
-  // pokrývka hlavy
-  const c = o.cepice;
+  // pokrývka hlavy (pro postavu z modelu se pak přestěhuje na její hlavu)
+  const c = o.cepice, predCepici = hlava.children.length;
   if (c === 'kapuce') {
-    const k = mesh(new THREE.ConeGeometry(0.2, 0.42, 8), o.kapuceBarva ?? 0xeeeeee); k.position.set(0, 0.28, 0.04); k.rotation.x = 0.35; hlava.add(k);
-    const lem = mesh(new THREE.CylinderGeometry(0.2, 0.25, 0.14, 8, 1, true), o.kapuceBarva ?? 0xeeeeee); lem.position.set(0, 0.02, 0.03); hlava.add(lem);
+    // kápě: kulatá kukla otevřená vpředu, vzadu cípek, na ramenou límec (bílé kápě havířů)
+    const kb = o.kapuceBarva ?? 0xeeeeee, ds = { side: THREE.DoubleSide };
+    const k = mesh(new THREE.SphereGeometry(0.185, 14, 8, Math.PI * 1.5 + 0.75, Math.PI * 2 - 1.5, 0, Math.PI * 0.7), kb, ds); k.position.set(0, 0.12, 0.02); k.scale.set(1, 1.12, 1.05); hlava.add(k);
+    const cip = mesh(new THREE.ConeGeometry(0.07, 0.24, 7), kb); cip.position.set(0, 0.2, 0.2); cip.rotation.x = 2.2; hlava.add(cip);
+    const lem = mesh(new THREE.CylinderGeometry(0.17, 0.3, 0.2, 12, 1, true), kb, ds); lem.position.set(0, -0.05, 0.02); hlava.add(lem);
   } else if (c === 'koruna') {
     const ob = mesh(new THREE.CylinderGeometry(0.165, 0.165, 0.09, 12, 1, true), 0xb71c1c, { side: THREE.DoubleSide }); ob.position.y = 0.26; hlava.add(ob);
     const lem = mesh(new THREE.TorusGeometry(0.17, 0.03, 5, 14), 0xf3e9d2); lem.rotation.x = Math.PI / 2; lem.position.y = 0.22; hlava.add(lem);
@@ -94,6 +100,7 @@ export function clovek(o = {}) {
     const kr = mesh(new THREE.CylinderGeometry(0.3, 0.3, 0.02, 12), o.kloboukBarva ?? 0x6d5a3a); kr.position.y = 0.24; hlava.add(kr);
     const vr = mesh(new THREE.CylinderGeometry(0.13, 0.16, 0.14, 10), o.kloboukBarva ?? 0x6d5a3a); vr.position.y = 0.3; hlava.add(vr);
   }
+  const cepice = hlava.children.slice(predCepici);
   // plášť
   if (o.plast) {
     const p = mesh(new THREE.BoxGeometry(0.5, 1.05, 0.04), o.plast); p.position.set(0, 0.15, 0.2); p.rotation.x = 0.08; trup.add(p);
@@ -124,7 +131,7 @@ export function clovek(o = {}) {
     const pochva = mesh(new THREE.BoxGeometry(0.06, 0.7, 0.04), 0x3d2614); pochva.position.set(-0.27, -0.2, 0); pochva.rotation.z = 0.25; trup.add(pochva);
   }
   g.add(stin(0.42));
-  g.userData = { ...g.userData, typ: 'clovek', nohy, ruce, trup, hlava, nastroj, rezim: 'stoj', faze: Math.random() * 10, vyska: v };
+  g.userData = { ...g.userData, typ: 'clovek', nohy, ruce, trup, hlava, nastroj, cepice, rezim: 'stoj', faze: Math.random() * 10, vyska: v };
   return g;
 }
 
@@ -160,10 +167,29 @@ export function animujCloveka(g, dt, cas) {
     if (u.rezim === 'klec') { kL = 1.6; kP = 1.75; nP = 0.15; ty = 0.5; }
     if (u.rezim === 'zlobi') { lL = lP = 1.9; rL = rP = -0.35; rLz = -0.3; rPz = 0.3; }
     if (u.rezim === 'zalost') { lL = lP = 1.4; rL = rP = -0.5; rLz = rPz = 0; }
-    if (u.rezim === 'mluv') lP = 0.9;
+    // život: dech, přenášení váhy, drobné pohyby rukou, rozhlížení; při řeči gesta oběma rukama a kývání hlavou
+    const dech = Math.sin(f * 1.7), stoji = u.rezim === 'stoj' || u.rezim === 'mluv' || u.rezim === 'ukazuj';
+    let bok = 0, hz = 0, zapL = 0.1, zapP = 0.1;
+    if (stoji) {
+      const vaha = Math.sin(f * 0.23 + (u.seme || 0)) + 0.4 * Math.sin(f * 0.61); bok = vaha * 0.035;
+      rL += Math.sin(f * 0.9) * 0.05; rP += Math.sin(f * 0.8 + 1) * 0.05; lL += 0.1 + Math.sin(f * 0.7) * 0.06; lP += 0.1 + Math.sin(f * 0.75 + 2) * 0.06;
+      hy = Math.sin(f * 0.31) * 0.35 + Math.sin(f * 0.83) * 0.12; hz = Math.sin(f * 0.4) * 0.05;
+    }
+    if (u.rezim === 'mluv') {
+      // gesta: každé ~1,3 s nová poloha rukou (deterministicky z času), mezi nimi plynule
+      const b = Math.floor(f / 1.3), sl = (n) => { const x = Math.sin(b * 12.9898 + n * 78.233) * 43758.5453; return x - Math.floor(x); };
+      rP = -0.3 - sl(1) * 0.5; lP = 0.7 + sl(2) * 0.7; rPz = 0.2 + sl(3) * 0.35; zapP = -0.4 + sl(4) * 0.6;
+      if (sl(5) > 0.4) { rL = -0.25 - sl(6) * 0.45; lL = 0.6 + sl(7) * 0.7; rLz = -0.15 - sl(8) * 0.3; zapL = -0.3 + sl(9) * 0.5; }
+      hx = Math.sin(f * 4.5) * 0.06 + Math.sin(f * 1.9) * 0.04; hy = Math.sin(f * 0.7) * 0.2; hz = Math.sin(f * 1.1) * 0.06;
+    }
+    // hlava za hráčem, když stojí blízko (do 12 m) a není otočený zády
+    if (stoji && KAMERA.platna) {
+      const p = g.worldToLocal(KAMERA.p.clone()), uhel = Math.atan2(-p.x, -p.z), d = Math.hypot(p.x, p.z);
+      if (d < 12 && Math.abs(uhel) < 1.6) { hy = hy * 0.3 + Math.max(-1.1, Math.min(1.1, uhel)) * 0.85; hx += Math.atan2(-(p.y - 1.6), d) * 0.4; }
+    }
     if (u.rezim === 'mavej') lP = 0.5;
     if (u.rezim === 'kopej') lL = lP = 0.6;
-    pozujKostru(g, { nL, nP, rL, rP, rLz, rPz, hx, hy, ty, tx, roz, kL, kP, lL, lP }, dt);
+    pozujKostru(g, { nL, nP, rL, rP, rLz, rPz, hx, hy, hz, ty, tx, roz, kL, kP, lL, lP, bok, dech, zapL, zapP }, dt);
     return;
   }
   const k = Math.min(1, dt * 10);

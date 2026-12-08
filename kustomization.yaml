@@ -398,35 +398,43 @@ configMapGenerator:
       - web/semik/modely/knize.000.bin
   - name: vrskola-semik-modely-5
     files:
-      - web/semik/modely/straz.000.bin
+      - web/semik/modely/sedlak.000.bin
   - name: vrskola-semik-modely-6
+    files:
+      - web/semik/modely/selka.000.bin
+  - name: vrskola-semik-modely-7
+    files:
+      - web/semik/modely/straz.000.bin
+  - name: vrskola-semik-modely-8
     files:
       - web/semik/modely/sudy.000.bin
       - web/semik/modely/horymir.001.bin
-  - name: vrskola-semik-modely-7
+  - name: vrskola-semik-modely-9
+    files:
+      - web/semik/modely/selka.001.bin
+      - web/semik/modely/truhla.000.bin
+      - web/semik/modely/sedlak.001.bin
+  - name: vrskola-semik-modely-10
     files:
       - web/semik/modely/straz.001.bin
-      - web/semik/modely/truhla.000.bin
-      - web/semik/modely/kmeny.000.bin
-  - name: vrskola-semik-modely-8
-    files:
-      - web/semik/modely/chalupa.001.bin
       - web/semik/modely/trun.000.bin
       - web/semik/modely/louc.000.bin
-  - name: vrskola-semik-modely-9
+  - name: vrskola-semik-modely-11
+    files:
+      - web/semik/modely/chalupa.001.bin
+      - web/semik/modely/duby.001.bin
+      - web/semik/modely/kosik.000.bin
+  - name: vrskola-semik-modely-12
     files:
       - web/semik/modely/brizy.000.bin
       - web/semik/modely/smrk.000.bin
-  - name: vrskola-semik-modely-10
-    files:
-      - web/semik/modely/vuz.000.bin
-      - web/semik/modely/duby.001.bin
-      - web/semik/modely/knize.001.bin
-  - name: vrskola-semik-modely-11
+  - name: vrskola-semik-modely-13
     files:
       - web/semik/modely/seznam.json
+      - web/semik/modely/vuz.000.bin
+      - web/semik/modely/knize.001.bin
       - web/semik/modely/pluh.000.bin
-      - web/semik/modely/kosik.000.bin
+      - web/semik/modely/kmeny.000.bin
   # <<< semik-modely
   # >>> semik-hlasy
   - name: vrskola-semik-hlasy-1
@@ -435,6 +443,7 @@ configMapGenerator:
       - web/semik/hlasy/01e6e728.mp3
       - web/semik/hlasy/022c9e08.mp3
       - web/semik/hlasy/02939347.mp3
+      - web/semik/hlasy/0599b916.mp3
       - web/semik/hlasy/05a55154.mp3
       - web/semik/hlasy/06aa12f9.mp3
       - web/semik/hlasy/0707d203.mp3
@@ -447,9 +456,9 @@ configMapGenerator:
       - web/semik/hlasy/0ece0590.mp3
       - web/semik/hlasy/0f0965b5.mp3
       - web/semik/hlasy/11ab315f.mp3
-      - web/semik/hlasy/15c3cf33.mp3
   - name: vrskola-semik-hlasy-2
     files:
+      - web/semik/hlasy/15c3cf33.mp3
       - web/semik/hlasy/15f31c82.mp3
       - web/semik/hlasy/16343311.mp3
       - web/semik/hlasy/16515dba.mp3
@@ -493,7 +502,6 @@ configMapGenerator:
       - web/semik/hlasy/65f2041f.mp3
       - web/semik/hlasy/664f6ab5.mp3
       - web/semik/hlasy/675387d5.mp3
-      - web/semik/hlasy/6cf0f234.mp3
       - web/semik/hlasy/6dc6dcc1.mp3
       - web/semik/hlasy/70221681.mp3
       - web/semik/hlasy/7096fd17.mp3
@@ -504,9 +512,9 @@ configMapGenerator:
       - web/semik/hlasy/7748df0d.mp3
       - web/semik/hlasy/77ca2081.mp3
       - web/semik/hlasy/7b2db544.mp3
+      - web/semik/hlasy/7b7124ea.mp3
   - name: vrskola-semik-hlasy-5
     files:
-      - web/semik/hlasy/7b7124ea.mp3
       - web/semik/hlasy/7e7c589d.mp3
       - web/semik/hlasy/86aabade.mp3
       - web/semik/hlasy/8c5159c8.mp3
@@ -572,14 +580,15 @@ configMapGenerator:
       - web/semik/hlasy/e6ba2175.mp3
       - web/semik/hlasy/e8437c3f.mp3
       - web/semik/hlasy/e9fc5ff7.mp3
+      - web/semik/hlasy/ec907f32.mp3
       - web/semik/hlasy/ed619f03.mp3
       - web/semik/hlasy/ee58fd1b.mp3
       - web/semik/hlasy/f1677dea.mp3
       - web/semik/hlasy/f2b8794d.mp3
-      - web/semik/hlasy/f3e01d2f.mp3
-      - web/semik/hlasy/f849637a.mp3
   - name: vrskola-semik-hlasy-9
     files:
+      - web/semik/hlasy/f3e01d2f.mp3
+      - web/semik/hlasy/f849637a.mp3
       - web/semik/hlasy/fb2da313.mp3
       - web/semik/hlasy/fc4bdb61.mp3
       - web/semik/hlasy/fc81aa93.mp3

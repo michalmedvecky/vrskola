@@ -2,6 +2,8 @@
 export const MODELY = {
   knize:    { uid: 'e3978fb660cf47278485d44eeba488ef', nazev: 'Armored King', autor: 'Calviking073', kostra: true },
   horymir:  { uid: '3431fac5452347c2b5291bf3d6d2ba50', soubor: 'horymir-opraveny', nazev: 'Virtual model wool tunic Svend', autor: 'chambersu1996', kostra: true, tris: 16000, tex: 1024 },
+  sedlak:   { uid: '1da6ed53db67461eb0d36b80ddcf6ffb', soubor: 'sedlak-opraveny', nazev: 'Virtual model linen tunic Svend', autor: 'chambersu1996', kostra: true, tris: 17000, tex: 1024 },
+  selka:    { uid: '9ac96b0353264685b1290bab355fe876', soubor: 'selka-opraveny', nazev: 'Virtual model linen tunic & slim Revna', autor: 'chambersu1996', kostra: true, tris: 18000, tex: 1024 },
   straz:    { uid: '6cdd055b4afa41eb9360dbbfe75c7f10', nazev: 'Medieval Knight', autor: 'by__Rx', kostra: true, tris: 14000, chyba: 0.01 },
   kosik:    { uid: 'f561050608f943d8bc1d4ad77080e2ab', nazev: 'Woven basket with 16 apples', autor: 'FunWithBlender' },
   truhla:   { uid: '45f93c78e5174036801bfb535c139ac7', nazev: 'Old wooden chest', autor: 'Yury Misiyuk' },

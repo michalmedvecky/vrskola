@@ -206,6 +206,10 @@ export function oblecKostrou(g, gltf, o) {
   let kostra = null; model.traverse((m) => { if (m.isSkinnedMesh && !kostra) kostra = m.skeleton; });
   // pleť a vlasy mají v modelu průhlednost BLEND: oči a zuby pak prosvítají obličejem. Ořez průhlednosti (MASK) kreslí správně.
   model.traverse((m) => { if (m.isMesh && m.material.transparent) { m.material.transparent = false; m.material.alphaTest = 0.12; m.material.depthWrite = true; m.material.needsUpdate = true; } });
+  // o.barvy: { 'Tunic': 0x555560 } – přebarví (vynásobí) látku, jejíž materiál se tak jmenuje; kopie, ať ostatní postavy zůstanou
+  for (const [jm, barva] of Object.entries(o.barvy || {})) model.traverse((m) => { if (m.isMesh && m.material.name.includes(jm)) { m.material = m.material.clone(); m.material.color.setHex(barva); } });
+  // kostra v klidu (T-póza) vymezuje kouli dost velkou i pro ruce; nemusí se tedy kreslit postavy mimo zorné pole
+  model.traverse((m) => { if (m.isSkinnedMesh) { m.geometry.computeBoundingSphere(); m.geometry.boundingSphere = m.geometry.boundingSphere.clone(); m.geometry.boundingSphere.radius *= 1.3; m.frustumCulled = true; } });
   const najdi = (jm) => kostra.bones.find((b) => b.name.toLowerCase().replace(/_\d+$/, '') === jm);
   const K = {};
   for (const jm of ['pelvis', 'spine_01', 'spine_02', 'spine_03', 'neck_01', 'head', 'upperarm_l', 'upperarm_r', 'lowerarm_l', 'lowerarm_r', 'hand_l', 'hand_r', 'thigh_l', 'thigh_r', 'calf_l', 'calf_r', 'foot_l', 'foot_r']) {
@@ -224,7 +228,7 @@ export function oblecKostrou(g, gltf, o) {
   const osa = (a, b) => new THREE.Vector3().crossVectors(a, b).normalize(); // otočení o +úhel posune a směrem k b
   const O = {
     predklon: osa(nahoru, vpred), noha: osa(dolu, vpred), koleno: osa(dolu, vpred.clone().negate()),
-    venL: osa(dolu, vlevo), venP: osa(dolu, vlevo.clone().negate()), nahoru,
+    venL: osa(dolu, vlevo), venP: osa(dolu, vlevo.clone().negate()), nahoru, vpred,
   };
   // ruce z T/A pózy dolů podél těla
   const kRukam = {};
@@ -234,30 +238,58 @@ export function oblecKostrou(g, gltf, o) {
     kRukam[s] = new THREE.Quaternion().setFromUnitVectors(smer, cil);
   }
   // pořadí od pánve dolů; rodič = nejbližší předek v seznamu
-  const retez = ['pelvis', 'spine_01', 'spine_02', 'spine_03', 'neck_01', 'head', 'upperarm_l', 'lowerarm_l', 'upperarm_r', 'lowerarm_r', 'thigh_l', 'calf_l', 'foot_l', 'thigh_r', 'calf_r', 'foot_r'].map((k) => K[k]);
+  const retez = ['pelvis', 'spine_01', 'spine_02', 'spine_03', 'neck_01', 'head', 'upperarm_l', 'lowerarm_l', 'hand_l', 'upperarm_r', 'lowerarm_r', 'hand_r', 'thigh_l', 'calf_l', 'foot_l', 'thigh_r', 'calf_r', 'foot_r'].map((k) => K[k]);
   const predek = new Map();
   for (const b of retez) { let p = b.parent; while (p && !retez.includes(p)) p = p.parent; predek.set(b, p && retez.includes(p) ? p : null); }
   const kycel = poz(K.thigh_l).applyMatrix4(model.matrixWorld).applyMatrix4(new THREE.Matrix4().copy(g.matrixWorld).invert()).y;
   Object.assign(u, { model: obal, kostra: { K, O, kRukam, retez, predek, bindRoot, bindLocal, kycel, p: null } });
   pozujKostru(g, null, 0);
+  // nástroj (motyka, kumpač, lampa…) a pokrývka hlavy z postavy z tvarů se přestěhují na kosti ruky a hlavy:
+  // držák má otočení celé postavy, když ruce visí podél těla, takže nástroje sedí stejně jako dřív
+  g.updateMatrixWorld(true);
+  const drzak = (kost, posun) => {
+    const d = new THREE.Group(), qg = new THREE.Quaternion(), qk = new THREE.Quaternion(), sk = new THREE.Vector3(), pk = new THREE.Vector3();
+    g.getWorldQuaternion(qg); kost.matrixWorld.decompose(pk, qk, sk);
+    d.quaternion.copy(qk.invert().multiply(qg)); d.scale.set(1 / sk.x, 1 / sk.y, 1 / sk.z);
+    d.position.copy(posun || new THREE.Vector3()).applyQuaternion(d.quaternion).multiply(d.scale);
+    kost.add(d); return d;
+  };
+  if (u.nastroj) {
+    const r = drzak(K.hand_r, new THREE.Vector3(0, -0.06, 0)); u.ruka = r;
+    u.nastroj.position.set(0, 0, 0); r.add(u.nastroj);
+  }
+  if (o.cepice && u.cepice?.length) {
+    const h = drzak(K.head, new THREE.Vector3(...(o.cepice.posun || [0, -0.06, 0.01])));
+    h.scale.multiplyScalar(o.cepice.mira || 0.85);
+    for (const c of u.cepice) h.add(c);
+  }
 }
 
 const _q = new THREE.Quaternion(), _q2 = new THREE.Quaternion();
 const rotq = (osa, uhel) => new THREE.Quaternion().setFromAxisAngle(osa, uhel);
 export function pozujKostru(g, cil, dt) {
   const u = g.userData, k = u.kostra;
-  const nula = { nL: 0, nP: 0, rL: 0, rP: 0, rLz: 0, rPz: 0, hx: 0, hy: 0, ty: 0.9, tx: 0, roz: 0, kL: 0.05, kP: 0.05, lL: 0.15, lP: 0.15 };
+  const nula = { nL: 0, nP: 0, rL: 0, rP: 0, rLz: 0, rPz: 0, hx: 0, hy: 0, hz: 0, ty: 0.9, tx: 0, roz: 0, kL: 0.05, kP: 0.05, lL: 0.15, lP: 0.15, bok: 0, dech: 0, zapL: 0, zapP: 0 };
   cil = { ...nula, ...(cil || {}) };
   if (!k.p || !dt) k.p = { ...cil };
-  const a = Math.min(1, dt * 10);
+  const a = Math.min(1, dt * 7);
   for (const kl in cil) k.p[kl] += (cil[kl] - k.p[kl]) * a;
   const p = k.p, { K, O } = k;
   const own = new Map();
-  own.set(K.spine_01, rotq(O.predklon, p.tx * 0.5)); own.set(K.spine_02, rotq(O.predklon, p.tx * 0.5));
-  own.set(K.neck_01, rotq(O.predklon, p.hx * 0.4)); own.set(K.head, rotq(O.nahoru, p.hy).multiply(rotq(O.predklon, p.hx * 0.6)));
+  // bok = přenesení váhy (pánev se nakloní, páteř vyrovná), dech = nádech hrudníku
+  own.set(K.pelvis, rotq(O.vpred, p.bok));
+  own.set(K.spine_01, rotq(O.predklon, p.tx * 0.5).multiply(rotq(O.vpred, -p.bok * 0.6)));
+  own.set(K.spine_02, rotq(O.predklon, p.tx * 0.5 - p.dech * 0.03).multiply(rotq(O.vpred, -p.bok * 0.4)));
+  own.set(K.spine_03, rotq(O.predklon, -p.dech * 0.03));
+  own.set(K.neck_01, rotq(O.predklon, p.hx * 0.4).multiply(rotq(O.nahoru, p.hy * 0.4)));
+  own.set(K.head, rotq(O.nahoru, p.hy * 0.6).multiply(rotq(O.predklon, p.hx * 0.6)).multiply(rotq(O.vpred, p.hz)));
+
   own.set(K.upperarm_l, rotq(O.noha, -p.rL).multiply(rotq(O.venL, -p.rLz)).multiply(k.kRukam.l));
   own.set(K.upperarm_r, rotq(O.noha, -p.rP).multiply(rotq(O.venP, p.rPz)).multiply(k.kRukam.r));
-  own.set(K.lowerarm_l, rotq(O.noha, p.lL)); own.set(K.lowerarm_r, rotq(O.noha, p.lP));
+  // loket a zápěstí se ohýbají v rámci paže spuštěné podél těla (v klidové T-póze míří předloktí do strany)
+  const vPazi = (s, q) => k.kRukam[s].clone().invert().multiply(q).multiply(k.kRukam[s]);
+  own.set(K.lowerarm_l, vPazi('l', rotq(O.noha, p.lL))); own.set(K.lowerarm_r, vPazi('r', rotq(O.noha, p.lP)));
+  own.set(K.hand_l, vPazi('l', rotq(O.noha, p.zapL))); own.set(K.hand_r, vPazi('r', rotq(O.noha, p.zapP)));
   own.set(K.thigh_l, rotq(O.noha, -p.nL).multiply(rotq(O.venL, p.roz))); own.set(K.thigh_r, rotq(O.noha, -p.nP).multiply(rotq(O.venP, p.roz)));
   own.set(K.calf_l, rotq(O.koleno, p.kL)); own.set(K.calf_r, rotq(O.koleno, p.kP));
   own.set(K.foot_l, rotq(O.noha, -p.kL * 0.5)); own.set(K.foot_r, rotq(O.noha, -p.kP * 0.5));
