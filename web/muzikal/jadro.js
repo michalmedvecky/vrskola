@@ -142,11 +142,26 @@ export function hodnost(xp) {
   return { nazev: HODNOSTI[i][1], od: HODNOSTI[i][0], do: dalsi ? dalsi[0] : null, dalsi: dalsi ? dalsi[1] : null };
 }
 export const denAktivni = (d) => !!d && (d.uloh >= 12 || d.rozcvicka >= 1);
-export function rada(st, kdy = dnes()) {
-  let n = 0, d = denAktivni(st.dny[kdy]) ? kdy : denMinus(kdy, 1);
-  while (denAktivni(st.dny[d])) { n++; d = denMinus(d, 1); }
-  return n;
+// Řada dní = Tomášova melodie: každý aktivní den přidá notu. Jeden vynechaný den za týden zachrání pomlka
+// (jen mezi dvěma aktivními dny). Dnešek se počítá, až je splněný; do té doby řada trvá ze včerejška.
+export const ZACHRANA_DNU = 7;
+export function radaMelodie(st, kdy = dnes()) {
+  const dnesOK = denAktivni(st.dny[kdy]);
+  const dny = []; let posledniPomlka = -Infinity;
+  let d = dnesOK ? kdy : denMinus(kdy, 1);
+  for (let i = 0; i < 400; i++, d = denMinus(d, 1)) {
+    if (denAktivni(st.dny[d])) dny.push({ den: d, typ: 'nota' });
+    else if (dny.length && i - posledniPomlka >= ZACHRANA_DNU && denAktivni(st.dny[denMinus(d, 1)])) { dny.push({ den: d, typ: 'pomlka' }); posledniPomlka = i; }
+    else break;
+  }
+  dny.reverse();
+  const iPomlky = dny.map((x, i) => (x.typ === 'pomlka' ? i : -1)).filter((i) => i >= 0).pop();
+  const odPomlky = iPomlky == null ? Infinity : dny.length - 1 - iPomlky + (dnesOK ? 0 : 1);
+  const dnes_ = st.dny[kdy] || { uloh: 0, rozcvicka: 0 };
+  return { dny, delka: dny.length, noty: dny.filter((x) => x.typ === 'nota').length, dnesOK, chybiUloh: dnesOK ? 0 : Math.max(0, 12 - dnes_.uloh),
+    zachranaVolna: odPomlky >= ZACHRANA_DNU, zachranaZa: odPomlky >= ZACHRANA_DNU ? 0 : ZACHRANA_DNU - odPomlky };
 }
+export function rada(st, kdy = dnes()) { return radaMelodie(st, kdy).delka; }
 
 // ---------- odznaky a plakáty ----------
 export const ODZNAKY = {
@@ -154,8 +169,11 @@ export const ODZNAKY = {
   cisto: { ikona: '✨', nazev: 'Čisté kolo', popis: 'Kolo tréninku bez jediné chyby.' },
   porota: { ikona: '🎖️', nazev: 'Před porotou', popis: 'Poprvé uspěl před porotou.' },
   rozcvicka: { ikona: '👂', nazev: 'Ranní ucho', popis: 'Splnil rozcvičku sluchu.' },
-  rada3: { ikona: '🔥', nazev: 'Tři dny v řadě', popis: 'Trénoval tři dny za sebou.' },
-  rada7: { ikona: '🌟', nazev: 'Týden v řadě', popis: 'Trénoval sedm dní za sebou.' },
+  rada3: { ikona: '🎵', nazev: 'První motiv', popis: 'Tři dny v řadě – melodie má první tři noty.' },
+  rada7: { ikona: '🎶', nazev: 'Týden v řadě', popis: 'Sedm dní za sebou – melodie má skoro dva takty.' },
+  rada14: { ikona: '🎹', nazev: 'Dva týdny v řadě', popis: 'Čtrnáct dní za sebou – půlka melodie.' },
+  rada21: { ikona: '🎻', nazev: 'Tři týdny v řadě', popis: 'Jednadvacet dní za sebou.' },
+  rada36: { ikona: '🎼', nazev: 'Celá melodie', popis: 'Šestatřicet dní v řadě – melodie je složená až do konce.' },
   sto: { ikona: '💯', nazev: 'Stovka', popis: 'Vyřešil 100 úloh.' },
   generalka: { ikona: '🎬', nazev: 'Generálka', popis: 'Absolvoval první generálku zkoušky.' },
   generalka80: { ikona: '🏆', nazev: 'Připraven na komisi', popis: 'Generálka na 80 % a víc.' },
@@ -170,6 +188,9 @@ export function zkontrolujOdznaky(st, kurz, udalost = {}) {
   const r = rada(st);
   if (r >= 3) dej('rada3');
   if (r >= 7) dej('rada7');
+  if (r >= 14) dej('rada14');
+  if (r >= 21) dej('rada21');
+  if (r >= 36) dej('rada36');
   if (Object.values(st.temata).reduce((a, x) => a + x.uloh, 0) >= 100) dej('sto');
   if (st.generalky.length) dej('generalka');
   if (st.generalky.some((g) => g.skore >= 80)) dej('generalka80');

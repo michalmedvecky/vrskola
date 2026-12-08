@@ -52,8 +52,15 @@ a { color: var(--zlata); }
 .xp-bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--zlata), #ff7fae); }
 .hl-ikony { display: flex; gap: 6px; align-items: center; }
 .ikona-tl { background: #ffffff10; border: 1px solid #ffffff22; border-radius: 12px; min-width: 44px; min-height: 44px; font-size: 1.15em; line-height: 1; padding: 4px 6px; }
-.rada { text-align: center; line-height: 1; font-size: 1.4em; }
+.rada { text-align: center; line-height: 1; font-size: 1.4em; background: none; border: none; padding: 2px 4px; color: inherit; filter: grayscale(.7) opacity(.7); }
+.rada.dnes { filter: none; }
 .rada b { display: block; font-size: .55em; }
+.melodie-dni { background: var(--panel); border: 1px solid var(--okraj); border-radius: 20px; padding: 12px 16px; margin-top: 14px; }
+.melodie-dni .md-hlava { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.melodie-dni h2 { margin: 0; }
+.melodie-dni .noty-box { margin: 10px 0 6px; }
+.melodie-dni .noty-box .osnova { max-width: 560px; }
+.melodie-dni p { margin: 4px 0; }
 
 /* cesta na jeviště */
 .cesta { margin-top: 14px; background: linear-gradient(160deg, #3d1430, #24102a); border: 2px solid #7a2a52; border-radius: 22px; padding: 14px; position: relative; overflow: hidden; }
