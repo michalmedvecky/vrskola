@@ -35,7 +35,7 @@ function uloz() {
 // ---------- měření času (jen když je vidět úloha nebo lekce a dítě je aktivní) ----------
 let aktivniTema = null, posledniAkce = Date.now(), posledniTik = Date.now();
 ['pointerdown', 'keydown', 'input'].forEach((e) => document.addEventListener(e, () => { posledniAkce = Date.now(); }, true));
-document.addEventListener('pointerdown', () => Z.odemkni(), { once: true, capture: true });
+Z.hlidejOdemceni();
 setInterval(() => {
   const ted = Date.now(), dt = Math.min(ted - posledniTik, 10000);
   posledniTik = ted;
