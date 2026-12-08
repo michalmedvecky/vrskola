@@ -48,6 +48,17 @@ export function lesHloubka(x, z) {
   return nej;
 }
 
+// kopce nad Březovými Horami (vůči B): [x, z, poloměr, výška]; vyskaHor = oblý zvon, stromy podle něj stojí na svazích
+const HORY = [[-40, -55, 34, 30], [5, -70, 40, 38], [45, -50, 28, 24], [-70, -10, 30, 26], [-30, -95, 45, 44]];
+export function vyskaHor(x, z) {
+  let y = 0;
+  for (const [hx, hz, r, h] of HORY) {
+    const d = Math.hypot(x - (-150 + hx), z - (-90 + hz)) / (r * 1.2);
+    if (d < 1) y = Math.max(y, h * (1 - d * d) ** 2 * (1 + 0.06 * Math.sin(x * 0.2 + z * 0.13)));
+  }
+  return y;
+}
+
 let seed = 7;
 const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
 const mat = (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.9, flatShading: true, ...o });
@@ -226,14 +237,25 @@ export function postavSvet(scene) {
   const zem = new THREE.Mesh(zemGeo, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1 }));
   svet.add(zem);
 
-  // vzdálené kopce na obzoru
-  const kopecGeo = new THREE.ConeGeometry(1, 1, 7); const kopecMat = mat(0x5f8f55);
-  const kopce = new THREE.InstancedMesh(kopecGeo, kopecMat, 46); const dm = new THREE.Object3D();
-  for (let i = 0; i < 46; i++) {
-    const a = (i / 46) * Math.PI * 2 + rnd() * 0.1, r = 420 + rnd() * 80, s = 50 + rnd() * 70;
-    dm.position.set(Math.cos(a) * r, 0, Math.sin(a) * r); dm.scale.set(s, 25 + rnd() * 45, s); dm.rotation.y = rnd() * 3; dm.updateMatrix(); kopce.setMatrixAt(i, dm.matrix);
-  }
+  // vzdálené kopce na obzoru: oblá pahorkatina jako kolem Prahy (prstenec terénu za lesy, mlha ho rozmaže);
+  // na severu je místo ní skutečná Pražská kotlina, tak tam kopce klesnou k nule
+  const kopGeo = new THREE.RingGeometry(395, 620, 160, 18); kopGeo.rotateX(-Math.PI / 2);
+  { const pp = kopGeo.attributes.position, bv = [], cP = new THREE.Color(0x6f9a52), cL = new THREE.Color(0x3f6234), cZ = new THREE.Color(0x9aa860), c = new THREE.Color();
+    for (let i = 0; i < pp.count; i++) {
+      const x = pp.getX(i), zz = pp.getZ(i), r = Math.hypot(x, zz), a = Math.atan2(zz, x);
+      const n = 0.55 + 0.25 * Math.sin(a * 5 + 1.3) + 0.15 * Math.sin(a * 11 + r * 0.012) + 0.1 * Math.sin(a * 23 + r * 0.03);
+      let h = n * (18 + 34 * Math.min(1, (r - 395) / 200)) * Math.min(1, Math.max(0, (r - 400) / 60)) ** 1.5;
+      const uvnitr = x > -160 && x < 515 && zz > -580 && zz < -102;
+      if (uvnitr) h *= Math.min(1, Math.max(0, (zz + 102 + 60) / 60) ** 2);;
+      pp.setY(i, h - 0.5);
+      const les = Math.sin(a * 17 + r * 0.02) * Math.cos(a * 7 - r * 0.015);
+      c.copy(cP).lerp(cZ, Math.max(0, Math.sin(a * 31 + r * 0.05)) * 0.35); if (les > 0.15) c.lerp(cL, Math.min(1, (les - 0.15) * 3));
+      bv.push(c.r, c.g, c.b);
+    }
+    kopGeo.setAttribute('color', new THREE.Float32BufferAttribute(bv, 3)); kopGeo.computeVertexNormals(); }
+  const kopce = new THREE.Mesh(kopGeo, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1 }));
   svet.add(kopce);
+  const dm = new THREE.Object3D();
 
   // ---------- Vltava ----------
   // Voda je vlastní shader: vlnky z několika posouvajících se vln (proud teče na sever, k −z), odraz nebe podle Fresnela,
@@ -418,7 +440,7 @@ export function postavSvet(scene) {
     const kmeny = new THREE.InstancedMesh(kmenGeo, kmenMat, Math.max(1, K.length)); kmeny.count = K.length;
     const koruny = new THREE.InstancedMesh(korunaGeo, korunaMat, Math.max(1, L.length)); koruny.count = L.length;
     const smrky = new THREE.InstancedMesh(smrkGeo, korunaMat, Math.max(1, J.length)); smrky.count = J.length;
-    ve.forEach((p) => { dm.position.set(p.x, vyskaPrahy(p.x, p.z) - 0.2, p.z); dm.scale.setScalar(p.s); dm.rotation.set(0, rnd() * 6, 0); dm.updateMatrix(); p.m = dm.matrix.clone(); });
+    ve.forEach((p) => { dm.position.set(p.x, vyskaPrahy(p.x, p.z) + vyskaHor(p.x, p.z) - 0.2, p.z); dm.scale.setScalar(p.s); dm.rotation.set(0, rnd() * 6, 0); dm.updateMatrix(); p.m = dm.matrix.clone(); });
     K.forEach((p, i) => { kmeny.setMatrixAt(i, p.m); p.kmen = [kmeny, i]; });
     L.forEach((p, i) => {
       koruny.setMatrixAt(i, natah.makeScale(0.9 + rnd() * 0.25, 0.85 + rnd() * 0.35, 0.9 + rnd() * 0.25).premultiply(p.m)); p.koruna = [koruny, i];
@@ -593,10 +615,17 @@ export function postavSvet(scene) {
 
   // ---------- Březové Hory ----------
   const BH = new THREE.Group(); BH.position.copy(B); svet.add(BH);
-  const horyMat = mat(0x6d7a5a);
-  for (const [x, zz, r, h] of [[-40, -55, 34, 30], [5, -70, 40, 38], [45, -50, 28, 24], [-70, -10, 30, 26], [-30, -95, 45, 44]]) {
-    const k = new THREE.Mesh(new THREE.ConeGeometry(r, h, 9), horyMat); k.position.set(x, h / 2 - 1, zz); k.rotation.y = rnd() * 3; BH.add(k);
-  }
+  // kopce nad šachtami: oblé zalesněné vrchy (výšku dává vyskaHor, stromy na nich stojí), na temenech skála a pastviny
+  { const g = new THREE.PlaneGeometry(200, 190, 64, 60); g.rotateX(-Math.PI / 2); g.translate(-162, 0, -152);
+    const pp = g.attributes.position, bv = [], cT = new THREE.Color(0x4f7a3c), cS = new THREE.Color(0x8a8f78), c = new THREE.Color();
+    for (let i = 0; i < pp.count; i++) {
+      const wx = pp.getX(i), wz = pp.getZ(i), y = vyskaHor(wx, wz);
+      pp.setY(i, y > 0 ? y - 0.3 : -1);
+      c.copy(cT).lerp(cS, Math.max(0, Math.min(1, (y / 30 - 0.75) * 3 + Math.sin(wx * 0.3) * Math.cos(wz * 0.25) * 0.3)));
+      bv.push(c.r, c.g, c.b);
+    }
+    g.setAttribute('color', new THREE.Float32BufferAttribute(bv, 3)); g.computeVertexNormals();
+    svet.add(new THREE.Mesh(g, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1 }))); }
   const haldaMat = mat(0x8c8a86);
   const sachty = [], chalupy = [];
   for (const [x, zz] of [[-12, -12], [13, -5], [-3, 12]]) {
