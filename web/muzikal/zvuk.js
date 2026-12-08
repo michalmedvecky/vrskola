@@ -35,11 +35,30 @@ function kontext() {
       sal.connect(konv).connect(hlavni);
     } catch { sal = null; }
   }
-  if (ac.state === 'suspended') ac.resume();
+  if (!pozastaveno && ac.state !== 'running' && ac.state !== 'closed') ac.resume().catch(() => {}); // i „interrupted“ na iOS po přepnutí aplikace
   return ac;
+}
+// iPhone hraje Web Audio jako „okolní zvuk“, takže ho tichý režim (přepínač na boku) úplně ztlumí.
+// Pomůže říct, že jde o přehrávání: audioSession.type (Safari 16.4+) a tiché smyčkové <audio>, které přepne zvukovou relaci.
+let tichyPrehravac = null;
+function tichaWav() {
+  const n = 800, b = new ArrayBuffer(44 + n), v = new DataView(b), t = (o, s) => [...s].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0)));
+  t(0, 'RIFF'); v.setUint32(4, 36 + n, true); t(8, 'WAVE'); t(12, 'fmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, 8000, true); v.setUint32(28, 8000, true); v.setUint16(32, 1, true); v.setUint16(34, 8, true); t(36, 'data'); v.setUint32(40, n, true);
+  for (let i = 0; i < n; i++) v.setUint8(44 + i, 128);
+  return URL.createObjectURL(new Blob([b], { type: 'audio/wav' }));
+}
+function relacePrehravani() {
+  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch { /* nic */ }
+  if (!/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent) || !('ontouchend' in document)) return;
+  try {
+    if (!tichyPrehravac) { tichyPrehravac = new Audio(tichaWav()); tichyPrehravac.loop = true; tichyPrehravac.setAttribute('playsinline', ''); tichyPrehravac.volume = 0.01; }
+    if (tichyPrehravac.paused) tichyPrehravac.play().catch(() => {});
+  } catch { /* nic */ }
 }
 // Zavolat při prvním doteku (iOS a Quest pustí zvuk až po gestu).
 export function odemkni() {
+  relacePrehravani();
   const a = kontext(); if (!a) return;
   const b = a.createBuffer(1, 1, 22050), s = a.createBufferSource();
   s.buffer = b; s.connect(a.destination); s.start(0);
@@ -162,8 +181,9 @@ export const znelka = {
 const stopy = new Set();
 export function zastavStopy() { [...stopy].forEach((s) => s.zastav()); }
 // Pozastavení všeho zvuku (podržení story): zastaví čas audio kontextu, pokracuj() ho pustí dál.
-export function pozastav() { if (ac && ac.state === 'running') ac.suspend(); }
-export function pokracuj() { if (ac && ac.state === 'suspended') ac.resume(); }
+let pozastaveno = false;
+export function pozastav() { pozastaveno = true; if (ac && ac.state === 'running') ac.suspend(); }
+export function pokracuj() { pozastaveno = false; if (ac && ac.state !== 'running') ac.resume().catch(() => {}); }
 export function novaStopa(priZastaveni) {
   const a = kontext(); if (!a) return null;
   const vstup = a.createGain(); vstup.gain.value = 1;
@@ -228,4 +248,12 @@ export function hrajNotu(nastroj, m, kdy, delka, sila = 0.8, cil = null) {
     s.buffer = buf; bp.type = 'bandpass'; bp.frequency.value = f * 2; g.gain.value = N.dech * sila;
     s.connect(bp).connect(g).connect(cil || hlavni); s.start(t0);
   }
+}
+
+// Odemykání zvuku při každém doteku, dokud kontext opravdu nehraje (iOS chce touchend/click, ne pointerdown;
+// po návratu z jiné aplikace bývá kontext znovu „interrupted“).
+export function hlidejOdemceni() {
+  const zkus = () => { if (!ac || ac.state !== 'running' || (tichyPrehravac && tichyPrehravac.paused)) odemkni(); };
+  for (const ev of ['pointerdown', 'touchend', 'click', 'keydown']) document.addEventListener(ev, zkus, { capture: true, passive: true });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) tichyPrehravac?.pause(); });
 }
