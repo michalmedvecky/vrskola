@@ -163,6 +163,7 @@ for (const u of uk) {
   ma(r.noty.every((x) => x.m >= 24 && x.m <= 100 && x.d > 0), 'tón mimo rozsah', u.id);
   const sek = r.delka * 60 / u.tempo; ma(sek > 4 && sek < 25, 'délka ukázky', u.id, sek);
   ma(u.fakt && u.dilo, 'ukázka bez textu', u.id);
+  if (u.nahravka) { ma(existsSync(new URL('../web/muzikal/' + u.nahravka, import.meta.url)), 'chybí nahrávka', u.nahravka); ma(readFileSync(new URL('../kustomization.yaml', import.meta.url), 'utf8').includes('web/muzikal/' + u.nahravka), 'nahrávka není v kustomization', u.nahravka); }
 }
 const portrety = JSON.parse(readFileSync(new URL('../web/muzikal/portrety/seznam.json', import.meta.url), 'utf8')).portrety;
 for (const [id, p] of Object.entries(portrety)) {

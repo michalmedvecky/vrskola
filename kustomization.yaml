@@ -339,6 +339,29 @@ configMapGenerator:
       - web/muzikal/data/dejiny.json
       - web/muzikal/data/cil.json
       - web/muzikal/data/ukazky.json
+  # Hudební ukázky Zákulisí nahranými nástroji (mp3 ≤ 600 kB na ConfigMapu), /muzikal/ukazky/. Vyrábí nastroje/muzikal-ukazky/render.py.
+  - name: vrskola-muzikal-ukazky-1
+    files:
+      - web/muzikal/ukazky/LICENCE.txt
+      - web/muzikal/ukazky/eliska.mp3
+      - web/muzikal/ukazky/habanera.mp3
+      - web/muzikal/ukazky/haleluja.mp3
+      - web/muzikal/ukazky/jaro.mp3
+  - name: vrskola-muzikal-ukazky-2
+    files:
+      - web/muzikal/ukazky/labuti.mp3
+      - web/muzikal/ukazky/ladonna.mp3
+      - web/muzikal/ukazky/largo.mp3
+      - web/muzikal/ukazky/nachtmusik.mp3
+  - name: vrskola-muzikal-ukazky-3
+    files:
+      - web/muzikal/ukazky/oda.mp3
+      - web/muzikal/ukazky/osudova.mp3
+      - web/muzikal/ukazky/toccata.mp3
+  - name: vrskola-muzikal-ukazky-4
+    files:
+      - web/muzikal/ukazky/turca.mp3
+      - web/muzikal/ukazky/vltava.mp3
   - name: vrskola-muzikal-portrety   # portréty skladatelů (volná díla z Wikimedia Commons, autoři v seznam.json), /muzikal/portrety/
     files:
       - web/muzikal/portrety/seznam.json
