@@ -1,6 +1,7 @@
 // Modely ze Sketchfabu (všechny CC BY 4.0). tris = cílový počet trojúhelníků po zjednodušení, kostra = má animace.
 export const MODELY = {
   knize:    { uid: 'e3978fb660cf47278485d44eeba488ef', nazev: 'Armored King', autor: 'Calviking073', kostra: true },
+  horymir:  { uid: '3431fac5452347c2b5291bf3d6d2ba50', soubor: 'horymir-opraveny', nazev: 'Virtual model wool tunic Svend', autor: 'chambersu1996', kostra: true, tris: 16000, tex: 1024 },
   straz:    { uid: '6cdd055b4afa41eb9360dbbfe75c7f10', nazev: 'Medieval Knight', autor: 'by__Rx', kostra: true, tris: 14000, chyba: 0.01 },
   kosik:    { uid: 'f561050608f943d8bc1d4ad77080e2ab', nazev: 'Woven basket with 16 apples', autor: 'FunWithBlender' },
   truhla:   { uid: '45f93c78e5174036801bfb535c139ac7', nazev: 'Old wooden chest', autor: 'Yury Misiyuk' },

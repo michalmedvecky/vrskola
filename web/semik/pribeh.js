@@ -388,9 +388,11 @@ export const KAPITOLY = [
       R.titulek('', 'Šemík jde krokem kolem nádvoří. Stráže se smějí.', 6);
       await R.jed(H.semik, kruh(C, 11, uhel(), 12, 0.6), { rychlost: 3, zrychleni: false });
       R.titulek('Strážce', 'Jen ať se projede. Stejně nikam neuteče!', 4);
-      await R.jed(H.semik, kruh(C, 11, uhel()), { rychlost: 5.5, zrychleni: false });
+      // ve VR kratší a pomalejší kroužení (točení dokola dělá nejvíc zle)
+      const vr = R.veVR();
+      await R.jed(H.semik, kruh(C, 11, uhel(), 12, vr ? 0.5 : 1), { rychlost: vr ? 3.5 : 5.5, zrychleni: false });
       R.titulek('Horymír', 'Šemíku, rychleji!', 3);
-      await R.jed(H.semik, kruh(C, 11, uhel(), 12, 0.6), { rychlost: 8, zrychleni: false });
+      await R.jed(H.semik, kruh(C, 11, uhel(), 12, 0.6), { rychlost: vr ? 5 : 8, zrychleni: false });
       // na západní straně nádvoří, čelem k hradbám nad Vltavou
       await R.jed(H.semik, [V(C.x - 11, 24, C.z + 1), V(164, 24, -35)], { rychlost: 6 });
       await R.otocPlynule(H.semik, V(100, 24, -35), 0.6);

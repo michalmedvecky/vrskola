@@ -16,7 +16,7 @@ fs.mkdirSync(out, { recursive: true });
 const jen = process.argv[4];
 for (const [klic, m] of Object.entries(MODELY)) {
   if (jen && jen !== klic) continue;
-  const doc = await io.read(`${src}/${m.uid}.glb`);
+  const doc = await io.read(`${src}/${m.soubor || m.uid}.glb`); // soubor = opravená kopie (vlasy.mjs)
   const kroky = [metalRough(), prune(), dedup()];
   kroky.push(weld());
   if (m.tris) kroky.push(simplify({ simplifier: MeshoptSimplifier, ratio: m.tris / pocetTris(doc), error: m.chyba || 0.002 }));
