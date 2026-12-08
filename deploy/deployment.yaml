@@ -125,6 +125,9 @@ spec:
             - name: semik-kun
               mountPath: /usr/share/nginx/semik-kun
               readOnly: true
+            - name: semik-modely
+              mountPath: /usr/share/nginx/semik-modely
+              readOnly: true
             - name: nginx-conf
               mountPath: /etc/nginx/conf.d
               readOnly: true
@@ -225,6 +228,31 @@ spec:
               - configMap:
                   name: vrskola-semik-kun-7
               # <<< semik-kun
+        - name: semik-modely   # další modely Šemíka v jedné složce
+          projected:
+            sources:
+              # >>> semik-modely (přepisuje nastroje/semik-modely.mjs)
+              - configMap:
+                  name: vrskola-semik-modely-1
+              - configMap:
+                  name: vrskola-semik-modely-2
+              - configMap:
+                  name: vrskola-semik-modely-3
+              - configMap:
+                  name: vrskola-semik-modely-4
+              - configMap:
+                  name: vrskola-semik-modely-5
+              - configMap:
+                  name: vrskola-semik-modely-6
+              - configMap:
+                  name: vrskola-semik-modely-7
+              - configMap:
+                  name: vrskola-semik-modely-8
+              - configMap:
+                  name: vrskola-semik-modely-9
+              - configMap:
+                  name: vrskola-semik-modely-10
+              # <<< semik-modely
         - name: semik-hlasy   # všechny ConfigMapy s hlasy Šemíka v jedné složce
           projected:
             sources:

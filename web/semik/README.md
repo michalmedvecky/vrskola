@@ -33,7 +33,9 @@ vysvětlení a nový pokus. Odpověď napoprvé = podkova u kapitoly (🐴 v men
 | `text3d.js` | text na ceduli (canvas → textura) pro titulky ve VR a cedule s odpověďmi |
 | `kun3d.js` | realistický Šemík: stáhne části `kun/kun.NNN.bin`, slepí glb a vloží ho do koně; režimy → animace modelu (záloha: kůň z tvarů) |
 | `kun/` | model koně „Horse“ (henrysteve973, Sketchfab, CC BY 4.0, přebarvený na bílou) rozdělený na části ≤ 600 kB; generuje `nastroje/semik-kun.mjs` |
-| `GLTFLoader.js`, `BufferGeometryUtils.js`, `meshopt_decoder.module.js` | z three.js r160 (import přepsaný na `../three.module.min.js`) |
+| `modely.js` | další modely ze Sketchfabu: stáhne části `modely/<klic>.NNN.bin`, srovná velikost, blízké stromy jako modely, postavy s animacemi |
+| `modely/` | předměty, stromy, kníže a stráž (CC BY 4.0) rozdělené na části ≤ 580 kB + `seznam.json`; generuje `nastroje/semik-modely.mjs` |
+| `GLTFLoader.js`, `BufferGeometryUtils.js`, `meshopt_decoder.module.js`, `SkeletonUtils.js` | z three.js r160 (import přepsaný na `../three.module.min.js`) |
 | `zvuk.js` | zvuky Web Audio (kopyta, řehtání, oheň, voda, vítr, ptáci) a hlasy: nahrávky z `hlasy/`, záloha speechSynthesis |
 | `hlasy/` | namluvené repliky (ElevenLabs, `<hash>.mp3`) a `seznam.json`; generuje `nastroje/semik-hlasy.mjs` |
 
@@ -45,6 +47,31 @@ vzpínání, hrabání, pád), které `kun3d.js` mapuje na režimy koně (`stoj`
 `umira`, `poklona`, `zere`, `kyvne`, `vzpina`, `tlapa`). Velikost se srovná podle kosti hřbetu tak, aby jezdci seděli v sedle (`SEDLO`).
 Postup od stažení po rozdělení do ConfigMap je v hlavičce `nastroje/semik-kun.mjs`. Prkna, sláma a tráva se kreslí do canvasu
 v `svet.js` (`prknaTex`, `slamaTex`, `trava` – 40 000 stébel v jednom volání kolem dvorce).
+
+## Další modely
+
+Ze Sketchfabu, všechny s licencí CC BY 4.0 (autoři jsou uvedeni i v menu). Zmenšené pro Quest (textury 512 px webp, zjednodušení,
+meshopt): z ~140 MB na ~5,6 MB. Vkládá je `S.osadModely` v `svet.js` (předměty, palisáda, stromy) a `oblecCloveka` v `modely.js`
+(kníže, stráže). Když se model nenačte, zůstane věc z tvarů. Stromy blíž než ~70 m jsou modely (nejvýš desítky kusů), dál
+zůstávají kužely a koule, aby to Quest utáhl. Kníže nemá animaci sezení, proto stojí před trůnem. Postup je v hlavičce
+`nastroje/semik-modely.mjs`, seznam s uid v `nastroje/semik-modely/modely.mjs`.
+
+| ve hře | model | autor |
+|---|---|---|
+| košík s jablky | „Woven basket with 16 apples“ | FunWithBlender |
+| sud, bedny a sudy | „Crates And Barrels“ | SpatialNeglect |
+| vůz | „Medieval wooden cart“ | rakutin |
+| pluh | „Medieval Plough“ | Andy Woodhead |
+| kůly palisády | „Free Palisade logs“ | Joan LP |
+| opuštěná chalupa | „Old House wooden“ | wagnerlima07 |
+| trůn | „Wooden throne“ | Mandrake |
+| louče | „Torch“ | DJMaesen |
+| truhla | „Old wooden chest“ | Yury Misiyuk |
+| smrky | „Pine Tree [Game-ready]“ | Wenedi |
+| břízy | „Birch trees“ | Igor_K. |
+| duby | „oak trees“ | DJMaesen |
+| kníže | „Armored King“ | Calviking073 |
+| stráže | „Medieval Knight“ | by__Rx |
 
 ## Hlasy postav
 
