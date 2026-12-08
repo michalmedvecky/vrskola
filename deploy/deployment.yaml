@@ -266,6 +266,10 @@ spec:
                   name: vrskola-semik-modely-10
               - configMap:
                   name: vrskola-semik-modely-11
+              - configMap:
+                  name: vrskola-semik-modely-12
+              - configMap:
+                  name: vrskola-semik-modely-13
               # <<< semik-modely
         - name: semik-hlasy   # všechny ConfigMapy s hlasy Šemíka v jedné složce
           projected:

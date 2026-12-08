@@ -150,6 +150,69 @@ function trava(body, cas) {
   return im;
 }
 
+// Roubenka: stěny z kulatin kladených na sebe (v rozích přečnívají, mezery vymazané hlínou), doškovou střechou
+// (silné došky s hřebenem) a prkenným štítem. Kulatiny i došky jsou slepené do jedné geometrie na dům (2–4 volání kreslení).
+let kulatinaTexC = null;
+function kulatinaTex() {
+  if (kulatinaTexC) return kulatinaTexC;
+  const c = document.createElement('canvas'); c.width = 128; c.height = 256; const g = c.getContext('2d');
+  g.fillStyle = '#6e5236'; g.fillRect(0, 0, 128, 256);
+  for (let i = 0; i < 260; i++) { const x = rnd() * 128, sv = 70 + rnd() * 70; g.strokeStyle = `rgba(${sv + 30},${sv},${sv * 0.6},${0.25 + rnd() * 0.5})`; g.lineWidth = 0.5 + rnd() * 1.6; g.beginPath(); g.moveTo(x, 0); g.bezierCurveTo(x + (rnd() - 0.5) * 6, 80, x + (rnd() - 0.5) * 6, 170, x + (rnd() - 0.5) * 4, 256); g.stroke(); }
+  for (let i = 0; i < 7; i++) { const x = rnd() * 128, y = rnd() * 256; const gr = g.createRadialGradient(x, y, 0, x, y, 5 + rnd() * 4); gr.addColorStop(0, 'rgba(40,24,12,0.9)'); gr.addColorStop(1, 'rgba(40,24,12,0)'); g.fillStyle = gr; g.fillRect(x - 10, y - 10, 20, 20); }
+  for (let i = 0; i < 40; i++) { g.fillStyle = `rgba(${rnd() < 0.5 ? '160,150,130' : '30,20,10'},${0.1 + rnd() * 0.15})`; g.fillRect(rnd() * 128, rnd() * 256, 4 + rnd() * 18, 2 + rnd() * 30); }
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
+  return (kulatinaTexC = t);
+}
+let roubMaty = null;
+function roubenka(w, d, h, rodic, o = {}) {
+  roubMaty ??= {
+    kul: new THREE.MeshStandardMaterial({ map: kulatinaTex(), bumpMap: kulatinaTex(), bumpScale: 1.5, roughness: 0.95 }),
+    hlina: new THREE.MeshStandardMaterial({ color: 0x9a8466, roughness: 1 }),
+    dosky: slamaMat([3, 2], { color: 0xc8b07a, bumpScale: 2.5 }),
+    hreben: slamaMat([4, 1], { color: 0xa89060 }),
+    stit: prknaMat([3, 1], 0xa89888, 5, { side: THREE.DoubleSide }),
+    dvere: prknaMat([0.5, 1], 0x8a7058, 2), tma: new THREE.MeshStandardMaterial({ color: 0x120c06, roughness: 1 }),
+  };
+  const M = roubMaty, g = new THREE.Group(); rodic.add(g);
+  const r = 0.14, krok = r * 1.75, kusy = [], m4 = new THREE.Matrix4(), q = new THREE.Quaternion();
+  const kulGeo = new THREE.CylinderGeometry(1, 1, 1, 9, 1);
+  const pridej = (delka, x, y, z, podelX) => {
+    const rr = r * (0.88 + rnd() * 0.24), geo = kulGeo.clone();
+    const uv = geo.attributes.uv, du = rnd(), dv = rnd(); for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) + du, uv.getY(i) * delka * 0.5 + dv);
+    q.setFromEuler(new THREE.Euler(podelX ? 0 : Math.PI / 2, 0, podelX ? Math.PI / 2 : 0));
+    m4.compose(new THREE.Vector3(x, y, z), q, new THREE.Vector3(rr, delka, rr)); geo.applyMatrix4(m4); kusy.push(geo);
+  };
+  const preh = 0.32; // přesah zhlaví v rozích
+  for (let i = 0, y = r; y < h; i++, y += krok) {
+    // podélné stěny o půl kulatiny výš než štítové (zámky v rozích)
+    pridej(w + preh * 2 + (rnd() - 0.5) * 0.15, (rnd() - 0.5) * 0.08, y + (i % 2 ? 0 : krok / 2), d / 2, true);
+    pridej(w + preh * 2 + (rnd() - 0.5) * 0.15, (rnd() - 0.5) * 0.08, y + (i % 2 ? 0 : krok / 2), -d / 2, true);
+    pridej(d + preh * 2 + (rnd() - 0.5) * 0.15, w / 2, y + (i % 2 ? krok / 2 : 0), (rnd() - 0.5) * 0.08, false);
+    pridej(d + preh * 2 + (rnd() - 0.5) * 0.15, -w / 2, y + (i % 2 ? krok / 2 : 0), (rnd() - 0.5) * 0.08, false);
+  }
+  const steny = new THREE.Mesh(slepGeometrie(kusy), M.kul); steny.castShadow = steny.receiveShadow = true; g.add(steny);
+  box(w - 0.12, h, d - 0.12, M.hlina, 0, h / 2, 0, g); // vymazané spáry (hlína) za kulatinami
+  // dveře a okénka na přední stěně (+z)
+  if (o.dvere !== false) { box(1.0, 1.8, 0.1, M.dvere, o.dvereX || 0, 0.9, d / 2 + r + 0.02, g); box(1.2, 0.16, 0.2, M.kul, o.dvereX || 0, 1.9, d / 2 + r + 0.04, g); }
+  for (const x of o.okna || []) { box(0.45, 0.32, 0.06, M.tma, x, 1.55, d / 2 + r + 0.02, g); box(0.6, 0.08, 0.16, M.kul, x, 1.75, d / 2 + r + 0.05, g); }
+  // došky: dvě silné desky, přesah 0,6 m, hřeben ze slámy, prkenné štíty
+  const sv = o.strechaV || Math.max(1.8, d * 0.62), pres = 0.6, tl = 0.32;
+  const pul = d / 2 + pres, delkaS = Math.hypot(pul, sv), uhel = Math.atan2(sv, pul);
+  const dGeos = [];
+  for (const sg of [-1, 1]) {
+    const geo = new THREE.BoxGeometry(w + preh * 2 + 0.7, tl, delkaS, 1, 1, 1);
+    const uv = geo.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * (w + 1.5) * 0.4, uv.getY(i) * delkaS * 0.5);
+    geo.applyMatrix4(m4.compose(new THREE.Vector3(0, h + sv / 2 - 0.05, sg * pul / 2), q.setFromEuler(new THREE.Euler(sg * uhel, 0, 0)), new THREE.Vector3(1, 1, 1)));
+    dGeos.push(geo);
+  }
+  const dosky = new THREE.Mesh(slepGeometrie(dGeos), M.dosky); dosky.castShadow = dosky.receiveShadow = true; g.add(dosky);
+  const hreben = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.26, w + preh * 2 + 0.8, 8), M.hreben); hreben.rotation.z = Math.PI / 2; hreben.position.y = h + sv + 0.08; g.add(hreben);
+  const stitTvar = new THREE.Shape(); stitTvar.moveTo(-d / 2 - r, 0); stitTvar.lineTo(0, sv - 0.1); stitTvar.lineTo(d / 2 + r, 0); stitTvar.closePath();
+  const stitGeo = new THREE.ShapeGeometry(stitTvar); { const uv = stitGeo.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * 0.4, uv.getY(i) * 0.4); }
+  for (const sg of [-1, 1]) { const st = new THREE.Mesh(stitGeo, M.stit); st.position.set(sg * (w / 2 + r * 0.5), h + 0.02, 0); st.rotation.y = Math.PI / 2; g.add(st); }
+  return g;
+}
+
 // Střecha jako hranol (sedlová), osa hřebene podél x.
 function strecha(w, d, vyska, color, rodic, x, y, z, rotY = 0) {
   const tvar = new THREE.Shape(); tvar.moveTo(-d / 2 - 0.4, 0); tvar.lineTo(0, vyska); tvar.lineTo(d / 2 + 0.4, 0); tvar.closePath();
@@ -357,17 +420,39 @@ export function postavSvet(scene) {
   svet.add(rakos);
 
   // ---------- cesty ----------
-  const cestaMat = new THREE.MeshStandardMaterial({ color: 0xb8976a, roughness: 1, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
-  function cesta(body, sirka = 3.4) {
+  // cesta: vyjeté koleje od vozů, uprostřed tráva, kamínky, kraje měkce přecházejí do trávy (průhledný okraj)
+  const cestaTex = (() => {
+    const c = document.createElement('canvas'); c.width = 128; c.height = 512; const g = c.getContext('2d');
+    const img = g.createImageData(128, 512), dd = img.data;
+    for (let y = 0; y < 512; y++) for (let x = 0; x < 128; x++) {
+      const u = x / 127, sum = Math.sin(y * 0.11 + Math.sin(y * 0.031) * 3) * 0.5 + Math.sin(y * 0.37 + x * 0.2) * 0.3;
+      const okraj = Math.min(u, 1 - u) * 2, kraj = 0.16 + sum * 0.05;
+      const kolej = Math.exp(-(((u - 0.27) / 0.07) ** 2)) + Math.exp(-(((u - 0.73) / 0.07) ** 2));
+      const stred = Math.exp(-(((u - 0.5) / 0.08) ** 2));
+      let r = 168, gg = 138, b = 96; const sv = (Math.random() - 0.5) * 26;
+      r += sv; gg += sv; b += sv * 0.8;
+      r -= kolej * 40; gg -= kolej * 36; b -= kolej * 28; // udusaná kolej je tmavší
+      if (stred * (0.6 + Math.random() * 0.8) > 0.55) { r = 96 + sv; gg = 128 + sv; b = 58 + sv * 0.5; } // tráva mezi kolejemi
+      const i = (y * 128 + x) * 4; dd[i] = r; dd[i + 1] = gg; dd[i + 2] = b;
+      dd[i + 3] = 255 * Math.min(1, Math.max(0, (okraj - kraj + (Math.random() - 0.5) * 0.08) / 0.22));
+    }
+    g.putImageData(img, 0, 0);
+    for (let i = 0; i < 160; i++) { const sv = 130 + Math.random() * 90; g.fillStyle = `rgb(${sv},${sv * 0.97},${sv * 0.9})`; g.beginPath(); g.ellipse(20 + Math.random() * 88, Math.random() * 512, 1 + Math.random() * 2, 1 + Math.random() * 1.5, Math.random() * 3, 0, 7); g.fill(); }
+    const t = new THREE.CanvasTexture(c); t.wrapS = THREE.ClampToEdgeWrapping; t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
+  })();
+  const cestaMat = new THREE.MeshStandardMaterial({ map: cestaTex, bumpMap: cestaTex, bumpScale: 1.2, transparent: true, depthWrite: false, roughness: 1, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+  function cesta(body, sirka = 4.2) {
     const krivka = new THREE.CatmullRomCurve3(body.map(([x, zz]) => new THREE.Vector3(x, 0, zz)));
-    const n = Math.max(8, Math.round(krivka.getLength() / 3)), v = [], idx = [];
+    const delka = krivka.getLength(), n = Math.max(8, Math.round(delka / 2)), v = [], uv = [], idx = [];
     for (let i = 0; i <= n; i++) {
-      const p = krivka.getPointAt(i / n), t = krivka.getTangentAt(i / n), nor = new THREE.Vector3(-t.z, 0, t.x).multiplyScalar(sirka / 2);
+      const p = krivka.getPointAt(i / n), t = krivka.getTangentAt(i / n), sir = sirka * (0.9 + Math.sin(i * 0.7) * 0.06 + Math.sin(i * 0.23) * 0.08);
+      const nor = new THREE.Vector3(-t.z, 0, t.x).multiplyScalar(sir / 2);
       v.push(p.x + nor.x, 0.03, p.z + nor.z, p.x - nor.x, 0.03, p.z - nor.z);
+      const vv = (i / n) * delka / 6; uv.push(0, vv, 1, vv);
       if (i) { const a = (i - 1) * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
     }
-    const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(v, 3)); geo.setIndex(idx); geo.computeVertexNormals();
-    const m = new THREE.Mesh(geo, cestaMat); svet.add(m); return krivka;
+    const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(v, 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); geo.setIndex(idx); geo.computeVertexNormals();
+    const m = new THREE.Mesh(geo, cestaMat); m.receiveShadow = true; m.renderOrder = 1; svet.add(m); return krivka;
   }
   const CESTY = [
     [[0, 17], [0, 34], [25, 52], [70, 78], [REKA.x0 - 6, 104], [REKA.x1 + 8, 104], [200, 88], [252, 52], [262, 10], [262, -40]],
@@ -493,12 +578,7 @@ export function postavSvet(scene) {
   S.zavriVrata = (zavrit) => { kridla[0].rotation.y = zavrit ? 0 : -1.75; kridla[1].rotation.y = zavrit ? 0 : 1.75; };
   // dům
   const dum = new THREE.Group(); dum.position.set(0, 0, -8); N.add(dum);
-  const steny = box(10, 3.2, 6, drevoMat, 0, 1.6, 0, dum);
-  strecha(10, 6, 2.8, doskyStrechy, dum, 0, 3.2, 0);
-  box(1.2, 2.1, 0.12, 0x3d2412, 0, 1.05, 3.02, dum);
-  for (const x of [-3, 3]) box(0.9, 0.7, 0.1, 0x1a1208, x, 1.9, 3.03, dum);
-  box(0.8, 1.6, 0.8, 0x6f6a64, 3.5, 4.3, -1, dum); // komín
-  void steny;
+  roubenka(10, 6, 3.0, dum, { okna: [-3, 3] }); // komín raně středověká chalupa neměla, kouř šel doškami
   // stáj (otevřená na východ), Šemíkovo místo
   const staj = new THREE.Group(); staj.position.set(-10, 0, 2); N.add(staj);
   box(0.3, 3.4, 8, doskyStajMat, -3.6, 1.7, 0, staj);
@@ -522,7 +602,15 @@ export function postavSvet(scene) {
   S.obj.kosik = kosik; S.obj.jablka = jablka;
   // kartáč na zdi
   const kartac = new THREE.Group(); kartac.position.set(-9.45, 1.3, 5.6); N.add(kartac);
-  box(0.35, 0.08, 0.14, 0x8a5a2a, 0, 0, 0, kartac); box(0.32, 0.06, 0.12, 0xd8c8a0, 0, -0.06, 0, kartac);
+  { // kartáč: oválné dřevěné tělo, kožený pásek přes hřbet ruky, husté žíně (štětiny dolů, −y)
+    const drevo = new THREE.Mesh(new THREE.CylinderGeometry(1, 1, 0.045, 20), new THREE.MeshStandardMaterial({ color: 0x9a6a3a, roughness: 0.6 }));
+    drevo.scale.set(0.12, 1, 0.065); kartac.add(drevo);
+    const zinTex = texturaCanvas(64, 64, (g, w, h) => { g.fillStyle = '#4a3420'; g.fillRect(0, 0, w, h); for (let i = 0; i < 400; i++) { g.fillStyle = rnd() < 0.5 ? '#6a4c2c' : '#2e2014'; g.fillRect(rnd() * w, rnd() * h, 1, 2); } });
+    const ziny = new THREE.Mesh(new THREE.CylinderGeometry(1, 0.94, 0.05, 20), new THREE.MeshStandardMaterial({ map: zinTex, roughness: 1 }));
+    ziny.scale.set(0.112, 1, 0.058); ziny.position.y = -0.047; kartac.add(ziny);
+    const pasek = new THREE.Mesh(new THREE.TorusGeometry(0.06, 0.012, 4, 14, Math.PI), new THREE.MeshStandardMaterial({ color: 0x5a3418, roughness: 0.8 }));
+    pasek.scale.set(1.2, 0.5, 1.6); pasek.position.y = 0.02; kartac.add(pasek);
+  }
   terc(kartac, 0.4); S.obj.kartac = kartac;
   // stodola (shoří)
   const stodola = new THREE.Group(); stodola.position.set(10, 0, -1); N.add(stodola);
@@ -545,23 +633,58 @@ export function postavSvet(scene) {
   box(0.6, 0.6, 0.6, 0x7a5634, -4, 0.3, 9, N);
   // pole na východ: obilí, zoraná pole, louka
   const pole = new THREE.Group(); svet.add(pole);
-  const brazdyTex = texturaCanvas(64, 64, (g, w, h) => { g.fillStyle = '#7a5532'; g.fillRect(0, 0, w, h); for (let y = 0; y < h; y += 8) { g.fillStyle = '#5c3e22'; g.fillRect(0, y, w, 3); } }, [1, 12]);
-  const zlatyTex = texturaCanvas(64, 64, (g, w, h) => { g.fillStyle = '#d9b44a'; g.fillRect(0, 0, w, h); for (let y = 0; y < h; y += 6) { g.fillStyle = '#c49a36'; g.fillRect(0, y, w, 2); } }, [1, 16]);
-  const zoranaMat = new THREE.MeshStandardMaterial({ map: brazdyTex, roughness: 1, polygonOffset: true, polygonOffsetFactor: -1 });
+  // zoraná půda: hroudy a brázdy (textura + skutečné hřbety v geometrii)
+  const brazdyTex = texturaCanvas(256, 256, (g, w, h) => {
+    g.fillStyle = '#6e4a2a'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 1400; i++) { const sv = 60 + rnd() * 70; g.fillStyle = `rgba(${sv + 40},${sv + 10},${sv * 0.5},${0.3 + rnd() * 0.5})`; const r = 1 + rnd() * 4; g.beginPath(); g.ellipse(rnd() * w, rnd() * h, r * 1.4, r, rnd() * 3, 0, 7); g.fill(); }
+    for (let i = 0; i < 300; i++) { g.fillStyle = `rgba(30,18,8,${0.2 + rnd() * 0.3})`; g.fillRect(rnd() * w, rnd() * h, 2 + rnd() * 5, 1 + rnd() * 2); }
+    for (let i = 0; i < 40; i++) { g.fillStyle = '#9a9488'; g.beginPath(); g.arc(rnd() * w, rnd() * h, 1 + rnd() * 1.5, 0, 7); g.fill(); } // kamínky
+  }, [14, 3]);
+  const zlatyTex = texturaCanvas(128, 128, (g, w, h) => { g.fillStyle = '#b8923a'; g.fillRect(0, 0, w, h); for (let i = 0; i < 900; i++) { const sv = 150 + rnd() * 80; g.strokeStyle = `rgba(${sv},${sv * 0.8},${sv * 0.35},0.7)`; g.beginPath(); const x = rnd() * w, y = rnd() * h; g.moveTo(x, y); g.lineTo(x + (rnd() - 0.5) * 3, y - 4 - rnd() * 6); g.stroke(); } }, [20, 8]);
+  const zoranaMat = new THREE.MeshStandardMaterial({ map: brazdyTex, bumpMap: brazdyTex, bumpScale: 3, roughness: 1, vertexColors: true });
   const zlataMat = new THREE.MeshStandardMaterial({ map: zlatyTex, roughness: 1, polygonOffset: true, polygonOffsetFactor: -1 });
-  const pruhy = [[-28, -7, zlataMat], [-5, 5, zoranaMat], [7, 28, zlataMat]];
-  for (const [z0, z1, m] of pruhy) { const p = new THREE.Mesh(new THREE.PlaneGeometry(56, z1 - z0), m); p.rotation.x = -Math.PI / 2; p.position.set(52, 0.04, (z0 + z1) / 2); pole.add(p); }
-  const klasGeo = new THREE.ConeGeometry(0.22, 1.0, 4); klasGeo.translate(0, 0.5, 0);
+  for (const [z0, z1] of [[-28, -7], [7, 28]]) { const p = new THREE.Mesh(new THREE.PlaneGeometry(56, z1 - z0), zlataMat); p.rotation.x = -Math.PI / 2; p.position.set(52, 0.04, (z0 + z1) / 2); pole.add(p); }
+  { // brázdy podél x, hřbet každých 0,7 m, v rýze tmavší
+    const geo = new THREE.PlaneGeometry(56, 10, 28, 72); geo.rotateX(-Math.PI / 2); const pp = geo.attributes.position, bv = [];
+    for (let i = 0; i < pp.count; i++) { const zz = pp.getZ(i), x = pp.getX(i), f = Math.abs(Math.sin((zz / 0.7) * Math.PI)); const okraj = Math.min(1, (5 - Math.abs(zz)) / 0.6, (28 - Math.abs(x)) / 0.8); pp.setY(i, 0.09 + f * 0.13 * Math.max(0, okraj) + Math.sin(x * 1.7 + zz) * 0.01); const c = 0.62 + f * 0.38; bv.push(c, c, c); }
+    geo.setAttribute('color', new THREE.Float32BufferAttribute(bv, 3)); geo.computeVertexNormals();
+    const zorana = new THREE.Mesh(geo, zoranaMat); zorana.position.set(52, 0, 0); zorana.receiveShadow = true; pole.add(zorana);
+  }
+  // obilí: trsy stébel s klasy (tři zkřížené průhledné plochy s namalovanými stébly), vlní se ve větru
+  const obiliTex = (() => {
+    const c = document.createElement('canvas'); c.width = 256; c.height = 256; const g = c.getContext('2d');
+    for (let i = 0; i < 46; i++) {
+      const x = 8 + rnd() * 240, sklon = (rnd() - 0.5) * 18, vrch = 34 + rnd() * 50, sv = 170 + rnd() * 60;
+      g.strokeStyle = `rgb(${sv},${sv * 0.82},${sv * 0.42})`; g.lineWidth = 1.6 + rnd();
+      g.beginPath(); g.moveTo(x, 256); g.quadraticCurveTo(x + sklon * 0.3, 150, x + sklon, vrch); g.stroke();
+      // klas: zrna v páru po obou stranách osy a osiny
+      const kx = x + sklon, ky = vrch, sm = sklon / 200;
+      for (let k = 0; k < 9; k++) { const yy = ky - k * 3.4, xx = kx + sm * (k * 3.4); g.fillStyle = `rgb(${sv + 25},${sv * 0.86},${sv * 0.45})`; for (const sg of [-1, 1]) { g.beginPath(); g.ellipse(xx + sg * 2.6, yy, 2.5, 3.6, sg * 0.5, 0, 7); g.fill(); } g.strokeStyle = `rgba(${sv + 30},${sv * 0.9},${sv * 0.5},0.8)`; g.lineWidth = 0.6; g.beginPath(); g.moveTo(xx - 2.6, yy - 2); g.lineTo(xx - 7, yy - 13); g.moveTo(xx + 2.6, yy - 2); g.lineTo(xx + 7, yy - 13); g.stroke(); }
+      if (rnd() < 0.5) { g.strokeStyle = `rgba(150,140,60,0.9)`; g.lineWidth = 2; g.beginPath(); g.moveTo(x, 200 + rnd() * 40); g.lineTo(x + (rnd() < 0.5 ? -14 : 14), 150 + rnd() * 40); g.stroke(); } // list
+    }
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
+  })();
+  const trsGeo = slepGeometrie([0, 1, 2].map((k) => { const q = new THREE.PlaneGeometry(0.9, 1.05); q.translate(0, 0.52, 0); q.rotateY((k / 3) * Math.PI); return q; }));
+  const obiliMat = new THREE.MeshStandardMaterial({ map: obiliTex, alphaTest: 0.45, side: THREE.DoubleSide, roughness: 0.85 });
+  const vitrPole = { value: 0 }; S.animace.push((dt) => { vitrPole.value += dt; });
+  obiliMat.onBeforeCompile = (sh) => {
+    sh.uniforms.cas = vitrPole;
+    sh.vertexShader = 'uniform float cas;\nvarying float vV;\n' + sh.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
+      vV = position.y; vec4 wp = instanceMatrix * vec4(0.,0.,0.,1.); float k = position.y * position.y;
+      float vl = sin(cas * 1.3 + wp.x * 0.35 + wp.z * 0.12) * 0.6 + sin(cas * 2.9 + wp.x * 0.9) * 0.25; // vlny větru přes pole
+      transformed.x += vl * 0.16 * k; transformed.z += cos(cas * 1.1 + wp.z * 0.4) * 0.05 * k;`);
+    sh.fragmentShader = 'varying float vV;\n' + sh.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\n diffuseColor.rgb *= mix(0.55, 1.1, clamp(vV, 0.0, 1.0));');
+  };
   const klasy = [];
   const diryMista = [[36, -10], [44, -13], [38, 10], [62, 20], [60, -20]];
-  for (let i = 0; i < 2600; i++) {
-    const x = 25 + rnd() * 54, zz = rnd() < 0.5 ? -27 + rnd() * 19 : 8 + rnd() * 19;
+  for (let i = 0; i < 16000; i++) {
+    const x = 24.6 + rnd() * 54.8, zz = rnd() < 0.5 ? -27.6 + rnd() * 20.2 : 7.4 + rnd() * 20.2;
     if (diryMista.some(([a, b]) => Math.hypot(x - a, zz - b) < 2.6)) continue;
     klasy.push([x, zz]);
   }
-  const klasMesh = new THREE.InstancedMesh(klasGeo, mat(0xe0bb52), klasy.length);
-  const zluta = [0xe0bb52, 0xd4ab3e, 0xeac766].map((c) => new THREE.Color(c));
-  klasy.forEach(([x, zz], i) => { dm.position.set(x, 0, zz); const s = 0.8 + rnd() * 0.5; dm.scale.set(s, s, s); dm.rotation.set((rnd() - 0.5) * 0.2, rnd() * 3, (rnd() - 0.5) * 0.2); dm.updateMatrix(); klasMesh.setMatrixAt(i, dm.matrix); klasMesh.setColorAt(i, zluta[i % 3]); });
+  const klasMesh = new THREE.InstancedMesh(trsGeo, obiliMat, klasy.length);
+  const barvaKl = new THREE.Color();
+  klasy.forEach(([x, zz], i) => { dm.position.set(x, 0, zz); const s = 0.8 + rnd() * 0.35; dm.scale.set(s, s * (0.85 + rnd() * 0.3), s); dm.rotation.set((rnd() - 0.5) * 0.12, rnd() * 3, (rnd() - 0.5) * 0.12); dm.updateMatrix(); klasMesh.setMatrixAt(i, dm.matrix); klasMesh.setColorAt(i, barvaKl.setHSL(0.11 + rnd() * 0.03, 0.55, 0.62 + rnd() * 0.14)); });
   pole.add(klasMesh);
   // díry, které vykopali havíři (zpočátku skryté)
   const diry = diryMista.map(([x, zz]) => {
@@ -641,8 +764,7 @@ export function postavSvet(scene) {
   }
   for (const [x, zz, r] of [[20, 14, 0.3], [-22, 8, -0.4], [8, 26, 0.1], [-16, -26, 0.8], [26, -18, -0.9]]) {
     const ch = new THREE.Group(); ch.position.set(x, 0, zz); ch.rotation.y = r; BH.add(ch);
-    box(3.4, 2.2, 3, drevoMat, 0, 1.1, 0, ch); strecha(3.4, 3, 2, doskyStrechy, ch, 0, 2.2, 0);
-    box(0.8, 1.6, 0.1, 0x3d2412, 0, 0.8, 1.52, ch);
+    roubenka(3.6, 3, 2.1, ch, { okna: [1.1] });
     chalupy.push(ch);
   }
   const vozik = new THREE.Group(); vozik.position.set(6, 0, 2); BH.add(vozik);
@@ -774,7 +896,7 @@ export function postavSvet(scene) {
   // domky a ohrada v hradišti
   for (const [x, zz, r] of [[-14, 14, 0.3], [12, 16, -0.5], [-20, -2, 1.2], [18, -10, -1.0], [-4, 22, 0]]) {
     const d = new THREE.Group(); d.position.set(VYSEHRAD.x + x, 24, VYSEHRAD.z + zz); d.rotation.y = r; V.add(d);
-    box(4.5, 2.6, 3.5, drevoMat, 0, 1.3, 0, d); strecha(4.5, 3.5, 2.2, doskyStrechy, d, 0, 2.6, 0);
+    roubenka(4.5, 3.5, 2.4, d, { okna: [1.4] });
   }
   // truhla se stříbrem (havíři ji přinesou knížeti)
   const truhla = new THREE.Group(); truhla.visible = false; V.add(truhla);
