@@ -72,6 +72,42 @@
    "autor": "fotografie Étienne Carjat, 1875",
    "licence": "volné dílo (public domain)",
    "zdroj": "https://commons.wikimedia.org/wiki/File:Georges_bizet.jpg"
+  },
+  "gershwin": {
+   "soubor": "gershwin.webp",
+   "autor": "fotografie Carl Van Vechten, 1937",
+   "licence": "volné dílo (public domain)",
+   "zdroj": "https://commons.wikimedia.org/wiki/File:George_Gershwin_1937.jpg"
+  },
+  "bernstein": {
+   "soubor": "bernstein.webp",
+   "autor": "Fred Palumbo, New York World-Telegram, 1945",
+   "licence": "volné dílo (public domain)",
+   "zdroj": "https://commons.wikimedia.org/wiki/File:Leonard_Bernstein_NYWTS_1945.jpg"
+  },
+  "jezek": {
+   "soubor": "jezek.webp",
+   "autor": "fotografie Jiří Traxler, 1938",
+   "licence": "volné dílo (public domain)",
+   "zdroj": "https://commons.wikimedia.org/wiki/File:Traxler_a_Ježek-1938.jpg"
+  },
+  "webber": {
+   "soubor": "webber.webp",
+   "autor": "Eric Draper, Bílý dům, 2006",
+   "licence": "volné dílo (public domain)",
+   "zdroj": "https://commons.wikimedia.org/wiki/File:2006_Kennedy_Center_honoree_Andrew_Lloyd_Webber.jpg"
+  },
+  "svoboda": {
+   "soubor": "svoboda.webp",
+   "autor": "Josefoes, 1969",
+   "licence": "CC BY-SA 4.0",
+   "zdroj": "https://commons.wikimedia.org/wiki/File:Karel_Svoboda_(composer,_1969).jpg"
+  },
+  "slitr": {
+   "soubor": "slitr.webp",
+   "autor": "ČTK, kolem 1965",
+   "licence": "volné dílo (public domain)",
+   "zdroj": "https://commons.wikimedia.org/wiki/File:Jiří_Šlitr_(ČTK,_c._1965).png"
   }
  }
 }

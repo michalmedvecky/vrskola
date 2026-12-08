@@ -40,13 +40,14 @@ const skladatele = () => X.data().dejiny.skladatele;
 const skladatel = (id) => skladatele().find((s) => s.id === id);
 
 // Ukázky a portréty se načtou jednou při prvním otevření Zákulisí.
-let UKAZKY = [], PORTRETY = {}, nacteno = null;
+let UKAZKY = [], PORTRETY = {}, FOTKY = [], nacteno = null;
 function nactiMedia() {
   if (!nacteno) {
     const js = (f) => fetch(f, { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
-    nacteno = Promise.all([js('data/ukazky.json'), js('portrety/seznam.json')]).then(([u, p]) => {
+    nacteno = Promise.all([js('data/ukazky.json'), js('portrety/seznam.json'), js('fotky/seznam.json')]).then(([u, p, f]) => {
       UKAZKY = (u?.ukazky || []).filter((x) => skladatel(x.skladatel));
       PORTRETY = p?.portrety || {};
+      FOTKY = Object.entries(f?.fotky || {}).map(([id, x]) => ({ id, ...x, re: new RegExp(x.hesla, 'i') }));
     });
   }
   return nacteno;
@@ -57,16 +58,23 @@ const portret = (s) => (s && PORTRETY[s.id] ? 'portrety/' + PORTRETY[s.id].soubo
 const FILTRY = ['clarendon', 'juno', 'lark', 'gingham', 'valencia', 'ludwig', 'mono', 'aden'];
 const hash = (t) => { let x = 2166136261; for (const c of String(t)) { x ^= c.charCodeAt(0); x = Math.imul(x, 16777619); } return x >>> 0; };
 const filtrPro = (seed) => FILTRY[hash(seed) % FILTRY.length];
+// fotka k pojmu (nástroj, divadlo…) podle hesel v textu
+const fotkaPro = (text) => FOTKY.find((f) => f.re.test(text || '')) || null;
+const kredit = (m) => (m ? `<span class="zk-kredit">📷 ${X.esc(m.autor || 'neznámý autor')} · ${X.esc(m.licence || '')}</span>` : '');
+function fotoPojmu(f, seed, prekryv) {
+  const fl = filtrPro(seed);
+  return `<div class="zk-obr foto portret f-${fl}"><img src="fotky/${f.soubor}" alt="" loading="lazy"><i class="zk-vrstva"></i><span class="zk-filtr">${fl}</span>${kredit(f)}<div class="zk-prekryv">${prekryv}</div><span class="zk-srdicko">♥</span></div>`;
+}
 function av(s, trida = '') {
   const ep = EPOCHA[s.epocha] || EPOCHA.romantismus, src = portret(s);
-  return src ? `<span class="zk-av ${trida} ma-foto" style="${grad(ep.g)}"><img src="${src}" alt="" loading="lazy"></span>` : `<span class="zk-av ${trida}" style="${grad(ep.g)}">${iniciala(s.jmeno)}</span>`;
+  return src ? `<span class="zk-av ${trida} ma-foto f-${filtrPro(s.id + 'av')}" style="${grad(ep.g)}"><img src="${src}" alt="" loading="lazy"></span>` : `<span class="zk-av ${trida}" style="${grad(ep.g)}">${iniciala(s.jmeno)}</span>`;
 }
 // fotka do příspěvku: portrét s filtrem, nebo kreslená fotka s motivem
 function portretFoto(s, seed, prekryv, { rozmazat = false } = {}) {
   const src = portret(s);
   if (!src) return obrFoto(motivPro({ epocha: s?.epocha, text: s ? s.dila.join(' ') : '' }), seed, prekryv);
   const f = filtrPro(seed);
-  return `<div class="zk-obr foto portret f-${f} ${rozmazat ? 'rozmazany' : ''}"><img src="${src}" alt="${X.esc(s.jmeno)}" loading="lazy"><i class="zk-vrstva"></i><span class="zk-filtr">${f}</span><div class="zk-prekryv">${prekryv}</div><span class="zk-srdicko">♥</span></div>`;
+  return `<div class="zk-obr foto portret f-${f} ${rozmazat ? 'rozmazany' : ''}"><img src="${src}" alt="${X.esc(s.jmeno)}" loading="lazy"><i class="zk-vrstva"></i><span class="zk-filtr">${f}</span>${kredit(PORTRETY[s.id])}<div class="zk-prekryv">${prekryv}</div><span class="zk-srdicko">♥</span></div>`;
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -190,7 +198,13 @@ function postKviz() {
   const id = 'q' + u.klic, ulozeno = !!stavZ().ulozene[id];
   const tagy = tid === 'skladatele' ? '#dejinyhudby #prijimacky #skladatele' : `#kultura #${dov.stitek || 'prehled'} #prijimacky`;
   const el = prvek(`<article class="zk-post">${hlavickaPostu(ucet)}
-    ${obrFoto(motiv, u.klic, `<p class="zk-nalepka ${velikost(hlavni)}">${X.esc(hlavni)}</p><button class="zk-hraj">⚡ KVÍZ · ${CAS_KVIZU} s<small>ťukni a hraj</small></button>`)}
+    ${(() => { // fotka jen podle otázky, ne podle odpovědi (aby neprozradila řešení)
+      const pr = `<p class="zk-nalepka ${velikost(hlavni)}">${X.esc(hlavni)}</p><button class="zk-hraj">⚡ KVÍZ · ${CAS_KVIZU} s<small>ťukni a hraj</small></button>`;
+      const sOt = skladatele().find((x) => otazka.includes(x.jmeno) || otazka.includes(prijmeni(x.jmeno)));
+      if (sOt && portret(sOt) && !u.moznosti.some((m) => X.cisty(m).includes(prijmeni(sOt.jmeno)))) return portretFoto(sOt, u.klic, pr);
+      const fo = fotkaPro(otazka); if (fo && !u.moznosti.some((m) => fo.re.test(X.cisty(m)))) return fotoPojmu(fo, u.klic, pr);
+      return obrFoto(motiv, u.klic, pr);
+    })()}
     ${akcePostu(ulozeno, id)}
     <div class="zk-popis"><b>${ucet.jmeno}</b> ${X.esc(otazka)} <span class="zk-tag">${tagy}</span></div>
     <div class="zk-komentare"><p><b>${kdo}</b> ${uvod}</p><div class="zk-kahoot-misto"></div><div class="zk-reakce"></div></div></article>`);
@@ -298,11 +312,13 @@ function kartaKarusel(it, i, n, tid) {
   const uk = s ? ukazkaSkladatele(s.id)[0] : null;
   const ep = EPOCHA[it.klic.toLowerCase()] || (s ? EPOCHA[s.epocha] : null);
   const zEpochy = !s && ep ? skladatele().filter((x) => it.zbytek.includes(prijmeni(x.jmeno)) || it.zbytek.includes(x.jmeno.split(' ')[0] + ' ' + prijmeni(x.jmeno))) : [];
-  const pozadi = src ? `<div class="zk-karta-foto portret f-${filtrPro(it.klic)}"><img src="${src}" alt="" loading="lazy"><i class="zk-vrstva"></i></div>`
+  const fo = !src ? fotkaPro(it.klic) : null;
+  const pozadi = src ? `<div class="zk-karta-foto portret f-${filtrPro(it.klic)}"><img src="${src}" alt="" loading="lazy"><i class="zk-vrstva"></i>${kredit(PORTRETY[s.id])}</div>`
+    : fo ? `<div class="zk-karta-foto portret f-${filtrPro(it.klic)}"><img src="fotky/${fo.soubor}" alt="" loading="lazy"><i class="zk-vrstva"></i>${kredit(fo)}</div>`
     : `<div class="zk-karta-foto">${foto(motivPro({ tid, epocha: s?.epocha || (ep ? it.klic.toLowerCase() : undefined), text: it.klic + ' ' + textBez(it.zbytek) }), it.klic + i)}</div>`;
-  return `<section class="zk-karta insta ${src ? 'ma-foto' : ''}">${pozadi}<span class="zk-poradi">${i + 1}/${n}</span>
+  return `<section class="zk-karta insta ${src || fo ? 'ma-foto' : ''}">${pozadi}<span class="zk-poradi">${i + 1}/${n}</span>
     <div class="zk-karta-obsah">
-      ${src ? '' : `<span class="zk-karta-emoji">${s ? (ep?.e || '🎼') : ep ? ep.e : emojiPojmu(it.klic)}</span>`}
+      ${src || fo ? '' : `<span class="zk-karta-emoji">${s ? (ep?.e || '🎼') : ep ? ep.e : emojiPojmu(it.klic)}</span>`}
       <h3>${X.esc(it.klic)}</h3>${roky ? `<span class="zk-karta-roky">${X.esc(roky)}</span>` : ''}
       ${zEpochy.length ? `<div class="zk-karta-avatary">${zEpochy.map((x) => `${av(x)}`).join('')}</div>` : ''}
       ${dila.length && s ? `<div class="zk-stitky">${dila.slice(0, 5).map((d) => `<span>${X.esc(d)}</span>`).join('')}</div>` : ''}

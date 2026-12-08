@@ -42,8 +42,9 @@ function sirkaPrvku(p) {
 }
 
 // Hlavní funkce. Vrací { svg, sloupce: [{ x, i }] (střed hlavičky každého prvku), mezery: [{ x, i }], g (geometrie), sirka }.
-export function osnova({ klic = 'g', predz = 0, takt = null, prvky = [], minSirka = 0, jednaLinka = false, popisky = false, odsazeni = 0, trida = '' } = {}) {
-  const kroky = prvky.flatMap((p) => (p.n || []).map(krok));
+export function osnova({ klic = 'g', predz = 0, takt = null, prvky = [], minSirka = 0, jednaLinka = false, popisky = false, odsazeni = 0, trida = '', rozsah = null } = {}) {
+  // rozsah [kMin, kMax] = pevná výška osnovy (editor: obrázek se nesmí při pohybu noty zvětšovat a uskakovat)
+  const kroky = prvky.flatMap((p) => (p.n || []).map(krok)).concat(rozsah || []);
   const g0 = geometrie(klic, 0);
   const kMax = Math.max(g0.k0 + 8, ...kroky.map((k) => k + 7)), kMin = Math.min(g0.k0, ...kroky.map((k) => k - 7));
   const horni = jednaLinka ? 34 : Math.max(26, (kMax - (g0.k0 + 8)) * S / 2 + 22);

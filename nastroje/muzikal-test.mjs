@@ -173,6 +173,12 @@ for (const [id, p] of Object.entries(portrety)) {
 }
 const kust = readFileSync(new URL('../kustomization.yaml', import.meta.url), 'utf8');
 for (const p of Object.values(portrety)) ma(kust.includes('web/muzikal/portrety/' + p.soubor), 'portrét není v kustomization', p.soubor);
+const fotky = JSON.parse(readFileSync(new URL('../web/muzikal/fotky/seznam.json', import.meta.url), 'utf8')).fotky;
+for (const [id, f] of Object.entries(fotky)) {
+  ma(existsSync(new URL('../web/muzikal/fotky/' + f.soubor, import.meta.url)), 'chybí fotka', f.soubor);
+  ma(f.autor && f.zdroj && f.licence && f.hesla, 'fotka bez autora/zdroje/hesel', id);
+  ma(kust.includes('web/muzikal/fotky/' + f.soubor), 'fotka není v kustomization', f.soubor);
+}
 
 // ---------- server API ----------
 const dir = mkdtempSync(join(tmpdir(), 'muzikal-'));

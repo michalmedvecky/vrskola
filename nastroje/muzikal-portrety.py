@@ -18,16 +18,26 @@ ZDROJE = {
   'janacek': ('Leoš Janáček.jpg', 'fotografie, začátek 20. století'),
   'puccini': ('GiacomoPuccini.jpg', 'fotografie, začátek 20. století'),
   'bizet': ('Georges bizet.jpg', 'fotografie Étienne Carjat, 1875'),
+  'gershwin': ('George Gershwin 1937.jpg', 'fotografie Carl Van Vechten, 1937'),
+  'bernstein': ('Leonard Bernstein NYWTS 1945.jpg', 'Fred Palumbo, New York World-Telegram, 1945'),
+  'jezek': ('Traxler a Ježek-1938.jpg', 'fotografie Jiří Traxler, 1938'),
+  'webber': ('2006 Kennedy Center honoree Andrew Lloyd Webber.jpg', 'Eric Draper, Bílý dům, 2006'),
+  'svoboda': ('Karel Svoboda (composer, 1969).jpg', 'Josefoes, 1969', 'CC BY-SA 4.0'),
+  'slitr': ('Jiří Šlitr (ČTK, c. 1965).png', 'ČTK, kolem 1965'),
 }
+# ořez (levý, horní, pravý, dolní) v poměru 0–1 pro fotky s víc lidmi
+OREZ = {'jezek': (0.52, 0.0, 1.0, 1.0)}  # Traxler a Ježek: Ježek vpravo (brýle)
 src, cil = sys.argv[1], sys.argv[2]
 os.makedirs(cil, exist_ok=True)
 seznam = {}
-for sid, (soubor, autor) in ZDROJE.items():
+for sid, (soubor, autor, *lic) in ZDROJE.items():
     p = os.path.join(src, sid + '.jpg')
     try:
         im = Image.open(p).convert('RGB')
     except Exception:
         continue
+    if sid in OREZ:
+        l, t, r, b = OREZ[sid]; W0, H0 = im.size; im = im.crop((int(l * W0), int(t * H0), int(r * W0), int(b * H0)))
     w, h = im.size
     # ořez 4:5 s obličejem v horní třetině
     if h / w > 1.25:
@@ -37,7 +47,7 @@ for sid, (soubor, autor) in ZDROJE.items():
     im = im.resize((360, 450), Image.LANCZOS)
     jmeno = sid + '.webp'
     im.save(os.path.join(cil, jmeno), 'WEBP', quality=72, method=6)
-    seznam[sid] = {'soubor': jmeno, 'autor': autor, 'licence': 'volné dílo (public domain)',
+    seznam[sid] = {'soubor': jmeno, 'autor': autor, 'licence': lic[0] if lic else 'volné dílo (public domain)',
                    'zdroj': 'https://commons.wikimedia.org/wiki/File:' + soubor.replace(' ', '_')}
 json.dump({'poznamka': 'Portréty skladatelů – volná díla z Wikimedia Commons, zmenšená a oříznutá (nastroje/muzikal-portrety.py).', 'portrety': seznam},
           open(os.path.join(cil, 'seznam.json'), 'w'), ensure_ascii=False, indent=1)

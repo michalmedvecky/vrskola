@@ -367,16 +367,43 @@ configMapGenerator:
       - web/muzikal/portrety/seznam.json
       - web/muzikal/portrety/bach.webp
       - web/muzikal/portrety/beethoven.webp
+      - web/muzikal/portrety/bernstein.webp
       - web/muzikal/portrety/bizet.webp
       - web/muzikal/portrety/cajkovskij.webp
       - web/muzikal/portrety/dvorak.webp
+      - web/muzikal/portrety/gershwin.webp
       - web/muzikal/portrety/handel.webp
       - web/muzikal/portrety/janacek.webp
+      - web/muzikal/portrety/jezek.webp
       - web/muzikal/portrety/mozart.webp
       - web/muzikal/portrety/puccini.webp
+      - web/muzikal/portrety/slitr.webp
       - web/muzikal/portrety/smetana.webp
+      - web/muzikal/portrety/svoboda.webp
       - web/muzikal/portrety/verdi.webp
       - web/muzikal/portrety/vivaldi.webp
+      - web/muzikal/portrety/webber.webp
+  - name: vrskola-muzikal-fotky   # fotky pojmů a míst (Wikimedia Commons, autoři a licence v seznam.json), /muzikal/fotky/
+    files:
+      - web/muzikal/fotky/seznam.json
+      - web/muzikal/fotky/bici.webp
+      - web/muzikal/fotky/broadway.webp
+      - web/muzikal/fotky/dirigent.webp
+      - web/muzikal/fotky/drevene.webp
+      - web/muzikal/fotky/karlin.webp
+      - web/muzikal/fotky/kvarteto.webp
+      - web/muzikal/fotky/narodni-divadlo.webp
+      - web/muzikal/fotky/opera.webp
+      - web/muzikal/fotky/orchestriste.webp
+      - web/muzikal/fotky/osvobozene-divadlo.webp
+      - web/muzikal/fotky/prazske-jaro.webp
+      - web/muzikal/fotky/rudolfinum.webp
+      - web/muzikal/fotky/semafor.webp
+      - web/muzikal/fotky/smycce.webp
+      - web/muzikal/fotky/stavovske-divadlo.webp
+      - web/muzikal/fotky/symfonie.webp
+      - web/muzikal/fotky/west-end.webp
+      - web/muzikal/fotky/zestove.webp
   - name: vrskola-semik   # samostatný 3D zážitek Šemík a Horymír na /semik/ (pověst ve VR na Questu, i PC/tablet; three.js z /three.module.min.js)
     files:
       - web/semik/index.html
