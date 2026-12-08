@@ -33,6 +33,7 @@ vysvětlení a nový pokus. Odpověď napoprvé = podkova u kapitoly (🐴 v men
 | `text3d.js` | text na ceduli (canvas → textura) pro titulky ve VR a cedule s odpověďmi |
 | `kun3d.js` | realistický Šemík: stáhne části `kun/kun.NNN.bin`, slepí glb a vloží ho do koně; režimy → animace modelu (záloha: kůň z tvarů) |
 | `kun/` | model koně „Horse“ (henrysteve973, Sketchfab, CC BY 4.0, přebarvený na bílou) rozdělený na části ≤ 600 kB; generuje `nastroje/semik-kun.mjs` |
+| `praha-teren.js` | Pražská kotlina na obzoru (171 × 126, po 3,5 m) z DMR 5G; generuje `nastroje/semik-praha.py` |
 | `vysehrad-teren.js` | výšková mřížka Vyšehradu (129 × 129, po 1,25 m) z výškopisu ČÚZK DMR 5G; generuje `nastroje/semik-vysehrad.py` |
 | `modely.js` | další modely ze Sketchfabu: stáhne části `modely/<klic>.NNN.bin`, srovná velikost, blízké stromy jako modely, postavy s animacemi |
 | `modely/` | předměty, stromy, kníže a stráž (CC BY 4.0) rozdělené na části ≤ 580 kB + `seznam.json`; generuje `nastroje/semik-modely.mjs` |
@@ -55,6 +56,18 @@ Skála má skutečný obrys z výškopisu **DMR 5G © ČÚZK** (CC BY 4.0): vodo
 bylo ve 24 m, sráz na západě padá přímo do Vltavy (tam Šemík skáče). Barokní bastiony jsou vyhlazené a místo kamenných hradeb
 stojí hradiště z Křesomyslovy doby: hliněný val s palisádou, dřevěné strážní věže a brána na východě, kam vede cesta po náspu.
 Postup a mapování jsou v hlavičce `nastroje/semik-vysehrad.py`.
+
+### Praha na obzoru, řeka a lesy
+
+Kolem Vyšehradu je Pražská kotlina ze stejného výškopisu (měřítko 1 : 11, nižší převýšení), Vltava pod Hradčany je srovnaná s řekou ve hře.
+Na Hradčanech stojí menší dřevěné hradiště (ovál s palisádou a síní), kolem jsou vsi. Nic dnešního – jen kopce, řeka, lesy a dřevo.
+
+Vltava je vlastní shader (`vodaMat` ve `svet.js`): vlnky tekoucí na sever, odraz barvy nebe podle Fresnela, odlesk slunce, mělčina a pěna
+u nepravidelných břehů a čeřiny na brodu. Nemá textury ani odrazový render, takže je na Questu levná. Podél břehů rostou trsy rákosí kývající se ve větru.
+
+Lesy (`LESY`, `lesHloubka`) jsou souvislé porosty s roztřepeným okrajem, strom zhruba každé 3–4 m, smrky a listnáče v oddílech.
+Každý les má vlastní `InstancedMesh`, takže les mimo zorné pole se nekreslí; kmeny se kreslí jen u okraje. Blízké stromy nahradí modely
+(smrk, břízy; duby jen u solitérů, v hustém lese vypadaly prořídle). Půda pod lesem je tmavší.
 
 ## Další modely
 
@@ -80,6 +93,15 @@ zůstávají kužely a koule, aby to Quest utáhl. Kníže nemá animaci sezení
 | duby | „oak trees“ | DJMaesen |
 | kníže | „Armored King“ | Calviking073 |
 | stráže | „Medieval Knight“ | by__Rx |
+| Horymír | „Virtual model wool tunic Svend“ | chambersu1996 |
+
+### Horymír z modelu s kostrou
+
+Horymír je realistický muž ve vlněné tunice („Virtual model wool tunic Svend“). Model má jen jednu animaci (běh), proto se pózy
+skládají přímo z kostí (`oblecKostrou` a `pozujKostru` v `modely.js`): stejná čísla jako u postav z tvarů (`animujCloveka`)
+plus kolena a lokty. Hodí se na každý model s kostrou v Unreal stylu (pelvis, spine_0N, thigh_l, calf_l, upperarm_l, …).
+Model měl dvě vady: pleť s průhledností BLEND (oči a zuby prosvítaly obličejem, kreslí se s ořezem průhlednosti)
+a vlasy posunuté o desítky metrů pod postavu (odstraní je `nastroje/semik-modely/vlasy.mjs`, hlava má vlasy namalované).
 
 ## Hlasy postav
 
