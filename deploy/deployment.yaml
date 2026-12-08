@@ -122,6 +122,9 @@ spec:
             - name: muzikal-data
               mountPath: /usr/share/nginx/muzikal-data
               readOnly: true
+            - name: muzikal-portrety
+              mountPath: /usr/share/nginx/muzikal-portrety
+              readOnly: true
             - name: semik
               mountPath: /usr/share/nginx/semik
               readOnly: true
@@ -218,6 +221,9 @@ spec:
         - name: muzikal-data
           configMap:
             name: vrskola-muzikal-data
+        - name: muzikal-portrety
+          configMap:
+            name: vrskola-muzikal-portrety
         - name: semik
           configMap:
             name: vrskola-semik

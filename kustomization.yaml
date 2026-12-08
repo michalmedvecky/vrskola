@@ -327,6 +327,7 @@ configMapGenerator:
       - web/muzikal/vr.js
       - web/muzikal/feed.js
       - web/muzikal/obrazky.js
+      - web/muzikal/ukazky.js        # hudební ukázky (témata volných děl) pro Zákulisí
       - web/muzikal/noty.woff2        # podmnožina písma Bravura (SIL OFL) pro notový zápis
       - web/muzikal/noty-LICENCE.txt
       - web/muzikal/manifest.json
@@ -337,6 +338,22 @@ configMapGenerator:
       - web/muzikal/data/nazvoslovi.json
       - web/muzikal/data/dejiny.json
       - web/muzikal/data/cil.json
+      - web/muzikal/data/ukazky.json
+  - name: vrskola-muzikal-portrety   # portréty skladatelů (volná díla z Wikimedia Commons, autoři v seznam.json), /muzikal/portrety/
+    files:
+      - web/muzikal/portrety/seznam.json
+      - web/muzikal/portrety/bach.webp
+      - web/muzikal/portrety/beethoven.webp
+      - web/muzikal/portrety/bizet.webp
+      - web/muzikal/portrety/cajkovskij.webp
+      - web/muzikal/portrety/dvorak.webp
+      - web/muzikal/portrety/handel.webp
+      - web/muzikal/portrety/janacek.webp
+      - web/muzikal/portrety/mozart.webp
+      - web/muzikal/portrety/puccini.webp
+      - web/muzikal/portrety/smetana.webp
+      - web/muzikal/portrety/verdi.webp
+      - web/muzikal/portrety/vivaldi.webp
   - name: vrskola-semik   # samostatný 3D zážitek Šemík a Horymír na /semik/ (pověst ve VR na Questu, i PC/tablet; three.js z /three.module.min.js)
     files:
       - web/semik/index.html
