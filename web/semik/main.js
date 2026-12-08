@@ -9,6 +9,7 @@ import { cedule } from './text3d.js';
 import * as Z from './zvuk.js';
 const RADOVE = ['', 'První', 'Druhá', 'Třetí', 'Čtvrtá', 'Pátá', 'Šestá', 'Sedmá', 'Osmá', 'Devátá', 'Desátá'];
 import { KAPITOLY, vytvorHerce } from './pribeh.js';
+import { nactiKone, oblecKone } from './kun3d.js';
 
 const q = new URLSearchParams(location.search);
 const RYCHLE = q.has('rychle') ? Number(q.get('rychle')) || 6 : 1; // jen pro testy: zrychlí čas
@@ -31,6 +32,11 @@ const camera = new THREE.PerspectiveCamera(70, window.innerWidth / window.innerH
 const hrac = new THREE.Group(); hrac.add(camera); scene.add(hrac);
 const S = postavSvet(scene);
 const H = vytvorHerce(scene);
+// realistický Šemík se stahuje na pozadí; než dorazí, je tu kůň z tvarů
+let kunStav = '';
+const kunHotov = nactiKone((k) => { kunStav = `Načítám Šemíka… ${Math.round(k * 100)} %`; const e = document.getElementById('kunInfo'); if (e) e.textContent = kunStav; })
+  .then((gl) => { oblecKone(H.semik, gl); const e = document.getElementById('kunInfo'); if (e) e.textContent = ''; return true; })
+  .catch(() => { const e = document.getElementById('kunInfo'); if (e) e.textContent = ''; return false; });
 const herci = Object.values(H).flatMap((h) => (Array.isArray(h) ? h : [h]));
 const VYSKA_OCI = 1.35;           // dítě
 let pcYaw = 0, pcPitch = 0;
@@ -518,6 +524,7 @@ function vychoziScena() {
 }
 async function hraj(od) {
   Z.odemkni();
+  await Promise.race([kunHotov, new Promise((ok) => setTimeout(ok, 30000))]); // počkat na realistického koně (nejdéle 30 s)
   token++; const muj = token;
   hraBezi = true; zatmeni.material.opacity = 1;
   $('#menu').classList.add('skryte'); $('#lista').classList.remove('skryte');

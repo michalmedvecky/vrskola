@@ -31,8 +31,20 @@ vysvětlení a nový pokus. Odpověď napoprvé = podkova u kapitoly (🐴 v men
 | `svet.js` | svět: Neumětely, pole, Březové Hory, Vltava s brodem, Vyšehrad; denní doby, oheň |
 | `postavy.js` | člověk a kůň z tvarů + animace (chůze, cval, skok, plavání, poklona, ulehnutí) |
 | `text3d.js` | text na ceduli (canvas → textura) pro titulky ve VR a cedule s odpověďmi |
+| `kun3d.js` | realistický Šemík: stáhne části `kun/kun.NNN.bin`, slepí glb a vloží ho do koně; režimy → animace modelu (záloha: kůň z tvarů) |
+| `kun/` | model koně „Horse“ (henrysteve973, Sketchfab, CC BY 4.0, přebarvený na bílou) rozdělený na části ≤ 600 kB; generuje `nastroje/semik-kun.mjs` |
+| `GLTFLoader.js`, `BufferGeometryUtils.js`, `meshopt_decoder.module.js` | z three.js r160 (import přepsaný na `../three.module.min.js`) |
 | `zvuk.js` | zvuky Web Audio (kopyta, řehtání, oheň, voda, vítr, ptáci) a hlasy: nahrávky z `hlasy/`, záloha speechSynthesis |
 | `hlasy/` | namluvené repliky (ElevenLabs, `<hash>.mp3`) a `seznam.json`; generuje `nastroje/semik-hlasy.mjs` |
+
+## Realistický kůň
+
+Šemík je model **„Horse“ od henrysteve973** ze Sketchfabu (https://sketchfab.com/3d-models/horse-a6f860e43e364619bccb174a1ac7d0c9,
+licence CC BY 4.0, srst přebarvená na bílou, autor uveden v menu). Má 13 animací (stání, krok, cval, skok, dopad, plavání, žraní,
+vzpínání, hrabání, pád), které `kun3d.js` mapuje na režimy koně (`stoj`, `krok`, `klus`, `cval`, `skok`, `dopad`, `plave`, `lezi`,
+`umira`, `poklona`, `zere`, `kyvne`, `vzpina`, `tlapa`). Velikost se srovná podle kosti hřbetu tak, aby jezdci seděli v sedle (`SEDLO`).
+Postup od stažení po rozdělení do ConfigMap je v hlavičce `nastroje/semik-kun.mjs`. Prkna, sláma a tráva se kreslí do canvasu
+v `svet.js` (`prknaTex`, `slamaTex`, `trava` – 40 000 stébel v jednom volání kolem dvorce).
 
 ## Hlasy postav
 

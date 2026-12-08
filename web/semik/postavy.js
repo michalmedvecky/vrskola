@@ -1,6 +1,7 @@
 // Postavy z jednoduchých tvarů (žádné modely ani obrázky): lidé a kůň Šemík. Všechny postavy jsou vymyšlené,
 // nikoho skutečného nepředstavují. Každá postava kouká do −Z (jako kamera), kořen skupiny je u země.
 import * as THREE from '../three.module.min.js';
+import { animujModel } from './kun3d.js';
 
 const mat = (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.85, flatShading: true, ...o });
 const cache = {};
@@ -224,6 +225,7 @@ export const SEDLO = new THREE.Vector3(0, 1.88, -0.1);
 // rezim: stoj, krok, klus, cval, skok, plave, lezi, poklona, zere, kyvne, vzpina
 export function animujKone(g, dt) {
   const u = g.userData; u.faze += dt;
+  if (u.model) { animujModel(g, dt); return; } // realistický model (kun3d.js)
   const f = u.faze;
   let telY = 1.32, telX = 0, krkX = -0.62, hlX = -0.25, ocX = 0.35, ocZ = Math.sin(f * 1.3) * 0.15;
   const n = [0, 0, 0, 0], k = [0, 0, 0, 0];

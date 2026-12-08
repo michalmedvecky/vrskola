@@ -322,8 +322,37 @@ configMapGenerator:
       - web/semik/zvuk.js
       - web/semik/manifest.json
       - web/semik/ikona.svg
+      - web/semik/kun3d.js
+      - web/semik/GLTFLoader.js
+      - web/semik/BufferGeometryUtils.js
+      - web/semik/meshopt_decoder.module.js
   # Hlasy postav (ElevenLabs, mp3) rozdělené do více ConfigMap kvůli limitu 1 MiB, servírují se z /semik/hlasy/.
   # Blok přepisuje nastroje/semik-hlasy.mjs – ručně neupravovat.
+  # Realistický kůň Šemík (glb rozdělený na části ≤ 600 kB), servíruje se z /semik/kun/. Přepisuje nastroje/semik-kun.mjs.
+  # >>> semik-kun
+  - name: vrskola-semik-kun-1
+    files:
+      - web/semik/kun/seznam.json
+      - web/semik/kun/kun.000.bin
+  - name: vrskola-semik-kun-2
+    files:
+      - web/semik/kun/kun.001.bin
+  - name: vrskola-semik-kun-3
+    files:
+      - web/semik/kun/kun.002.bin
+  - name: vrskola-semik-kun-4
+    files:
+      - web/semik/kun/kun.003.bin
+  - name: vrskola-semik-kun-5
+    files:
+      - web/semik/kun/kun.004.bin
+  - name: vrskola-semik-kun-6
+    files:
+      - web/semik/kun/kun.005.bin
+  - name: vrskola-semik-kun-7
+    files:
+      - web/semik/kun/kun.006.bin
+  # <<< semik-kun
   # >>> semik-hlasy
   - name: vrskola-semik-hlasy-1
     files:
