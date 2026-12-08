@@ -10,6 +10,7 @@ zkoušky oboru muzikál (13. 1. 2027): písemný test z hudební nauky, nauka s 
 - **Úlohy** (`ulohy.js`): výběr, zápis not do osnovy (myš/prst), taktové čáry, diktát na klaviatuře,
   tleskání (tlačítko/mezerník, vyhodnocení s tolerancí tempa), zpěv do mikrofonu (autokorelace, `mikrofon.js`).
 - **Generálka**: zkouška nanečisto (písemná + ústní část) se skóre do grafu.
+- **Řada dní = Tomášova melodie** (`cil.json → melodieRady`): každý aktivní den (12 úloh nebo rozcvička) přidá notu, jeden vynechaný den za týden zachrání pomlka, za 36 dní je melodie celá. Odznaky po 3, 7, 14, 21 a 36 dnech.
 - **Pro rodiče**: souhrn, doporučení, chyby, tisk, záloha.
 - **Synchronizace** (`sync.js` + `server/muzikal.mjs`): postup je pod 8místným kódem na serveru, na dalším zařízení
   se kód zadá v „Pro rodiče“. Při souběhu server vrátí 409 a klient stavy sloučí (`jadro.js → sluc`).

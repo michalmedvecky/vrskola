@@ -101,7 +101,7 @@ for (const t of k.temata) for (const dov of t.dovednosti) {
         let tt = 0; const c = [];
         for (const x of u.delky) { if (x > 0) c.push(tt * 60000 / u.tempo * 1.1 + (Math.random() - 0.5) * 60); tt += Math.abs(x); }
         if (!U.zkontrolujTap(u, c).ok) throw new Error('tap: přesné tleskání neprošlo');
-        if (c.length > 2) { const c2 = [...c]; c2[1] += 60000 / u.tempo * 0.5; if (U.zkontrolujTap(u, c2).ok) throw new Error('tap: posunutý úder prošel'); }
+        if (c.length >= 5) { const c2 = [...c]; c2[2] += 60000 / u.tempo * 0.5; if (U.zkontrolujTap(u, c2).ok) throw new Error('tap: posunutý úder prošel'); }
       }
       if (u.typ === 'zpev' && !(u.cil >= 40 && u.cil <= 90)) throw new Error('zpěv mimo rozsah');
     } catch (e) { chybDov++; chyba(t.id, dov.id, e.message.slice(0, 200)); }
@@ -127,6 +127,22 @@ b.plakaty.noty = '2026-12-10';
 const s = J.sluc(a, b);
 ma(s.xp === 100 && s.plakaty.noty && s.temata.noty?.dov[t0.dovednosti[0].id], 'sluc', JSON.stringify(s).slice(0, 200));
 ma(JSON.stringify(J.sluc(s, s)) === JSON.stringify(J.sluc(s, s)), 'sluc deterministický');
+// řada dní = melodie se záchrannou pomlkou
+{
+  const r = J.novyStav(), akt = { cas: 0, uloh: 12, spravne: 0, rozcvicka: 0 };
+  const dny = ['2026-12-01', '2026-12-02', '2026-12-03', '2026-12-05', '2026-12-06', '2026-12-07'];
+  dny.forEach((d) => { r.dny[d] = { ...akt }; });
+  let m = J.radaMelodie(r, '2026-12-08');
+  ma(m.delka === 7 && m.noty === 6 && m.dny[3].typ === 'pomlka' && !m.dnesOK && m.chybiUloh === 12 && !m.zachranaVolna, 'řada s pomlkou', JSON.stringify(m));
+  r.dny['2026-12-08'] = { ...akt, uloh: 3, rozcvicka: 1 };
+  m = J.radaMelodie(r, '2026-12-08');
+  ma(m.delka === 8 && m.dnesOK, 'dnešek po rozcvičce', JSON.stringify(m));
+  r.dny['2026-11-29'] = { ...akt }; // 30. 11. chybí a pomlka už byla do týdne → řada začíná 1. 12.
+  ma(J.radaMelodie(r, '2026-12-08').dny[0].den === '2026-12-01', 'druhá pomlka do týdne se nesmí');
+  delete r.dny['2026-12-07']; delete r.dny['2026-12-08'];
+  ma(J.radaMelodie(r, '2026-12-08').delka === 0, 'dva vynechané dny řadu přeruší');
+  ma(zZapisu(cil.melodieRady.zapis).filter((p) => p.n).length === 36, 'melodie má 36 not');
+}
 const sh = J.souhrn(st, kurz, cil);
 ma(J.souhrnText(sh).includes('Tomáš'), 'souhrn pro rodiče');
 

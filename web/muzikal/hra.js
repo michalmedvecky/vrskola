@@ -28,6 +28,7 @@ function uloz() {
   J.zapisHistorii(st, kurz);
   J.uloz(localStorage, st);
   S.odesli();
+  hlidejRadu();
 }
 
 // ---------- měření času (jen když je vidět úloha nebo lekce a dítě je aktivní) ----------
@@ -80,7 +81,7 @@ function syncIkona() {
   return s.ok === true ? '☁️' : s.ok === false ? '⚠️' : '⏳';
 }
 function hlavicka() {
-  const xp = st.xp || 0, hd = J.hodnost(xp), r = J.rada(st);
+  const xp = st.xp || 0, hd = J.hodnost(xp), r = J.rada(st), rm = J.radaMelodie(st);
   const pr = hd.do ? Math.round(100 * (xp - hd.od) / (hd.do - hd.od)) : 100;
   return `<header class="hlavicka">
     <div class="hl-postava">${FERMATA}</div>
@@ -90,7 +91,7 @@ function hlavicka() {
     <div class="hl-ikony">
       <button class="ikona-tl" data-akce="zvuk" title="Hlasitost">${Z.hlasitost === 0 ? '🔇' : '🔊'}</button>
       <button class="ikona-tl" data-akce="sync" title="${esc(S.stav.chyba || 'postup je uložený na serveru')}" id="sync-ikona">${syncIkona()}</button>
-      <div class="rada" title="dní v řadě">🔥<b>${r}</b></div>
+      <button class="rada ${rm.dnesOK ? 'dnes' : ''}" data-akce="melodie" title="dní v řadě – každý den jedna nota tvé melodie">🎵<b>${r}</b></button>
     </div>
   </header>`;
 }
@@ -125,6 +126,49 @@ function cesta() {
   </section>`;
 }
 
+// ---------- řada dní = Tomášova melodie ----------
+const tonyMelodie = () => zZapisu(cil.melodieRady.zapis).filter((p) => p.n).map((p) => p.n[0]);
+function melodieDni() {
+  const rm = J.radaMelodie(st), tony = tonyMelodie(), L = tony.length;
+  const pozice = rm.dny.map((d, i) => ({ ...d, i }));
+  if (!rm.dnesOK) pozice.push({ den: J.dnes(), typ: 'dnes', i: rm.dny.length });
+  const ukaz = pozice.slice(-12), prvky = [];
+  ukaz.forEach((p, j) => {
+    if (j && p.i % 4 === 0) prvky.push({ carka: true });
+    if (p.typ === 'pomlka') prvky.push({ p: 4 });
+    else prvky.push({ n: [tony[p.i % L]], h: 4, barva: p.typ === 'dnes' ? 'duch' : undefined });
+  });
+  return { rm, prvky, L };
+}
+function kartaMelodie() {
+  const { rm, prvky, L } = melodieDni();
+  const kolo = Math.floor(rm.delka / L);
+  const stavDnes = rm.dnesOK ? '✓ Dnešní nota je zapsaná.' : `Dnešní nota (průhledná) přibude po ${rm.chybiUloh} ${pl(rm.chybiUloh, 'úloze', 'úlohách', 'úlohách')} nebo po rozcvičce sluchu.`;
+  const zachrana = rm.zachranaVolna ? '🛟 Záchranná pomlka je volná – když jeden den vynecháš, místo noty bude pomlka a řada vydrží.' : `🛟 Záchranná pomlka je použitá, další bude volná za ${rm.zachranaZa} ${pl(rm.zachranaZa, 'den', 'dny', 'dní')}.`;
+  return `<section class="melodie-dni">
+    <div class="md-hlava"><h2>🎵 ${esc(cil.melodieRady.nazev)} <small>${rm.delka} ${pl(rm.delka, 'den', 'dny', 'dní')} v řadě · melodie ${Math.min(rm.delka, L)}/${L}${kolo ? ` · ${kolo}× celá` : ''}</small></h2>
+      ${rm.noty ? '<button class="tl mala-tl" data-akce="hraj-melodii">▶ Zahrát</button>' : ''}</div>
+    <div class="noty-box">${osnova({ klic: 'g', takt: rm.delka < 4 && !rm.dny.length ? '4/4' : null, prvky: prvky.length ? prvky : [{ n: [tonyMelodie()[0]], h: 4, barva: 'duch' }], minSirka: 260 }).svg}</div>
+    <p class="mala">${stavDnes} ${esc(cil.melodieRady.text)}</p>
+    <p class="mala">${zachrana}</p>
+  </section>`;
+}
+function hrajMojiMelodii() {
+  const rm = J.radaMelodie(st), tony = tonyMelodie();
+  const noty = rm.dny.slice(-36).map((d, j, a) => ({ m: d.typ === 'nota' ? midi(tony[(rm.dny.length - a.length + j) % tony.length]) : null, d: 1 }));
+  Z.hrajMelodii(noty, { tempo: 112 });
+}
+// zavolá se po uložení: když dnešní den právě začal platit, přibyla nota
+let radaPred = null;
+function hlidejRadu() {
+  const rm = J.radaMelodie(st);
+  if (radaPred !== null && rm.dnesOK && rm.noty > radaPred) {
+    const tony = tonyMelodie(), i = rm.dny.length - 1;
+    setTimeout(() => { bublina(`🎵 Nová nota do tvé melodie! (${rm.delka}. den)`); Z.hrajMelodii(rm.dny.slice(-4).map((d, j, a) => ({ m: d.typ === 'nota' ? midi(tony[(i - a.length + 1 + j) % tony.length]) : null, d: 1 })), { tempo: 120 }); }, 900);
+  }
+  radaPred = rm.noty;
+}
+
 // ---------- domovská obrazovka ----------
 function kartaTematu(t) {
   const p = J.porozumeni(st, t), u = J.uroven(p), ts = st.temata[t.id];
@@ -146,6 +190,7 @@ function domu() {
   const vr = navigator.xr ? '<button class="tl" data-akce="vr" id="vr-tl" hidden>🥽 Jeviště ve VR</button>' : '';
   h(`${hlavicka()}
   ${cesta()}
+  ${kartaMelodie()}
   <section class="program"><h2>🎬 Dnešní program ${d.rozcvicka ? '<small>rozcvička ✓</small>' : ''}</h2>${program.map(radek).join('')}</section>
   ${kurz.oddily.map((o) => `<section class="oddil ${o.id}"><h2>${esc(o.nazev)} <small>${J.pripravenostOddilu(st, kurz, o.id)} % · ${esc(o.popis)}</small></h2>
     <div class="temata">${kurz.temata.filter((t) => t.oddil === o.id).map(kartaTematu).join('')}</div></section>`).join('')}
@@ -170,6 +215,8 @@ function domu() {
     else if (a === 'zvuk') zvukNastaveni();
     else if (a === 'sync') rodice('sync');
     else if (a === 'vr') spustVR();
+    else if (a === 'hraj-melodii') hrajMojiMelodii();
+    else if (a === 'melodie') { document.querySelector('.melodie-dni')?.scrollIntoView({ behavior: 'smooth', block: 'center' }); hrajMojiMelodii(); }
   });
 }
 async function spustVR() {
@@ -932,6 +979,7 @@ async function start() {
   document.getElementById('nacitani')?.remove();
   window.__muzikal = { get st() { return st; }, kurz, data, cil, J, S, domu, obrazovkaTematu, trenink, porota, rozcvicka, generalka, rodice, uloha };
   try { await document.fonts.load('40px Noty'); } catch { /* nic */ }
+  hlidejRadu();
   domu();
   if (new URLSearchParams(location.search).has('vrnahled')) import('./vr.js').then(async (vr) => { window.__muzikalVR = await vr.nahledVR(VR_API); });
   S.spust(() => st, (novy) => { const sync = st.sync; st = { ...novy }; if (sync) st.sync = sync; J.uloz(localStorage, st); }, () => { const i = document.getElementById('sync-ikona'); if (i) { i.textContent = syncIkona(); i.title = S.stav.chyba || 'postup je uložený na serveru'; } });
