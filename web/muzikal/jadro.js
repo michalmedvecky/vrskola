@@ -269,6 +269,8 @@ export function sluc(a, b) {
   const g = new Map();
   for (const x of [...(a.generalky || []), ...(b.generalky || [])]) g.set(x.t, x);
   out.generalky = [...g.values()].sort((p, q) => q.t - p.t).slice(0, 30);
+  out.zakulisi = { ulozene: { ...a.zakulisi?.ulozene, ...b.zakulisi?.ulozene }, stories: { ...a.zakulisi?.stories } };
+  for (const [k, v] of Object.entries(b.zakulisi?.stories || {})) if (!out.zakulisi.stories[k] || out.zakulisi.stories[k] < v) out.zakulisi.stories[k] = v;
   out.zmeneno = Math.max(a.zmeneno || 0, b.zmeneno || 0);
   delete out.sync;
   return out;
