@@ -325,6 +325,7 @@ configMapGenerator:
       - web/muzikal/kresby.js
       - web/muzikal/text3d.js
       - web/muzikal/vr.js
+      - web/muzikal/feed.js
       - web/muzikal/noty.woff2        # podmnožina písma Bravura (SIL OFL) pro notový zápis
       - web/muzikal/noty-LICENCE.txt
       - web/muzikal/manifest.json

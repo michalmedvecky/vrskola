@@ -126,6 +126,8 @@ a.xp = 100; b.xp = 40; J.zapisUlohu(b, { tid: 'noty', did: t0.dovednosti[0].id, 
 b.plakaty.noty = '2026-12-10';
 const s = J.sluc(a, b);
 ma(s.xp === 100 && s.plakaty.noty && s.temata.noty?.dov[t0.dovednosti[0].id], 'sluc', JSON.stringify(s).slice(0, 200));
+{ const z1 = J.novyStav(), z2 = J.novyStav(); z1.zakulisi = { ulozene: { a: { id: 'a' } }, stories: { smetana: '2026-12-01' } }; z2.zakulisi = { ulozene: { b: { id: 'b' } }, stories: { smetana: '2026-12-08' } };
+  const zz = J.sluc(z1, z2).zakulisi; ma(zz.ulozene.a && zz.ulozene.b && zz.stories.smetana === '2026-12-08', 'sluc zákulisí'); }
 ma(JSON.stringify(J.sluc(s, s)) === JSON.stringify(J.sluc(s, s)), 'sluc deterministický');
 // řada dní = melodie se záchrannou pomlkou
 {
