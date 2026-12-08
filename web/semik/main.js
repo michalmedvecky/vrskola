@@ -10,7 +10,7 @@ import * as Z from './zvuk.js';
 const RADOVE = ['', 'První', 'Druhá', 'Třetí', 'Čtvrtá', 'Pátá', 'Šestá', 'Sedmá', 'Osmá', 'Devátá', 'Desátá'];
 import { KAPITOLY, vytvorHerce } from './pribeh.js';
 import { nactiKone, oblecKone } from './kun3d.js';
-import { nactiModely, oblecCloveka } from './modely.js';
+import { nactiModely, oblecCloveka, oblecKostrou } from './modely.js';
 
 const q = new URLSearchParams(location.search);
 const RYCHLE = q.has('rychle') ? Number(q.get('rychle')) || 6 : 1; // jen pro testy: zrychlí čas
@@ -46,7 +46,7 @@ const kunHotov = nactiKone((k) => { nacteno.kun = k; ukazNacitani(); })
   .catch(() => false)
   .finally(() => { nacteno.kun = 1; ukazNacitani(); });
 // další modely (předměty, palisáda, stromy, kníže, stráž); dokud nedorazí, jsou tu věci z tvarů
-const MODELY = ['kosik', 'sudy', 'vuz', 'pluh', 'kmeny', 'chalupa', 'trun', 'louc', 'truhla', 'smrk', 'brizy', 'duby', 'knize', 'straz'];
+const MODELY = ['kosik', 'sudy', 'vuz', 'pluh', 'kmeny', 'chalupa', 'trun', 'louc', 'truhla', 'smrk', 'brizy', 'duby', 'knize', 'straz', 'horymir'];
 const modelyHotovy = nactiModely(MODELY, (k) => { nacteno.modely = k; ukazNacitani(); })
   .then((M) => {
     const ok = S.osadModely(M);
@@ -54,6 +54,8 @@ const modelyHotovy = nactiModely(MODELY, (k) => { nacteno.modely = k; ukazNacita
     // kníže stojí před trůnem (model nemá animaci sezení); stráže dýchají a rozhlížejí se
     obleč('knize', [H.knize], { vyska: 1.85, otoc: 0.6, klipy: { stoj: ['FIGHTIDLE_Root', 0.6], chuze: ['WALK_player_Root'], beh: ['run_player_Root'] }, dopredu: { trun: 0.9 } });
     obleč('straz', H.strazci, { vyska: 1.9, otoc: Math.PI, klipy: { stoj: ['mixamo.com'] } });
+    // Horymír: realistický muž ve vlněné tunice; model má jen běh, pózy (chůze, jízda v sedle, klečení…) se skládají z kostí
+    if (M.horymir) try { oblecKostrou(H.horymir, M.horymir, { vyska: 1.7, otoc: Math.PI }); ok.push('horymir'); } catch (e) { console.warn('Horymír z modelu se nepovedl', e); }
     window.__semik && (window.__semik.modely = ok); return ok;
   })
   .catch((e) => { console.warn('Modely se nenačetly', e); return []; })

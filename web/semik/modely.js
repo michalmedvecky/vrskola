@@ -192,3 +192,84 @@ export function animujModelCloveka(g, dt) {
   u.model.position.z = -(u.dopredu[u.rezim] || 0);
   u.mixer.update(dt);
 }
+
+// ---------- postava s kostrou bez vhodných animací: pózy skládané přímo z kostí ----------
+// Model musí mít kostru se jmény kostí v Unreal stylu (pelvis, spine_0N, thigh_l, calf_l, upperarm_l, lowerarm_l, neck_01, head…).
+// Pózu popisují stejná čísla jako u postavy z tvarů (pozaCloveka v postavy.js): nohy dopředu, ruce dopředu/do stran, hlava, předklon, dřep.
+// Každá kost dostane natočení v osách těla (dopředu, vlevo, nahoru), skládá se od pánve k dlaním, takže dítě kosti jede s rodičem.
+export function oblecKostrou(g, gltf, o) {
+  const u = g.userData;
+  const obal = postavModel(gltf, { vyska: o.vyska, otoc: o.otoc || 0 });
+  g.children[0].visible = false;
+  g.add(obal);
+  const model = obal.userData.model;
+  let kostra = null; model.traverse((m) => { if (m.isSkinnedMesh && !kostra) kostra = m.skeleton; });
+  // pleť a vlasy mají v modelu průhlednost BLEND: oči a zuby pak prosvítají obličejem. Ořez průhlednosti (MASK) kreslí správně.
+  model.traverse((m) => { if (m.isMesh && m.material.transparent) { m.material.transparent = false; m.material.alphaTest = 0.12; m.material.depthWrite = true; m.material.needsUpdate = true; } });
+  const najdi = (jm) => kostra.bones.find((b) => b.name.toLowerCase().replace(/_\d+$/, '') === jm);
+  const K = {};
+  for (const jm of ['pelvis', 'spine_01', 'spine_02', 'spine_03', 'neck_01', 'head', 'upperarm_l', 'upperarm_r', 'lowerarm_l', 'lowerarm_r', 'hand_l', 'hand_r', 'thigh_l', 'thigh_r', 'calf_l', 'calf_r', 'foot_l', 'foot_r']) {
+    const b = najdi(jm); if (!b) throw new Error('chybí kost ' + jm); K[jm] = b;
+  }
+  g.updateMatrixWorld(true);
+  const rootInv = new THREE.Quaternion(), mInv = new THREE.Matrix4().copy(model.matrixWorld).invert();
+  model.getWorldQuaternion(rootInv).invert();
+  const bindRoot = new Map(), bindLocal = new Map(), poz = (b) => new THREE.Vector3().setFromMatrixPosition(b.matrixWorld).applyMatrix4(mInv);
+  for (const b of kostra.bones) { const q = new THREE.Quaternion(); b.getWorldQuaternion(q); bindRoot.set(b, rootInv.clone().multiply(q)); bindLocal.set(b, b.quaternion.clone()); }
+  // osy těla v souřadnicích modelu
+  const nahoru = poz(K.head).sub(poz(K.pelvis)).normalize();
+  const vlevo = poz(K.thigh_l).sub(poz(K.thigh_r)); vlevo.addScaledVector(nahoru, -vlevo.dot(nahoru)).normalize();
+  const vpred = new THREE.Vector3().crossVectors(vlevo, nahoru).normalize(); // thigh_l je levá noha postavy
+  const dolu = nahoru.clone().negate();
+  const osa = (a, b) => new THREE.Vector3().crossVectors(a, b).normalize(); // otočení o +úhel posune a směrem k b
+  const O = {
+    predklon: osa(nahoru, vpred), noha: osa(dolu, vpred), koleno: osa(dolu, vpred.clone().negate()),
+    venL: osa(dolu, vlevo), venP: osa(dolu, vlevo.clone().negate()), nahoru,
+  };
+  // ruce z T/A pózy dolů podél těla
+  const kRukam = {};
+  for (const s of ['l', 'r']) {
+    const smer = poz(K['lowerarm_' + s]).sub(poz(K['upperarm_' + s])).normalize();
+    const cil = dolu.clone().addScaledVector(s === 'l' ? vlevo : vlevo.clone().negate(), 0.1).normalize();
+    kRukam[s] = new THREE.Quaternion().setFromUnitVectors(smer, cil);
+  }
+  // pořadí od pánve dolů; rodič = nejbližší předek v seznamu
+  const retez = ['pelvis', 'spine_01', 'spine_02', 'spine_03', 'neck_01', 'head', 'upperarm_l', 'lowerarm_l', 'upperarm_r', 'lowerarm_r', 'thigh_l', 'calf_l', 'foot_l', 'thigh_r', 'calf_r', 'foot_r'].map((k) => K[k]);
+  const predek = new Map();
+  for (const b of retez) { let p = b.parent; while (p && !retez.includes(p)) p = p.parent; predek.set(b, p && retez.includes(p) ? p : null); }
+  const kycel = poz(K.thigh_l).applyMatrix4(model.matrixWorld).applyMatrix4(new THREE.Matrix4().copy(g.matrixWorld).invert()).y;
+  Object.assign(u, { model: obal, kostra: { K, O, kRukam, retez, predek, bindRoot, bindLocal, kycel, p: null } });
+  pozujKostru(g, null, 0);
+}
+
+const _q = new THREE.Quaternion(), _q2 = new THREE.Quaternion();
+const rotq = (osa, uhel) => new THREE.Quaternion().setFromAxisAngle(osa, uhel);
+export function pozujKostru(g, cil, dt) {
+  const u = g.userData, k = u.kostra;
+  const nula = { nL: 0, nP: 0, rL: 0, rP: 0, rLz: 0, rPz: 0, hx: 0, hy: 0, ty: 0.9, tx: 0, roz: 0, kL: 0.05, kP: 0.05, lL: 0.15, lP: 0.15 };
+  cil = { ...nula, ...(cil || {}) };
+  if (!k.p || !dt) k.p = { ...cil };
+  const a = Math.min(1, dt * 10);
+  for (const kl in cil) k.p[kl] += (cil[kl] - k.p[kl]) * a;
+  const p = k.p, { K, O } = k;
+  const own = new Map();
+  own.set(K.spine_01, rotq(O.predklon, p.tx * 0.5)); own.set(K.spine_02, rotq(O.predklon, p.tx * 0.5));
+  own.set(K.neck_01, rotq(O.predklon, p.hx * 0.4)); own.set(K.head, rotq(O.nahoru, p.hy).multiply(rotq(O.predklon, p.hx * 0.6)));
+  own.set(K.upperarm_l, rotq(O.noha, -p.rL).multiply(rotq(O.venL, -p.rLz)).multiply(k.kRukam.l));
+  own.set(K.upperarm_r, rotq(O.noha, -p.rP).multiply(rotq(O.venP, p.rPz)).multiply(k.kRukam.r));
+  own.set(K.lowerarm_l, rotq(O.noha, p.lL)); own.set(K.lowerarm_r, rotq(O.noha, p.lP));
+  own.set(K.thigh_l, rotq(O.noha, -p.nL).multiply(rotq(O.venL, p.roz))); own.set(K.thigh_r, rotq(O.noha, -p.nP).multiply(rotq(O.venP, p.roz)));
+  own.set(K.calf_l, rotq(O.koleno, p.kL)); own.set(K.calf_r, rotq(O.koleno, p.kP));
+  own.set(K.foot_l, rotq(O.noha, -p.kL * 0.5)); own.set(K.foot_r, rotq(O.noha, -p.kP * 0.5));
+  const C = new Map(), koren = (b) => { const pr = k.predek.get(b); return pr ? C.get(pr) : new THREE.Quaternion(); };
+  for (const b of k.retez) {
+    const c = koren(b).clone().multiply(own.get(b) || _q.identity());
+    C.set(b, c);
+    // lokální = (kořen rodiče)^-1 · kořen kosti; rodič kosti nemusí být v řetězu (klíční kost), ten jede s nejbližším předkem
+    const pr = k.predek.get(b), rodic = b.parent;
+    const rodicRoot = _q2.copy(pr ? C.get(pr) : new THREE.Quaternion()).multiply(k.bindRoot.get(rodic) || new THREE.Quaternion());
+    b.quaternion.copy(rodicRoot.invert().multiply(c.clone().multiply(k.bindRoot.get(b))));
+  }
+  const sedi = u.rezim === 'sedi' || u.rezim === 'trun';
+  u.model.position.y = (p.ty - 0.9) + (sedi ? 0.9 - k.kycel : 0);
+}

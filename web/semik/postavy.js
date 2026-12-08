@@ -2,7 +2,7 @@
 // nikoho skutečného nepředstavují. Každá postava kouká do −Z (jako kamera), kořen skupiny je u země.
 import * as THREE from '../three.module.min.js';
 import { animujModel } from './kun3d.js';
-import { animujModelCloveka } from './modely.js';
+import { animujModelCloveka, pozujKostru } from './modely.js';
 
 const mat = (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.85, flatShading: true, ...o });
 const cache = {};
@@ -131,7 +131,7 @@ export function clovek(o = {}) {
 // rezim: stoj, chuze, mluv, kopej, mavej, sedi (na koni), ukazuj, klec, zalomi (zlobí se), drzi (otěže)
 export function animujCloveka(g, dt, cas) {
   const u = g.userData; u.faze += dt;
-  if (u.model) { animujModelCloveka(g, dt); return; }
+  if (u.model && !u.kostra) { animujModelCloveka(g, dt); return; }
   const f = u.faze, [nl, np] = u.nohy, [rl, rp] = u.ruce;
   let nL = 0, nP = 0, rL = 0, rP = 0, rLz = -0.08, rPz = 0.08, hx = 0, hy = 0, ty = 0.9, tx = 0, roz = 0;
   const dych = Math.sin(f * 1.6) * 0.012;
@@ -149,6 +149,22 @@ export function animujCloveka(g, dt, cas) {
     case 'trun': nL = -1.5; nP = -1.5; ty = 0.9; rL = -0.4; rP = -0.4; break;
     case 'nese': rL = -0.9; rP = -0.9; rLz = 0.35; rPz = -0.35; { const s = Math.sin(f * 7); nL = s * 0.45; nP = -s * 0.45; } break;
     default: hy = Math.sin(f * 0.5 + 1) * 0.15; rL = Math.sin(f * 1.1) * 0.04; rP = -Math.sin(f * 1.1) * 0.04;
+  }
+  if (u.kostra) {
+    // model s kostrou: stejná póza + kolena a lokty, které postava z tvarů nemá
+    let kL = 0.05, kP = 0.05, lL = 0.2, lP = 0.2;
+    if (u.rezim === 'chuze' || u.rezim === 'nese') { kL = 0.1 + Math.max(0, Math.cos(f * 7)) * 0.7; kP = 0.1 + Math.max(0, -Math.cos(f * 7)) * 0.7; }
+    if (u.rezim === 'beh') { kL = 0.2 + Math.max(0, Math.cos(f * 11)) * 1.2; kP = 0.2 + Math.max(0, -Math.cos(f * 11)) * 1.2; lL = lP = 1.3; }
+    if (u.rezim === 'sedi') { kL = kP = 1.45; lL = lP = 1.0; rL = rP = -0.35; rLz = rPz = 0; }
+    if (u.rezim === 'trun') { kL = kP = 1.5; lL = lP = 0.9; }
+    if (u.rezim === 'klec') { kL = 1.6; kP = 1.75; nP = 0.15; ty = 0.5; }
+    if (u.rezim === 'zlobi') { lL = lP = 1.9; rL = rP = -0.35; rLz = -0.3; rPz = 0.3; }
+    if (u.rezim === 'zalost') { lL = lP = 1.4; rL = rP = -0.5; rLz = rPz = 0; }
+    if (u.rezim === 'mluv') lP = 0.9;
+    if (u.rezim === 'mavej') lP = 0.5;
+    if (u.rezim === 'kopej') lL = lP = 0.6;
+    pozujKostru(g, { nL, nP, rL, rP, rLz, rPz, hx, hy, ty, tx, roz, kL, kP, lL, lP }, dt);
+    return;
   }
   const k = Math.min(1, dt * 10);
   const lerp = (o, cil) => o + (cil - o) * k;

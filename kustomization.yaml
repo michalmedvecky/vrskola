@@ -367,33 +367,37 @@ configMapGenerator:
       - web/semik/modely/duby.000.bin
   - name: vrskola-semik-modely-3
     files:
-      - web/semik/modely/knize.000.bin
+      - web/semik/modely/horymir.000.bin
   - name: vrskola-semik-modely-4
     files:
-      - web/semik/modely/straz.000.bin
+      - web/semik/modely/knize.000.bin
   - name: vrskola-semik-modely-5
     files:
-      - web/semik/modely/sudy.000.bin
+      - web/semik/modely/straz.000.bin
   - name: vrskola-semik-modely-6
+    files:
+      - web/semik/modely/sudy.000.bin
+      - web/semik/modely/horymir.001.bin
+  - name: vrskola-semik-modely-7
     files:
       - web/semik/modely/straz.001.bin
       - web/semik/modely/truhla.000.bin
       - web/semik/modely/kmeny.000.bin
-  - name: vrskola-semik-modely-7
+  - name: vrskola-semik-modely-8
     files:
       - web/semik/modely/chalupa.001.bin
       - web/semik/modely/trun.000.bin
       - web/semik/modely/louc.000.bin
-  - name: vrskola-semik-modely-8
+  - name: vrskola-semik-modely-9
     files:
       - web/semik/modely/brizy.000.bin
       - web/semik/modely/smrk.000.bin
-  - name: vrskola-semik-modely-9
+  - name: vrskola-semik-modely-10
     files:
       - web/semik/modely/vuz.000.bin
       - web/semik/modely/duby.001.bin
       - web/semik/modely/knize.001.bin
-  - name: vrskola-semik-modely-10
+  - name: vrskola-semik-modely-11
     files:
       - web/semik/modely/seznam.json
       - web/semik/modely/pluh.000.bin

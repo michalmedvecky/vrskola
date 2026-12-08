@@ -93,6 +93,15 @@ zůstávají kužely a koule, aby to Quest utáhl. Kníže nemá animaci sezení
 | duby | „oak trees“ | DJMaesen |
 | kníže | „Armored King“ | Calviking073 |
 | stráže | „Medieval Knight“ | by__Rx |
+| Horymír | „Virtual model wool tunic Svend“ | chambersu1996 |
+
+### Horymír z modelu s kostrou
+
+Horymír je realistický muž ve vlněné tunice („Virtual model wool tunic Svend“). Model má jen jednu animaci (běh), proto se pózy
+skládají přímo z kostí (`oblecKostrou` a `pozujKostru` v `modely.js`): stejná čísla jako u postav z tvarů (`animujCloveka`)
+plus kolena a lokty. Hodí se na každý model s kostrou v Unreal stylu (pelvis, spine_0N, thigh_l, calf_l, upperarm_l, …).
+Model měl dvě vady: pleť s průhledností BLEND (oči a zuby prosvítaly obličejem, kreslí se s ořezem průhlednosti)
+a vlasy posunuté o desítky metrů pod postavu (odstraní je `nastroje/semik-modely/vlasy.mjs`, hlava má vlasy namalované).
 
 ## Hlasy postav
 
