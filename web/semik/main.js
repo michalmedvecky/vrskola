@@ -10,6 +10,7 @@ import * as Z from './zvuk.js';
 const RADOVE = ['', 'První', 'Druhá', 'Třetí', 'Čtvrtá', 'Pátá', 'Šestá', 'Sedmá', 'Osmá', 'Devátá', 'Desátá'];
 import { KAPITOLY, vytvorHerce } from './pribeh.js';
 import { nactiKone, oblecKone } from './kun3d.js';
+import { nactiModely, oblecCloveka } from './modely.js';
 
 const q = new URLSearchParams(location.search);
 const RYCHLE = q.has('rychle') ? Number(q.get('rychle')) || 6 : 1; // jen pro testy: zrychlí čas
@@ -34,9 +35,29 @@ const S = postavSvet(scene);
 const H = vytvorHerce(scene);
 // realistický Šemík se stahuje na pozadí; než dorazí, je tu kůň z tvarů
 let kunStav = '';
-const kunHotov = nactiKone((k) => { kunStav = `Načítám Šemíka… ${Math.round(k * 100)} %`; const e = document.getElementById('kunInfo'); if (e) e.textContent = kunStav; })
-  .then((gl) => { oblecKone(H.semik, gl); const e = document.getElementById('kunInfo'); if (e) e.textContent = ''; return true; })
-  .catch(() => { const e = document.getElementById('kunInfo'); if (e) e.textContent = ''; return false; });
+const nacteno = { kun: 0, modely: 0 };
+const ukazNacitani = () => {
+  const k = (nacteno.kun * 4.2 + nacteno.modely * 5.6) / 9.8;
+  kunStav = k < 1 ? `Načítám Šemíka a 3D modely… ${Math.round(k * 100)} %` : '';
+  const e = document.getElementById('kunInfo'); if (e) e.textContent = kunStav;
+};
+const kunHotov = nactiKone((k) => { nacteno.kun = k; ukazNacitani(); })
+  .then((gl) => { oblecKone(H.semik, gl); return true; })
+  .catch(() => false)
+  .finally(() => { nacteno.kun = 1; ukazNacitani(); });
+// další modely (předměty, palisáda, stromy, kníže, stráž); dokud nedorazí, jsou tu věci z tvarů
+const MODELY = ['kosik', 'sudy', 'vuz', 'pluh', 'kmeny', 'chalupa', 'trun', 'louc', 'truhla', 'smrk', 'brizy', 'duby', 'knize', 'straz'];
+const modelyHotovy = nactiModely(MODELY, (k) => { nacteno.modely = k; ukazNacitani(); })
+  .then((M) => {
+    const ok = S.osadModely(M);
+    const obleč = (k, herci, o) => { if (!M[k]) return; try { for (const h of herci) oblecCloveka(h, M[k], o); ok.push(k); } catch (e) { console.warn('Postava z modelu se nepovedla:', k, e); } };
+    // kníže stojí před trůnem (model nemá animaci sezení); stráže dýchají a rozhlížejí se
+    obleč('knize', [H.knize], { vyska: 1.85, otoc: 0.6, klipy: { stoj: ['FIGHTIDLE_Root', 0.6], chuze: ['WALK_player_Root'], beh: ['run_player_Root'] }, dopredu: { trun: 0.9 } });
+    obleč('straz', H.strazci, { vyska: 1.9, otoc: Math.PI, klipy: { stoj: ['mixamo.com'] } });
+    window.__semik && (window.__semik.modely = ok); return ok;
+  })
+  .catch((e) => { console.warn('Modely se nenačetly', e); return []; })
+  .finally(() => { nacteno.modely = 1; ukazNacitani(); });
 const herci = Object.values(H).flatMap((h) => (Array.isArray(h) ? h : [h]));
 const VYSKA_OCI = 1.35;           // dítě
 let pcYaw = 0, pcPitch = 0;
@@ -524,7 +545,7 @@ function vychoziScena() {
 }
 async function hraj(od) {
   Z.odemkni();
-  await Promise.race([kunHotov, new Promise((ok) => setTimeout(ok, 30000))]); // počkat na realistického koně (nejdéle 30 s)
+  await Promise.race([Promise.all([kunHotov, modelyHotovy]), new Promise((ok) => setTimeout(ok, 30000))]); // počkat na modely (nejdéle 30 s)
   token++; const muj = token;
   hraBezi = true; zatmeni.material.opacity = 1;
   $('#menu').classList.add('skryte'); $('#lista').classList.remove('skryte');

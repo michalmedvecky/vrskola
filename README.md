@@ -134,7 +134,7 @@ ukazuje, na co klepnout / kam mířit), po každé kapitole otázka na porozumě
 seřazení příběhu a zlatá podkova. Ovládání: VR paprsek + spoušť (boční tlačítko = dál), PC/tablet tažení = rozhlížení, klepnutí
 = výběr. Ve VR se jede plynule s ztmavením okrajů proti nevolnosti (jde vypnout). Všechny postavy mluví předem
 namluvenými hlasy z ElevenLabs (`web/semik/hlasy/`, záloha speechSynthesis). Podrobnosti v [`web/semik/README.md`](web/semik/README.md). V k3s ConfigMapa
-`vrskola-semik`, nginx ji servíruje z `/semik/`; hlasy jsou v ConfigMapách `vrskola-semik-hlasy-N` na `/semik/hlasy/`, realistický kůň (model „Horse“ od henrysteve973, CC BY 4.0) v `vrskola-semik-kun-N` na `/semik/kun/`.
+`vrskola-semik`, nginx ji servíruje z `/semik/`; hlasy jsou v ConfigMapách `vrskola-semik-hlasy-N` na `/semik/hlasy/`, realistický kůň (model „Horse“ od henrysteve973, CC BY 4.0) v `vrskola-semik-kun-N` na `/semik/kun/`, další modely (předměty, stromy, kníže, stráže; CC BY 4.0, autoři v `web/semik/README.md`) v `vrskola-semik-modely-N` na `/semik/modely/`.
 
 ## Soubory
 

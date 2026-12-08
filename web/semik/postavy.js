@@ -2,6 +2,7 @@
 // nikoho skutečného nepředstavují. Každá postava kouká do −Z (jako kamera), kořen skupiny je u země.
 import * as THREE from '../three.module.min.js';
 import { animujModel } from './kun3d.js';
+import { animujModelCloveka } from './modely.js';
 
 const mat = (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.85, flatShading: true, ...o });
 const cache = {};
@@ -130,6 +131,7 @@ export function clovek(o = {}) {
 // rezim: stoj, chuze, mluv, kopej, mavej, sedi (na koni), ukazuj, klec, zalomi (zlobí se), drzi (otěže)
 export function animujCloveka(g, dt, cas) {
   const u = g.userData; u.faze += dt;
+  if (u.model) { animujModelCloveka(g, dt); return; }
   const f = u.faze, [nl, np] = u.nohy, [rl, rp] = u.ruce;
   let nL = 0, nP = 0, rL = 0, rP = 0, rLz = -0.08, rPz = 0.08, hx = 0, hy = 0, ty = 0.9, tx = 0, roz = 0;
   const dych = Math.sin(f * 1.6) * 0.012;

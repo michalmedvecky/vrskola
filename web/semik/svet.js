@@ -3,6 +3,7 @@
 // Mapa (metry, +x = východ, +z = jih):
 //   Neumětely (0, 0) · pole na východ od dvorce · Březové Hory (−150, −90) · Vltava x 108–140 · Vyšehrad skála (178, −40), výška 24.
 import * as THREE from '../three.module.min.js';
+import { postavModel, dilyModelu, blizkeModely, instancuj, rozrizni, obalModelu } from './modely.js';
 
 export const VYSEHRAD = new THREE.Vector3(178, 24, -40);
 export const B = new THREE.Vector3(-150, 0, -90);
@@ -581,7 +582,7 @@ export function postavSvet(scene) {
 
   S.aktualizuj = (dt, cas, kamera) => {
     krokCasu(dt);
-    for (const f of S.animace) f(dt, cas);
+    for (const f of S.animace) f(dt, cas, kamera);
     // oheň: plameny se třepotají, kouř stoupá, jedno společné světlo u nejbližšího ohně
     let nejbl = null, nd = 1e9;
     for (const o of S.ohne) {
@@ -596,6 +597,77 @@ export function postavSvet(scene) {
     }
     if (nejbl) { ohnoveSvetlo.position.copy(nejbl.g.position).add(new THREE.Vector3(0, 2.5, 0)); ohnoveSvetlo.intensity = (40 + Math.sin(cas * 17) * 8) * nejbl.sila; ohnoveSvetlo.distance = 70; }
     else ohnoveSvetlo.intensity = 0;
+  };
+  // ---------- modely ze Sketchfabu (načtou se až po startu; do té doby a při chybě zůstanou věci z tvarů) ----------
+  S.osadModely = (M) => {
+    const hotovo = [];
+    const zkus = (k, f) => { if (!M[k]) return; try { f(M[k]); hotovo.push(k); } catch (e) { console.warn('Model se nevložil:', k, e); } };
+    const skryjTvary = (g, krome = []) => g.children.forEach((c) => { if (!krome.includes(c)) c.visible = false; });
+    const dej = (rodic, o, x, y, zz, r = 0) => { o.position.set(x, y, zz); o.rotation.y = r; rodic.add(o); return o; };
+    // košík s jablky na sudu: jablka z modelu se dají brát jedno po druhém
+    zkus('kosik', (gl) => {
+      const o = postavModel(gl, { sirka: 0.62 }); kosik.add(o);
+      const nova = []; o.updateMatrixWorld(true);
+      o.traverse((m) => { if (m.isMesh && /^Apple/.test(m.name)) nova.push(m); });
+      if (!nova.length) throw new Error('košík bez jablek');
+      for (const j of nova) kosik.attach(j);
+      jablka.forEach((j) => { j.visible = false; kosik.remove(j); });
+      kosik.children[0].visible = false;
+      nova.sort((a, b) => b.position.y - a.position.y);
+      jablka.length = 0; jablka.push(...nova);
+    });
+    zkus('sudy', (gl) => {
+      sud.visible = false;
+      dej(N, postavModel(gl, { uzly: ['Barrel_Barrel_0'], vyska: 0.9 }), -8.1, 0, 4.1, 0.4);
+      dej(N, postavModel(gl, { delka: 3.4 }), -6.4, 0, -4.4, Math.PI / 2);
+    });
+    zkus('vuz', (gl) => dej(N, postavModel(gl, { sirka: 3.2 }), 5.5, 0, 8.5, 0.5));
+    zkus('pluh', (gl) => { dej(svet, postavModel(gl, { delka: 2.2 }), 25.5, 0, 6, 1.4); dej(svet, postavModel(gl, { delka: 2.2 }), 31, 0, -12, -0.3); });
+    // palisáda z opravdových kůlů
+    zkus('kmeny', (gl) => {
+      const d = dilyModelu(postavModel(gl, { vyska: 3.7, stin: true }));
+      const mm = kul.map(([x, zz, s]) => new THREE.Matrix4().compose(new THREE.Vector3(x, 0, zz), new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), Math.random() * 6.3), new THREE.Vector3(1.1, s, 1.1)));
+      instancuj(palisada, d, mm);
+      kuly.visible = false; spice.visible = false;
+    });
+    // opuštěná chalupa u Březových Hor (lidé nechali pole a šli kopat)
+    zkus('chalupa', (gl) => dej(BH, postavModel(gl, { sirka: 6.5 }), -34, 0, 22, 0.6));
+    // knížecí trůn a louče v síni
+    zkus('trun', (gl) => { skryjTvary(trun); dej(trun, postavModel(gl, { vyska: 2.3, otoc: -Math.PI / 2 }), 0, 0, -0.1, 0); });
+    zkus('louc', (gl) => {
+      const L = postavModel(gl, { vyska: 1.1, stin: false });
+      for (const x of [-5.2, -1.8, 1.8, 5.2]) dej(sin, x === -5.2 ? L : L.clone(), x, 2.1, -3.95, 0);
+    });
+    // truhla havířů: víko z modelu se otevírá zvlášť
+    zkus('truhla', (gl) => {
+      const o = postavModel(gl, { sirka: 1.1 }); // zámek k hráči (+z), pant vzadu
+      const b = obalModelu(o), rez = b.min.y + (b.max.y - b.min.y) * 0.6;
+      const { spodek, vrch } = rozrizni(o, rez);
+      skryjTvary(truhla, [vicko, poklad]); skryjTvary(vicko);
+      truhla.add(spodek);
+      vicko.position.set(0, rez, b.min.z); vrch.position.set(0, -rez, -b.min.z); vicko.add(vrch);
+      poklad.position.y = rez - 0.68;
+    });
+    // stromy: blízké z modelů, vzdálené dál z tvarů
+    const stromy = (k, vybrat, vyska, o) => zkus(k, (gl) => {
+      const kusy = [], mk = new THREE.Matrix4(), ms = new THREE.Matrix4();
+      pozice.forEach((p, i) => {
+        if (!vybrat(p, i)) return;
+        kmeny.getMatrixAt(i, mk);
+        const skryt = [[kmeny, i]];
+        if (p[3]) skryt.push([smrky, jehlicnate.indexOf(p)]); else skryt.push([koruny, listnate.indexOf(p)]);
+        kusy.push({ m: mk.clone(), skryt });
+      });
+      void ms;
+      const f = blizkeModely(svet, kusy, dilyModelu(postavModel(gl, { vyska, ...o.model })), o);
+      S.animace.push((dt, cas, kam) => f(dt, kam));
+    });
+    stromy('smrk', (p) => p[3], 9, { max: 60, dosah: 75 });
+    const uHor = (p) => Math.hypot(p[0] - B.x, p[1] - B.z) < 140;
+    stromy('brizy', (p, i) => !p[3] && uHor(p) && i % 2, 8, { max: 30, dosah: 70, model: { uzly: ['birch-1_bark_0', 'birch-1_leaves_0'] } });
+    if (M.brizy) stromy('brizy', (p, i) => !p[3] && uHor(p) && !(i % 2), 8, { max: 30, dosah: 70, model: { uzly: ['birch-3_bark_0', 'birch-3_leaves_0'] } });
+    stromy('duby', (p) => !p[3] && !uHor(p), 7.5, { max: 20, dosah: 70, model: {} });
+    return hotovo;
   };
   return S;
 }
