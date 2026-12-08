@@ -20,7 +20,10 @@ const UCTY = {
   prehled: { jmeno: 'kultura.v.kostce', av: '📚', g: ['#7c3aed', '#0891b2'] },
   lekce: { jmeno: 'zakulisi.skola', av: '🎓', g: ['#c2410c', '#be185d'] },
 };
-const KOMENTUJICI = [['kamarad.ondra', 'Kdo ví? 🤔'], ['ema.zpiva', 'Tohle mi minule nešlo 😅'], ['tonda_bici', 'Dáte to bez googlení?'], ['klara.v.muzikalu', 'Na přijímačkách tohle prý bylo!'], ['vojta.basak', 'Hádám… 👀'], ['bara.tanci', 'Hmm, tohle znám, ne? 🎶']];
+// kamarádi v komentářích, LIVE a notifikacích (jména zadal uživatel)
+const KAMARADI = ['Adam.Stranavsky', 'Mareček Ž', 'Olík', 'Otakar', 'Kája Zárybnická', 'Barborka', 'Gngn', 'Esterka'];
+const HLASKY = ['Kdo ví? 🤔', 'Tohle mi minule nešlo 😅', 'Dáte to bez googlení?', 'Na přijímačkách tohle prý bylo!', 'Hádám… 👀', 'Hmm, tohle znám, ne? 🎶', 'Tohle dám levou zadní 😎', 'Tomáši, tohle je pro tebe 👆'];
+const KOMENTUJICI = KAMARADI.map((k, i) => [k, HLASKY[i % HLASKY.length]]);
 const nahodny = (a) => a[Math.floor(Math.random() * a.length)];
 const zamichej = (a) => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
 const iniciala = (j) => j.split(' ').filter((s) => /^[A-ZÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ]/.test(s)).map((s) => s[0]).slice(-2).join('');
@@ -183,7 +186,7 @@ function postKviz() {
   const spravna = X.cisty(u.moznosti[u.spravne]);
   const skl = tid === 'skladatele' ? skladatele().find((x) => otazka.includes(x.jmeno) || spravna === x.jmeno || x.dila.includes(spravna) || x.dila.some((d) => otazka.includes(d))) : null;
   const motiv = motivPro({ tid, stitek: dov.stitek, epocha: skl?.epocha, text: otazka + ' ' + spravna });
-  const [kdo, uvod] = nahodny(KOMENTUJICI);
+  const kdo = nahodny(KAMARADI), uvod = nahodny(HLASKY);
   const id = 'q' + u.klic, ulozeno = !!stavZ().ulozene[id];
   const tagy = tid === 'skladatele' ? '#dejinyhudby #prijimacky #skladatele' : `#kultura #${dov.stitek || 'prehled'} #prijimacky`;
   const el = prvek(`<article class="zk-post">${hlavickaPostu(ucet)}
