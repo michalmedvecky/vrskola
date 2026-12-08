@@ -11,7 +11,7 @@ zkoušky oboru muzikál (13. 1. 2027): písemný test z hudební nauky, nauka s 
   tleskání (tlačítko/mezerník, vyhodnocení s tolerancí tempa), zpěv do mikrofonu (autokorelace, `mikrofon.js`).
 - **Generálka**: zkouška nanečisto (písemná + ústní část) se skóre do grafu.
 - **Řada dní = Tomášova melodie** (`cil.json → melodieRady`): každý aktivní den (12 úloh nebo rozcvička) přidá notu, jeden vynechaný den za týden zachrání pomlka, za 36 dní je melodie celá. Odznaky po 3, 7, 14, 21 a 36 dnech.
-- **Zákulisí** (`feed.js`): Dějiny a kultura jako sociální síť – stories skladatelů s anketou-kvízem, nekonečný feed (kvíz v komentářích, fakta, lekce jako karusel), dvojklik/♡ = uloženo k opakování. Odpovědi jdou do dovedností témat skladatele a kultura. Účty jsou vymyšlené, skladatelé bez portrétů.
+- **Zákulisí** (`feed.js`, kreslené „fotky“ v `obrazky.js`): Dějiny a kultura jako sociální síť – stories skladatelů (podržení = pauza) s anketou-kvízem, kvízy jako Kahoot (4 barevné dlaždice, odpočet, body za rychlost, série), **Zákulisí LIVE** (10 otázek proti vymyšleným kamarádům, tabulka, stupně vítězů), nekonečný feed (kvíz v komentářích, fakta, lekce jako karusel), dvojklik/♡ = uloženo k opakování. Odpovědi jdou do dovedností témat skladatele a kultura. Účty jsou vymyšlené, skladatelé bez portrétů.
 - **Pro rodiče**: souhrn, doporučení, chyby, tisk, záloha.
 - **Synchronizace** (`sync.js` + `server/muzikal.mjs`): postup je pod 8místným kódem na serveru, na dalším zařízení
   se kód zadá v „Pro rodiče“. Při souběhu server vrátí 409 a klient stavy sloučí (`jadro.js → sluc`).
