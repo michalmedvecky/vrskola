@@ -5,10 +5,48 @@
 import * as THREE from '../three.module.min.js';
 import { postavModel, dilyModelu, blizkeModely, instancuj, rozrizni, obalModelu } from './modely.js';
 import { TEREN } from './vysehrad-teren.js';
+import { PRAHA } from './praha-teren.js';
 
 export const VYSEHRAD = new THREE.Vector3(178, 24, -40);
 export const B = new THREE.Vector3(-150, 0, -90);
 export const REKA = { x0: 108, x1: 140 };
+// výška terénu Pražské kotliny na obzoru (0 mimo ni), bilineárně z mřížky PRAHA
+const prahaH = Uint8Array.from(atob(PRAHA.data), (c) => c.charCodeAt(0));
+export function vyskaPrahy(x, z) {
+  const P = PRAHA, u = (x - P.x0) / P.krok, v = (z - P.z0) / P.krok;
+  if (u < 0 || v < 0 || u >= P.nx - 1 || v >= P.nz - 1) return 0;
+  const i = Math.floor(u), j = Math.floor(v), fu = u - i, fv = v - j, h = (a, b) => prahaH[b * P.nx + a] / 5;
+  return (h(i, j) * (1 - fu) + h(i + 1, j) * fu) * (1 - fv) + (h(i, j + 1) * (1 - fu) + h(i + 1, j + 1) * fu) * fv;
+}
+
+// Slepí indexované geometrie (pozice, normály, uv) do jedné – pro trsy a stromy jako jeden díl InstancedMesh.
+function slepGeometrie(geos) {
+  const pos = [], nor = [], uv = [], idx = []; let o = 0;
+  for (const g of geos) {
+    const p = g.attributes.position, n = g.attributes.normal, u = g.attributes.uv;
+    for (let i = 0; i < p.count; i++) { pos.push(p.getX(i), p.getY(i), p.getZ(i)); nor.push(n.getX(i), n.getY(i), n.getZ(i)); uv.push(u ? u.getX(i) : 0, u ? u.getY(i) : 0); }
+    if (g.index) for (let i = 0; i < g.index.count; i++) idx.push(g.index.getX(i) + o); else for (let i = 0; i < p.count; i++) idx.push(i + o);
+    o += p.count;
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx);
+  return g;
+}
+
+// Lesy: [x, z, poloměr, podíl smrků]. Okraj je roztřepený, lesHloubka vrací metry od okraje (záporně venku).
+const LESY = [
+  [-175, -115, 105, 0.85], [-285, 55, 95, 0.45], [-125, 215, 90, 0.2], [40, 255, 75, 0.15],
+  [235, 195, 105, 0.3], [305, -135, 65, 0.35], [-35, -235, 70, 0.3], [330, 70, 55, 0.2], [-300, -230, 70, 0.6],
+];
+export function lesHloubka(x, z) {
+  let nej = -1e9;
+  for (const [lx, lz, r] of LESY) {
+    const a = Math.atan2(z - lz, x - lx);
+    const okraj = r * (0.85 + 0.12 * Math.sin(a * 3 + lx) + 0.07 * Math.sin(a * 7 + lz) + 0.04 * Math.sin(a * 13));
+    nej = Math.max(nej, okraj - Math.hypot(x - lx, z - lz));
+  }
+  return nej;
+}
 
 let seed = 7;
 const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
@@ -129,7 +167,7 @@ export function postavSvet(scene) {
   const disk = (barva, vel) => { const s = new THREE.Mesh(new THREE.CircleGeometry(vel, 24), new THREE.MeshBasicMaterial({ color: barva, fog: false, transparent: true })); return s; };
   const slunceDisk = disk(0xfff3c4, 22), mesic = disk(0xf2f4ff, 14);
   scene.add(slunceDisk, mesic);
-  scene.fog = new THREE.Fog(0xd6ecf8, 80, 520);
+  scene.fog = new THREE.Fog(0xd6ecf8, 90, 640); // dál, ať je z Vyšehradu vidět na Hradčany
   const hemi = new THREE.HemisphereLight(0xdfefff, 0x4a6a32, 1.5); scene.add(hemi);
   const slunce = new THREE.DirectionalLight(0xfff0d0, 1.8); slunce.position.set(-120, 200, 80); scene.add(slunce);
   const ohnoveSvetlo = new THREE.PointLight(0xff8a30, 0, 60, 1.6); scene.add(ohnoveSvetlo);
@@ -175,12 +213,13 @@ export function postavSvet(scene) {
 
   // ---------- země ----------
   const zemGeo = new THREE.PlaneGeometry(1100, 1100, 110, 110); zemGeo.rotateX(-Math.PI / 2);
-  const barvy = [], pos = zemGeo.attributes.position, c0 = new THREE.Color(0x6aa84f), c1 = new THREE.Color(0x8cbf5a), c2 = new THREE.Color(0x5a9a48), cr = new THREE.Color(0xb59a6a);
+  const barvy = [], pos = zemGeo.attributes.position, c0 = new THREE.Color(0x6aa84f), c1 = new THREE.Color(0x8cbf5a), c2 = new THREE.Color(0x5a9a48), cr = new THREE.Color(0xb59a6a), cLes = new THREE.Color(0x3d5a2c);
   for (let i = 0; i < pos.count; i++) {
     const x = pos.getX(i), zz = pos.getZ(i);
     const n = Math.sin(x * 0.05) * Math.cos(zz * 0.043) + Math.sin(x * 0.013 + zz * 0.02) * 0.6;
     const c = c0.clone().lerp(n > 0 ? c1 : c2, Math.min(1, Math.abs(n) * 0.6));
     if (x > REKA.x0 - 4 && x < REKA.x1 + 4) c.lerp(cr, 0.6);
+    const les = lesHloubka(x, zz); if (les > -4) c.lerp(cLes, Math.min(0.7, (les + 4) / 12));
     barvy.push(c.r, c.g, c.b);
   }
   zemGeo.setAttribute('color', new THREE.Float32BufferAttribute(barvy, 3));
@@ -197,24 +236,103 @@ export function postavSvet(scene) {
   svet.add(kopce);
 
   // ---------- Vltava ----------
-  const vlnyTex = texturaCanvas(128, 128, (g, w, h) => {
-    g.fillStyle = '#3f7fae'; g.fillRect(0, 0, w, h);
-    for (let i = 0; i < 60; i++) { g.strokeStyle = `rgba(255,255,255,${0.08 + rnd() * 0.18})`; g.lineWidth = 2; const x = rnd() * w, y = rnd() * h; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + 8, y - 3, x + 16, y); g.stroke(); }
-  }, [3, 80]);
-  const voda = new THREE.Mesh(new THREE.PlaneGeometry(REKA.x1 - REKA.x0, 1100), new THREE.MeshStandardMaterial({ map: vlnyTex, roughness: 0.25, metalness: 0.15, transparent: true, opacity: 0.94 }));
-  voda.rotation.x = -Math.PI / 2; voda.position.set((REKA.x0 + REKA.x1) / 2, 0.06, 0); svet.add(voda);
-  S.animace.push((dt) => { vlnyTex.offset.y -= dt * 0.012; });
-  // brod: mělčina s kameny
-  const brod = new THREE.Mesh(new THREE.PlaneGeometry(REKA.x1 - REKA.x0, 9), new THREE.MeshStandardMaterial({ color: 0x8fb7c9, roughness: 0.4, transparent: true, opacity: 0.9 }));
-  brod.rotation.x = -Math.PI / 2; brod.position.set((REKA.x0 + REKA.x1) / 2, 0.08, 104); svet.add(brod);
+  // Voda je vlastní shader: vlnky z několika posouvajících se vln (proud teče na sever, k −z), odraz nebe podle Fresnela,
+  // odlesk slunce, mělčina a pěna u nepravidelných břehů a na brodu. Bez textur a bez odrazového renderu – na Questu levné.
+  const vodaU = THREE.UniformsUtils.merge([THREE.UniformsLib.fog, {
+    cas: { value: 0 }, horni: { value: new THREE.Color() }, obzor: { value: new THREE.Color() },
+    sSmer: { value: new THREE.Vector3() }, sBarva: { value: new THREE.Color() }, sSila: { value: 1 },
+    hloubka: { value: new THREE.Color(0x1d4a5c) }, melcina: { value: new THREE.Color(0x6f8f7a) },
+    x0: { value: REKA.x0 }, x1: { value: REKA.x1 }, brodZ: { value: 104 },
+  }]);
+  const vodaMat = new THREE.ShaderMaterial({
+    uniforms: vodaU, fog: true, transparent: true, depthWrite: false,
+    vertexShader: `varying vec3 vW;
+      #include <fog_pars_vertex>
+      void main(){ vec4 w = modelMatrix * vec4(position,1.0); vW = w.xyz; vec4 mvPosition = viewMatrix * w; gl_Position = projectionMatrix * mvPosition;
+      #include <fog_vertex>
+      }`,
+    fragmentShader: `uniform float cas, sSila, x0, x1, brodZ; uniform vec3 horni, obzor, sSmer, sBarva, hloubka, melcina; varying vec3 vW;
+      #include <fog_pars_fragment>
+      float h21(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7))) * 43758.5453); }
+      float sum(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.0-2.0*f);
+        return mix(mix(h21(i), h21(i+vec2(1,0)), f.x), mix(h21(i+vec2(0,1)), h21(i+vec2(1,1)), f.x), f.y); }
+      // výška vlnek: tok k −z + jemný šum, dva směry proti sobě, ať to neklouže jako pás
+      float vl(vec2 p){
+        vec2 q = p + vec2(0.0, cas*1.1);
+        float h = sum(q*vec2(0.55,0.32))*0.6 + sum(q*vec2(1.3,0.9) + vec2(cas*0.3,0.0))*0.3 + sum(p*vec2(2.7,2.1) + vec2(-cas*0.5, cas*1.6))*0.15;
+        h += sin(p.x*0.9 + p.y*0.35 + cas*1.7)*0.08 + sin(p.x*-0.5 + p.y*1.1 + cas*2.3)*0.06;
+        return h; }
+      void main(){
+        vec2 p = vW.xz;
+        // nepravidelný břeh
+        float b0 = x0 + (sum(vec2(0.0, p.y*0.05))-0.5)*5.0 + (sum(vec2(3.0, p.y*0.21))-0.5)*1.6;
+        float b1 = x1 + (sum(vec2(9.0, p.y*0.045))-0.5)*5.0 + (sum(vec2(7.0, p.y*0.19))-0.5)*1.6;
+        float okraj = min(p.x - b0, b1 - p.x);
+        if (okraj < 0.0) discard;
+        float brod = 1.0 - smoothstep(3.0, 9.0, abs(p.y - brodZ));
+        float mel = max(1.0 - smoothstep(0.0, 6.0, okraj), brod*0.85);
+        float e = 0.15, h = vl(p);
+        vec3 n = normalize(vec3((h - vl(p+vec2(e,0.0)))/e * (0.35+brod*0.4), 1.0, (h - vl(p+vec2(0.0,e)))/e * (0.35+brod*0.4)));
+        vec3 V = normalize(cameraPosition - vW);
+        float fr = 0.03 + 0.97*pow(1.0 - max(dot(n, V), 0.0), 5.0);
+        vec3 R = reflect(-V, n);
+        vec3 nebe = mix(obzor, horni, pow(clamp(R.y*1.6, 0.0, 1.0), 0.7));
+        vec3 voda = mix(hloubka, melcina, mel) * (0.55 + 0.45*sSila);
+        vec3 c = mix(voda, nebe, fr*0.9);
+        c += sBarva * pow(max(dot(R, sSmer), 0.0), 220.0) * 2.5 * sSila;
+        // pěna: proužky u břehu a čeřiny přes kameny brodu
+        float pena = (1.0 - smoothstep(0.0, 1.2 + sum(p*0.4 + vec2(0.0,cas*0.6))*1.5, okraj)) * 0.7;
+        pena += brod * smoothstep(0.62, 0.8, sum(p*vec2(1.6,2.2) + vec2(0.0, cas*2.0)));
+        c = mix(c, vec3(0.92,0.95,0.95) * (0.5+0.5*sSila), clamp(pena, 0.0, 0.8));
+        float a = mix(0.93, 0.78, mel) * smoothstep(0.0, 0.6, okraj);
+        gl_FragColor = vec4(c, a);
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
+        #include <fog_fragment>
+      }`,
+  });
+  const voda = new THREE.Mesh(new THREE.PlaneGeometry(REKA.x1 - REKA.x0 + 8, 1100, 1, 1), vodaMat);
+  voda.rotation.x = -Math.PI / 2; voda.position.set((REKA.x0 + REKA.x1) / 2, 0.06, 0); voda.renderOrder = 1; svet.add(voda);
+  S.animace.push((dt) => {
+    vodaU.cas.value += dt;
+    vodaU.horni.value.copy(nebeMat.uniforms.horni.value); vodaU.obzor.value.copy(nebeMat.uniforms.obzor.value);
+    vodaU.sSmer.value.copy(slunceDisk.position).normalize(); vodaU.sBarva.value.copy(slunce.color);
+    vodaU.sSila.value = Math.min(1, slunce.intensity / 1.8) * (slunceDisk.material.opacity ? 1 : 0.15);
+  });
+  // brod: kameny na dně mělčiny a na březích
   const kamGeo = new THREE.DodecahedronGeometry(0.5, 0), kamMat = mat(0x8d8a84);
-  const kameny = new THREE.InstancedMesh(kamGeo, kamMat, 60);
-  for (let i = 0; i < 60; i++) {
-    const naBrehu = i < 30;
-    dm.position.set(naBrehu ? (rnd() < 0.5 ? REKA.x0 - 1 - rnd() * 3 : REKA.x1 + 1 + rnd() * 3) : REKA.x0 + rnd() * (REKA.x1 - REKA.x0), 0.05, naBrehu ? -200 + rnd() * 400 : 100 + rnd() * 8);
+  const kameny = new THREE.InstancedMesh(kamGeo, kamMat, 140);
+  for (let i = 0; i < 140; i++) {
+    const naBrehu = i < 90;
+    dm.position.set(naBrehu ? (rnd() < 0.5 ? REKA.x0 - 1.5 + rnd() * 3 : REKA.x1 - 1.5 + rnd() * 3) : REKA.x0 + rnd() * (REKA.x1 - REKA.x0), naBrehu ? 0.02 : -0.05, naBrehu ? -260 + rnd() * 520 : 99 + rnd() * 10);
     const s = 0.3 + rnd() * 1.1; dm.scale.set(s, s * 0.6, s); dm.rotation.set(rnd(), rnd(), rnd()); dm.updateMatrix(); kameny.setMatrixAt(i, dm.matrix);
   }
   svet.add(kameny);
+  // rákosí a orobinec v trsech podél břehů (mimo brod a cesty k vodě); stébla se v shaderu kývají ve větru
+  const stebla = [];
+  for (let k = 0; k < 9; k++) {
+    const g = new THREE.ConeGeometry(0.035, 1.4 + (k % 3) * 0.35, 3); g.translate(0, (1.4 + (k % 3) * 0.35) / 2, 0);
+    const a = (k / 9) * Math.PI * 2, r = 0.15 + (k % 2) * 0.2; g.rotateZ(Math.cos(a) * 0.12); g.rotateX(Math.sin(a) * 0.12); g.translate(Math.cos(a) * r, 0, Math.sin(a) * r);
+    stebla.push(g);
+  }
+  const rakosGeo = slepGeometrie(stebla);
+  const rakosMat = new THREE.MeshStandardMaterial({ color: 0x8a9a4a, roughness: 1 });
+  rakosMat.onBeforeCompile = (sh) => {
+    sh.uniforms.cas = vodaU.cas;
+    sh.vertexShader = 'uniform float cas;\n' + sh.vertexShader.replace('#include <begin_vertex>',
+      '#include <begin_vertex>\nvec4 wp = instanceMatrix * vec4(0.,0.,0.,1.); float kyv = sin(cas*1.8 + wp.x*0.3 + wp.z*0.2) * 0.12 * position.y; transformed.x += kyv; transformed.z += kyv*0.5;');
+  };
+  const trsy = [];
+  for (let i = 0; i < 1400 && trsy.length < 420; i++) {
+    const zz = -330 + rnd() * 620, vlevo = rnd() < 0.5, x = vlevo ? REKA.x0 - 2.5 + rnd() * 3.5 : REKA.x1 - 1 + rnd() * 3.5;
+    if (Math.abs(zz - 104) < 12 || Math.abs(zz + 40) < 8) continue;
+    if (!vlevo && zz > -95 && zz < 15) continue; // pod skálou Vyšehradu
+    trsy.push([x, zz]);
+  }
+  const rakos = new THREE.InstancedMesh(rakosGeo, rakosMat, trsy.length);
+  const rakBarvy = [0x8a9a4a, 0x9aa255, 0x74883e, 0xa59c5a].map((c) => new THREE.Color(c));
+  trsy.forEach(([x, zz], i) => { const s = 0.7 + rnd() * 0.7; dm.position.set(x, 0, zz); dm.scale.set(s, s * (0.8 + rnd() * 0.5), s); dm.rotation.set(0, rnd() * 6, 0); dm.updateMatrix(); rakos.setMatrixAt(i, dm.matrix); rakos.setColorAt(i, rakBarvy[i % 4]); });
+  svet.add(rakos);
 
   // ---------- cesty ----------
   const cestaMat = new THREE.MeshStandardMaterial({ color: 0xb8976a, roughness: 1, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
@@ -240,11 +358,18 @@ export function postavSvet(scene) {
     const t = Math.max(0, Math.min(1, ((x - pa) * dx + (zz - pb) * dz) / L)); const ex = pa + dx * t - x, ez = pb + dz * t - zz; return ex * ex + ez * ez < 40;
   }));
 
-  // ---------- stromy (instancované kvůli Questu) ----------
+  // ---------- stromy a lesy (instancované kvůli Questu) ----------
+  // Lesy jsou souvislé porosty s roztřepeným okrajem (strom zhruba každé 4 m), mezi poli jen solitéry a remízky.
+  // Uvnitř lesa se kmeny nekreslí (přes koruny nejsou vidět), blízké stromy nahradí modely (S.osadModely).
   const kmenGeo = new THREE.CylinderGeometry(0.18, 0.28, 2.2, 5); kmenGeo.translate(0, 1.1, 0);
-  const korunaGeo = new THREE.IcosahedronGeometry(1.7, 0); korunaGeo.translate(0, 3.4, 0);
-  const smrkGeo = new THREE.ConeGeometry(1.5, 5.5, 7); smrkGeo.translate(0, 4.2, 0);
-  const pozice = [];
+  // koruna: jeden hrbolatý dvacetistěn (20 trojúhelníků), smrk: dva kužely, horní bez podstavy (18) – lesy mají tisíce stromů
+  const korunaGeo = new THREE.IcosahedronGeometry(1.9, 0); korunaGeo.translate(0, 3.7, 0);
+  { const pp = korunaGeo.attributes.position, v = new THREE.Vector3(), posun = new Map();
+    for (let i = 0; i < pp.count; i++) { v.fromBufferAttribute(pp, i); const k = v.toArray().map((c) => c.toFixed(2)).join(); if (!posun.has(k)) posun.set(k, [(rnd() - 0.5) * 0.6, (rnd() - 0.5) * 0.5, (rnd() - 0.5) * 0.6]); const d = posun.get(k); pp.setXYZ(i, v.x + d[0], v.y + d[1], v.z + d[2]); }
+    korunaGeo.computeVertexNormals(); }
+  const s1 = new THREE.ConeGeometry(1.6, 4.2, 6); s1.translate(0, 3.6, 0);
+  const s2 = new THREE.ConeGeometry(1.1, 3.4, 6, 1, true); s2.translate(0, 6.0, 0);
+  const smrkGeo = slepGeometrie([s1, s2]);
   const volno = (x, zz) => {
     if (Math.hypot(x, zz) < 34) return false;
     if (x > 20 && x < 88 && zz > -36 && zz < 36) return false;
@@ -252,23 +377,59 @@ export function postavSvet(scene) {
     if (Math.hypot(x - VYSEHRAD.x, zz - VYSEHRAD.z) < 52) return false;
     if (x > 205 && x < 275 && zz > -60 && zz < -20) return false;
     if (Math.hypot(x - B.x, zz - B.z) < 38) return false;
+    if (Math.hypot(x - 52, (zz + 323) * 2) < 60) return false; // hradiště na Hradčanech
+    if ([[86, -302], [168, -228], [205, -268], [150, -300]].some(([a, b]) => Math.hypot(x - a, zz - b) < 24)) return false;
     return !blizkoCesty(x, zz);
   };
-  for (let i = 0; i < 2600 && pozice.length < 520; i++) {
+  const pozice = [], mrizka = new Map(), klic = (x, zz) => `${Math.floor(x / 4)},${Math.floor(zz / 4)}`;
+  const mistoVolne = (x, zz, d) => {
+    const i = Math.floor(x / 4), j = Math.floor(zz / 4);
+    for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) for (const [px, pz] of mrizka.get(`${i + a},${j + b}`) || []) if ((px - x) ** 2 + (pz - zz) ** 2 < d * d) return false;
+    return true;
+  };
+  const pridej = (x, zz, smrk, s, kmen, g) => {
+    const k = klic(x, zz); if (!mrizka.has(k)) mrizka.set(k, []); mrizka.get(k).push([x, zz]);
+    pozice.push({ x, z: zz, s, smrk, kmen, g });
+  };
+  LESY.forEach(([lx, lz, r, podilSmrku], g) => {
+    for (let i = 0; i < r * r * 1.1; i++) {
+      const a = rnd() * Math.PI * 2, d = Math.sqrt(rnd()) * r * 1.25, x = lx + Math.cos(a) * d, zz = lz + Math.sin(a) * d;
+      const hloubka = lesHloubka(x, zz);
+      if (hloubka <= 0 || Math.hypot(x, zz) > 390 || !volno(x, zz)) continue;
+      if (!mistoVolne(x, zz, 2.7 + rnd() * 1.1)) continue;
+      // ke středu vyšší stromy, na okraji mladší a nižší; smrky a listnáče v oddílech, ne napřeskáčku
+      const s = (0.8 + rnd() * 0.4) * (0.8 + Math.min(1, hloubka / 25) * 0.45);
+      const oddil = 0.5 + 0.3 * Math.sin(x * 0.045 + lz) * Math.cos(zz * 0.05 + lx) + 0.2 * Math.sin((x + zz) * 0.11);
+      pridej(x, zz, oddil + (rnd() - 0.5) * 0.25 < podilSmrku, s, hloubka < 10, g);
+    }
+  });
+  for (let i = 0; i < 3000 && pozice.length < 99999; i++) {
     const x = (rnd() - 0.5) * 760, zz = (rnd() - 0.5) * 760;
-    if (Math.hypot(x, zz) > 380 || !volno(x, zz)) continue;
-    const smrk = Math.hypot(x - B.x, zz - B.z) < 140 ? rnd() < 0.8 : rnd() < 0.25;
-    pozice.push([x, zz, 0.7 + rnd() * 0.7, smrk]);
+    if (Math.hypot(x, zz) > 380 || !volno(x, zz) || lesHloubka(x, zz) > -6 || rnd() > 0.12) continue;
+    // remízek: 1–6 stromů u sebe
+    const n = 1 + Math.floor(rnd() * rnd() * 6), smrk = Math.hypot(x - B.x, zz - B.z) < 140 ? rnd() < 0.8 : rnd() < 0.25;
+    for (let k = 0; k < n; k++) { const xx = x + (rnd() - 0.5) * 10, z2 = zz + (rnd() - 0.5) * 10; if (volno(xx, z2) && mistoVolne(xx, z2, 3)) pridej(xx, z2, smrk, 0.7 + rnd() * 0.7, true, LESY.length); }
   }
-  const listnate = pozice.filter((p) => !p[3]), jehlicnate = pozice.filter((p) => p[3]);
-  const kmeny = new THREE.InstancedMesh(kmenGeo, mat(0x6b4a2b), pozice.length);
-  const koruny = new THREE.InstancedMesh(korunaGeo, mat(0x4f8f3a), listnate.length);
-  const smrky = new THREE.InstancedMesh(smrkGeo, mat(0x2f6b3a), jehlicnate.length);
-  const zelene = [0x4f8f3a, 0x5c9c3e, 0x3f7f35, 0x6aa548].map((c) => new THREE.Color(c));
-  pozice.forEach(([x, zz, s], i) => { dm.position.set(x, 0, zz); dm.scale.setScalar(s); dm.rotation.set(0, rnd() * 6, 0); dm.updateMatrix(); kmeny.setMatrixAt(i, dm.matrix); });
-  listnate.forEach(([x, zz, s], i) => { dm.position.set(x, 0, zz); dm.scale.set(s, s * (0.9 + rnd() * 0.3), s); dm.rotation.set(0, rnd() * 6, 0); dm.updateMatrix(); koruny.setMatrixAt(i, dm.matrix); koruny.setColorAt(i, zelene[i % 4]); });
-  jehlicnate.forEach(([x, zz, s], i) => { dm.position.set(x, 0, zz); dm.scale.set(s, s * (0.9 + rnd() * 0.4), s); dm.rotation.set(0, rnd() * 6, 0); dm.updateMatrix(); smrky.setMatrixAt(i, dm.matrix); });
-  svet.add(kmeny, koruny, smrky);
+  // každý les má vlastní InstancedMesh, aby se les mimo zorné pole nekreslil (frustum culling podle obalové koule)
+  const kmenMat = mat(0x6b4a2b), korunaMat = mat(0xffffff), barva = new THREE.Color(), natah = new THREE.Matrix4();
+  for (let g = 0; g <= LESY.length; g++) {
+    const ve = pozice.filter((p) => p.g === g); if (!ve.length) continue;
+    const L = ve.filter((p) => !p.smrk), J = ve.filter((p) => p.smrk), K = ve.filter((p) => p.kmen);
+    const kmeny = new THREE.InstancedMesh(kmenGeo, kmenMat, Math.max(1, K.length)); kmeny.count = K.length;
+    const koruny = new THREE.InstancedMesh(korunaGeo, korunaMat, Math.max(1, L.length)); koruny.count = L.length;
+    const smrky = new THREE.InstancedMesh(smrkGeo, korunaMat, Math.max(1, J.length)); smrky.count = J.length;
+    ve.forEach((p) => { dm.position.set(p.x, vyskaPrahy(p.x, p.z) - 0.2, p.z); dm.scale.setScalar(p.s); dm.rotation.set(0, rnd() * 6, 0); dm.updateMatrix(); p.m = dm.matrix.clone(); });
+    K.forEach((p, i) => { kmeny.setMatrixAt(i, p.m); p.kmen = [kmeny, i]; });
+    L.forEach((p, i) => {
+      koruny.setMatrixAt(i, natah.makeScale(0.9 + rnd() * 0.25, 0.85 + rnd() * 0.35, 0.9 + rnd() * 0.25).premultiply(p.m)); p.koruna = [koruny, i];
+      koruny.setColorAt(i, barva.setHSL(0.24 + rnd() * 0.07, 0.42 + rnd() * 0.15, 0.27 + rnd() * 0.1));
+    });
+    J.forEach((p, i) => {
+      smrky.setMatrixAt(i, natah.makeScale(1, 0.9 + rnd() * 0.4, 1).premultiply(p.m)); p.koruna = [smrky, i];
+      smrky.setColorAt(i, barva.setHSL(0.33 + rnd() * 0.06, 0.35 + rnd() * 0.12, 0.17 + rnd() * 0.07));
+    });
+    for (const m of [kmeny, koruny, smrky]) { m.computeBoundingSphere(); svet.add(m); }
+  }
 
   // ---------- Neumětely ----------
   const N = new THREE.Group(); svet.add(N);
@@ -527,6 +688,42 @@ export function postavSvet(scene) {
   box(1.2, 1.2, 6.4, trámMat, VYSEHRAD.x + RH + 0.6, 24 + 6.0, VYSEHRAD.z, V); // trám nad branou
   const brana = box(0.5, 5.2, 5.6, doskaVrataMat, VYSEHRAD.x + RH, 24 + 2.6, VYSEHRAD.z, V); brana.visible = false;
   S.zavriBranu = (z) => { brana.visible = z; };
+  // ---------- Pražská kotlina na obzoru: Hradčany, Petřín, Letná (výškopis ČÚZK) s hradištěm a vesnicemi z Křesomyslovy doby ----------
+  {
+    const P = PRAHA, g = new THREE.PlaneGeometry(P.krok * (P.nx - 1), P.krok * (P.nz - 1), P.nx - 1, P.nz - 1); g.rotateX(-Math.PI / 2);
+    g.translate(P.x0 + P.krok * (P.nx - 1) / 2, 0, P.z0 + P.krok * (P.nz - 1) / 2);
+    const p = g.attributes.position;
+    for (let i = 0; i < p.count; i++) { const h = prahaH[i] / 5; p.setY(i, h > 0.15 ? h : -0.08); }
+    g.computeVertexNormals();
+    const tr = new THREE.Color(0x6aa84f), tr2 = new THREE.Color(0x5c9a48), sk = new THREE.Color(0x8a7d6c), c = new THREE.Color(), nn = g.attributes.normal, bv = [];
+    for (let i = 0; i < p.count; i++) {
+      const strm = 1 - nn.getY(i), sum = Math.sin(p.getX(i) * 0.13) * Math.cos(p.getZ(i) * 0.11) * 0.5 + 0.5;
+      c.copy(tr).lerp(tr2, sum).lerp(sk, Math.min(1, Math.max(0, (strm - 0.2) * 3)));
+      bv.push(c.r, c.g, c.b);
+    }
+    g.setAttribute('color', new THREE.Float32BufferAttribute(bv, 3));
+    const t = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1 })); t.receiveShadow = true; svet.add(t);
+    const domek = (x, zz, r, sx = 1) => {
+      const y = vyskaPrahy(x, zz), d = new THREE.Group(); d.position.set(x, y - 0.3, zz); d.rotation.y = r; svet.add(d);
+      box(4 * sx, 2.9, 3.4, drevoMat, 0, 1.45, 0, d); strecha(4 * sx, 3.4, 2.2, slama, d, 0, 2.9, 0);
+    };
+    // Pražské hradiště na hradčanském ostrohu: palisáda kolem protáhlého temene, knížecí dvorec a chalupy
+    const HX = 52, HZ = -323, HA = 23, HB = 7.5, kulyH = [];
+    for (let i = 0, n = Math.round((2 * Math.PI * Math.sqrt((HA * HA + HB * HB) / 2)) / 0.5); i < n; i++) {
+      const a = (i / n) * Math.PI * 2, x = HX + Math.cos(a) * HA, zz = HZ + Math.sin(a) * HB;
+      if (Math.abs(a - Math.PI) < 0.08) continue; // brána na západě
+      kulyH.push([x, zz]);
+    }
+    const kH = new THREE.InstancedMesh(kulGeo, kulMat, kulyH.length), sH = new THREE.InstancedMesh(spicGeo, spicMat, kulyH.length);
+    kulyH.forEach(([x, zz], i) => { dm.position.set(x, vyskaPrahy(x, zz) - 0.3, zz); dm.scale.set(1.3, 1, 1.3); dm.rotation.set(0, rnd() * 3, 0); dm.updateMatrix(); kH.setMatrixAt(i, dm.matrix); sH.setMatrixAt(i, dm.matrix); });
+    svet.add(kH, sH);
+    { const y = vyskaPrahy(HX + 4, HZ), d = new THREE.Group(); d.position.set(HX + 4, y - 0.3, HZ); svet.add(d); box(11, 4, 5, drevoMat, 0, 2, 0, d); strecha(11, 5, 3, mat(0x8a3a2a), d, 0, 4, 0); }
+    for (const [x, zz, r] of [[HX - 12, HZ - 2, 0.2], [HX - 6, HZ + 3.5, -0.1], [HX + 13, HZ + 2.5, 0.4], [HX + 17, HZ - 3, -0.3], [HX - 16, HZ + 2, 1.4]]) domek(x, zz, r, 0.8);
+    // osady v podhradí a na druhém břehu
+    for (const [cx, cz, n] of [[86, -302, 6], [168, -228, 7], [205, -268, 6], [150, -300, 5]]) {
+      for (let i = 0; i < n; i++) domek(cx + (rnd() - 0.5) * 22, cz + (rnd() - 0.5) * 16, rnd() * 3, 0.8 + rnd() * 0.3);
+    }
+  }
   // knížecí síň na severu nádvoří (otevřená k jihu)
   const sin = new THREE.Group(); sin.position.set(VYSEHRAD.x, 24, VYSEHRAD.z - 20); V.add(sin);
   box(15, 0.5, 9, 0x7a6a58, 0, 0.25, 0, sin);
@@ -656,23 +853,21 @@ export function postavSvet(scene) {
     });
     // stromy: blízké z modelů, vzdálené dál z tvarů
     const stromy = (k, vybrat, vyska, o) => zkus(k, (gl) => {
-      const kusy = [], mk = new THREE.Matrix4(), ms = new THREE.Matrix4();
+      const kusy = [];
       pozice.forEach((p, i) => {
         if (!vybrat(p, i)) return;
-        kmeny.getMatrixAt(i, mk);
-        const skryt = [[kmeny, i]];
-        if (p[3]) skryt.push([smrky, jehlicnate.indexOf(p)]); else skryt.push([koruny, listnate.indexOf(p)]);
-        kusy.push({ m: mk.clone(), skryt });
+        const skryt = [[...p.koruna]];
+        if (p.kmen) skryt.push([...p.kmen]);
+        kusy.push({ m: p.m, skryt });
       });
-      void ms;
       const f = blizkeModely(svet, kusy, dilyModelu(postavModel(gl, { vyska, ...o.model })), o);
       S.animace.push((dt, cas, kam) => f(dt, kam));
     });
-    stromy('smrk', (p) => p[3], 9, { max: 60, dosah: 75 });
-    const uHor = (p) => Math.hypot(p[0] - B.x, p[1] - B.z) < 140;
-    stromy('brizy', (p, i) => !p[3] && uHor(p) && i % 2, 8, { max: 30, dosah: 70, model: { uzly: ['birch-1_bark_0', 'birch-1_leaves_0'] } });
-    if (M.brizy) stromy('brizy', (p, i) => !p[3] && uHor(p) && !(i % 2), 8, { max: 30, dosah: 70, model: { uzly: ['birch-3_bark_0', 'birch-3_leaves_0'] } });
-    stromy('duby', (p) => !p[3] && !uHor(p), 7.5, { max: 20, dosah: 70, model: {} });
+    stromy('smrk', (p) => p.smrk, 9, { max: 60, dosah: 75 });
+    const uHor = (p) => Math.hypot(p.x - B.x, p.z - B.z) < 140;
+    stromy('brizy', (p, i) => !p.smrk && uHor(p) && i % 2, 8, { max: 30, dosah: 70, model: { uzly: ['birch-1_bark_0', 'birch-1_leaves_0'] } });
+    if (M.brizy) stromy('brizy', (p, i) => !p.smrk && uHor(p) && !(i % 2), 8, { max: 30, dosah: 70, model: { uzly: ['birch-3_bark_0', 'birch-3_leaves_0'] } });
+    stromy('duby', (p) => !p.smrk && !uHor(p) && p.g === LESY.length, 7.5, { max: 20, dosah: 70, model: {} });
     return hotovo;
   };
   return S;
