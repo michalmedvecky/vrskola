@@ -33,6 +33,7 @@ vysvětlení a nový pokus. Odpověď napoprvé = podkova u kapitoly (🐴 v men
 | `text3d.js` | text na ceduli (canvas → textura) pro titulky ve VR a cedule s odpověďmi |
 | `kun3d.js` | realistický Šemík: stáhne části `kun/kun.NNN.bin`, slepí glb a vloží ho do koně; režimy → animace modelu (záloha: kůň z tvarů) |
 | `kun/` | model koně „Horse“ (henrysteve973, Sketchfab, CC BY 4.0, přebarvený na bílou) rozdělený na části ≤ 600 kB; generuje `nastroje/semik-kun.mjs` |
+| `vysehrad-teren.js` | výšková mřížka Vyšehradu (129 × 129, po 1,25 m) z výškopisu ČÚZK DMR 5G; generuje `nastroje/semik-vysehrad.py` |
 | `modely.js` | další modely ze Sketchfabu: stáhne části `modely/<klic>.NNN.bin`, srovná velikost, blízké stromy jako modely, postavy s animacemi |
 | `modely/` | předměty, stromy, kníže a stráž (CC BY 4.0) rozdělené na části ≤ 580 kB + `seznam.json`; generuje `nastroje/semik-modely.mjs` |
 | `GLTFLoader.js`, `BufferGeometryUtils.js`, `meshopt_decoder.module.js`, `SkeletonUtils.js` | z three.js r160 (import přepsaný na `../three.module.min.js`) |
@@ -47,6 +48,13 @@ vzpínání, hrabání, pád), které `kun3d.js` mapuje na režimy koně (`stoj`
 `umira`, `poklona`, `zere`, `kyvne`, `vzpina`, `tlapa`). Velikost se srovná podle kosti hřbetu tak, aby jezdci seděli v sedle (`SEDLO`).
 Postup od stažení po rozdělení do ConfigMap je v hlavičce `nastroje/semik-kun.mjs`. Prkna, sláma a tráva se kreslí do canvasu
 v `svet.js` (`prknaTex`, `slamaTex`, `trava` – 40 000 stébel v jednom volání kolem dvorce).
+
+## Vyšehrad
+
+Skála má skutečný obrys z výškopisu **DMR 5G © ČÚZK** (CC BY 4.0): vodorovně zmenšená 1 : 8, převýšení zvětšené tak, aby temeno
+bylo ve 24 m, sráz na západě padá přímo do Vltavy (tam Šemík skáče). Barokní bastiony jsou vyhlazené a místo kamenných hradeb
+stojí hradiště z Křesomyslovy doby: hliněný val s palisádou, dřevěné strážní věže a brána na východě, kam vede cesta po náspu.
+Postup a mapování jsou v hlavičce `nastroje/semik-vysehrad.py`.
 
 ## Další modely
 

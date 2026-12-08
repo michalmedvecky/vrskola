@@ -328,6 +328,7 @@ configMapGenerator:
       - web/semik/meshopt_decoder.module.js
       - web/semik/modely.js
       - web/semik/SkeletonUtils.js
+      - web/semik/vysehrad-teren.js
   # Hlasy postav (ElevenLabs, mp3) rozdělené do více ConfigMap kvůli limitu 1 MiB, servírují se z /semik/hlasy/.
   # Blok přepisuje nastroje/semik-hlasy.mjs – ručně neupravovat.
   # Realistický kůň Šemík (glb rozdělený na části ≤ 600 kB), servíruje se z /semik/kun/. Přepisuje nastroje/semik-kun.mjs.
