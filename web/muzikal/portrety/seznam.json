@@ -1,0 +1,77 @@
+{
+ "poznamka": "Portréty skladatelů – volná díla z Wikimedia Commons, zmenšená a oříznutá (nastroje/muzikal-portrety.py).",
+ "portrety": {
+  "bach": {
+   "soubor": "bach.webp",
+   "autor": "Elias Gottlob Haussmann, 1748",
+   "licence": "volné dílo (public domain)",
+   "zdroj": "https://commons.wikimedia.org/wiki/File:Johann_Sebastian_Bach.jpg"
+  },
+  "handel": {
+   "soubor": "handel.webp",
+   "autor": "Balthasar Denner, kolem 1727",
+   "licence": "volné dílo (public domain)",
+   "zdroj": "https://commons.wikimedia.org/wiki/File:George_Frideric_Handel_by_Balthasar_Denner.jpg"
+  },
+  "vivaldi": {
+   "soubor": "vivaldi.webp",
+   "autor": "neznámý malíř, kolem 1723",
+   "licence": "volné dílo (public domain)",
+   "zdroj": "https://commons.wikimedia.org/wiki/File:Vivaldi.jpg"
+  },
+  "mozart": {
+   "soubor": "mozart.webp",
+   "autor": "Johann Nepomuk della Croce, kolem 1781",
+   "licence": "volné dílo (public domain)",
+   "zdroj": "https://commons.wikimedia.org/wiki/File:Croce-Mozart-Detail.jpg"
+  },
+  "beethoven": {
+   "soubor": "beethoven.webp",
+   "autor": "Joseph Karl Stieler, 1820",
+   "licence": "volné dílo (public domain)",
+   "zdroj": "https://commons.wikimedia.org/wiki/File:Beethoven.jpg"
+  },
+  "verdi": {
+   "soubor": "verdi.webp",
+   "autor": "Giovanni Boldini, 1886",
+   "licence": "volné dílo (public domain)",
+   "zdroj": "https://commons.wikimedia.org/wiki/File:Giuseppe_Verdi_by_Giovanni_Boldini.jpg"
+  },
+  "cajkovskij": {
+   "soubor": "cajkovskij.webp",
+   "autor": "fotografie Émile Reutlinger, kolem 1888",
+   "licence": "volné dílo (public domain)",
+   "zdroj": "https://commons.wikimedia.org/wiki/File:Tchaikovsky_by_Reutlinger_(cropped).jpg"
+  },
+  "smetana": {
+   "soubor": "smetana.webp",
+   "autor": "fotografie, kolem 1880",
+   "licence": "volné dílo (public domain)",
+   "zdroj": "https://commons.wikimedia.org/wiki/File:Smetana-old-age.jpg"
+  },
+  "dvorak": {
+   "soubor": "dvorak.webp",
+   "autor": "fotografie Jan Langhans, 1904",
+   "licence": "volné dílo (public domain)",
+   "zdroj": "https://commons.wikimedia.org/wiki/File:Jan_Langhans_Antonin_Dvorak_1904.jpg"
+  },
+  "janacek": {
+   "soubor": "janacek.webp",
+   "autor": "fotografie, začátek 20. století",
+   "licence": "volné dílo (public domain)",
+   "zdroj": "https://commons.wikimedia.org/wiki/File:Leoš_Janáček.jpg"
+  },
+  "puccini": {
+   "soubor": "puccini.webp",
+   "autor": "fotografie, začátek 20. století",
+   "licence": "volné dílo (public domain)",
+   "zdroj": "https://commons.wikimedia.org/wiki/File:GiacomoPuccini.jpg"
+  },
+  "bizet": {
+   "soubor": "bizet.webp",
+   "autor": "fotografie Étienne Carjat, 1875",
+   "licence": "volné dílo (public domain)",
+   "zdroj": "https://commons.wikimedia.org/wiki/File:Georges_bizet.jpg"
+  }
+ }
+}

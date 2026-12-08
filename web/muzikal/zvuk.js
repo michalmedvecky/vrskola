@@ -2,7 +2,7 @@
 // Navíc hlasitost (uložená), metronom a tlesknutí pro rytmická cvičení.
 import { frekvence } from './hudba.js';
 
-let ac = null, hlavni = null, dozvuk = null, vystup = null;
+let ac = null, hlavni = null, dozvuk = null, vystup = null, sal = null;
 export let ztlumeno = false;
 export let hlasitost = 0.7;
 try { const h = parseFloat(localStorage.getItem('muzikal-hlasitost')); if (h >= 0 && h <= 1) hlasitost = h; } catch { /* bez úložiště */ }
@@ -26,6 +26,14 @@ function kontext() {
     const zp = ac.createGain(); zp.gain.value = 0.22;
     const filtr = ac.createBiquadFilter(); filtr.type = 'lowpass'; filtr.frequency.value = 2500;
     dozvuk.connect(filtr).connect(zp).connect(hlavni); zp.connect(dozvuk);
+    // Dozvuk sálu pro hudební ukázky: konvoluce s uměle vyrobenou odezvou (doznívající šum, 2,4 s).
+    try {
+      const n = Math.floor(ac.sampleRate * 2.4), imp = ac.createBuffer(2, n, ac.sampleRate);
+      for (let k = 0; k < 2; k++) { const d = imp.getChannelData(k); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 3.2); }
+      const konv = ac.createConvolver(); konv.buffer = imp;
+      sal = ac.createGain(); sal.gain.value = 0.32;
+      sal.connect(konv).connect(hlavni);
+    } catch { sal = null; }
   }
   if (ac.state === 'suspended') ac.resume();
   return ac;
@@ -38,7 +46,7 @@ export function odemkni() {
 }
 
 const ALIKVOTY = [1, 0.55, 0.32, 0.2, 0.12, 0.08, 0.05];
-export function hrajTon(m, kdy = 0, delka = 1.6, sila = 0.8) {
+export function hrajTon(m, kdy = 0, delka = 1.6, sila = 0.8, cil = null) {
   const a = kontext(); if (!a || ztlumeno) return;
   const t0 = a.currentTime + kdy + 0.01;
   const f = frekvence(m);
@@ -52,7 +60,7 @@ export function hrajTon(m, kdy = 0, delka = 1.6, sila = 0.8) {
   out.gain.exponentialRampToValueAtTime(0.32 * sila, t0 + 0.006);
   out.gain.exponentialRampToValueAtTime(0.14 * sila, t0 + 0.25);
   out.gain.exponentialRampToValueAtTime(0.0001, t0 + Math.min(delka, doznivani) + 0.35);
-  filtr.connect(out); out.connect(hlavni); out.connect(dozvuk);
+  filtr.connect(out); if (cil) out.connect(cil); else { out.connect(hlavni); out.connect(dozvuk); }
   const konec = t0 + Math.min(delka, doznivani) + 0.45;
   ALIKVOTY.forEach((amp, i) => {
     const n = i + 1, fn = f * n * Math.sqrt(1 + 0.0004 * n * n);
@@ -69,12 +77,12 @@ export function hrajTon(m, kdy = 0, delka = 1.6, sila = 0.8) {
   const sum = a.createBufferSource(); sum.buffer = buf;
   const bp = a.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = Math.min(6000, f * 4); bp.Q.value = 1.2;
   const gs = a.createGain(); gs.gain.value = 0.05 * sila;
-  sum.connect(bp).connect(gs).connect(hlavni); sum.start(t0);
+  sum.connect(bp).connect(gs).connect(cil || hlavni); sum.start(t0);
 }
 
 // Přehrávání sledu tónů / akordů. Každá položka: číslo (MIDI) nebo pole (akord). Vrací délku v sekundách.
 let plan = [];
-export function zastav() { plan.forEach(clearTimeout); plan = []; }
+export function zastav() { plan.forEach(clearTimeout); plan = []; zastavStopy(); }
 export function hrajSled(sled, { tempo = 0.42, delka = 1.0, priTonu } = {}) {
   zastav();
   let t = 0;
@@ -147,3 +155,77 @@ export const znelka = {
   spatne: () => { pip(200, 0, 0.25, 'sawtooth', 0.05); },
   hotovo: () => [72, 76, 79, 84].forEach((m, i) => hrajTon(m, i * 0.12, 1.2, 0.6)),
 };
+
+// ---------------------------------------------------------------------------------------------
+// Malý orchestr pro hudební ukázky. Každá ukázka hraje do vlastní „stopy“ (gain), kterou jde kdykoli ztlumit a odpojit,
+// i když už jsou tóny naplánované dopředu. Nástroje: klavir, smycce, dech (hoboj), fletna, klarinet, varhany, cembalo, trubka, basa.
+const stopy = new Set();
+export function zastavStopy() { [...stopy].forEach((s) => s.zastav()); }
+// Pozastavení všeho zvuku (podržení story): zastaví čas audio kontextu, pokracuj() ho pustí dál.
+export function pozastav() { if (ac && ac.state === 'running') ac.suspend(); }
+export function pokracuj() { if (ac && ac.state === 'suspended') ac.resume(); }
+export function novaStopa(priZastaveni) {
+  const a = kontext(); if (!a) return null;
+  const vstup = a.createGain(); vstup.gain.value = 1;
+  vstup.connect(hlavni); if (sal) vstup.connect(sal);
+  let konec = false;
+  const stopa = {
+    vstup, a,
+    zastav(rychle = 0.15) {
+      if (konec) return; konec = true; stopy.delete(stopa); priZastaveni?.();
+      const t = a.currentTime; vstup.gain.cancelScheduledValues(t); vstup.gain.setValueAtTime(vstup.gain.value, t);
+      vstup.gain.linearRampToValueAtTime(0, t + rychle);
+      setTimeout(() => { try { vstup.disconnect(); } catch { /* nic */ } }, rychle * 1000 + 300);
+    },
+  };
+  stopy.add(stopa);
+  return stopa;
+}
+const NASTROJE = {
+  smycce: { vlny: [['sawtooth', -7, 0.5], ['sawtooth', 7, 0.5], ['triangle', 0, 0.4]], filtr: 2400, nabeh: 0.12, uvolneni: 0.35, vibrato: 5, hl: 0.11 },
+  dech: { vlny: [['sawtooth', 0, 0.45], ['square', 3, 0.18]], filtr: 1700, q: 2.5, pasmo: true, nabeh: 0.05, uvolneni: 0.12, vibrato: 4, hl: 0.12 },
+  fletna: { vlny: [['sine', 0, 1], ['triangle', 0, 0.25]], filtr: 3500, nabeh: 0.06, uvolneni: 0.12, vibrato: 4, hl: 0.17, dech: 0.025 },
+  klarinet: { vlny: [['square', 0, 0.5], ['sine', 0, 0.5]], filtr: 1500, nabeh: 0.04, uvolneni: 0.1, vibrato: 0, hl: 0.11 },
+  varhany: { vlny: [['sine', 0, 1], ['sine', 1200, 0.5], ['sine', 1902, 0.3], ['sine', 2400, 0.25], ['sine', 3600, 0.12]], filtr: 6000, nabeh: 0.02, uvolneni: 0.18, vibrato: 0, hl: 0.09 },
+  cembalo: { vlny: [['sawtooth', 0, 0.6], ['square', 1200, 0.15]], filtr: 5000, nabeh: 0.003, uvolneni: 0.15, vibrato: 0, hl: 0.12, drnk: 0.9 },
+  trubka: { vlny: [['sawtooth', 0, 0.8], ['sawtooth', 4, 0.3]], filtr: 900, otevri: 3200, nabeh: 0.04, uvolneni: 0.1, vibrato: 3, hl: 0.11 },
+  basa: { vlny: [['triangle', 0, 1], ['sine', -1200, 0.5]], filtr: 700, nabeh: 0.01, uvolneni: 0.2, vibrato: 0, hl: 0.22, drnk: 1.4 },
+};
+export const SEZNAM_NASTROJU = ['klavir', ...Object.keys(NASTROJE)];
+export function hrajNotu(nastroj, m, kdy, delka, sila = 0.8, cil = null) {
+  if (nastroj === 'klavir' || !NASTROJE[nastroj]) return hrajTon(m, kdy, delka, sila, cil);
+  const a = kontext(); if (!a || ztlumeno) return;
+  const N = NASTROJE[nastroj], t0 = a.currentTime + kdy + 0.01, f = frekvence(m);
+  const kon = t0 + (N.drnk ? Math.min(delka, N.drnk) : delka), t1 = kon + N.uvolneni;
+  const out = a.createGain(), fl = a.createBiquadFilter();
+  fl.type = N.pasmo ? 'bandpass' : 'lowpass'; fl.Q.value = N.q || 0.8;
+  if (N.otevri) { fl.frequency.setValueAtTime(N.filtr, t0); fl.frequency.linearRampToValueAtTime(N.otevri, t0 + 0.12); fl.frequency.linearRampToValueAtTime(N.otevri * 0.7, kon); }
+  else if (N.drnk) { fl.frequency.setValueAtTime(Math.min(16000, N.filtr * 2), t0); fl.frequency.exponentialRampToValueAtTime(Math.max(300, N.filtr / 3), kon + 0.1); }
+  else fl.frequency.value = N.pasmo ? Math.max(600, Math.min(N.filtr, f * 3)) : N.filtr;
+  const hl = N.hl * sila;
+  out.gain.setValueAtTime(0.0001, t0);
+  out.gain.exponentialRampToValueAtTime(hl, t0 + N.nabeh);
+  if (N.drnk) out.gain.exponentialRampToValueAtTime(Math.max(0.0002, hl * 0.25), kon);
+  else out.gain.setValueAtTime(hl * 0.85, Math.max(t0 + N.nabeh, kon - 0.02));
+  out.gain.exponentialRampToValueAtTime(0.0001, t1);
+  fl.connect(out).connect(cil || hlavni);
+  let lfo = null;
+  if (N.vibrato && delka > 0.35) {
+    lfo = a.createOscillator(); const lg = a.createGain();
+    lfo.frequency.value = 5.3; lg.gain.setValueAtTime(0, t0); lg.gain.linearRampToValueAtTime(N.vibrato, t0 + 0.35);
+    lfo.connect(lg); lfo.start(t0); lfo.stop(t1 + 0.05); lfo._g = lg;
+  }
+  for (const [typ, cent, amp] of N.vlny) {
+    const o = a.createOscillator(), g = a.createGain();
+    o.type = typ; o.frequency.value = f; o.detune.value = cent; g.gain.value = amp;
+    if (lfo) lfo._g.connect(o.detune);
+    o.connect(g).connect(fl); o.start(t0); o.stop(t1 + 0.05);
+  }
+  if (N.dech) { // šum dechu na začátku tónu
+    const n = Math.ceil(a.sampleRate * 0.12), buf = a.createBuffer(1, n, a.sampleRate), d = buf.getChannelData(0);
+    for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n);
+    const s = a.createBufferSource(), bp = a.createBiquadFilter(), g = a.createGain();
+    s.buffer = buf; bp.type = 'bandpass'; bp.frequency.value = f * 2; g.gain.value = N.dech * sila;
+    s.connect(bp).connect(g).connect(cil || hlavni); s.start(t0);
+  }
+}

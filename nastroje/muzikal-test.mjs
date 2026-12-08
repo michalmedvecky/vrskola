@@ -10,6 +10,8 @@ import * as U from '../web/muzikal/ulohy.js';
 import * as J from '../web/muzikal/jadro.js';
 import { zZapisu, osnova } from '../web/muzikal/osnova.js';
 import { muzikal } from '../server/muzikal.mjs';
+import * as UK from '../web/muzikal/ukazky.js';
+import { existsSync } from 'node:fs';
 
 const nacti = (n) => JSON.parse(readFileSync(new URL(`../web/muzikal/data/${n}.json`, import.meta.url), 'utf8'));
 const k = nacti('kurz'), cil = nacti('cil');
@@ -147,6 +149,29 @@ ma(JSON.stringify(J.sluc(s, s)) === JSON.stringify(J.sluc(s, s)), 'sluc determin
 }
 const sh = J.souhrn(st, kurz, cil);
 ma(J.souhrnText(sh).includes('Tomáš'), 'souhrn pro rodiče');
+
+// ---------- hudební ukázky a portréty (Zákulisí) ----------
+const uk = nacti('ukazky').ukazky, sklIds = new Set(data.dejiny.skladatele.map((x) => x.id));
+ma(uk.length >= 10, 'málo ukázek');
+ma(new Set(uk.map((x) => x.id)).size === uk.length, 'duplicitní id ukázky');
+for (const u of uk) {
+  ma(sklIds.has(u.skladatel), 'ukázka bez skladatele', u.id);
+  ma(UK.akord('Fis').koren === 6 && UK.akord('B').koren === 10 && UK.akord('Es').koren === 3 && UK.akord('Hm').tony[1] === 3, 'akordy');
+  const r = UK.rozpis(u), takty = u.zapis.split('|').length - (u.pred ? 1 : 0), akordy = u.doprovod.akordy.split(/\s+/).length;
+  ma(Math.abs(r.delka - ((u.pred || 0) + takty * u.takt)) < 1e-6, 'ukázka nesedí do taktů', u.id, r.delka);
+  ma(akordy === takty, 'počet akordů ≠ taktů', u.id);
+  ma(r.noty.every((x) => x.m >= 24 && x.m <= 100 && x.d > 0), 'tón mimo rozsah', u.id);
+  const sek = r.delka * 60 / u.tempo; ma(sek > 4 && sek < 25, 'délka ukázky', u.id, sek);
+  ma(u.fakt && u.dilo, 'ukázka bez textu', u.id);
+}
+const portrety = JSON.parse(readFileSync(new URL('../web/muzikal/portrety/seznam.json', import.meta.url), 'utf8')).portrety;
+for (const [id, p] of Object.entries(portrety)) {
+  ma(sklIds.has(id), 'portrét neznámého skladatele', id);
+  ma(existsSync(new URL('../web/muzikal/portrety/' + p.soubor, import.meta.url)), 'chybí soubor portrétu', p.soubor);
+  ma(p.autor && p.zdroj && p.licence, 'portrét bez autora/zdroje', id);
+}
+const kust = readFileSync(new URL('../kustomization.yaml', import.meta.url), 'utf8');
+for (const p of Object.values(portrety)) ma(kust.includes('web/muzikal/portrety/' + p.soubor), 'portrét není v kustomization', p.soubor);
 
 // ---------- server API ----------
 const dir = mkdtempSync(join(tmpdir(), 'muzikal-'));

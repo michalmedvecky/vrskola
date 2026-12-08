@@ -1,0 +1,228 @@
+{
+ "poznamka": "Hudební ukázky: témata volných děl (autoři zemřeli před víc než 70 lety), zahraná v prohlížeči malým syntetickým orchestrem (zvuk.js). Zápis jako v osnova.zZapisu, akordy po taktech česky (H = h, B = b, m = moll, 7 = dominantní septakord, - = nic).",
+ "ukazky": [
+  {
+   "id": "vltava",
+   "skladatel": "smetana",
+   "dilo": "Vltava",
+   "cyklus": "Má vlast",
+   "nastroj": "smycce",
+   "tempo": 96,
+   "takt": 3,
+   "pred": 0.5,
+   "zapis": "e1/8 | fis1/8 g1/8 a1/8 h1/4 h1/8 | c2/4 c2/8 h1/4. | a1/4 a1/8 g1/4. | fis1/4 fis1/8 e1/4 e1/8 | fis1/8 g1/8 a1/8 h1/4 h1/8 | c2/4 c2/8 h1/4. | a1/4 a1/8 g1/4. | fis1/4. e1/4.",
+   "doprovod": {
+    "nastroj": "klavir",
+    "styl": "arpeggio",
+    "akordy": "Em Am Em H7 Em Am H7 Em"
+   },
+   "fakt": "Řeka teče od dvou pramenů až pod Vyšehrad – a ty dva prameny hrají dvě flétny."
+  },
+  {
+   "id": "largo",
+   "skladatel": "dvorak",
+   "dilo": "Symfonie č. 9 „Z Nového světa“",
+   "cast": "2. věta Largo",
+   "nastroj": "dech",
+   "tempo": 56,
+   "takt": 4,
+   "pred": 0,
+   "zapis": "e1/4. g1/8 g1/2 | e1/4. d1/8 c1/2 | d1/4. e1/8 g1/4. e1/8 | d1/1",
+   "doprovod": {
+    "nastroj": "smycce",
+    "styl": "drzene",
+    "akordy": "C C G G"
+   },
+   "fakt": "Melodii hraje anglický roh. Dvořák ji složil v Americe, když se mu stýskalo po domově."
+  },
+  {
+   "id": "osudova",
+   "skladatel": "beethoven",
+   "dilo": "5. symfonie „Osudová“",
+   "cast": "začátek 1. věty",
+   "nastroj": "smycce",
+   "tempo": 108,
+   "takt": 2,
+   "pred": 0,
+   "zdvojit": -12,
+   "zapis": "r/8 g1/8 g1/8 g1/8 | es1/2 | r/8 f1/8 f1/8 f1/8 | d1/2 | d1/2",
+   "doprovod": {
+    "nastroj": "smycce",
+    "styl": "zadny",
+    "akordy": "- - - - -"
+   },
+   "fakt": "Ta-ta-ta-tááá! Prý tak „osud klepe na dveře“. Čtyři tóny, které zná celý svět."
+  },
+  {
+   "id": "oda",
+   "skladatel": "beethoven",
+   "dilo": "9. symfonie (Óda na radost)",
+   "cast": "4. věta",
+   "nastroj": "smycce",
+   "tempo": 112,
+   "takt": 4,
+   "pred": 0,
+   "zapis": "fis1 fis1 g1 a1 | a1 g1 fis1 e1 | d1 d1 e1 fis1 | fis1/4. e1/8 e1/2 | fis1 fis1 g1 a1 | a1 g1 fis1 e1 | d1 d1 e1 fis1 | e1/4. d1/8 d1/2",
+   "doprovod": {
+    "nastroj": "smycce",
+    "styl": "pochod",
+    "akordy": "D A D A D A D D"
+   },
+   "fakt": "Beethoven už byl úplně hluchý, když ji psal. Dnes je to hymna Evropské unie."
+  },
+  {
+   "id": "eliska",
+   "skladatel": "beethoven",
+   "dilo": "Pro Elišku",
+   "cast": "bagatela pro klavír",
+   "nastroj": "klavir",
+   "tempo": 66,
+   "takt": 1.5,
+   "pred": 0.5,
+   "zapis": "e2/16 dis2/16 | e2/16 dis2/16 e2/16 h1/16 d2/16 c2/16 | a1/8 r/16 c1/16 e1/16 a1/16 | h1/8 r/16 e1/16 gis1/16 h1/16 | c2/8 r/16 e1/16 e2/16 dis2/16 | e2/16 dis2/16 e2/16 h1/16 d2/16 c2/16 | a1/8 r/16 c1/16 e1/16 a1/16 | h1/8 r/16 e1/16 c2/16 h1/16 | a1/4.",
+   "doprovod": {
+    "nastroj": "klavir",
+    "styl": "rozklad",
+    "akordy": "- Am E Am - Am E Am"
+   },
+   "fakt": "Nejslavnější klavírní skladbička všech dob. Kdo byla Eliška, se dodnes neví jistě."
+  },
+  {
+   "id": "nachtmusik",
+   "skladatel": "mozart",
+   "dilo": "Malá noční hudba",
+   "cast": "1. věta",
+   "nastroj": "smycce",
+   "tempo": 132,
+   "takt": 4,
+   "pred": 0,
+   "zapis": "g2/4 r/8 d2/8 g2/4 r/8 d2/8 | g2/8 d2/8 g2/8 h2/8 d3/4 r/4 | c3/4 r/8 a2/8 c3/4 r/8 a2/8 | c3/8 a2/8 fis2/8 a2/8 d2/4 r/4",
+   "doprovod": {
+    "nastroj": "smycce",
+    "styl": "osminy",
+    "akordy": "G G D D"
+   },
+   "fakt": "Serenáda pro smyčce z roku 1787. Mozart ji psal ve stejné době jako operu Don Giovanni pro Prahu."
+  },
+  {
+   "id": "turca",
+   "skladatel": "mozart",
+   "dilo": "Alla turca (Turecký pochod)",
+   "cast": "z klavírní sonáty A dur",
+   "nastroj": "klavir",
+   "tempo": 120,
+   "takt": 2,
+   "pred": 1,
+   "zapis": "h1/16 a1/16 gis1/16 a1/16 | c2/8 r/8 d2/16 c2/16 h1/16 c2/16 | e2/8 r/8 f2/16 e2/16 dis2/16 e2/16 | h2/16 a2/16 gis2/16 a2/16 h2/16 a2/16 gis2/16 a2/16 | c3/4 a2/8 c3/8 | h2/8 a2/8 g2/8 a2/8 | h2/8 a2/8 g2/8 a2/8 | h2/8 a2/8 g2/8 fis2/8 | e2/4 r/4",
+   "doprovod": {
+    "nastroj": "klavir",
+    "styl": "umpa",
+    "akordy": "Am Am Am C G C H7 Em"
+   },
+   "fakt": "Mozart napodobuje turecké vojenské kapely, které byly tehdy ve Vídni hrozná móda."
+  },
+  {
+   "id": "toccata",
+   "skladatel": "bach",
+   "dilo": "Toccata a fuga d moll",
+   "cast": "začátek",
+   "nastroj": "varhany",
+   "tempo": 66,
+   "takt": 4,
+   "pred": 0,
+   "zdvojit": -12,
+   "zapis": "a2/16 g2/16 a2/2 r/4. | g2/16 f2/16 e2/16 d2/16 cis2/2 d2/4 | a1/16 g1/16 a1/2 r/4. | e1/8 f1/8 cis1/4 d1/2 | [d0 f0 a0 d1]/1",
+   "doprovod": {
+    "nastroj": "varhany",
+    "styl": "zadny",
+    "akordy": "- - - - -"
+   },
+   "fakt": "Varhany v kostele, plné rejstříky – tahle skladba se hraje i v hororech a o Halloweenu."
+  },
+  {
+   "id": "jaro",
+   "skladatel": "vivaldi",
+   "dilo": "Čtvero ročních období",
+   "cast": "Jaro, 1. věta",
+   "nastroj": "smycce",
+   "tempo": 100,
+   "takt": 4,
+   "pred": 0.5,
+   "zapis": "e2/8 | gis2/8 gis2/8 gis2/8 fis2/16 e2/16 h2/4. h2/16 a2/16 | gis2/8 gis2/8 gis2/8 fis2/16 e2/16 h2/4. h2/16 a2/16 | gis2/8 a2/16 h2/16 a2/8 gis2/8 fis2/4. e2/8 | gis2/8 fis2/8 dis2/8 h1/8 e2/2",
+   "doprovod": {
+    "nastroj": "cembalo",
+    "styl": "osminy",
+    "akordy": "E E H E"
+   },
+   "fakt": "Housle tu napodobují zpěv ptáků a jarní bouřku. Vivaldi k tomu napsal i básničky."
+  },
+  {
+   "id": "haleluja",
+   "skladatel": "handel",
+   "dilo": "Mesiáš",
+   "cast": "sbor Haleluja",
+   "nastroj": "trubka",
+   "tempo": 92,
+   "takt": 4,
+   "pred": 0,
+   "zapis": "d2/4 a1/8. h1/16 a1/4 r/4 | d2/4 a1/8. h1/16 a1/4 r/4 | d2/8 a1/16 h1/16 a1/8 r/8 d2/8 a1/16 h1/16 a1/8 r/8 | [d1 fis1 a1 d2]/2 r/2",
+   "doprovod": {
+    "nastroj": "smycce",
+    "styl": "drzene",
+    "akordy": "D D D D"
+   },
+   "fakt": "Když zazní Haleluja, publikum v Anglii tradičně vstane. Prý to kdysi udělal sám král."
+  },
+  {
+   "id": "labuti",
+   "skladatel": "cajkovskij",
+   "dilo": "Labutí jezero",
+   "cast": "téma labutí",
+   "nastroj": "dech",
+   "tempo": 72,
+   "takt": 4,
+   "pred": 0,
+   "zapis": "fis2/2. h1/8 cis2/8 | d2/8 e2/8 fis2/4. d2/8 fis2/4 | d2/8 fis2/4 h1/8 d2/8 h1/8 g1/8 d2/8 | h1/1",
+   "doprovod": {
+    "nastroj": "smycce",
+    "styl": "tremolo",
+    "akordy": "Hm G Em Hm"
+   },
+   "fakt": "Hoboj zpívá smutné téma princezny Odetty, kterou kouzelník proměnil v labuť."
+  },
+  {
+   "id": "ladonna",
+   "skladatel": "verdi",
+   "dilo": "Rigoletto",
+   "cast": "árie La donna è mobile",
+   "nastroj": "klarinet",
+   "tempo": 80,
+   "takt": 1.5,
+   "pred": 0,
+   "zapis": "g1/8 g1/8 g1/8 | b1/8. a1/16 f1/8 | f1/8 f1/8 f1/8 | a1/8. g1/16 e1/8 | e1/8 e1/8 e1/8 | g1/8. f1/16 d1/8 | d1/4 r/8 | c1/4.",
+   "doprovod": {
+    "nastroj": "klavir",
+    "styl": "umpapa",
+    "akordy": "C C7 F C C G7 G7 C"
+   },
+   "fakt": "Verdi ji před premiérou tajil, aby si ji lidé nezačali pískat dřív, než opera začne."
+  },
+  {
+   "id": "habanera",
+   "skladatel": "bizet",
+   "dilo": "Carmen",
+   "cast": "Habanera",
+   "nastroj": "dech",
+   "tempo": 72,
+   "takt": 2,
+   "pred": 0,
+   "zapis": "d2/4. cis2/8 | c2/8 c2/8 h1/8 b1/8 | a1/4 as1/8 g1/8 | f1/4. e1/8 | f1/8 g1/8 f1/8 e1/8 | d1/2",
+   "doprovod": {
+    "nastroj": "klavir",
+    "styl": "habanera",
+    "akordy": "Dm Dm Dm Dm A7 Dm"
+   },
+   "fakt": "Melodie klesá po půltónech dolů – chromaticky. Carmen tak svádí celé náměstí."
+  }
+ ]
+}
