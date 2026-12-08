@@ -28,8 +28,8 @@ export function rozpis(u) {
   for (const x of mel) {
     if (x.m != null) {
       const tony = Array.isArray(x.m) ? x.m : [x.m];
-      for (const m of tony) noty.push({ n: u.nastroj, m, t, d: x.d, s: tony.length > 1 ? 0.6 : 0.85 });
-      if (u.zdvojit && tony.length === 1) noty.push({ n: u.nastroj, m: tony[0] + u.zdvojit, t, d: x.d, s: 0.6 });
+      for (const m of tony) noty.push({ n: u.nastroj, m, t, d: x.d, s: tony.length > 1 ? 0.6 : 0.85, r: 'm' });
+      if (u.zdvojit && tony.length === 1) noty.push({ n: u.nastroj, m: tony[0] + u.zdvojit, t, d: x.d, s: 0.6, r: 'm' });
     }
     t += x.d;
   }
@@ -59,18 +59,16 @@ export function rozpis(u) {
   return { noty, delka };
 }
 
-// Přehraje ukázku. Vrací ovladač { delka (s), zastav(), hraje() }. priPostupu(0..1) volá ~10× za sekundu.
+// Přehraje ukázku: nahrávku nahranými nástroji (u.nahravka, mp3), a když se nenačte, syntetický orchestr.
+// Vrací ovladač { zastav(), hraje() }. priPostupu(0..1) volá ~10× za sekundu, priKonci(dohrano).
 let aktualni = null;
 export function zastavUkazku() { if (aktualni) aktualni.zastav(); }
-export function hraj(u, { priPostupu, priKonci, tempo } = {}) {
+export const prednacti = (u) => (u?.nahravka ? Z.nactiNahravku(u.nahravka) : Promise.resolve(null));
+export function hraj(u, { priPostupu, priKonci, tempo, synteza = false } = {}) {
   zastavUkazku();
-  let ovl = null;
-  const stopa = Z.novaStopa(() => ovl?.zastav());
-  const { noty, delka } = rozpis(u), doba = 60 / (tempo || u.tempo || 90), sekund = delka * doba + 0.8;
-  let bezi = true, timer = null, hraneMs = 0, posledni = performance.now();
-  if (stopa) for (const x of noty) Z.hrajNotu(x.n, x.m, x.t * doba + 0.05, Math.max(0.2, x.d * doba * 0.96), x.s, stopa.vstup);
+  let ovl = null, stopa = null, sekund = 0, bezi = true, timer = null, hraneMs = 0, posledni = 0;
   ovl = {
-    delka: sekund, u,
+    u,
     hraje: () => bezi,
     zastav() {
       if (!bezi) return; bezi = false; clearInterval(timer); if (stopa) stopa.zastav(0.25);
@@ -78,13 +76,25 @@ export function hraj(u, { priPostupu, priKonci, tempo } = {}) {
       priKonci?.(false);
     },
   };
-  timer = setInterval(() => {
-    // čas běží jen když hraje audio kontext (podržená story ho pozastaví)
-    const ted = performance.now(); if (!stopa || stopa.a.state === 'running') hraneMs += ted - posledni; posledni = ted;
-    const p = hraneMs / 1000 / sekund;
-    priPostupu?.(Math.min(1, p));
-    if (p >= 1) { bezi = false; clearInterval(timer); if (aktualni === ovl) aktualni = null; if (stopa) stopa.zastav(0.5); priKonci?.(true); }
-  }, 100);
   aktualni = ovl;
+  const spust = (buf) => {
+    if (!bezi) return;
+    stopa = Z.novaStopa(() => ovl.zastav(), { dozvuk: !buf });
+    if (buf && stopa) { Z.hrajBuffer(buf, stopa.vstup); sekund = buf.duration + 0.1; }
+    else {
+      const { noty, delka } = rozpis(u), doba = 60 / (tempo || u.tempo || 90);
+      sekund = delka * doba + 0.8;
+      if (stopa) for (const x of noty) Z.hrajNotu(x.n, x.m, x.t * doba + 0.05, Math.max(0.2, x.d * doba * 0.96), x.s, stopa.vstup);
+    }
+    posledni = performance.now();
+    timer = setInterval(() => {
+      // čas běží jen když hraje audio kontext (podržená story ho pozastaví)
+      const ted = performance.now(); if (!stopa || stopa.a.state === 'running') hraneMs += ted - posledni; posledni = ted;
+      const p = hraneMs / 1000 / sekund;
+      priPostupu?.(Math.min(1, p));
+      if (p >= 1) { bezi = false; clearInterval(timer); if (aktualni === ovl) aktualni = null; if (stopa) stopa.zastav(0.3); priKonci?.(true); }
+    }, 100);
+  };
+  if (u.nahravka && !synteza) prednacti(u).then(spust); else spust(null);
   return ovl;
 }

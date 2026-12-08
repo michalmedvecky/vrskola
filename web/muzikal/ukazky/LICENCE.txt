@@ -1,0 +1,4 @@
+Hudební ukázky Zákulisí: témata volných děl (skladatelé zemřeli před víc než 70 lety), zapsaná v data/ukazky.json
+a zahraná vzorky nástrojů ze zvukové banky FluidR3 GM (Frank Wen, licence MIT) v převodu midi-js-soundfonts
+(Copyright (C) 2012 Benjamin Gleitzman, licence MIT, https://github.com/gleitz/midi-js-soundfonts).
+Vyrobeno skriptem nastroje/muzikal-ukazky/render.py.

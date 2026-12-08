@@ -184,10 +184,10 @@ export function zastavStopy() { [...stopy].forEach((s) => s.zastav()); }
 let pozastaveno = false;
 export function pozastav() { pozastaveno = true; if (ac && ac.state === 'running') ac.suspend(); }
 export function pokracuj() { pozastaveno = false; if (ac && ac.state !== 'running') ac.resume().catch(() => {}); }
-export function novaStopa(priZastaveni) {
+export function novaStopa(priZastaveni, { dozvuk: sDozvukem = true } = {}) {
   const a = kontext(); if (!a) return null;
   const vstup = a.createGain(); vstup.gain.value = 1;
-  vstup.connect(hlavni); if (sal) vstup.connect(sal);
+  vstup.connect(hlavni); if (sal && sDozvukem) vstup.connect(sal);
   let konec = false;
   const stopa = {
     vstup, a,
@@ -256,4 +256,20 @@ export function hlidejOdemceni() {
   const zkus = () => { if (!ac || ac.state !== 'running' || (tichyPrehravac && tichyPrehravac.paused)) odemkni(); };
   for (const ev of ['pointerdown', 'touchend', 'click', 'keydown']) document.addEventListener(ev, zkus, { capture: true, passive: true });
   document.addEventListener('visibilitychange', () => { if (document.hidden) tichyPrehravac?.pause(); });
+}
+
+// Nahrávka (mp3) do stopy: načte se jednou, pak se přehrává z paměti. Vrací Promise<AudioBuffer|null>.
+const nahravky = new Map();
+export function nactiNahravku(url) {
+  const a = kontext(); if (!a) return Promise.resolve(null);
+  if (!nahravky.has(url)) {
+    nahravky.set(url, fetch(url).then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error(r.status))))
+      .then((b) => new Promise((ok, chyba) => a.decodeAudioData(b, ok, chyba))).catch(() => { nahravky.delete(url); return null; }));
+  }
+  return nahravky.get(url);
+}
+export function hrajBuffer(buf, cil, kdy = 0.03) {
+  const a = kontext(); if (!a || !buf || ztlumeno) return null;
+  const s = a.createBufferSource(); s.buffer = buf; s.connect(cil); s.start(a.currentTime + kdy);
+  return s;
 }

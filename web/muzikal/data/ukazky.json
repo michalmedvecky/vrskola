@@ -1,5 +1,5 @@
 {
- "poznamka": "Hudební ukázky: témata volných děl (autoři zemřeli před víc než 70 lety), zahraná v prohlížeči malým syntetickým orchestrem (zvuk.js). Zápis jako v osnova.zZapisu, akordy po taktech česky (H = h, B = b, m = moll, 7 = dominantní septakord, - = nic).",
+ "poznamka": "Hudební ukázky: témata volných děl (autoři zemřeli před víc než 70 lety), zahraná v prohlížeči malým syntetickým orchestrem (zvuk.js). Zápis jako v osnova.zZapisu, akordy po taktech česky (H = h, B = b, m = moll, 7 = dominantní septakord, - = nic). Nahrávky (nahravka) jsou stejné noty zahrané vzorky nástrojů FluidR3 GM (MIT) – nastroje/muzikal-ukazky/render.py; bez nahrávky hraje syntetický orchestr.",
  "ukazky": [
   {
    "id": "vltava",
@@ -16,7 +16,8 @@
     "styl": "arpeggio",
     "akordy": "Em Am Em H7 Em Am H7 Em"
    },
-   "fakt": "Řeka teče od dvou pramenů až pod Vyšehrad – a ty dva prameny hrají dvě flétny."
+   "fakt": "Řeka teče od dvou pramenů až pod Vyšehrad – a ty dva prameny hrají dvě flétny.",
+   "nahravka": "ukazky/vltava.mp3"
   },
   {
    "id": "largo",
@@ -33,7 +34,8 @@
     "styl": "drzene",
     "akordy": "C C G G"
    },
-   "fakt": "Melodii hraje anglický roh. Dvořák ji složil v Americe, když se mu stýskalo po domově."
+   "fakt": "Melodii hraje anglický roh. Dvořák ji složil v Americe, když se mu stýskalo po domově.",
+   "nahravka": "ukazky/largo.mp3"
   },
   {
    "id": "osudova",
@@ -51,7 +53,8 @@
     "styl": "zadny",
     "akordy": "- - - - -"
    },
-   "fakt": "Ta-ta-ta-tááá! Prý tak „osud klepe na dveře“. Čtyři tóny, které zná celý svět."
+   "fakt": "Ta-ta-ta-tááá! Prý tak „osud klepe na dveře“. Čtyři tóny, které zná celý svět.",
+   "nahravka": "ukazky/osudova.mp3"
   },
   {
    "id": "oda",
@@ -68,7 +71,8 @@
     "styl": "pochod",
     "akordy": "D A D A D A D D"
    },
-   "fakt": "Beethoven už byl úplně hluchý, když ji psal. Dnes je to hymna Evropské unie."
+   "fakt": "Beethoven už byl úplně hluchý, když ji psal. Dnes je to hymna Evropské unie.",
+   "nahravka": "ukazky/oda.mp3"
   },
   {
    "id": "eliska",
@@ -85,7 +89,8 @@
     "styl": "rozklad",
     "akordy": "- Am E Am - Am E Am"
    },
-   "fakt": "Nejslavnější klavírní skladbička všech dob. Kdo byla Eliška, se dodnes neví jistě."
+   "fakt": "Nejslavnější klavírní skladbička všech dob. Kdo byla Eliška, se dodnes neví jistě.",
+   "nahravka": "ukazky/eliska.mp3"
   },
   {
    "id": "nachtmusik",
@@ -102,7 +107,8 @@
     "styl": "osminy",
     "akordy": "G G D D"
    },
-   "fakt": "Serenáda pro smyčce z roku 1787. Mozart ji psal ve stejné době jako operu Don Giovanni pro Prahu."
+   "fakt": "Serenáda pro smyčce z roku 1787. Mozart ji psal ve stejné době jako operu Don Giovanni pro Prahu.",
+   "nahravka": "ukazky/nachtmusik.mp3"
   },
   {
    "id": "turca",
@@ -119,7 +125,8 @@
     "styl": "umpa",
     "akordy": "Am Am Am C G C H7 Em"
    },
-   "fakt": "Mozart napodobuje turecké vojenské kapely, které byly tehdy ve Vídni hrozná móda."
+   "fakt": "Mozart napodobuje turecké vojenské kapely, které byly tehdy ve Vídni hrozná móda.",
+   "nahravka": "ukazky/turca.mp3"
   },
   {
    "id": "toccata",
@@ -137,7 +144,8 @@
     "styl": "zadny",
     "akordy": "- - - - -"
    },
-   "fakt": "Varhany v kostele, plné rejstříky – tahle skladba se hraje i v hororech a o Halloweenu."
+   "fakt": "Varhany v kostele, plné rejstříky – tahle skladba se hraje i v hororech a o Halloweenu.",
+   "nahravka": "ukazky/toccata.mp3"
   },
   {
    "id": "jaro",
@@ -154,7 +162,8 @@
     "styl": "osminy",
     "akordy": "E E H E"
    },
-   "fakt": "Housle tu napodobují zpěv ptáků a jarní bouřku. Vivaldi k tomu napsal i básničky."
+   "fakt": "Housle tu napodobují zpěv ptáků a jarní bouřku. Vivaldi k tomu napsal i básničky.",
+   "nahravka": "ukazky/jaro.mp3"
   },
   {
    "id": "haleluja",
@@ -171,7 +180,8 @@
     "styl": "drzene",
     "akordy": "D D D D"
    },
-   "fakt": "Když zazní Haleluja, publikum v Anglii tradičně vstane. Prý to kdysi udělal sám král."
+   "fakt": "Když zazní Haleluja, publikum v Anglii tradičně vstane. Prý to kdysi udělal sám král.",
+   "nahravka": "ukazky/haleluja.mp3"
   },
   {
    "id": "labuti",
@@ -188,7 +198,8 @@
     "styl": "tremolo",
     "akordy": "Hm G Em Hm"
    },
-   "fakt": "Hoboj zpívá smutné téma princezny Odetty, kterou kouzelník proměnil v labuť."
+   "fakt": "Hoboj zpívá smutné téma princezny Odetty, kterou kouzelník proměnil v labuť.",
+   "nahravka": "ukazky/labuti.mp3"
   },
   {
    "id": "ladonna",
@@ -205,7 +216,8 @@
     "styl": "umpapa",
     "akordy": "C C7 F C C G7 G7 C"
    },
-   "fakt": "Verdi ji před premiérou tajil, aby si ji lidé nezačali pískat dřív, než opera začne."
+   "fakt": "Verdi ji před premiérou tajil, aby si ji lidé nezačali pískat dřív, než opera začne.",
+   "nahravka": "ukazky/ladonna.mp3"
   },
   {
    "id": "habanera",
@@ -222,7 +234,8 @@
     "styl": "habanera",
     "akordy": "Dm Dm Dm Dm A7 Dm"
    },
-   "fakt": "Melodie klesá po půltónech dolů – chromaticky. Carmen tak svádí celé náměstí."
+   "fakt": "Melodie klesá po půltónech dolů – chromaticky. Carmen tak svádí celé náměstí.",
+   "nahravka": "ukazky/habanera.mp3"
   }
  ]
 }

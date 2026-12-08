@@ -587,8 +587,8 @@ function postUkazka(u) {
       <div class="zk-hudba-nalepka">${EQ}<span><b>${X.esc(u.dilo)}</b><small>${X.esc(s.jmeno)}</small></span></div><div class="zk-prubeh"><i></i></div>`)}
     ${akcePostu(ulozeno, id)}
     <div class="zk-popis"><b>${UCET_HUDBA.jmeno}</b> 🎧 ${X.esc(popisUkazky(u))} · ${X.esc(s.jmeno)}. ${X.esc(u.fakt)} <span class="zk-tag">#poslech #${prijmeni(s.jmeno).toLowerCase()} #${s.epocha.replace(/\W/g, '')}</span></div>
-    <div class="zk-komentare"><p class="mala">♫ Ukázka hlavního tématu zahraná v prohlížeči. Zapamatuj si melodii – v kvízu „Poznej skladbu“ uslyšíš jen ji.</p></div></article>`);
-  prehravac(el, u);
+    <div class="zk-komentare"><p class="mala">♫ Ukázka hlavního tématu. Zapamatuj si melodii – v kvízu „Poznej skladbu“ uslyšíš jen ji.</p></div></article>`);
+  prehravac(el, u); U.prednacti(u);
   zapojLajk(el, { id, typ: 'ukazka', ucet: UCET_HUDBA.jmeno, av: UCET_HUDBA.av, g: ep.g, emoji: '🎧', motiv: 'noty', seed: id, hlavni: u.dilo, text: `${popisUkazky(u)} – ${s.jmeno}`, odpoved: u.fakt, vysv: '', ukazka: u.id });
   return el;
 }
@@ -609,7 +609,7 @@ function postPoznej() {
     ${akcePostu(false, id)}
     <div class="zk-popis"><b>poznej.skladbu</b> Která slavná skladba to hraje? 🎶 Pusť si ukázku a ťukni na správnou dlaždici. <span class="zk-tag">#poznejskladbu #poslech #prijimacky</span></div>
     <div class="zk-komentare"><div class="zk-kahoot-misto"></div><div class="zk-reakce"></div></div></article>`);
-  const h = prehravac(el, u);
+  const h = prehravac(el, u); U.prednacti(u);
   el.querySelector('.zk-hraj').addEventListener('click', (e) => {
     e.stopPropagation(); autoHudba = true;
     e.currentTarget.remove(); el.querySelector('.zk-hudba-nalepka').classList.remove('skryta'); h.start();
@@ -640,6 +640,7 @@ function reels(startId) {
   const pas = ov.querySelector('.zk-reels-pas'), ovl = new Map();
   const spust = (sek) => {
     const u = seznam[Number(sek.dataset.k)], pruh = sek.querySelector('.zk-prubeh i');
+    U.prednacti(seznam[Number(sek.dataset.k) + 1]);
     sek.classList.add('hraje'); sek.classList.remove('hotovo');
     ovl.set(sek, U.hraj(u, {
       priPostupu: (q) => { pruh.style.width = (q * 100).toFixed(1) + '%'; },
