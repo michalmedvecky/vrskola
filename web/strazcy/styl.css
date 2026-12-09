@@ -322,3 +322,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .druhy-chyb td { font-size: 14px; color: #c0392b; padding-top: 0; }
 .tl.male { font-size: 17px; padding: 10px 14px; }
 .rys-tlacitka[hidden] { display: none; }
+
+/* splash: chyby v názvu opravené červenou propiskou jako od paní učitelky (přeškrtnuté písmeno, správné nad ním) */
+.splash-nazev .oprava { position: relative; display: inline-block; }
+.splash-nazev .spatne { position: relative; }
+.splash-nazev .spatne::after { content: ""; position: absolute; left: -8%; right: -8%; top: 52%; height: .085em; background: #d0121b; border-radius: .05em; transform: rotate(-28deg); box-shadow: 0 0 0 1px rgba(255,255,255,.35); }
+.splash-nazev .cervene { position: absolute; left: 50%; top: -.62em; transform: translateX(-50%) rotate(-6deg); font-family: "Segoe Print", "Bradley Hand", "Comic Sans MS", "Marker Felt", cursive; font-weight: 700; font-size: .62em; color: #d0121b; text-shadow: 0 0 3px #fff, 0 0 6px #fff; letter-spacing: 0; }
+.splash-nazev { padding-top: .35em; }

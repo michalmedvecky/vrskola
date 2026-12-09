@@ -96,9 +96,10 @@ kubectl -n vrskola create secret generic vrskola-pohadky --from-literal=seznam='
 kubectl -n vrskola rollout restart deployment/vrskola-api
 ```
 
-**Záloha:** když `/api/pohadky` neodpoví (Secret chybí, domácí server spí), komnaty použijí `komnaty` z `odmeny.json`,
-tedy odkazy na ČT. ČT svůj přehrávač do cizích stránek vložit nedovolí, proto se díl otevře v samostatném okně ČT a hra
-mezitím ukazuje „promítací sál“; po zavření okna se sama vrátí do hradu.
+**Když domácí server neodpoví:** díly se načítají na pozadí (start hry nečeká); při otevření komnat hra počká a zkusí to
+znovu. Odkazy na ČT se při nastaveném `zdroj` nepoužívají (u nás nefungují): v kině se ukáže „zkus to za chvíli“ s tlačítkem
+↻ Zkusit znovu. Server si pamatuje poslední seznam, takže krátký výpadek domácího serveru nevadí. Když je v úložišti méně
+dílů, než kolik `od` přeskakuje, vezmou se poslední dostupné. Odkazy na ČT (popup okno) zůstávají jen bez `zdroj`.
 Volitelně u komnaty `"video": "<adresa pro iframe>"` (zdroj, který vkládání povoluje) nebo `"soubor": "<adresa videa>"`.
 Komnaty jsou vidět na hradě, v albu a hned po otevření hradu.
 

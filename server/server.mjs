@@ -152,8 +152,14 @@ let pohadky = { t: 0, dily: null };
 const prirozene = new Intl.Collator('cs', { numeric: true, sensitivity: 'base' });
 async function dilyPohadek(){
   if (pohadky.dily && Date.now() - pohadky.t < 5 * 60 * 1000) return pohadky.dily;
-  const r = await fetch(POHADKY_SEZNAM, { signal: AbortSignal.timeout(10000) });
-  if (!r.ok) throw new Error(`seznam pohádek: HTTP ${r.status}`);
+  let r;
+  try {
+    r = await fetch(POHADKY_SEZNAM, { signal: AbortSignal.timeout(10000) });
+    if (!r.ok) throw new Error(`seznam pohádek: HTTP ${r.status}`);
+  } catch (e) {
+    if (pohadky.dily) { console.warn('pohádky: beru starší seznam,', e.message); return pohadky.dily; } // domácí server zrovna spí
+    throw e;
+  }
   const j = await r.json(), a = j.attributes || j;
   const slozka = (a.folders || []).find(f => String(f.name).trim().toLocaleLowerCase('cs') === POHADKY_SLOZKA);
   if (!slozka) throw new Error('složka s pohádkou v seznamu není');
@@ -302,5 +308,6 @@ const server = http.createServer(async (req, res) => {
     send(res, 400, { chyba: e.message || 'chyba' });
   }
 });
+if (POHADKY_SEZNAM) dilyPohadek().catch(e => console.warn('pohádky:', e.message)); // seznam načíst předem, ať první otevření komnat nečeká
 server.listen(PORT, () => console.log(`vrskola-api na :${PORT}, souboj ${CAS} s, sady: ${[...SADY.values()].map(s => `${s.id} (${s.items.length})`).join(', ')}, mazání ${ADMIN_TOKEN ? 'zapnuté' : 'vypnuté'}, pohádky ${POHADKY_SEZNAM ? 'zapnuté' : 'vypnuté'}`));
 for (const s of ['SIGTERM', 'SIGINT']) process.on(s, () => { dostihyApi.zavri(); server.close(() => process.exit(0)); server.closeIdleConnections(); });
