@@ -8,7 +8,8 @@ import * as Z from './zvuk.js';
 import * as M from './mikrofon.js';
 import * as S from './sync.js';
 import { zakulisi } from './feed.js';
-import { tv, naucenoVidei, souhrnPodcastu } from './tv.js';
+import { tv, naucenoVidei } from './tv.js';
+import { podcasty, souhrnPodcastu, stavProBanner, nactiEpizody } from './podcast.js';
 import { FERMATA, POROTA, prstenec, jeviste } from './kresby.js';
 
 const app = document.getElementById('app');
@@ -187,8 +188,20 @@ function tvBanner() {
   return `<button class="tv-banner" data-akce="tv"><span class="tv-banner-logo">▶</span>
     <span><b>MuzikálTV</b><small>videa z muzikálů s výkladem a otázkami${n ? ` · naučeno ${n}` : ''} · ⚡ Shorts</small></span><span class="pr-stav">▶</span></button>`;
 }
-function otevriTV(id = null, podcastId = null) {
-  tv({ st: () => st, kurz: () => kurz, J, h, na, esc, bublina, uloz, domu, zapisVysledek, tema: obrazovkaTematu, setAktivni: (t) => { aktivniTema = t; } }, id, podcastId);
+function otevriTV(id = null) {
+  tv({ st: () => st, kurz: () => kurz, J, h, na, esc, bublina, uloz, domu, zapisVysledek, tema: obrazovkaTematu, setAktivni: (t) => { aktivniTema = t; } }, id);
+}
+
+// ---------- Podcasty Za oponou: samostatná sekce (podcast.js) ----------
+function podcastBanner() {
+  const b = stavProBanner(st);
+  const info = b.rozposlechnuto ? `rozposlechnuto ${b.rozposlechnuto} · pokračuj` : b.dohrano ? `dohráno ${b.dohrano}${b.kahoot ? ' · Kahoot ✓' : ' · čeká Kahoot'}` : 'příběhy muzikálů do sluchátek · pak ⚡ Kahoot';
+  return `<section class="podcasty-sekce"><h2>🎧 Podcasty</h2><button class="pod-banner" data-akce="podcasty"><span class="pod-banner-cover"><b>ZA<br>OPONOU</b><i>🎙️</i></span>
+    <span><b>Za oponou</b><small>${info}</small></span><span class="pr-stav">▶</span></button></section>`;
+}
+function otevriPodcasty(id = null) {
+  aktivniTema = null;
+  podcasty({ st: () => st, J, h, na, esc, bublina, uloz, domu, zapisVysledek }, id);
 }
 
 // ---------- domovská obrazovka ----------
@@ -214,6 +227,7 @@ function domu() {
   ${cesta()}
   ${kartaMelodie()}
   <section class="program"><h2>🎬 Dnešní program ${d.rozcvicka ? '<small>rozcvička ✓</small>' : ''}</h2>${program.map(radek).join('')}</section>
+  ${podcastBanner()}
   ${kurz.oddily.map((o) => `<section class="oddil ${o.id}"><h2>${esc(o.nazev)} <small>${J.pripravenostOddilu(st, kurz, o.id)} % · ${esc(o.popis)}</small></h2>
     ${o.id === 'dejiny' ? zakulisiBanner() : ''}${o.id === 'svet' ? tvBanner() : ''}
     <div class="temata">${kurz.temata.filter((t) => t.oddil === o.id).map(kartaTematu).join('')}</div></section>`).join('')}
@@ -241,6 +255,7 @@ function domu() {
     else if (a === 'hraj-melodii') hrajMojiMelodii();
     else if (a === 'zakulisi') otevriZakulisi();
     else if (a === 'tv') otevriTV();
+    else if (a === 'podcasty') otevriPodcasty();
     else if (a === 'melodie') { document.querySelector('.melodie-dni')?.scrollIntoView({ behavior: 'smooth', block: 'center' }); hrajMojiMelodii(); }
   });
 }
@@ -1011,7 +1026,8 @@ async function start() {
   J.zapisHistorii(st, kurz);
   J.uloz(localStorage, st);
   document.getElementById('nacitani')?.remove();
-  window.__muzikal = { get st() { return st; }, kurz, data, cil, J, S, domu, obrazovkaTematu, trenink, porota, rozcvicka, generalka, rodice, uloha, otevriTV, otevriZakulisi };
+  nactiEpizody();
+  window.__muzikal = { get st() { return st; }, kurz, data, cil, J, S, domu, obrazovkaTematu, trenink, porota, rozcvicka, generalka, rodice, uloha, otevriTV, otevriZakulisi, otevriPodcasty };
   try { await document.fonts.load('40px Noty'); } catch { /* nic */ }
   hlidejRadu();
   domu();

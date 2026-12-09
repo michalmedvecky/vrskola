@@ -199,7 +199,7 @@ for (const e of pod) {
   for (const f of e.casti) { ma(existsSync(new URL('../web/muzikal/podcast/' + f, import.meta.url)), 'chybí část podcastu', f); ma(kust.includes('web/muzikal/podcast/' + f), 'část podcastu není v kustomization', f); }
   ma(e.kahoot?.length >= 8 && e.kahoot.every((o) => o.moznosti.length === 4 && new Set(o.moznosti).size === 4 && o.spravne === 0), 'podcast bez Kahootu', e.id);
 }
-for (const f of ['web/muzikal/tv.js', 'web/muzikal/data/tv.json']) ma(kust.includes(f), 'chybí v kustomization', f);
+for (const f of ['web/muzikal/tv.js', 'web/muzikal/podcast.js', 'web/muzikal/data/tv.json']) ma(kust.includes(f), 'chybí v kustomization', f);
 for (const t of k.temata.filter((x) => x.oddil === 'svet')) for (const d of t.dovednosti) ma(t.otazky.filter((o) => o.stitek === d.stitek).length >= 6, 'málo otázek k dovednosti', t.id + '/' + d.id);
 
 // ---------- server API ----------

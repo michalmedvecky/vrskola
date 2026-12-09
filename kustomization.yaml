@@ -327,6 +327,7 @@ configMapGenerator:
       - web/muzikal/vr.js
       - web/muzikal/feed.js
       - web/muzikal/tv.js
+      - web/muzikal/podcast.js
       - web/muzikal/obrazky.js
       - web/muzikal/ukazky.js        # hudební ukázky (témata volných děl) pro Zákulisí
       - web/muzikal/noty.woff2        # podmnožina písma Bravura (SIL OFL) pro notový zápis

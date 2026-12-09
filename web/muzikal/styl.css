@@ -681,3 +681,17 @@ a { color: var(--zlata); }
 .tv-kh-podium div { width: 100px; display: flex; flex-direction: column; align-items: center; gap: 4px; } .tv-kh-podium i { font-style: normal; display: grid; place-items: center; width: 100%; background: #864cbf; border-radius: 8px 8px 0 0; font-size: 1.6em; font-weight: 800; }
 .tv-kh-podium .m1 i { height: 120px; background: #d89e00; } .tv-kh-podium .m2 i { height: 85px; } .tv-kh-podium .m3 i { height: 60px; } .tv-kh-podium .m1 { order: 2; } .tv-kh-podium .m2 { order: 1; } .tv-kh-podium .m3 { order: 3; }
 .tv-kh-podium .ja b { color: #ffcf4d; }
+
+/* Podcasty Za oponou – samostatná sekce */
+.podcasty-sekce h2 { margin-bottom: 4px; }
+.pod-banner { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; margin: 8px 0 12px; padding: 10px 14px 10px 10px; border-radius: 18px; border: none; color: #fff; font: inherit; cursor: pointer;
+  background: linear-gradient(120deg, #1e1b4b, #6d28d9 55%, #e11d48); box-shadow: 0 6px 20px rgba(109, 40, 217, .35); }
+.pod-banner b { display: block; font-size: 1.1em; } .pod-banner small { opacity: .92; } .pod-banner .pr-stav { margin-left: auto; }
+.pod-banner-cover { flex: none; position: relative; width: 56px; height: 56px; border-radius: 10px; background: linear-gradient(135deg, #111, #4c1d95 60%, #e11d48); display: flex; align-items: flex-end; padding: 5px; box-sizing: border-box; overflow: hidden; }
+.pod-banner-cover b { font-size: .55em !important; line-height: 1; color: #ffcf4d; } .pod-banner-cover i { position: absolute; right: 3px; top: 2px; font-style: normal; font-size: 1.1em; }
+.pod-app { max-width: 760px; }
+.pod-logo i { background: linear-gradient(135deg, #6d28d9, #e11d48); width: 30px; height: 30px; border-radius: 50%; font-size: .85em; }
+.pod-hero { display: flex; gap: 18px; align-items: flex-end; margin: 14px 4px 20px; padding: 16px; border-radius: 20px; background: linear-gradient(180deg, rgba(109, 40, 217, .55), rgba(109, 40, 217, 0)); }
+.pod-hero h1 { margin: 2px 0 6px; font-size: 2.2em; letter-spacing: -.02em; } .pod-hero small { font-weight: 700; letter-spacing: .1em; opacity: .8; } .pod-hero p { margin: 0 0 6px; opacity: .9; }
+.pod-hero .pod-cisla { opacity: .7; font-size: .9em; }
+@media (max-width: 600px) { .pod-hero { flex-direction: column; align-items: flex-start; } .pod-hero .tv-pod-cover.velky { width: 150px; height: 150px; } }
