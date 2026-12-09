@@ -36,32 +36,39 @@ async function nactiJson(cesta) {
   return r.json();
 }
 
-// odmeny.zdroj = adresa (náš server), která vrátí { dily: [{ nazev, ep, video }] }. Když odpoví, komnaty dostanou
-// díly z domácího serveru a přehrají se přímo ve hře; když ne, zůstanou odkazy na ČT z odmeny.komnaty.
-async function pripojPohadky() {
-  try {
-    const ctrl = new AbortController(); const t = setTimeout(() => ctrl.abort(), 4000);
-    const r = await fetch(odmeny.zdroj, { cache: 'no-cache', signal: ctrl.signal }); clearTimeout(t);
-    if (!r.ok) return;
-    const vse = (await r.json()).dily || [];
-    // od = kolik prvních dílů se přeskočí (už viděné); komnat je pak stejně jako v odmeny.json
-    const od = odmeny.od || 0;
-    const dily = vse.slice(od, od + (odmeny.komnaty?.length || vse.length));
-    if (!dily.length) return;
-    const puvodni = odmeny.komnaty || [];
-    odmeny.komnaty = dily.map((d, i) => ({
-      nazev: d.nazev || puvodni[i]?.nazev || `Díl ${i + 1}`,
-      popisek: `${odmeny.serial || 'Díl'} ${d.ep ?? od + i + 1}`,
-      soubor: d.video,
-      odkaz: puvodni[i]?.odkaz,
-    }));
-  } catch { /* domácí server nedostupný → odkazy na ČT */ }
+// odmeny.zdroj = adresa (náš server), která vrátí { dily: [{ nazev, ep, video }] }. Komnaty dostanou díly z domácího
+// úložiště a přehrají se přímo ve hře. Načítá se na pozadí (start hry nezdržuje) a při otevření komnat se počká, případně
+// zkusí znovu. Odkazy na ČT se nepoužívají (u nás nefungují), z odmeny.komnaty se berou jen názvy a počet komnat.
+let pohadkyNacitani = null, pohadkyOk = false;
+function pripojPohadky() {
+  if (pohadkyOk || !odmeny?.zdroj) return Promise.resolve();
+  pohadkyNacitani ||= (async () => {
+    try {
+      const r = await fetch(odmeny.zdroj, { cache: 'no-cache', signal: AbortSignal.timeout?.(20000) });
+      if (!r.ok) return;
+      const vse = (await r.json()).dily || [];
+      if (!vse.length) return;
+      // od = kolik prvních dílů se přeskočí (už viděné). Když jich v úložišti tolik není, vezmou se poslední dostupné.
+      const od = odmeny.od || 0, pocet = odmeny.komnaty?.length || vse.length;
+      let zac = od;
+      if (zac >= vse.length) zac = Math.max(0, vse.length - pocet);
+      const dily = vse.slice(zac, zac + pocet);
+      const puvodni = odmeny.komnaty || [];
+      odmeny.komnaty = dily.map((d, i) => ({
+        nazev: d.nazev || puvodni[i]?.nazev || `Díl ${zac + i + 1}`,
+        popisek: `${odmeny.serial || 'Díl'} ${d.ep ?? zac + i + 1}`,
+        soubor: d.video,
+      }));
+      pohadkyOk = true;
+    } catch { /* domácí server teď neodpověděl → zkusí se znovu při otevření komnat */ } finally { pohadkyNacitani = null; }
+  })();
+  return pohadkyNacitani;
 }
 
 async function nactiData() {
   [mapyIndex, ukolyIndex, odmeny] = await Promise.all([nactiJson('data/mapy.json'), nactiJson('data/ukoly.json'),
     nactiJson('data/odmeny.json').catch(() => null)]); // komnaty hradu jsou nepovinné
-  if (odmeny?.zdroj) await pripojPohadky(); // díly z domácího serveru, nesmí zdržet start hry
+  if (odmeny?.zdroj) pripojPohadky(); // díly z domácího úložiště, na pozadí (nesmí zdržet start hry)
   const idMapy = params.get('mapa') || stav.nastaveni.mapa;
   const m = mapyIndex.mapy.find((x) => x.id === idMapy) || mapyIndex.mapy[0];
   stav.nastaveni.mapa = m.id;
@@ -368,7 +375,11 @@ function prepniRaduKomnat() {
 }
 const otevrenychKomnat = () => Math.max(0, Math.min(stav.hradu - (stav.komnatyZaklad || 0), odmeny.komnaty.length));
 // nova = číslo právě odemčené komnaty (zvýrazní se), pak = co dělat po zavření (nové kolo)
-function komnaty(nova = 0, pak = null) {
+async function komnaty(nova = 0, pak = null) {
+  if (odmeny?.zdroj && !pohadkyOk) {
+    otevriPanel(div('pribeh', '🐰 Otevírám komnaty…'), { zavritelny: false });
+    await pripojPohadky();
+  }
   const obal = div('komnaty');
   obal.append(div('nadpis', odmeny.nazev || 'Komnaty hradu'));
   if (odmeny.popis) obal.append(div('pribeh male', odmeny.popis));
@@ -426,6 +437,14 @@ function kino(kom) {
     });
   } else if (kom.video) {
     k.innerHTML = lista + `<div class="kino-platno"><iframe src="${kom.video}" title="${kom.nazev}" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>`;
+  } else if (odmeny?.zdroj) {
+    k.innerHTML = lista + `<div class="kino-sal"><div class="kino-tv">📺</div>
+        <p class="kino-stav">Pohádky z domácího úložiště se teď nepodařilo načíst. 😕<br>Zkus to za chvíli.</p>
+        <button class="tl velke hlavni kino-znovu">↻ Zkusit znovu</button></div>`;
+    k.querySelector('.kino-znovu').onclick = async () => {
+      zvuk.klik(); k.querySelector('.kino-stav').textContent = 'Zkouším…';
+      await pripojPohadky(); zavri(); komnaty();
+    };
   } else {
     const pust = () => {
       const w = Math.round(Math.min(screen.availWidth * 0.9, 1280)), h = Math.round(Math.min(screen.availHeight * 0.9, 800));
