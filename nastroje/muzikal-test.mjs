@@ -59,7 +59,7 @@ ma(o.svg.startsWith('<svg') && o.sloupce.length >= 4, 'osnova');
 
 // ---------- data kurzu ----------
 const oddily = new Set(k.oddily.map((x) => x.id));
-ma(k.temata.length === 14, 'čekám 14 témat', k.temata.length);
+ma(k.temata.length === 17, 'čekám 17 témat', k.temata.length);
 const ids = new Set();
 for (const t of k.temata) {
   if (ids.has(t.id)) chyba('duplicitní téma', t.id); ids.add(t.id);
@@ -179,6 +179,20 @@ for (const [id, f] of Object.entries(fotky)) {
   ma(f.autor && f.zdroj && f.licence && f.hesla, 'fotka bez autora/zdroje/hesel', id);
   ma(kust.includes('web/muzikal/fotky/' + f.soubor), 'fotka není v kustomization', f.soubor);
 }
+// MuzikálTV: každé video má platné YouTube id, téma, dovednost, výklad a 3 otázky se 4 možnostmi
+const tvd = JSON.parse(readFileSync(new URL('../web/muzikal/data/tv.json', import.meta.url), 'utf8')).videa;
+const tvIds = new Set(), ytIds = new Set();
+for (const v of tvd) {
+  ma(!tvIds.has(v.id), 'duplicitní video', v.id); tvIds.add(v.id);
+  ma(/^[\w-]{11}$/.test(v.yt) && !ytIds.has(v.yt), 'špatné nebo duplicitní YouTube id', v.id); ytIds.add(v.yt);
+  const t = k.temata.find((x) => x.id === v.tid);
+  ma(t && t.oddil === 'svet' && t.dovednosti.some((d) => d.id === v.did), 'video bez platného tématu/dovednosti', v.id);
+  ma(v.nazev && v.kanal && v.uvod && v.vsimni?.length >= 2 && v.zapamatuj?.length >= 2, 'video bez výkladu', v.id);
+  ma(v.otazky?.length === 3 && v.otazky.every((o) => o.moznosti.length === 4 && new Set(o.moznosti).size === 4 && o.spravne === 0 && o.vysvetleni), 'video bez 3 otázek', v.id);
+}
+for (const tid of ['muzikaly', 'sceny', 'herci']) ma(tvd.filter((v) => v.tid === tid).length >= 5, 'málo videí k tématu', tid);
+for (const f of ['web/muzikal/tv.js', 'web/muzikal/data/tv.json']) ma(kust.includes(f), 'chybí v kustomization', f);
+for (const t of k.temata.filter((x) => x.oddil === 'svet')) for (const d of t.dovednosti) ma(t.otazky.filter((o) => o.stitek === d.stitek).length >= 6, 'málo otázek k dovednosti', t.id + '/' + d.id);
 
 // ---------- server API ----------
 const dir = mkdtempSync(join(tmpdir(), 'muzikal-'));

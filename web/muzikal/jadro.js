@@ -215,6 +215,7 @@ export const PORADI = {
   test: ['noty', 'stupnice', 'intervaly', 'takt', 'kvintakordy', 'septakord', 'diktat'],
   nauka: ['ton', 'nazvoslovi', 'rytmus', 'sluch', 'hlasy'],
   dejiny: ['skladatele', 'kultura'],
+  svet: ['muzikaly', 'sceny', 'herci'],
 };
 export function doporuceneTema(st, kurz, oddil, kdy = dnes()) {
   for (const id of PORADI[oddil]) { const t = kurz.tema(id); if (t && porozumeni(st, t, kdy) < 70) return t; }
@@ -225,7 +226,7 @@ export function dnesniProgram(st, kurz, kdy = dnes()) {
   if (!st.dny[kdy]?.rozcvicka) p.push({ typ: 'rozcvicka' });
   p.push({ typ: 'tema', tema: doporuceneTema(st, kurz, 'test', kdy) });
   const den = dnyMezi('2026-01-01', kdy);
-  p.push({ typ: 'tema', tema: doporuceneTema(st, kurz, den % 3 === 2 ? 'dejiny' : 'nauka', kdy) });
+  p.push({ typ: 'tema', tema: doporuceneTema(st, kurz, den % 3 === 2 ? (den % 6 === 5 ? 'svet' : 'dejiny') : 'nauka', kdy) });
   const posledni = st.generalky[0];
   if (pripravenost(st, kurz, kdy) >= 45 && (!posledni || dnyMezi(posledni.kdy, kdy) >= 4)) p.push({ typ: 'generalka' });
   return p;
@@ -269,6 +270,8 @@ export function sluc(a, b) {
   const g = new Map();
   for (const x of [...(a.generalky || []), ...(b.generalky || [])]) g.set(x.t, x);
   out.generalky = [...g.values()].sort((p, q) => q.t - p.t).slice(0, 30);
+  out.tv = { v: { ...a.tv?.v }, odber: { ...a.tv?.odber, ...b.tv?.odber }, like: { ...a.tv?.like, ...b.tv?.like } };
+  for (const [k, v] of Object.entries(b.tv?.v || {})) { const p = out.tv.v[k] || {}; out.tv.v[k] = { hrano: [p.hrano, v.hrano].filter(Boolean).sort()[0], hotovo: [p.hotovo, v.hotovo].filter(Boolean).sort()[0], ok: Math.max(p.ok || 0, v.ok || 0) }; }
   out.zakulisi = { ulozene: { ...a.zakulisi?.ulozene, ...b.zakulisi?.ulozene }, stories: { ...a.zakulisi?.stories } };
   for (const [k, v] of Object.entries(b.zakulisi?.stories || {})) if (!out.zakulisi.stories[k] || out.zakulisi.stories[k] < v) out.zakulisi.stories[k] = v;
   out.zmeneno = Math.max(a.zmeneno || 0, b.zmeneno || 0);

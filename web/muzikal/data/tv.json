@@ -1,0 +1,1487 @@
+{
+ "poznamka": "Videa z YouTube (hlavně oficiální kanály, ověřeno přes oEmbed 2026-12-09). Přehrávají se přes youtube-nocookie.com.",
+ "videa": [
+  {
+   "id": "ws-trailer",
+   "yt": "ZnM6ag2cics",
+   "nazev": "West Side Story: Romeo a Julie v New Yorku",
+   "puvodni": "West Side Story | New Official Trailer",
+   "kanal": "20th Century Studios",
+   "tid": "muzikaly",
+   "did": "svet",
+   "cesko": false,
+   "oficialni": true,
+   "uvod": "Trailer k filmu Stevena Spielberga (2021). Muzikál ale vznikl už v roce 1957 na Broadwayi: hudba <b>Leonard Bernstein</b>, texty <b>Stephen Sondheim</b>, tance <b>Jerome Robbins</b>. Příběh je Shakespearův <b>Romeo a Julie</b> přenesený do New Yorku 50. let.",
+   "vsimni": [
+    "Dva gangy – <b>Jets</b> (Američané) a <b>Sharks</b> (Portoričané) – místo Monteků a Kapuletů.",
+    "Tanec tu nahrazuje rvačky: choreografie vypráví příběh stejně jako slova.",
+    "Uslyšíš melodie písní <i>Maria</i>, <i>Tonight</i> nebo <i>America</i>."
+   ],
+   "zapamatuj": [
+    "West Side Story = 1957, Bernstein + Sondheim + Robbins.",
+    "Předloha: Romeo a Julie.",
+    "Film z roku 1961 získal 10 Oscarů, nový film natočil Spielberg (2021)."
+   ],
+   "otazky": [
+    {
+     "text": "Jakou předlohu má West Side Story?",
+     "moznosti": [
+      "Romeo a Julie",
+      "Hamlet",
+      "Bídníci",
+      "Popelka"
+     ],
+     "spravne": 0,
+     "vysvetleni": "Shakespearova tragédie přenesená do New Yorku."
+    },
+    {
+     "text": "Kdo složil hudbu k West Side Story?",
+     "moznosti": [
+      "Leonard Bernstein",
+      "Andrew Lloyd Webber",
+      "Karel Svoboda",
+      "Elton John"
+     ],
+     "spravne": 0,
+     "vysvetleni": "Texty písní napsal Stephen Sondheim."
+    },
+    {
+     "text": "Jak se jmenují dva soupeřící gangy?",
+     "moznosti": [
+      "Jets a Sharks",
+      "Montekové a Kapuleti",
+      "Kočky a psi",
+      "Červení a modří"
+     ],
+     "spravne": 0,
+     "vysvetleni": "Jets jsou američtí kluci, Sharks Portoričané."
+    }
+   ]
+  },
+  {
+   "id": "sound-doremi",
+   "yt": "jITsImZdlMQ",
+   "nazev": "Do-Re-Mi: hudební nauka v muzikálu",
+   "puvodni": "\"Do-Re-Mi\" – The Sound of Music (1965)",
+   "kanal": "Rodgers & Hammerstein",
+   "tid": "muzikaly",
+   "did": "svet",
+   "cesko": false,
+   "oficialni": true,
+   "uvod": "Scéna z filmu <b>Za zvuků hudby</b> (1965). Vychovatelka Maria (<b>Julie Andrews</b>) učí děti rodiny von Trappových zpívat – a vysvětluje jim <b>solmizaci</b>: do, re, mi, fa, sol, la, ti (si), do. Přesně to se hodí i k přijímačkám!",
+   "vsimni": [
+    "Každá slabika = jeden stupeň stupnice. Do je základní tón (v C dur je to c).",
+    "Všimni si, jak děti zpívají stupnici nahoru a dolů – to je <b>stupnice C dur</b>.",
+    "Muzikál napsali <b>Rodgers a Hammerstein</b>, autoři i Oklahomy!."
+   ],
+   "zapamatuj": [
+    "Za zvuků hudby: Broadway 1959, film 1965, Salcburk.",
+    "Solmizace: do re mi fa sol la ti/si do.",
+    "Marii hrála Julie Andrews (i Mary Poppins)."
+   ],
+   "otazky": [
+    {
+     "text": "Co je solmizace?",
+     "moznosti": [
+      "pojmenování stupňů stupnice slabikami do, re, mi…",
+      "druh tance",
+      "italské tempo",
+      "zápis rytmu"
+     ],
+     "spravne": 0,
+     "vysvetleni": "Do, re, mi, fa, sol, la, ti (si), do."
+    },
+    {
+     "text": "Kdo hraje Marii ve filmu Za zvuků hudby?",
+     "moznosti": [
+      "Julie Andrews",
+      "Idina Menzel",
+      "Lucie Bílá",
+      "Sarah Brightman"
+     ],
+     "spravne": 0,
+     "vysvetleni": "Julie Andrews je i Mary Poppins."
+    },
+    {
+     "text": "Kde se odehrává Za zvuků hudby?",
+     "moznosti": [
+      "v Salcburku",
+      "v New Yorku",
+      "v Londýně",
+      "v Praze"
+     ],
+     "spravne": 0,
+     "vysvetleni": "Rakouské Alpy, rodina von Trappových."
+    }
+   ]
+  },
+  {
+   "id": "jcs-supper",
+   "yt": "HbydQ4HHho8",
+   "nazev": "Jesus Christ Superstar: rocková opera",
+   "puvodni": "'The Last Supper' in Jesus Christ Superstar",
+   "kanal": "The Shows Must Go On!",
+   "tid": "muzikaly",
+   "did": "pojmy",
+   "cesko": false,
+   "oficialni": true,
+   "uvod": "<b>Jesus Christ Superstar</b> (1971) napsali <b>Andrew Lloyd Webber</b> (hudba) a <b>Tim Rice</b> (texty). Nejdřív vyšel jako album, až pak šel na jeviště. Je to <b>rocková opera</b>: rocková kapela místo klasického orchestru a celý příběh se zpívá.",
+   "vsimni": [
+    "Poslední večeře – Ježíš ví, že ho Jidáš zradí.",
+    "Žádné mluvené scény: dialog se zpívá (sung-through).",
+    "V Česku muzikál odstartoval v roce 1994 v divadle Spirála muzikálový boom."
+   ],
+   "zapamatuj": [
+    "Rocková opera = rock + všechno zpívané.",
+    "Webber + Rice, 1971 (album 1970).",
+    "Česká premiéra 1994, divadlo Spirála."
+   ],
+   "otazky": [
+    {
+     "text": "Proč je Jesus Christ Superstar rocková opera?",
+     "moznosti": [
+      "hraje rocková kapela a celý příběh se zpívá",
+      "hraje se v opeře",
+      "zpívají v ní jen operní pěvci",
+      "nemá žádnou hudbu"
+     ],
+     "spravne": 0,
+     "vysvetleni": "Rock + sung-through."
+    },
+    {
+     "text": "Kdo napsal Jesus Christ Superstar?",
+     "moznosti": [
+      "Webber a Rice",
+      "Suchý a Šlitr",
+      "Rodgers a Hammerstein",
+      "Bernstein a Sondheim"
+     ],
+     "spravne": 0,
+     "vysvetleni": "Andrew Lloyd Webber a Tim Rice."
+    },
+    {
+     "text": "Kde se JCS česky hrál od roku 1994?",
+     "moznosti": [
+      "v divadle Spirála",
+      "v Národním divadle",
+      "v Rudolfinu",
+      "na Broadwayi"
+     ],
+     "spravne": 0,
+     "vysvetleni": "Odstartoval český muzikálový boom 90. let."
+    }
+   ]
+  },
+  {
+   "id": "cats-memory",
+   "yt": "_je-rRo6zvY",
+   "nazev": "Memory: nejslavnější píseň z Cats",
+   "puvodni": "Elaine Paige performs 'Memory' from Cats",
+   "kanal": "Cats The Musical",
+   "tid": "muzikaly",
+   "did": "svet",
+   "cesko": false,
+   "oficialni": true,
+   "uvod": "<b>Cats</b> (Londýn 1981) složil Andrew Lloyd Webber na <b>básně T. S. Eliota</b> o kočkách. Píseň <i>Memory</i> zpívá stará kočka <b>Grizabella</b>, která vzpomíná na slavné časy. Zpívá ji <b>Elaine Paige</b> – první Grizabella vůbec.",
+   "vsimni": [
+    "Melodie začíná tiše a postupně graduje – sleduj, jak roste dynamika (od <i>p</i> k <i>ff</i>).",
+    "Cats nemá skoro žádný mluvený text – je to <b>sung-through</b> a hlavně taneční muzikál.",
+    "V Londýně se hrál 21 let."
+   ],
+   "zapamatuj": [
+    "Cats = Webber, 1981, básně T. S. Eliota.",
+    "Memory zpívá Grizabella.",
+    "První Grizabella: Elaine Paige."
+   ],
+   "otazky": [
+    {
+     "text": "Podle čeho vznikl muzikál Cats?",
+     "moznosti": [
+      "podle básní T. S. Eliota",
+      "podle filmu",
+      "podle pohádky",
+      "podle opery"
+     ],
+     "spravne": 0,
+     "vysvetleni": "Kniha o šikovných kočkách."
+    },
+    {
+     "text": "Kdo v Cats zpívá Memory?",
+     "moznosti": [
+      "kočka Grizabella",
+      "Fantom",
+      "Jean Valjean",
+      "Elphaba"
+     ],
+     "spravne": 0,
+     "vysvetleni": "Stará kočka, která vzpomíná."
+    },
+    {
+     "text": "Co se v Memory děje s dynamikou?",
+     "moznosti": [
+      "postupně sílí – graduje",
+      "je pořád stejně tichá",
+      "je pořád fortissimo",
+      "hudba nehraje"
+     ],
+     "spravne": 0,
+     "vysvetleni": "Gradace = postupné zesilování a vypětí."
+    }
+   ]
+  },
+  {
+   "id": "lesmis-people",
+   "yt": "PUlQNsl4Qvk",
+   "nazev": "Bídníci: Slyšíš lid, jak zpívá?",
+   "puvodni": "Les Misérables Cast – Do You Hear The People Sing?",
+   "kanal": "Les Misérables (VEVO)",
+   "tid": "muzikaly",
+   "did": "svet",
+   "cesko": false,
+   "oficialni": true,
+   "uvod": "<b>Bídníci</b> (Les Misérables) – hudba <b>Claude-Michel Schönberg</b>, text Alain Boublil, podle románu <b>Victora Huga</b>. Premiéra v Paříži 1980, světová slava od Londýna 1985. Je to nejdéle hraný muzikál West Endu. Píseň zpívají studenti na barikádách v Paříži roku 1832.",
+   "vsimni": [
+    "Pochodový rytmus – sudý takt, jako by šli vojáci.",
+    "Píseň se vrací na konci muzikálu: hudební motiv spojuje celý příběh.",
+    "Hlavní hrdina Jean Valjean, bývalý trestanec, ho pronásleduje inspektor Javert."
+   ],
+   "zapamatuj": [
+    "Bídníci = Schönberg + Boublil, podle Huga.",
+    "Paříž 1980, Londýn 1985, nejdéle hraný ve West Endu.",
+    "Česká premiéra 1992."
+   ],
+   "otazky": [
+    {
+     "text": "Podle kterého románu vznikli Bídníci?",
+     "moznosti": [
+      "Victora Huga",
+      "Charlese Dickense",
+      "Karla Čapka",
+      "Julese Verna"
+     ],
+     "spravne": 0,
+     "vysvetleni": "Les Misérables, 1862."
+    },
+    {
+     "text": "Kdo složil hudbu k Bídníkům?",
+     "moznosti": [
+      "Claude-Michel Schönberg",
+      "Andrew Lloyd Webber",
+      "Leonard Bernstein",
+      "Karel Svoboda"
+     ],
+     "spravne": 0,
+     "vysvetleni": "Text Alain Boublil."
+    },
+    {
+     "text": "Jaký rytmus má píseň Do You Hear The People Sing?",
+     "moznosti": [
+      "pochodový, v sudém taktu",
+      "valčíkový, ve 3/4",
+      "bez rytmu",
+      "jazzový swing"
+     ],
+     "spravne": 0,
+     "vysvetleni": "Studenti pochodují na barikády."
+    }
+   ]
+  },
+  {
+   "id": "lesmis-film",
+   "yt": "1q82twrdr0U",
+   "nazev": "Bídníci ve filmu (2012)",
+   "puvodni": "Les Misérables | Do You Hear the People Sing?",
+   "kanal": "Universal Pictures",
+   "tid": "herci",
+   "did": "svet",
+   "cesko": false,
+   "oficialni": true,
+   "uvod": "Film Toma Hoopera z roku 2012. Herci zpívali <b>naživo přímo při natáčení</b> – ne do playbacku, jak bývá zvykem. Jeana Valjeana hraje <b>Hugh Jackman</b>, Javerta Russell Crowe a Fantine Anne Hathaway (dostala Oscara).",
+   "vsimni": [
+    "Zpěv naživo zní jinak než studiová nahrávka: víc emocí, ale i dech a šepot.",
+    "Porovnej s divadelní verzí – ve filmu jsou detailní záběry tváří, na jevišti musí herec „dohrát“ až na poslední balkon.",
+    "Hugh Jackman je také držitel ceny Tony z Broadwaye."
+   ],
+   "zapamatuj": [
+    "Film Bídníci 2012: zpívalo se naživo při natáčení.",
+    "Valjean = Hugh Jackman.",
+    "Divadlo vs. film: na jevišti musí být gesto a hlas větší."
+   ],
+   "otazky": [
+    {
+     "text": "Co bylo zvláštní na natáčení filmu Bídníci (2012)?",
+     "moznosti": [
+      "herci zpívali naživo přímo před kamerou",
+      "film byl němý",
+      "zpívali jen v angličtině ze záznamu",
+      "hráli ho loutky"
+     ],
+     "spravne": 0,
+     "vysvetleni": "Většina filmových muzikálů se točí na playback."
+    },
+    {
+     "text": "Kdo hraje Valjeana ve filmu?",
+     "moznosti": [
+      "Hugh Jackman",
+      "Michael Crawford",
+      "Daniel Hůlka",
+      "Elton John"
+     ],
+     "spravne": 0,
+     "vysvetleni": "Známý i jako Wolverine."
+    },
+    {
+     "text": "Proč musí herec na jevišti hrát „větší“ než ve filmu?",
+     "moznosti": [
+      "divák v divadle nevidí detail tváře",
+      "je to předpis",
+      "aby šetřil hlas",
+      "protože nemá mikrofon"
+     ],
+     "spravne": 0,
+     "vysvetleni": "Musí ho pochopit i divák na posledním balkoně."
+    }
+   ]
+  },
+  {
+   "id": "phantom-rah",
+   "yt": "QVLB_D68Bt8",
+   "nazev": "Fantom opery v Royal Albert Hall",
+   "puvodni": "The Phantom of the Opera (Karimloo and Boggess) – Royal Albert Hall",
+   "kanal": "The Phantom of the Opera",
+   "tid": "muzikaly",
+   "did": "svet",
+   "cesko": false,
+   "oficialni": true,
+   "uvod": "<b>Fantom opery</b> (Londýn 1986) – Andrew Lloyd Webber podle románu <b>Gastona Lerouxe</b>. Tajemný Fantom žije v podzemí <b>pařížské Opery</b> a zamiluje se do mladé zpěvačky Christine. Na Broadwayi se hrál 35 let (1988–2023) – nejdéle ze všech. Záznam koncertu k 25. výročí.",
+   "vsimni": [
+    "Varhanní motiv na začátku – sestupná chromatická linka, kterou pozná každý.",
+    "Christine zpívá ve vysokém <b>sopránu</b>, Fantom je <b>tenor/baryton</b> – poslouchej, jak se hlasy střídají.",
+    "Muzikál míchá operní styl s rockem."
+   ],
+   "zapamatuj": [
+    "Fantom opery = Webber, 1986, román Gastona Lerouxe.",
+    "Děj: pařížská Opera, Fantom a Christine.",
+    "Nejdéle hraný muzikál Broadwaye (35 let)."
+   ],
+   "otazky": [
+    {
+     "text": "Kde se odehrává Fantom opery?",
+     "moznosti": [
+      "v pařížské Opeře",
+      "v londýnském metru",
+      "v Praze",
+      "na lodi"
+     ],
+     "spravne": 0,
+     "vysvetleni": "Fantom žije v podzemí pod Operou."
+    },
+    {
+     "text": "Jaký hlas má Christine?",
+     "moznosti": [
+      "soprán",
+      "bas",
+      "alt",
+      "baryton"
+     ],
+     "spravne": 0,
+     "vysvetleni": "Soprán = nejvyšší ženský hlas."
+    },
+    {
+     "text": "Který muzikál se hrál na Broadwayi nejdéle?",
+     "moznosti": [
+      "Fantom opery",
+      "Hamilton",
+      "Wicked",
+      "West Side Story"
+     ],
+     "spravne": 0,
+     "vysvetleni": "1988–2023."
+    }
+   ]
+  },
+  {
+   "id": "phantom-crawford",
+   "yt": "2GtAE01v_os",
+   "nazev": "Michael Crawford: The Music of the Night",
+   "puvodni": "Andrew Lloyd Webber, Michael Crawford – The Music Of The Night (Official Lyric Video)",
+   "kanal": "Andrew Lloyd Webber (VEVO)",
+   "tid": "herci",
+   "did": "svet",
+   "cesko": false,
+   "oficialni": true,
+   "uvod": "<b>Michael Crawford</b> byl úplně první Fantom opery (Londýn 1986, Broadway 1988) a dostal za roli cenu <b>Tony</b>. V písni <i>The Music of the Night</i> Fantom láká Christine do svého světa hudby.",
+   "vsimni": [
+    "Crawford zpívá velmi jemně, až šeptem – <b>pianissimo</b> může být silnější než křik.",
+    "Fráze jsou dlouhé, na jeden nádech: tohle se trénuje na hodinách zpěvu.",
+    "Lyric video = jen text, tak sleduj slova a rýmy."
+   ],
+   "zapamatuj": [
+    "Michael Crawford = první Fantom, cena Tony.",
+    "První Christine: Sarah Brightman.",
+    "Síla výrazu nemusí být v hlasitosti."
+   ],
+   "otazky": [
+    {
+     "text": "Kdo byl první Fantom opery?",
+     "moznosti": [
+      "Michael Crawford",
+      "Hugh Jackman",
+      "Alfie Boe",
+      "Daniel Hůlka"
+     ],
+     "spravne": 0,
+     "vysvetleni": "Londýn 1986."
+    },
+    {
+     "text": "Co znamená pianissimo?",
+     "moznosti": [
+      "velmi slabě",
+      "velmi silně",
+      "zrychlovat",
+      "zpomalovat"
+     ],
+     "spravne": 0,
+     "vysvetleni": "pp = pianissimo."
+    },
+    {
+     "text": "Která zpěvačka byla první Christine?",
+     "moznosti": [
+      "Sarah Brightman",
+      "Idina Menzel",
+      "Lea Salonga",
+      "Elaine Paige"
+     ],
+     "spravne": 0,
+     "vysvetleni": "Pak se proslavila i jako sólová zpěvačka."
+    }
+   ]
+  },
+  {
+   "id": "lionking-360",
+   "yt": "7T57kzGQGto",
+   "nazev": "Lví král: Circle of Life ve 360°",
+   "puvodni": "'Circle of Life' in 360º | THE LION KING on Broadway",
+   "kanal": "Disney On Broadway",
+   "tid": "muzikaly",
+   "did": "svet",
+   "cesko": false,
+   "oficialni": true,
+   "uvod": "Úvod muzikálu <b>Lví král</b> natočený 360° kamerou – můžeš se rozhlížet po jevišti i hledišti (táhni prstem nebo myší). Režisérka <b>Julie Taymor</b> vymyslela masky a loutky, ve kterých je pořád vidět herec. Jako první žena dostala cenu Tony za režii muzikálu (1998).",
+   "vsimni": [
+    "Zvířata přicházejí uličkami mezi diváky – divadlo „obklopí“ publikum.",
+    "Herec ovládá loutku a zároveň hraje tváří – vidíš oba najednou.",
+    "Úvodní zpěv je v africkém jazyce zulu."
+   ],
+   "zapamatuj": [
+    "Lví král na Broadwayi 1997, režie Julie Taymor.",
+    "Písně Elton John a Tim Rice.",
+    "Masky a loutky, herec zůstává vidět."
+   ],
+   "otazky": [
+    {
+     "text": "Kdo režíroval Lvího krále na Broadwayi?",
+     "moznosti": [
+      "Julie Taymor",
+      "Steven Spielberg",
+      "Walt Disney",
+      "Andrew Lloyd Webber"
+     ],
+     "spravne": 0,
+     "vysvetleni": "První žena s Tony za režii muzikálu."
+    },
+    {
+     "text": "Co je zvláštní na kostýmech zvířat?",
+     "moznosti": [
+      "herec je vidět i s loutkou nebo maskou",
+      "herci jsou úplně schovaní",
+      "hrají skutečná zvířata",
+      "jsou jen promítnutá"
+     ],
+     "spravne": 0,
+     "vysvetleni": "Divák vidí zvíře i člověka zároveň."
+    },
+    {
+     "text": "Kdo napsal písně ke Lvímu králi?",
+     "moznosti": [
+      "Elton John a Tim Rice",
+      "Suchý a Šlitr",
+      "ABBA",
+      "Bernstein a Sondheim"
+     ],
+     "spravne": 0,
+     "vysvetleni": "Například Can You Feel the Love Tonight."
+    }
+   ]
+  },
+  {
+   "id": "mammamia-we",
+   "yt": "JkDKyo0JiuA",
+   "nazev": "Mamma Mia!: jukebox muzikál",
+   "puvodni": "Mamma Mia! | West End Trailer",
+   "kanal": "Official London Theatre",
+   "tid": "muzikaly",
+   "did": "pojmy",
+   "cesko": false,
+   "oficialni": true,
+   "uvod": "<b>Mamma Mia!</b> (Londýn 1999) je typický <b>jukebox muzikál</b>: nové hudby se nesložilo nic, příběh je postavený na hitech švédské skupiny <b>ABBA</b> (Benny Andersson a Björn Ulvaeus). Sophie na řeckém ostrově zjistí, že může mít tři možné tatínky.",
+   "vsimni": [
+    "Známé písně dostaly nový smysl – zpívají je postavy v příběhu.",
+    "Trailer = krátká upoutávka, ukazuje nejlepší momenty.",
+    "Česky se Mamma Mia! hrála třeba v Městském divadle Brno."
+   ],
+   "zapamatuj": [
+    "Jukebox muzikál = příběh z existujících hitů.",
+    "Mamma Mia! = písně ABBA, Londýn 1999.",
+    "Hraje se ve West Endu dodnes."
+   ],
+   "otazky": [
+    {
+     "text": "Proč je Mamma Mia! jukebox muzikál?",
+     "moznosti": [
+      "používá známé hity skupiny ABBA",
+      "hraje se v hrací skříni",
+      "nemá zpěv",
+      "je jen pro děti"
+     ],
+     "spravne": 0,
+     "vysvetleni": "Jukebox = hrací automat na desky."
+    },
+    {
+     "text": "Ze které země je skupina ABBA?",
+     "moznosti": [
+      "ze Švédska",
+      "z Řecka",
+      "z Anglie",
+      "z USA"
+     ],
+     "spravne": 0,
+     "vysvetleni": "Děj se odehrává v Řecku, ABBA je švédská."
+    },
+    {
+     "text": "Kde se Mamma Mia! hraje dodnes?",
+     "moznosti": [
+      "ve West Endu v Londýně",
+      "jen v Praze",
+      "nikde",
+      "jen v kině"
+     ],
+     "spravne": 0,
+     "vysvetleni": "Premiéra 1999."
+    }
+   ]
+  },
+  {
+   "id": "wicked-dg",
+   "yt": "AoON1CyhQAM",
+   "nazev": "Wicked: Defying Gravity",
+   "puvodni": "\"Defying Gravity\" – Wicked 20th Anniversary Edition",
+   "kanal": "WICKED the Musical",
+   "tid": "muzikaly",
+   "did": "svet",
+   "cesko": false,
+   "oficialni": true,
+   "uvod": "<b>Wicked</b> (Broadway 2003, hudba <b>Stephen Schwartz</b>) vypráví, co se dělo před <i>Čarodějem ze země Oz</i>: přátelství zelené <b>Elphaby</b> (později „Zlá čarodějka ze západu“) a <b>Glindy</b>. <i>Defying Gravity</i> zakončuje 1. jednání – Elphaba se rozhodne jít vlastní cestou a vzlétne.",
+   "vsimni": [
+    "Konec 1. jednání = největší efekt a nejvyšší tón, aby diváci šli na přestávku nadšení.",
+    "Píseň graduje až k <b>beltingu</b> – silnému „volání“ hrudním hlasem typickému pro muzikál.",
+    "První Elphabou byla Idina Menzel (Tony 2004)."
+   ],
+   "zapamatuj": [
+    "Wicked = Stephen Schwartz, 2003, předehra k Čaroději ze země Oz.",
+    "Elphaba a Glinda.",
+    "Belting = silný muzikálový zpěv hrudním rejstříkem."
+   ],
+   "otazky": [
+    {
+     "text": "O čem je Wicked?",
+     "moznosti": [
+      "o čarodějkách ze země Oz",
+      "o pirátech",
+      "o upírovi",
+      "o kočkách"
+     ],
+     "spravne": 0,
+     "vysvetleni": "Elphaba a Glinda."
+    },
+    {
+     "text": "Co je belting?",
+     "moznosti": [
+      "silný muzikálový zpěv hrudním hlasem",
+      "tichý šepot",
+      "tleskání do rytmu",
+      "hra na bicí"
+     ],
+     "spravne": 0,
+     "vysvetleni": "Typický zvuk muzikálových hitů."
+    },
+    {
+     "text": "Proč je velká píseň na konci 1. jednání?",
+     "moznosti": [
+      "aby diváci šli na přestávku nadšení",
+      "protože herci odcházejí domů",
+      "je to náhoda",
+      "aby se šetřilo"
+     ],
+     "spravne": 0,
+     "vysvetleni": "Tzv. act one finale."
+    }
+   ]
+  },
+  {
+   "id": "hamilton-clip",
+   "yt": "hrGwCJQoeVo",
+   "nazev": "Hamilton: historie jako hip-hop",
+   "puvodni": "\"Alexander Hamilton\" Clip | Hamilton | Disney+",
+   "kanal": "Disney",
+   "tid": "muzikaly",
+   "did": "svet",
+   "cesko": false,
+   "oficialni": true,
+   "uvod": "<b>Hamilton</b> (2015) napsal <b>Lin-Manuel Miranda</b> podle životopisu jednoho ze zakladatelů USA. Vypráví ho <b>rapem a hip-hopem</b> a bělošské otce zakladatele hrají herci různého původu. Získal 11 cen Tony a Pulitzerovu cenu. Tohle je úvodní číslo.",
+   "vsimni": [
+    "Rap = rytmická řeč na hudbu, hodně slov a vnitřních rýmů.",
+    "Postavy se představují jedna po druhé – úvodní číslo představí celý příběh.",
+    "Začal na menší scéně (Off-Broadway), pak přešel na Broadway."
+   ],
+   "zapamatuj": [
+    "Hamilton = Lin-Manuel Miranda, 2015, hip-hop.",
+    "11 cen Tony.",
+    "Začal Off-Broadway."
+   ],
+   "otazky": [
+    {
+     "text": "Jakým stylem je Hamilton napsaný?",
+     "moznosti": [
+      "hip-hop a rap",
+      "opera",
+      "dechovka",
+      "baroko"
+     ],
+     "spravne": 0,
+     "vysvetleni": "Historie vyprávěná rapem."
+    },
+    {
+     "text": "Kdo napsal Hamiltona?",
+     "moznosti": [
+      "Lin-Manuel Miranda",
+      "Andrew Lloyd Webber",
+      "Leonard Bernstein",
+      "Karel Svoboda"
+     ],
+     "spravne": 0,
+     "vysvetleni": "A hrál v něm hlavní roli."
+    },
+    {
+     "text": "Kolik cen Tony Hamilton získal?",
+     "moznosti": [
+      "11",
+      "1",
+      "3",
+      "50"
+     ],
+     "spravne": 0,
+     "vysvetleni": "V roce 2016."
+    }
+   ]
+  },
+  {
+   "id": "dracula-bila",
+   "yt": "UPQL72qruUM",
+   "nazev": "Dracula: Draculova smrt (Lucie Bílá)",
+   "puvodni": "Draculova smrt",
+   "kanal": "Lucie Bílá (oficiální hudební kanál)",
+   "tid": "muzikaly",
+   "did": "cesky",
+   "cesko": true,
+   "oficialni": true,
+   "uvod": "<b>Dracula</b> (1995) je jeden z nejúspěšnějších českých muzikálů. Hudbu složil <b>Karel Svoboda</b> (znáš ho i z pohádek a Noci na Karlštejně), texty <b>Zdeněk Borovec</b>. Draculu hraje <b>Daniel Hůlka</b>, zpívá i <b>Lucie Bílá</b>. Tady je píseň z alba.",
+   "vsimni": [
+    "Je to jen zvuk (album) – soustřeď se na melodii a nástroje.",
+    "Velké orchestrální zvuky + rockové bicí: typický „megamuzikál“ 90. let.",
+    "Svoboda psal melodie, které se dají zazpívat po prvním poslechu."
+   ],
+   "zapamatuj": [
+    "Dracula = 1995, Karel Svoboda + Zdeněk Borovec.",
+    "Dracula = Daniel Hůlka.",
+    "Svoboda také Monte Cristo, Golem, Noc na Karlštejně."
+   ],
+   "otazky": [
+    {
+     "text": "Kdo složil hudbu k Draculovi?",
+     "moznosti": [
+      "Karel Svoboda",
+      "Daniel Landa",
+      "Jaroslav Ježek",
+      "Jiří Šlitr"
+     ],
+     "spravne": 0,
+     "vysvetleni": "Texty Zdeněk Borovec."
+    },
+    {
+     "text": "Kdo hraje Draculu?",
+     "moznosti": [
+      "Daniel Hůlka",
+      "Jiří Suchý",
+      "Hugh Jackman",
+      "Jan Werich"
+     ],
+     "spravne": 0,
+     "vysvetleni": "Od roku 1995."
+    },
+    {
+     "text": "Ve kterém roce měl Dracula premiéru?",
+     "moznosti": [
+      "1995",
+      "1881",
+      "1959",
+      "2020"
+     ],
+     "spravne": 0,
+     "vysvetleni": "Patří k vlně 90. let."
+    }
+   ]
+  },
+  {
+   "id": "krysar-kalich",
+   "yt": "osW2ZAvFeGQ",
+   "nazev": "Krysař v Divadle Kalich",
+   "puvodni": "Krysař – osudový muzikál v Divadle Kalich",
+   "kanal": "Divadlo Kalich",
+   "tid": "sceny",
+   "did": "cr",
+   "cesko": true,
+   "oficialni": true,
+   "uvod": "<b>Krysař</b> (1996) napsal <b>Daniel Landa</b> podle novely <b>Viktora Dyka</b>: tajemný krysař vyžene z Hammelnu krysy píšťalou, ale město mu nezaplatí. V Praze ho dlouhé roky hraje <b>Divadlo Kalich</b> – Krysaře tam hrál i Jan Kříž.",
+   "vsimni": [
+    "Upoutávka divadla: všimni si světel, kouře a scény – v muzikálu je důležitá i technika.",
+    "Landa skládá rockově: kytary a bicí místo orchestru.",
+    "Píšťala krysaře je hudební motiv, který se vrací."
+   ],
+   "zapamatuj": [
+    "Krysař = Daniel Landa, 1996, podle Viktora Dyka.",
+    "Hraje Divadlo Kalich.",
+    "Krysaře v Kalichu hrál i Jan Kříž."
+   ],
+   "otazky": [
+    {
+     "text": "Podle koho napsal Landa Krysaře?",
+     "moznosti": [
+      "Viktora Dyka",
+      "Karla Čapka",
+      "Jana Nerudy",
+      "Aloise Jiráska"
+     ],
+     "spravne": 0,
+     "vysvetleni": "Novela Krysař (1915)."
+    },
+    {
+     "text": "Které divadlo hraje Krysaře?",
+     "moznosti": [
+      "Divadlo Kalich",
+      "Semafor",
+      "Národní divadlo",
+      "Rudolfinum"
+     ],
+     "spravne": 0,
+     "vysvetleni": "Hraje ho už dlouhé roky."
+    },
+    {
+     "text": "Čím krysař odvádí krysy?",
+     "moznosti": [
+      "píšťalou",
+      "bubnem",
+      "kouzelnou hůlkou",
+      "zpěvem sboru"
+     ],
+     "spravne": 0,
+     "vysvetleni": "Píšťala je i hudební motiv muzikálu."
+    }
+   ]
+  },
+  {
+   "id": "noc-predehra",
+   "yt": "nWS6kbMGb54",
+   "nazev": "Noc na Karlštejně: předehra",
+   "puvodni": "Předehra z filmu Noc na Karlštejně",
+   "kanal": "Karel Svoboda (oficiální hudební kanál)",
+   "tid": "muzikaly",
+   "did": "cesky",
+   "cesko": true,
+   "oficialni": true,
+   "uvod": "Filmový muzikál <b>Noc na Karlštejně</b> (1973) podle hry Jaroslava Vrchlického, hudba <b>Karel Svoboda</b>. Tohle je <b>předehra (ouvertura)</b> – orchestrální úvod, který představí hlavní melodie celého filmu. Pojem předehra se objevuje i u přijímaček!",
+   "vsimni": [
+    "Poslouchej, kolik různých melodií se v předehře vystřídá – každá patří k jiné písni.",
+    "Zkus poznat nástroje: smyčce, dřevěné dechy, žestě.",
+    "Na hradě Karlštejn nesměly ženy přespat – o tom je celý příběh."
+   ],
+   "zapamatuj": [
+    "Předehra (ouvertura) = orchestrální úvod s hlavními melodiemi.",
+    "Noc na Karlštejně = film 1973, Karel Svoboda, Vrchlický.",
+    "Filmový muzikál = muzikál natočený pro film."
+   ],
+   "otazky": [
+    {
+     "text": "Co je předehra (ouvertura)?",
+     "moznosti": [
+      "orchestrální úvod s hlavními melodiemi",
+      "poslední píseň",
+      "mluvená scéna",
+      "přestávka"
+     ],
+     "spravne": 0,
+     "vysvetleni": "Hraje se před začátkem děje."
+    },
+    {
+     "text": "Kdo složil hudbu k Noci na Karlštejně?",
+     "moznosti": [
+      "Karel Svoboda",
+      "Bedřich Smetana",
+      "Daniel Landa",
+      "Leoš Janáček"
+     ],
+     "spravne": 0,
+     "vysvetleni": "1973."
+    },
+    {
+     "text": "Podle čí hry vznikla Noc na Karlštejně?",
+     "moznosti": [
+      "Jaroslava Vrchlického",
+      "Karla Čapka",
+      "Václava Havla",
+      "Jana Wericha"
+     ],
+     "spravne": 0,
+     "vysvetleni": "Veselohra z roku 1884."
+    }
+   ]
+  },
+  {
+   "id": "semafor-praminek",
+   "yt": "BicwRNNaV_M",
+   "nazev": "Semafor: Pramínek vlasů",
+   "puvodni": "Semafor – Suchý & Šlitr – Pramínek vlasů (oficiální video)",
+   "kanal": "Supraphon",
+   "tid": "herci",
+   "did": "cesky",
+   "cesko": true,
+   "oficialni": true,
+   "uvod": "<b>Jiří Suchý</b> (texty) a <b>Jiří Šlitr</b> (hudba) založili v roce 1959 divadlo <b>Semafor</b>. Psali hry s písničkami (tzv. text-appeal) a sami v nich hráli – jsou předchůdci českého muzikálu. <i>Pramínek vlasů</i> zpívá Jiří Šlitr.",
+   "vsimni": [
+    "Jednoduchý doprovod klavíru – Šlitr byl výborný pianista.",
+    "Text vypráví příběh, i když je to „jen“ písnička.",
+    "Jiří Suchý hrál v Semaforu ještě ve vysokém věku."
+   ],
+   "zapamatuj": [
+    "Semafor = 1959, Suchý (text) + Šlitr (hudba).",
+    "Herci-autoři: psali i hráli.",
+    "Předchůdce: Osvobozené divadlo (V + W + Ježek)."
+   ],
+   "otazky": [
+    {
+     "text": "Kdo založil Semafor?",
+     "moznosti": [
+      "Jiří Suchý a Jiří Šlitr",
+      "Voskovec a Werich",
+      "Karel Svoboda",
+      "Daniel Landa"
+     ],
+     "spravne": 0,
+     "vysvetleni": "Roku 1959."
+    },
+    {
+     "text": "Kdo v dvojici Suchý–Šlitr skládal hudbu?",
+     "moznosti": [
+      "Jiří Šlitr",
+      "Jiří Suchý",
+      "Jaroslav Ježek",
+      "Karel Svoboda"
+     ],
+     "spravne": 0,
+     "vysvetleni": "Suchý psal texty."
+    },
+    {
+     "text": "Na jaký nástroj hrál Jiří Šlitr?",
+     "moznosti": [
+      "klavír",
+      "housle",
+      "trubku",
+      "bicí"
+     ],
+     "spravne": 0,
+     "vysvetleni": "V písni slyšíš klavírní doprovod."
+    }
+   ]
+  },
+  {
+   "id": "hdk-jak",
+   "yt": "qFmP-wYA1DQ",
+   "nazev": "Jak se dělá muzikál (Hudební divadlo Karlín)",
+   "puvodni": "Jak se dělá muzikál – upoutávka",
+   "kanal": "Hudební divadlo Karlín",
+   "tid": "sceny",
+   "did": "provoz",
+   "cesko": true,
+   "oficialni": true,
+   "uvod": "Upoutávka <b>Hudebního divadla Karlín</b> – největší pražské scény pro operetu a muzikál (budova z roku 1881, původně varieté). Ukazuje, kolik lidí je potřeba, aby vzniklo jedno představení.",
+   "vsimni": [
+    "Kdo všechno pracuje v zákulisí: režisér, choreograf, dirigent, kostyméři, osvětlovači, zvukaři, inspicient…",
+    "Zkoušky začínají bez kostýmů, u klavíru s korepetitorem.",
+    "Orchestr sedí v <b>orchestřišti</b> před jevištěm."
+   ],
+   "zapamatuj": [
+    "HDK = největší pražská muzikálová scéna, Karlín, 1881.",
+    "Muzikál dělají desítky lidí i mimo jeviště.",
+    "Korepetitor, inspicient, choreograf – co dělají?"
+   ],
+   "otazky": [
+    {
+     "text": "Co dělá korepetitor?",
+     "moznosti": [
+      "nacvičuje se zpěváky role u klavíru",
+      "prodává vstupenky",
+      "šije kostýmy",
+      "řídí světla"
+     ],
+     "spravne": 0,
+     "vysvetleni": "Pianista pro zkoušky."
+    },
+    {
+     "text": "Kde v Praze stojí Hudební divadlo Karlín?",
+     "moznosti": [
+      "v Karlíně (Praha 8)",
+      "na Hradčanech",
+      "na Václavském náměstí",
+      "v Brně"
+     ],
+     "spravne": 0,
+     "vysvetleni": "Historická budova z roku 1881."
+    },
+    {
+     "text": "Kdo řídí chod představení (nástupy, světla, oponu)?",
+     "moznosti": [
+      "inspicient",
+      "divák",
+      "uvaděčka",
+      "kritik"
+     ],
+     "spravne": 0,
+     "vysvetleni": "Sedí u inspicientského pultu."
+    }
+   ]
+  },
+  {
+   "id": "mdb-zakulisi",
+   "yt": "xxIpKBesa90",
+   "nazev": "Zákulisí Městského divadla Brno",
+   "puvodni": "MdB TV – Pohled do zákulisí divadla očima Dáši Křížové",
+   "kanal": "Městské divadlo Brno (MdB TV)",
+   "tid": "sceny",
+   "did": "cr",
+   "cesko": true,
+   "oficialni": true,
+   "uvod": "<b>Městské divadlo Brno</b> má vlastní <b>Hudební scénu</b> a stálý muzikálový soubor – herce, kteří hrají muzikály celý rok. Patří k nejznámějším muzikálovým divadlům ve střední Evropě. Herečka provází zákulisím.",
+   "vsimni": [
+    "Šatny, maskérna, sklad kulis – i to je divadlo.",
+    "Stálý soubor = herci jsou v angažmá, divadlo je zaměstnává.",
+    "Zkus si představit, kde budeš jednou stát ty."
+   ],
+   "zapamatuj": [
+    "MdB = Brno, Hudební scéna, stálý muzikálový soubor.",
+    "Angažmá = herec je stálým členem souboru.",
+    "Zákulisí: šatny, maskérna, dílny."
+   ],
+   "otazky": [
+    {
+     "text": "Které divadlo má v Brně Hudební scénu a stálý muzikálový soubor?",
+     "moznosti": [
+      "Městské divadlo Brno",
+      "Národní divadlo Praha",
+      "Semafor",
+      "Divadlo Kalich"
+     ],
+     "spravne": 0,
+     "vysvetleni": "MdB."
+    },
+    {
+     "text": "Co znamená, že je herec v angažmá?",
+     "moznosti": [
+      "je stálým členem souboru divadla",
+      "hraje jen jednou",
+      "je na dovolené",
+      "je divák"
+     ],
+     "spravne": 0,
+     "vysvetleni": "Opak je „host“."
+    },
+    {
+     "text": "Co je maskérna?",
+     "moznosti": [
+      "místnost, kde se herci líčí a dostávají paruky",
+      "sklad kulis",
+      "pokladna",
+      "orchestřiště"
+     ],
+     "spravne": 0,
+     "vysvetleni": "Maskéři z herce udělají postavu."
+    }
+   ]
+  },
+  {
+   "id": "westend-olt",
+   "yt": "stev7d_0z6g",
+   "nazev": "West End: londýnské divadelní srdce",
+   "puvodni": "Official London Theatre brings you the West End!",
+   "kanal": "Official London Theatre",
+   "tid": "sceny",
+   "did": "svet",
+   "cesko": false,
+   "oficialni": true,
+   "uvod": "<b>West End</b> je divadelní čtvrť v <b>Londýně</b> (Theatreland kolem Leicester Square a Covent Garden). Hrají se tam Bídníci, Fantom opery, Mamma Mia!, Lví král… Nejvyšší ocenění jsou <b>Laurence Olivier Awards</b>. Video natočila oficiální organizace londýnských divadel.",
+   "vsimni": [
+    "Kolik slavných muzikálů poznáš na plakátech a ve scénách?",
+    "Divadla jsou stará, často z 19. století, s balkony a lóžemi.",
+    "Broadway (New York) a West End (Londýn) jsou dvě světová centra muzikálu."
+   ],
+   "zapamatuj": [
+    "West End = Londýn, Theatreland.",
+    "Ceny: Laurence Olivier Awards.",
+    "Broadway = New York, ceny Tony."
+   ],
+   "otazky": [
+    {
+     "text": "Ve kterém městě je West End?",
+     "moznosti": [
+      "v Londýně",
+      "v New Yorku",
+      "v Paříži",
+      "ve Vídni"
+     ],
+     "spravne": 0,
+     "vysvetleni": "Theatreland."
+    },
+    {
+     "text": "Jak se jmenují londýnské divadelní ceny?",
+     "moznosti": [
+      "Laurence Olivier Awards",
+      "Tony",
+      "Oscar",
+      "Thálie"
+     ],
+     "spravne": 0,
+     "vysvetleni": "Po herci Laurenci Olivierovi."
+    },
+    {
+     "text": "Která dvě města jsou centry muzikálu?",
+     "moznosti": [
+      "New York a Londýn",
+      "Praha a Brno",
+      "Řím a Madrid",
+      "Tokio a Peking"
+     ],
+     "spravne": 0,
+     "vysvetleni": "Broadway a West End."
+    }
+   ]
+  },
+  {
+   "id": "broadway-oprah",
+   "yt": "bVb-1vwW1nA",
+   "nazev": "This Is Broadway: co je Broadway",
+   "puvodni": "Oprah Winfrey Narrates This Is Broadway Short Film",
+   "kanal": "TheaterMania",
+   "tid": "sceny",
+   "did": "svet",
+   "cesko": false,
+   "oficialni": false,
+   "uvod": "Krátký film, který natočila asociace broadwayských divadel (Broadway League) a namluvila Oprah Winfrey. <b>Broadway</b> = divadelní čtvrť na <b>Manhattanu v New Yorku</b> kolem <b>Times Square</b>, asi 40 divadel s víc než 500 místy. Menší scény jsou Off-Broadway.",
+   "vsimni": [
+    "Times Square – billboardy s muzikály všude kolem.",
+    "Broadway je i byznys: tisíce lidí tu pracují v divadle.",
+    "Nejvyšší ocenění: ceny Tony (od 1947)."
+   ],
+   "zapamatuj": [
+    "Broadway = New York, Manhattan, Times Square.",
+    "Broadway: přes 500 míst, Off-Broadway: 100–499.",
+    "Ceny Tony."
+   ],
+   "otazky": [
+    {
+     "text": "Kde je Broadway?",
+     "moznosti": [
+      "na Manhattanu v New Yorku",
+      "v Londýně",
+      "v Los Angeles",
+      "v Kanadě"
+     ],
+     "spravne": 0,
+     "vysvetleni": "Kolem Times Square."
+    },
+    {
+     "text": "Jak velké musí být broadwayské divadlo?",
+     "moznosti": [
+      "víc než 500 míst",
+      "aspoň 10 míst",
+      "přesně 1000 míst",
+      "nezáleží na tom"
+     ],
+     "spravne": 0,
+     "vysvetleni": "Menší jsou Off-Broadway."
+    },
+    {
+     "text": "Jaké ceny se udílejí za Broadway?",
+     "moznosti": [
+      "Tony",
+      "Olivier",
+      "Thálie",
+      "Grammy"
+     ],
+     "spravne": 0,
+     "vysvetleni": "Od roku 1947."
+    }
+   ]
+  },
+  {
+   "id": "salonga-tony",
+   "yt": "ccjdy79cE8c",
+   "nazev": "Lea Salonga získává cenu Tony",
+   "puvodni": "1991 Tony Awards – Lea Salonga – Best Actress in a Musical",
+   "kanal": "The Tony Awards",
+   "tid": "herci",
+   "did": "ceny",
+   "cesko": false,
+   "oficialni": true,
+   "uvod": "Filipínská zpěvačka <b>Lea Salonga</b> hrála Kim v muzikálu <b>Miss Saigon</b> (o válce ve Vietnamu, inspirovaný Pucciniho operou Madama Butterfly). V roce 1991 dostala <b>cenu Tony</b> za nejlepší herečku v muzikálu. Možná ji znáš i jako zpěvní hlas Jasmíny (Aladin) a Mulan.",
+   "vsimni": [
+    "Takhle vypadá předávání cen Tony – „Oscary Broadwaye“.",
+    "Salonga začínala jako dítě – i velké hvězdy začínaly jako ty.",
+    "Miss Saigon napsali stejní autoři jako Bídníky (Schönberg a Boublil)."
+   ],
+   "zapamatuj": [
+    "Lea Salonga = Kim v Miss Saigon, Tony 1991.",
+    "Zpívá za Jasmínu a Mulan.",
+    "Miss Saigon = Schönberg a Boublil, inspirace Madama Butterfly."
+   ],
+   "otazky": [
+    {
+     "text": "Za jakou roli dostala Lea Salonga Tony?",
+     "moznosti": [
+      "Kim v Miss Saigon",
+      "Elphaba ve Wicked",
+      "Christine ve Fantomovi",
+      "Maria ve West Side Story"
+     ],
+     "spravne": 0,
+     "vysvetleni": "V roce 1991."
+    },
+    {
+     "text": "Kterou disneyovskou princeznu Salonga nazpívala?",
+     "moznosti": [
+      "Jasmínu a Mulan",
+      "Elsu",
+      "Popelku",
+      "Malou mořskou vílu"
+     ],
+     "spravne": 0,
+     "vysvetleni": "Elsu zpívá Idina Menzel."
+    },
+    {
+     "text": "Kterou operou se inspiruje Miss Saigon?",
+     "moznosti": [
+      "Madama Butterfly",
+      "Prodaná nevěsta",
+      "Carmen",
+      "Kouzelná flétna"
+     ],
+     "spravne": 0,
+     "vysvetleni": "Puccini."
+    }
+   ]
+  },
+  {
+   "id": "menzel-letitgo",
+   "yt": "L0MK7qz13bU",
+   "nazev": "Idina Menzel: Let It Go",
+   "puvodni": "Idina Menzel – Let It Go (From Frozen / Sing-Along)",
+   "kanal": "Disney Music (VEVO)",
+   "tid": "herci",
+   "did": "svet",
+   "cesko": false,
+   "oficialni": true,
+   "uvod": "<b>Idina Menzel</b> je broadwayská hvězda: první <b>Elphaba ve Wicked</b> (Tony 2004). Celý svět ji pak slyšel jako <b>Elsu</b> v <i>Ledovém království</i>. Píseň <i>Let It Go</i> je typický muzikálový „velký song“: začne tiše a vystoupá k silnému beltingu.",
+   "vsimni": [
+    "Sleduj stavbu: sloka (tiše) – refrén (silně) – most – vyvrcholení.",
+    "Belting na konci: silný hrudní hlas ve vysoké poloze.",
+    "Sing-along verze má text, můžeš zpívat s ní – ale šetři hlas!"
+   ],
+   "zapamatuj": [
+    "Idina Menzel = Elphaba (Wicked, Tony 2004) + Elsa.",
+    "Stavba písně: sloka, refrén, vyvrcholení.",
+    "Belting."
+   ],
+   "otazky": [
+    {
+     "text": "Kterou roli hrála Idina Menzel na Broadwayi?",
+     "moznosti": [
+      "Elphabu ve Wicked",
+      "Fantoma",
+      "Kim v Miss Saigon",
+      "Marii ve Za zvuků hudby"
+     ],
+     "spravne": 0,
+     "vysvetleni": "Tony 2004."
+    },
+    {
+     "text": "Jak se postupně mění píseň Let It Go?",
+     "moznosti": [
+      "začne tiše a vystoupá k silnému vyvrcholení",
+      "je pořád stejná",
+      "začne nahlas a utichne",
+      "je bez melodie"
+     ],
+     "spravne": 0,
+     "vysvetleni": "Gradace."
+    },
+    {
+     "text": "Komu dala Idina Menzel hlas v Ledovém království?",
+     "moznosti": [
+      "Else",
+      "Anně",
+      "Olafovi",
+      "Kristoffovi"
+     ],
+     "spravne": 0,
+     "vysvetleni": "Let It Go."
+    }
+   ]
+  },
+  {
+   "id": "boe-home",
+   "yt": "JMGMSgPHJoI",
+   "nazev": "Alfie Boe: Bring Him Home",
+   "puvodni": "'Bring Him Home' Alfie Boe ft. Claude-Michel Schönberg | Les Misérables",
+   "kanal": "The Shows Must Go On!",
+   "tid": "herci",
+   "did": "svet",
+   "cesko": false,
+   "oficialni": true,
+   "uvod": "<b>Alfie Boe</b> zpíval Jeana Valjeana na koncertě k 25. výročí Bídníků (2010). <i>Bring Him Home</i> je Valjeanova modlitba za mladého Maria. Na klavír doprovází sám skladatel <b>Claude-Michel Schönberg</b>. První Valjean (1985) byl Colm Wilkinson.",
+   "vsimni": [
+    "Píseň je velmi vysoko a tiše – <b>falzet</b> a hlavový hlas, ne křik.",
+    "Jen klavír a hlas – nic se neschová, každá nepřesnost je slyšet.",
+    "Píseň se zpívá i česky: v Bídnících se jmenuje Otčenáš."
+   ],
+   "zapamatuj": [
+    "Bring Him Home = Valjeanova modlitba.",
+    "Alfie Boe = Valjean na koncertě k 25. výročí.",
+    "Falzet/hlavový hlas = vysoké tóny potichu."
+   ],
+   "otazky": [
+    {
+     "text": "Kdo je Jean Valjean?",
+     "moznosti": [
+      "hlavní hrdina Bídníků, bývalý trestanec",
+      "Fantom opery",
+      "kočka z Cats",
+      "Dracula"
+     ],
+     "spravne": 0,
+     "vysvetleni": "Pronásleduje ho Javert."
+    },
+    {
+     "text": "Kdo doprovází Alfieho Boe na klavír?",
+     "moznosti": [
+      "skladatel Claude-Michel Schönberg",
+      "Andrew Lloyd Webber",
+      "Elton John",
+      "Karel Svoboda"
+     ],
+     "spravne": 0,
+     "vysvetleni": "Autor hudby k Bídníkům."
+    },
+    {
+     "text": "Kdo byl úplně první Valjean?",
+     "moznosti": [
+      "Colm Wilkinson",
+      "Alfie Boe",
+      "Hugh Jackman",
+      "Michael Crawford"
+     ],
+     "spravne": 0,
+     "vysvetleni": "Londýn 1985."
+    }
+   ]
+  },
+  {
+   "id": "hulka-onair",
+   "yt": "ZlUQL-aADhw",
+   "nazev": "Daniel Hůlka: proč muzikál",
+   "puvodni": "Daniel Hůlka ON AIR: „Muzikál jsem původně vůbec dělat nechtěl, zajímala mě jenom opera.“",
+   "kanal": "Kytary.cz",
+   "tid": "herci",
+   "did": "cesky",
+   "cesko": true,
+   "oficialni": true,
+   "uvod": "Rozhovor s <b>Danielem Hůlkou</b>, nejslavnějším českým Draculou. Vystudoval zpěv, chtěl být operní pěvec (má hluboký <b>bas</b>), ale proslavil ho muzikál. Draculu hraje od roku 1995 – i po 30 letech.",
+   "vsimni": [
+    "Jak mluví o péči o hlas – to je pro muzikálového herce zásadní.",
+    "Opera vs. muzikál: jiné pěvecké techniky, jiný mikrofon, jiná práce s textem.",
+    "Co ho na roli baví i po tolika reprízách?"
+   ],
+   "zapamatuj": [
+    "Daniel Hůlka = Dracula od 1995, bas, původně opera.",
+    "Opera: bez mikrofonu, muzikál: s mikroportem.",
+    "Hlas je nástroj – je potřeba o něj pečovat."
+   ],
+   "otazky": [
+    {
+     "text": "Čím chtěl být Daniel Hůlka původně?",
+     "moznosti": [
+      "operním pěvcem",
+      "fotbalistou",
+      "rockerem",
+      "tanečníkem"
+     ],
+     "spravne": 0,
+     "vysvetleni": "Zajímala ho jen opera."
+    },
+    {
+     "text": "Jaký hlas má Daniel Hůlka?",
+     "moznosti": [
+      "bas",
+      "soprán",
+      "tenor",
+      "alt"
+     ],
+     "spravne": 0,
+     "vysvetleni": "Hluboký mužský hlas."
+    },
+    {
+     "text": "Jaký je rozdíl mezi operou a muzikálem při zpěvu?",
+     "moznosti": [
+      "v opeře se zpívá bez mikrofonu, v muzikálu s mikroportem",
+      "v muzikálu se nezpívá",
+      "v opeře se jen mluví",
+      "žádný"
+     ],
+     "spravne": 0,
+     "vysvetleni": "Mikroport = malý mikrofon u tváře."
+    }
+   ]
+  },
+  {
+   "id": "noid-getsemane",
+   "yt": "ShDpXJlUCEM",
+   "nazev": "Václav Noid Bárta: V zahradě Getsemanské",
+   "puvodni": "Václav Noid Bárta – V zahradě Getsemanské – Jesus Christ Superstar (Official video)",
+   "kanal": "Václav Noid Bárta Official",
+   "tid": "herci",
+   "did": "cesky",
+   "cesko": true,
+   "oficialni": true,
+   "uvod": "<b>Václav Noid Bárta</b> zpívá Ježíše v české inscenaci <b>Jesus Christ Superstar</b>. <i>V zahradě Getsemanské</i> (Gethsemane) je jedna z nejtěžších rockových árií vůbec: Ježíš se v ní rozhoduje, jestli přijme svůj osud.",
+   "vsimni": [
+    "Rozsah: od tichých nízkých tónů až po křik ve výšce – rockový tenor.",
+    "Píseň je jako árie v opeře: jedna postava, jeden velký vnitřní souboj.",
+    "Česká verze má vlastní text, ne doslovný překlad."
+   ],
+   "zapamatuj": [
+    "V zahradě Getsemanské = Ježíšova árie z JCS.",
+    "Rocková opera: árie i v rocku.",
+    "Český text = přebásnění, ne doslovný překlad."
+   ],
+   "otazky": [
+    {
+     "text": "Kterou postavu zpívá Noid Bárta v JCS?",
+     "moznosti": [
+      "Ježíše",
+      "Jidáše",
+      "Piláta",
+      "Herodese"
+     ],
+     "spravne": 0,
+     "vysvetleni": "Gethsemane je Ježíšova píseň."
+    },
+    {
+     "text": "Proč je V zahradě Getsemanské jako árie?",
+     "moznosti": [
+      "sólový zpěv jedné postavy o jejích pocitech",
+      "zpívá ji celý sbor",
+      "je bez hudby",
+      "je to tanec"
+     ],
+     "spravne": 0,
+     "vysvetleni": "Árie = sólový zpěv."
+    },
+    {
+     "text": "Muzikálové texty se do češtiny většinou…",
+     "moznosti": [
+      "přebásní, aby se daly zpívat",
+      "nepřekládají",
+      "překládají slovo od slova",
+      "jen mluví"
+     ],
+     "spravne": 0,
+     "vysvetleni": "Musí sedět na melodii a rytmus."
+    }
+   ]
+  },
+  {
+   "id": "vanek-otcenas",
+   "yt": "cVNNpKcXxok",
+   "nazev": "Tomáš Vaněk: Otčenáš (Bring Him Home česky)",
+   "puvodni": "OTČENÁŠ (Bring Him Home) – Tomáš Vaněk",
+   "kanal": "Tomáš Vaněk Official",
+   "tid": "herci",
+   "did": "cesky",
+   "cesko": true,
+   "oficialni": true,
+   "uvod": "Český muzikálový zpěvák <b>Tomáš Vaněk</b> zpívá Valjeanovu modlitbu z Bídníků v češtině – v české verzi se jmenuje <b>Otčenáš</b>. Porovnej ji s anglickou verzí Alfieho Boe.",
+   "vsimni": [
+    "Jak český text sedí na stejnou melodii?",
+    "Kde se nadechuje – fráze jsou dlouhé.",
+    "Česká verze Bídníků měla premiéru v roce 1992."
+   ],
+   "zapamatuj": [
+    "Bring Him Home = česky Otčenáš.",
+    "Přebásnění musí sedět na melodii.",
+    "Bídníci česky od 1992."
+   ],
+   "otazky": [
+    {
+     "text": "Jak se česky jmenuje Bring Him Home?",
+     "moznosti": [
+      "Otčenáš",
+      "Vrať se domů",
+      "Kdo jsem",
+      "Na barikádách"
+     ],
+     "spravne": 0,
+     "vysvetleni": "Valjeanova modlitba."
+    },
+    {
+     "text": "Ze kterého muzikálu je Bring Him Home?",
+     "moznosti": [
+      "z Bídníků",
+      "z Draculy",
+      "z Cats",
+      "z Krysaře"
+     ],
+     "spravne": 0,
+     "vysvetleni": "Les Misérables."
+    },
+    {
+     "text": "Kdy měli Bídníci českou premiéru?",
+     "moznosti": [
+      "1992",
+      "1959",
+      "2015",
+      "1881"
+     ],
+     "spravne": 0,
+     "vysvetleni": "Patří k začátkům českého muzikálového boomu."
+    }
+   ]
+  }
+ ]
+}
