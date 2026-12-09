@@ -289,7 +289,7 @@ const server = http.createServer(async (req, res) => {
       return send(res, 200, { smazano });
     }
     if (STATIC_DIR && req.method === 'GET' && !path.startsWith('/api')){
-      const file = normalize(join(STATIC_DIR, decodeURIComponent(url.pathname === '/' ? '/index.html' : url.pathname)));
+      const file = normalize(join(STATIC_DIR, decodeURIComponent(url.pathname.endsWith('/') ? url.pathname + 'index.html' : url.pathname)));
       if (file.startsWith(STATIC_DIR) && existsSync(file) && statSync(file).isFile()){
         const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8', '.png': 'image/png', '.jpg': 'image/jpeg', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml' };
         res.writeHead(200, { 'Content-Type': types[extname(file)] || 'application/octet-stream', 'Cache-Control': 'no-cache' });

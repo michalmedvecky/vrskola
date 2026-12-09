@@ -20,11 +20,15 @@ resources:
   - deploy/api-deployment.yaml
   - deploy/api-service.yaml
 configMapGenerator:
-  - name: vrskola-web
+  - name: vrskola-web      # kořen webu: rozcestník všech her + sdílené soubory (three.js, sada.js)
     files:
       - web/index.html
       - web/sada.js
       - web/three.module.min.js
+  - name: vrskola-vr       # původní VR hra (vyjmenovaná slova a další sady) na /vr/; sdílené soubory bere z kořene
+    files:
+      - web/vr/index.html
+      - web/vr/ikona.svg
   - name: vrskola-sady      # sady zadání (co se procvičuje); hra je čte z /sady/, server souboje z /sady
     files:
       - web/sady/index.json
