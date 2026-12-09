@@ -387,6 +387,37 @@ configMapGenerator:
   - name: vrskola-muzikal-podcast-7
     files:
       - web/muzikal/podcast/dejiny-muzikalu-1-07.mp3
+  - name: vrskola-muzikal-podcast-8
+    files:
+      - web/muzikal/podcast/dejiny-muzikalu-nlm-00.mp3
+  - name: vrskola-muzikal-podcast-9
+    files:
+      - web/muzikal/podcast/dejiny-muzikalu-nlm-01.mp3
+  - name: vrskola-muzikal-podcast-10
+    files:
+      - web/muzikal/podcast/dejiny-muzikalu-nlm-02.mp3
+  - name: vrskola-muzikal-podcast-11
+    files:
+      - web/muzikal/podcast/dejiny-muzikalu-nlm-03.mp3
+  - name: vrskola-muzikal-podcast-12
+    files:
+      - web/muzikal/podcast/dejiny-muzikalu-nlm-04.mp3
+  - name: vrskola-muzikal-podcast-13
+    files:
+      - web/muzikal/podcast/dejiny-muzikalu-nlm-05.mp3
+  - name: vrskola-muzikal-podcast-14
+    files:
+      - web/muzikal/podcast/dejiny-muzikalu-nlm-06.mp3
+  - name: vrskola-muzikal-podcast-15
+    files:
+      - web/muzikal/podcast/dejiny-muzikalu-nlm-07.mp3
+  - name: vrskola-muzikal-podcast-16
+    files:
+      - web/muzikal/podcast/dejiny-muzikalu-nlm-08.mp3
+  - name: vrskola-muzikal-podcast-17
+    files:
+      - web/muzikal/podcast/dejiny-muzikalu-nlm-09.mp3
+      - web/muzikal/podcast/dejiny-muzikalu-nlm-10.mp3
   - name: vrskola-muzikal-portrety   # portréty skladatelů (volná díla z Wikimedia Commons, autoři v seznam.json), /muzikal/portrety/
     files:
       - web/muzikal/portrety/seznam.json
