@@ -253,6 +253,26 @@ spec:
                   name: vrskola-muzikal-podcast-6
               - configMap:
                   name: vrskola-muzikal-podcast-7
+              - configMap:
+                  name: vrskola-muzikal-podcast-8
+              - configMap:
+                  name: vrskola-muzikal-podcast-9
+              - configMap:
+                  name: vrskola-muzikal-podcast-10
+              - configMap:
+                  name: vrskola-muzikal-podcast-11
+              - configMap:
+                  name: vrskola-muzikal-podcast-12
+              - configMap:
+                  name: vrskola-muzikal-podcast-13
+              - configMap:
+                  name: vrskola-muzikal-podcast-14
+              - configMap:
+                  name: vrskola-muzikal-podcast-15
+              - configMap:
+                  name: vrskola-muzikal-podcast-16
+              - configMap:
+                  name: vrskola-muzikal-podcast-17
         - name: muzikal-ukazky   # hudební ukázky v jedné složce
           projected:
             sources:

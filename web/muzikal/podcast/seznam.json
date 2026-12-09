@@ -2,7 +2,7 @@
  "epizody": [
   {
    "id": "dejiny-muzikalu-1",
-   "nazev": "Za oponou #1: Jak muzikál dobyl svět",
+   "nazev": "Za oponou #1 (verze A): Jak muzikál dobyl svět",
    "popis": "Dva moderátoři projedou sto let muzikálu: od Show Boat přes West Side Story, Cats, Bídníky a Fantoma opery až po Wicked a Hamiltona.",
    "zdroj": "ElevenLabs (eleven_v3, Text to Dialogue)",
    "casti": [
@@ -22,6 +22,160 @@
     139,
     127,
     91
+   ],
+   "kahoot": [
+    {
+     "text": "Které tři věci spojuje muzikál?",
+     "moznosti": [
+      "zpěv, mluvené slovo a tanec",
+      "jen zpěv a orchestr",
+      "loutky a stínohru",
+      "rap a graffiti"
+     ],
+     "spravne": 0
+    },
+    {
+     "text": "Který muzikál z roku 1927 jako první vyprávěl písněmi vážný příběh?",
+     "moznosti": [
+      "Show Boat",
+      "Cats",
+      "Hamilton",
+      "Mamma Mia!"
+     ],
+     "spravne": 0
+    },
+    {
+     "text": "West Side Story je…",
+     "moznosti": [
+      "Romeo a Julie v New Yorku",
+      "příběh o kočkách",
+      "Hamlet v Londýně",
+      "pohádka o Popelce"
+     ],
+     "spravne": 0
+    },
+    {
+     "text": "Kdo složil hudbu k West Side Story?",
+     "moznosti": [
+      "Leonard Bernstein",
+      "Andrew Lloyd Webber",
+      "Elton John",
+      "Karel Svoboda"
+     ],
+     "spravne": 0
+    },
+    {
+     "text": "Co učí Maria děti v písni Do-Re-Mi?",
+     "moznosti": [
+      "solmizaci – stupně stupnice",
+      "násobilku",
+      "anglická slovíčka",
+      "tanec"
+     ],
+     "spravne": 0
+    },
+    {
+     "text": "Jaký žánr je Jesus Christ Superstar?",
+     "moznosti": [
+      "rocková opera",
+      "opereta",
+      "jukebox muzikál",
+      "balet"
+     ],
+     "spravne": 0
+    },
+    {
+     "text": "Muzikál Cats vznikl podle…",
+     "moznosti": [
+      "básní T. S. Eliota",
+      "románu Victora Huga",
+      "Shakespeara",
+      "filmu od Disneyho"
+     ],
+     "spravne": 0
+    },
+    {
+     "text": "Co znamená, že jsou Bídníci „sung-through“?",
+     "moznosti": [
+      "skoro všechno se zpívá",
+      "hraje se bez hudby",
+      "zpívá jen sbor",
+      "hraje se venku"
+     ],
+     "spravne": 0
+    },
+    {
+     "text": "Kde se odehrává Fantom opery?",
+     "moznosti": [
+      "v pařížské opeře",
+      "v New Yorku",
+      "ve Vietnamu",
+      "v Salcburku"
+     ],
+     "spravne": 0
+    },
+    {
+     "text": "Mamma Mia! je jukebox muzikál z hitů skupiny…",
+     "moznosti": [
+      "ABBA",
+      "Queen",
+      "The Beatles",
+      "Olympic"
+     ],
+     "spravne": 0
+    },
+    {
+     "text": "Kdo byla první Elphaba ve Wicked (a je i hlasem Elsy)?",
+     "moznosti": [
+      "Idina Menzel",
+      "Sarah Brightman",
+      "Lea Salonga",
+      "Julie Andrews"
+     ],
+     "spravne": 0
+    },
+    {
+     "text": "Jak se jmenují ceny pro nejlepší na Broadwayi?",
+     "moznosti": [
+      "Tony",
+      "Olivier",
+      "Thálie",
+      "Grammy"
+     ],
+     "spravne": 0
+    }
+   ]
+  },
+  {
+   "id": "dejiny-muzikalu-nlm",
+   "nazev": "Za oponou #1 (verze B): Průvodce muzikálem k přijímačkám",
+   "popis": "Stejné téma, jiní moderátoři: rozhovor vygenerovaný v Google NotebookLM z podkladů z aplikace. Porovnej, která verze tě baví víc.",
+   "zdroj": "Google NotebookLM (Audio Overview)",
+   "casti": [
+    "dejiny-muzikalu-nlm-00.mp3",
+    "dejiny-muzikalu-nlm-01.mp3",
+    "dejiny-muzikalu-nlm-02.mp3",
+    "dejiny-muzikalu-nlm-03.mp3",
+    "dejiny-muzikalu-nlm-04.mp3",
+    "dejiny-muzikalu-nlm-05.mp3",
+    "dejiny-muzikalu-nlm-06.mp3",
+    "dejiny-muzikalu-nlm-07.mp3",
+    "dejiny-muzikalu-nlm-08.mp3",
+    "dejiny-muzikalu-nlm-09.mp3",
+    "dejiny-muzikalu-nlm-10.mp3"
+   ],
+   "delky": [
+    130,
+    130,
+    130,
+    130,
+    130,
+    130,
+    130,
+    130,
+    130,
+    130,
+    13
    ],
    "kahoot": [
     {
