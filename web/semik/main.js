@@ -183,6 +183,32 @@ addEventListener('keydown', (e) => {
   if (e.code === 'Escape' && hraBezi) doMenu();
 });
 
+// chůze na tabletu (páčka vlevo dole) a na počítači (W A S D): stejně jako levá páčka ve VR
+const packa = { x: 0, y: 0, id: null, klavesy: new Set() };
+{
+  const p = $('#packa'), knofl = p.querySelector('.knofl');
+  const posun = (e) => {
+    const r = p.getBoundingClientRect(), R = r.width / 2;
+    let x = (e.clientX - r.left - R) / R, y = (e.clientY - r.top - R) / R; const d = Math.hypot(x, y); if (d > 1) { x /= d; y /= d; }
+    packa.x = x; packa.y = y; knofl.style.transform = `translate(${x * R * 0.6}px, ${y * R * 0.6}px)`;
+  };
+  p.addEventListener('pointerdown', (e) => { e.stopPropagation(); packa.id = e.pointerId; p.setPointerCapture(e.pointerId); posun(e); $('#rozhlizeni')?.classList.add('skryte'); });
+  p.addEventListener('pointermove', (e) => { if (e.pointerId === packa.id) posun(e); });
+  const pust = (e) => { if (e.pointerId !== packa.id) return; packa.id = null; packa.x = packa.y = 0; knofl.style.transform = ''; };
+  p.addEventListener('pointerup', pust); p.addEventListener('pointercancel', pust);
+  const KL = { KeyW: 1, KeyA: 1, KeyS: 1, KeyD: 1 };
+  addEventListener('keydown', (e) => { if (KL[e.code]) packa.klavesy.add(e.code); });
+  addEventListener('keyup', (e) => packa.klavesy.delete(e.code));
+  addEventListener('blur', () => packa.klavesy.clear());
+}
+function chodPesky(x, y, dt) { // x vpravo, y dopředu záporně (jako osy páčky)
+  const e = new THREE.Euler().setFromQuaternion(camera.getWorldQuaternion(new THREE.Quaternion()), 'YXZ');
+  const vpred = new THREE.Vector3(-Math.sin(e.y), 0, -Math.cos(e.y)), vpravo = new THREE.Vector3(Math.cos(e.y), 0, -Math.sin(e.y));
+  hrac.position.addScaledVector(vpred, -y * 1.4 * dt).addScaledVector(vpravo, x * 1.4 * dt);
+  const od = new THREE.Vector3(hrac.position.x - kotva.x, 0, hrac.position.z - kotva.z);
+  if (od.length() > 12) { od.setLength(12); hrac.position.x = kotva.x + od.x; hrac.position.z = kotva.z + od.z; }
+}
+
 // ---------- ovládání VR ----------
 const ovladace = [];
 for (let i = 0; i < 2; i++) {
@@ -620,11 +646,7 @@ renderer.setAnimationLoop(() => {
       const x = gp.axes[2], y = gp.axes[3];
       if (ov.zdroj.handedness === 'left') {
         if (Math.hypot(x, y) > 0.18) {
-          const e = new THREE.Euler().setFromQuaternion(camera.getWorldQuaternion(new THREE.Quaternion()), 'YXZ');
-          const vpred = new THREE.Vector3(-Math.sin(e.y), 0, -Math.cos(e.y)), vpravo = new THREE.Vector3(Math.cos(e.y), 0, -Math.sin(e.y));
-          hrac.position.addScaledVector(vpred, -y * 1.4 * dtReal).addScaledVector(vpravo, x * 1.4 * dtReal);
-          const od = new THREE.Vector3(hrac.position.x - kotva.x, 0, hrac.position.z - kotva.z);
-          if (od.length() > 12) { od.setLength(12); hrac.position.x = kotva.x + od.x; hrac.position.z = kotva.z + od.z; }
+          chodPesky(x, y, dtReal);
           if (ulozeno.pohodli !== false) chuzeTunel = 0.6;
         }
       } else {
@@ -636,7 +658,15 @@ renderer.setAnimationLoop(() => {
       }
     }
   }
+  // pěšky na tabletu a počítači; páčka je vidět, jen když hra běží a hráč nesedí na koni
+  const pesky = !veVR() && !jizda && hraBezi;
+  if (pesky !== packa.videt) { packa.videt = pesky; $('#packa').classList.toggle('skryte', !pesky); }
   if (!veVR()) camera.position.set(0, VYSKA_OCI, 0), camera.rotation.set(pcPitch, pcYaw, 0, 'YXZ');
+  if (pesky) {
+    const k = packa.klavesy;
+    const x = packa.x + (k.has('KeyD') ? 1 : 0) - (k.has('KeyA') ? 1 : 0), y = packa.y + (k.has('KeyS') ? 1 : 0) - (k.has('KeyW') ? 1 : 0);
+    if (Math.hypot(x, y) > 0.15) chodPesky(Math.max(-1, Math.min(1, x)), Math.max(-1, Math.min(1, y)), dtReal);
+  }
   // tunel proti nevolnosti: jen ve VR při rychlé jízdě
   const tunelChci = veVR() && jizda && jizda.kun.userData.rychlost > 3 && ulozeno.pohodli !== false ? 0.85 : Math.max(tunelCil, chuzeTunel);
   tunel.material.opacity += (tunelChci - tunel.material.opacity) * Math.min(1, dtReal * 3);
