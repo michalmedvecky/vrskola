@@ -1,5 +1,11 @@
 # VR škola
 
+Na kořeni webu (`web/index.html`, `/`) je **rozcestník všech her**: karty po předmětech, filtr podle zařízení (Quest / tablet / počítač),
+naposledy hrané a rychlé odkazy na sady VR hry. Novou hru přidáš jedním řádkem do pole `HRY` v `web/index.html`
+(ikona se bere z `<cesta>ikona.svg`). Původní VR hra níže běží na **`/vr/`** (`web/vr/index.html`, ConfigMapa `vrskola-vr`);
+sdílené soubory (three.js, `sada.js`, `sady/`, `portrety/`, `pisma/`, `api/`) bere z kořene přes `<base href="/">`.
+Staré odkazy s parametry hry (`/?rezim=mece`, `/?sada=…`, `/?cviceni=1`, `/?souboj=1`, `/?cas=…`) nginx přesměruje na `/vr/?…`.
+
 VR hry pro Oculus Quest 2 na procvičování vyjmenovaných slov, shody přísudku s podmětem, malé násobilky a čínských slovíček (WebXR, three.js 0.160 přibalené).
 Hry jsou „framework“: co se procvičuje, určuje vyměnitelná **sada zadání** v `web/sady/` (vyjmenovaná slova jsou
 jedna z nich, `web/sady/vyjmenovana.json`; dál slovenská vybrané slová a devět sad slovenského pravopisu `sk-*.json` (s/z, spodobovanie, ä, y/i, koncovky, mäkčene, dĺžne, dvojhlásky, veľké písmená), shoda přísudku s podmětem `shoda.json`, malá násobilka
