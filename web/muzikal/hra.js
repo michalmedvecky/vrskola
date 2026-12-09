@@ -8,7 +8,7 @@ import * as Z from './zvuk.js';
 import * as M from './mikrofon.js';
 import * as S from './sync.js';
 import { zakulisi } from './feed.js';
-import { tv, naucenoVidei } from './tv.js';
+import { tv, naucenoVidei, souhrnPodcastu } from './tv.js';
 import { FERMATA, POROTA, prstenec, jeviste } from './kresby.js';
 
 const app = document.getElementById('app');
@@ -187,8 +187,8 @@ function tvBanner() {
   return `<button class="tv-banner" data-akce="tv"><span class="tv-banner-logo">▶</span>
     <span><b>MuzikálTV</b><small>videa z muzikálů s výkladem a otázkami${n ? ` · naučeno ${n}` : ''} · ⚡ Shorts</small></span><span class="pr-stav">▶</span></button>`;
 }
-function otevriTV(id = null) {
-  tv({ st: () => st, kurz: () => kurz, J, h, na, esc, bublina, uloz, domu, zapisVysledek, tema: obrazovkaTematu, setAktivni: (t) => { aktivniTema = t; } }, id);
+function otevriTV(id = null, podcastId = null) {
+  tv({ st: () => st, kurz: () => kurz, J, h, na, esc, bublina, uloz, domu, zapisVysledek, tema: obrazovkaTematu, setAktivni: (t) => { aktivniTema = t; } }, id, podcastId);
 }
 
 // ---------- domovská obrazovka ----------
@@ -968,6 +968,7 @@ function rodice(kotva) {
   ${s.oddily.map((o) => `<section><h2>${esc(o.nazev)} – ${o.p} %</h2><table><tr><th>Oblast</th><th>Porozumění</th><th>Úlohy</th><th>Čas</th><th>Naposledy</th></tr>
     ${o.temata.map((t) => `<tr><td>${t.ikona} ${esc(t.nazev)}${t.porota ? ' ★' : ''}</td><td>${t.p} %</td><td>${t.uloh}${t.uloh ? ` (${t.uspesnost} %)` : ''}</td><td>${J.minuty(t.cas)}</td><td>${t.posledni ? datum(t.posledni) : '–'}</td></tr>`).join('')}</table></section>`).join('')}
   ${s.generalky.length ? `<section><h2>Generálky</h2><table><tr><th>Datum</th><th>Celkem</th><th>Písemná</th><th>Ústní</th><th>Čas</th></tr>${s.generalky.map((g) => `<tr><td>${datum(g.kdy)}</td><td><b>${g.skore} %</b></td><td>${g.pisemna} %</td><td>${g.ustni} %</td><td>${J.minuty(g.cas)}</td></tr>`).join('')}</table></section>` : ''}
+  ${souhrnPodcastu(st, esc)}
   ${s.slabe.length ? `<section><h2>Kde chybuje</h2><ul>${s.slabe.map((x) => `<li>${esc(x.dovednost)} (${esc(x.tema)}): ${x.uspesnost} % správně z ${x.n}</li>`).join('')}</ul></section>` : ''}
   ${s.chyby.length ? `<section><h2>Posledních ${s.chyby.length} chyb</h2><table><tr><th>Zadání</th><th>Odpověď</th><th>Správně</th></tr>${s.chyby.map((c) => `<tr><td>${esc(c.zadani)}</td><td>${esc(c.odpoved)}</td><td>${esc(c.spravne)}</td></tr>`).join('')}</table></section>` : ''}
   <section id="sync"><h2>☁️ Postup na více zařízeních</h2>

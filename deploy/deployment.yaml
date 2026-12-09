@@ -128,6 +128,9 @@ spec:
             - name: muzikal-fotky
               mountPath: /usr/share/nginx/muzikal-fotky
               readOnly: true
+            - name: muzikal-podcast
+              mountPath: /usr/share/nginx/muzikal-podcast
+              readOnly: true
             - name: muzikal-ukazky
               mountPath: /usr/share/nginx/muzikal-ukazky
               readOnly: true
@@ -233,6 +236,23 @@ spec:
         - name: muzikal-fotky
           configMap:
             name: vrskola-muzikal-fotky
+        - name: muzikal-podcast   # podcast Za oponou, části v jedné složce
+          projected:
+            sources:
+              - configMap:
+                  name: vrskola-muzikal-podcast-1
+              - configMap:
+                  name: vrskola-muzikal-podcast-2
+              - configMap:
+                  name: vrskola-muzikal-podcast-3
+              - configMap:
+                  name: vrskola-muzikal-podcast-4
+              - configMap:
+                  name: vrskola-muzikal-podcast-5
+              - configMap:
+                  name: vrskola-muzikal-podcast-6
+              - configMap:
+                  name: vrskola-muzikal-podcast-7
         - name: muzikal-ukazky   # hudební ukázky v jedné složce
           projected:
             sources:

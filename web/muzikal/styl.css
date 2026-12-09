@@ -642,3 +642,42 @@ a { color: var(--zlata); }
 .tv-short-dalsi { margin-top: 12px; align-self: center; border: none; background: rgba(255,255,255,.18); color: #fff; padding: 8px 18px; border-radius: 999px; font: inherit; cursor: pointer; }
 .tv-nahled::before { content: attr(data-ikona); position: absolute; inset: 0; display: grid; place-items: center; font-size: 2.6em; opacity: .5; }
 .tv-nahled img { position: relative; }
+/* podcast Za oponou */
+.tv-pod-sekce h2 { font-size: 1.1em; margin: 8px 4px; } .tv-pod-sekce h2 small { opacity: .6; font-weight: 400; font-size: .75em; }
+.tv-pod-karta { display: flex; gap: 14px; width: 100%; text-align: left; border: none; color: inherit; font: inherit; cursor: pointer; padding: 12px; margin-bottom: 10px; border-radius: 16px; background: linear-gradient(120deg, rgba(124, 58, 237, .35), rgba(225, 29, 72, .25)); }
+.tv-pod-cover { flex: none; position: relative; width: 92px; height: 92px; border-radius: 12px; background: linear-gradient(135deg, #111, #4c1d95 60%, #e11d48); display: flex; align-items: flex-end; padding: 8px; box-sizing: border-box; overflow: hidden; }
+.tv-pod-cover b { font-size: .85em; line-height: 1; letter-spacing: .04em; color: #ffcf4d; } .tv-pod-cover i { position: absolute; right: 6px; top: 4px; font-style: normal; font-size: 1.8em; }
+.tv-pod-cover.velky { width: 200px; height: 200px; padding: 16px; } .tv-pod-cover.velky b { font-size: 1.8em; } .tv-pod-cover.velky i { font-size: 3.2em; right: 12px; top: 10px; }
+.tv-pod-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; } .tv-pod-info small { opacity: .75; font-size: .82em; } .tv-pod-info .tv-pruh { margin-top: auto; }
+.tv-pod { max-width: 640px; margin: 0 auto; text-align: center; }
+.tv-pod-velky { display: flex; flex-direction: column; align-items: center; gap: 14px; margin: 16px 0 6px; }
+.tv-vlny { display: flex; gap: 3px; align-items: center; height: 40px; }
+.tv-vlny i { width: 4px; height: 8px; border-radius: 3px; background: #ff4d7a; }
+.tv-vlny.hraje i { animation: tv-vlna .9s ease-in-out infinite alternate; }
+@keyframes tv-vlna { from { height: 6px; } to { height: 38px; } }
+.tv-pod-popis { opacity: .8; margin: 0 0 12px; }
+.tv-pod-cas { display: flex; align-items: center; gap: 10px; font-variant-numeric: tabular-nums; font-size: .85em; }
+.tv-pod-lista { flex: 1; height: 8px; border-radius: 6px; background: rgba(255,255,255,.15); cursor: pointer; overflow: hidden; } .tv-pod-lista i { display: block; height: 100%; width: 0; background: #ff0033; }
+.tv-pod-ovl { display: flex; justify-content: center; align-items: center; gap: 14px; margin: 14px 0; }
+.tv-pod-ovl button { border: none; border-radius: 999px; padding: 10px 14px; background: rgba(255,255,255,.1); color: inherit; font: inherit; cursor: pointer; min-width: 56px; }
+.tv-pod-ovl button.hlavni { width: 72px; height: 72px; font-size: 1.6em; background: #fff; color: #111; }
+.tv-kahoot-zamek { padding: 12px; border-radius: 12px; background: rgba(255,255,255,.07); opacity: .85; }
+.tv-kahoot-tl { width: 100%; border: none; border-radius: 16px; padding: 16px; color: #fff; font: inherit; cursor: pointer; background: linear-gradient(120deg, #46178f, #864cbf); box-shadow: 0 8px 24px rgba(70, 23, 143, .5); }
+.tv-kahoot-tl b { display: block; font-size: 1.4em; } .tv-kahoot-tl small { opacity: .85; }
+.tv-hodnoceni { margin: 16px 0 4px; display: grid; gap: 8px; } .tv-hodnoceni div { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
+.tv-hod { border: 1px solid rgba(255,255,255,.25); border-radius: 999px; padding: 8px 14px; background: rgba(255,255,255,.06); color: inherit; font: inherit; cursor: pointer; } .tv-hod.ano { background: #fff; color: #111; font-weight: 700; }
+.tv-pod-zdroj { opacity: .55; margin-top: 18px; }
+.tv-kahoot { position: fixed; inset: 0; z-index: 70; background: #46178f; color: #fff; display: flex; flex-direction: column; padding: 14px; box-sizing: border-box; overflow-y: auto; }
+.tv-kh-hlava { display: flex; justify-content: space-between; align-items: center; font-weight: 700; }
+.tv-kh-cas { display: grid; place-items: center; width: 54px; height: 54px; border-radius: 50%; background: #864cbf; font-size: 1.4em; }
+.tv-kh-otazka { background: #fff; color: #111; border-radius: 10px; padding: 18px; margin: 14px 0; font-size: 1.25em; font-weight: 700; text-align: center; }
+.tv-kh-dlazdice { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; flex: 1; max-height: 420px; }
+.tv-kh-dlazdice button { border: none; border-radius: 10px; color: #fff; font: inherit; font-weight: 700; font-size: 1.05em; padding: 14px; display: flex; align-items: center; gap: 10px; text-align: left; cursor: pointer; min-height: 90px; }
+.tv-kh-dlazdice button i { font-style: normal; font-size: 1.4em; } .tv-kh-dlazdice button.ne { opacity: .3; } .tv-kh-dlazdice button.ok { outline: 4px solid #fff; }
+.tv-kh-vysl { margin-top: 14px; padding: 14px; border-radius: 12px; text-align: center; } .tv-kh-vysl.ok { background: #26890c; } .tv-kh-vysl.ne { background: #e21b3c; }
+.tv-kh-vysl ol { text-align: left; max-width: 320px; margin: 10px auto; padding-left: 1.4em; } .tv-kh-vysl li span { float: right; } .tv-kh-vysl li.ja { font-weight: 800; color: #ffcf4d; }
+.tv-kh-konec { text-align: center; max-width: 520px; margin: auto; }
+.tv-kh-podium { display: flex; justify-content: center; align-items: flex-end; gap: 8px; margin: 20px 0; }
+.tv-kh-podium div { width: 100px; display: flex; flex-direction: column; align-items: center; gap: 4px; } .tv-kh-podium i { font-style: normal; display: grid; place-items: center; width: 100%; background: #864cbf; border-radius: 8px 8px 0 0; font-size: 1.6em; font-weight: 800; }
+.tv-kh-podium .m1 i { height: 120px; background: #d89e00; } .tv-kh-podium .m2 i { height: 85px; } .tv-kh-podium .m3 i { height: 60px; } .tv-kh-podium .m1 { order: 2; } .tv-kh-podium .m2 { order: 1; } .tv-kh-podium .m3 { order: 3; }
+.tv-kh-podium .ja b { color: #ffcf4d; }
