@@ -25,3 +25,14 @@ Postavy poroty (Maestro Fermáta, Madam Koloratura, Režisér Rubato) jsou vymy�
 
 Kontrola: `node nastroje/muzikal-test.mjs`. Lokálně: `PORT=8099 DATA_DIR=/tmp/m STATIC_DIR=web node server/server.mjs`
 a otevřít `http://localhost:8099/muzikal/index.html`.
+
+## Svět muzikálu a MuzikálTV
+
+Čtvrtý oddíl `svet` má tři plnohodnotná témata (lekce, trénink, porota, plakát): `muzikaly` (Nejslavnější muzikály),
+`sceny` (Muzikálové scény v ČR a ve světě, divadlo zevnitř) a `herci` (Muzikáloví herci). Váha 0,5, aby nepřebila nauku.
+
+**MuzikálTV** (`tv.js`, data `data/tv.json`) je oddíl jako YouTube: mřížka videí s filtry, hledání, Shorts (fakta z lekcí
+s rychlou otázkou) a stránka videa s výkladem (Než pustíš video, Všimni si, Zapamatuj si), třemi kontrolními otázkami,
+komentáři kamarádů a dalšími videi. Videa se vkládají přes `youtube-nocookie.com` až po ťuknutí na náhled; jsou hlavně
+z oficiálních kanálů (ověřeno přes YouTube oEmbed). Odpovědi se zapisují do dovedností témat jako trénink. Stav `st.tv`.
+Nové video = záznam v `tv.json` (YouTube id, téma, dovednost, výklad, 3 otázky se správnou odpovědí na indexu 0).

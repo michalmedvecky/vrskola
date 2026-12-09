@@ -2,7 +2,7 @@
 :root {
   --pozadi: #170a14; --panel: #2a1424; --panel2: #3a1c33; --okraj: #5a2a4c; --text: #fff4ea; --tlumeny: #d3b9c4;
   --zlata: #ffcf4d; --ruzova: #ff7fae; --modra: #7cc4ff; --ok: #5fe08a; --ne: #ff6b7a; --fialova: #c9a0ff;
-  --test: #ffcf4d; --nauka: #ff7fae; --dejiny: #7cc4ff;
+  --test: #ffcf4d; --nauka: #ff7fae; --dejiny: #7cc4ff; --svet: #ff6b6b;
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; min-height: 100%; }
@@ -105,7 +105,7 @@ a { color: var(--zlata); }
 
 /* oddíly a témata */
 .oddil h2 { margin-top: 1em; }
-.oddil.test h2 { color: var(--test); } .oddil.nauka h2 { color: var(--nauka); } .oddil.dejiny h2 { color: var(--dejiny); }
+.oddil.test h2 { color: var(--test); } .oddil.nauka h2 { color: var(--nauka); } .oddil.dejiny h2 { color: var(--dejiny); } .oddil.svet h2 { color: var(--svet); }
 .temata { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
 .tema { background: var(--panel); border: 1px solid var(--okraj); border-radius: 18px; padding: 12px 8px; text-align: center; position: relative; }
 .tema:hover { border-color: var(--zlata); }
@@ -557,3 +557,88 @@ a { color: var(--zlata); }
 .zk-karta-foto .zk-kredit { top: 8px; left: 8px; right: auto; bottom: auto; z-index: 2; }
 .zk-hudba .zk-kredit, .zk-poznej .zk-kredit { bottom: 10px; }
 .zk-av.ma-foto[class*="f-"] .zk-vrstva { display: none; }
+
+/* ---------- MuzikálTV (tv.js) ---------- */
+.tv-banner { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; margin: 8px 0 12px; padding: 12px 14px; border-radius: 18px; border: none; color: #fff;
+  background: linear-gradient(120deg, #b91c1c, #e11d48 55%, #7c3aed); box-shadow: 0 8px 24px rgba(225, 29, 72, .35); cursor: pointer; font: inherit; }
+.tv-banner b { display: block; font-size: 1.1em; } .tv-banner small { opacity: .92; } .tv-banner .pr-stav { margin-left: auto; }
+.tv-banner-logo { display: grid; place-items: center; width: 52px; height: 38px; border-radius: 11px; background: #fff; color: #e11d1d; font-size: 1.2em; flex: none; }
+.tv { max-width: 1280px; margin: 0 auto; padding-bottom: 40px; }
+.tv-nacitam { text-align: center; opacity: .7; padding: 30px 0; }
+.tv-lista { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 10px; padding: 8px 4px; background: rgba(23, 10, 20, .94); backdrop-filter: blur(8px); }
+.tv-logo { display: flex; align-items: center; gap: 6px; font-weight: 800; font-size: 1.15em; letter-spacing: -.02em; white-space: nowrap; }
+.tv-logo i { display: grid; place-items: center; width: 30px; height: 21px; border-radius: 6px; background: #ff0033; color: #fff; font-style: normal; font-size: .7em; }
+.tv-hledat { flex: 1; min-width: 0; }
+.tv-hledat input { width: 100%; box-sizing: border-box; padding: 9px 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,.18); background: rgba(255,255,255,.08); color: inherit; font: inherit; }
+.tv-hlava { display: flex; flex-direction: column; gap: 6px; margin: 6px 4px 10px; }
+.tv-hlava b { display: block; } .tv-hlava small { opacity: .75; }
+.tv-pruh { height: 6px; border-radius: 6px; background: rgba(255,255,255,.12); overflow: hidden; } .tv-pruh i { display: block; height: 100%; background: #ff0033; }
+.tv-cipy { display: flex; gap: 8px; overflow-x: auto; padding: 4px 4px 10px; scrollbar-width: none; }
+.tv-cip { flex: none; padding: 7px 14px; border-radius: 10px; border: none; background: rgba(255,255,255,.1); color: inherit; font: inherit; font-size: .92em; cursor: pointer; }
+.tv-cip.aktivni { background: #fff; color: #111; font-weight: 700; }
+.tv-shorts-sekce h2 { font-size: 1.1em; margin: 8px 4px; display: flex; align-items: center; gap: 8px; } .tv-shorts-sekce h2 small { opacity: .6; font-weight: 400; font-size: .75em; }
+.tv-shorts-logo { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 7px; background: #ff0033; font-size: .8em; }
+.tv-shorts { display: flex; gap: 10px; overflow-x: auto; padding: 0 4px 12px; scrollbar-width: none; }
+.tv-short { flex: none; width: 128px; aspect-ratio: 9 / 16; border-radius: 14px; border: none; color: #fff; padding: 12px 10px; display: flex; flex-direction: column; justify-content: flex-end; text-align: left; gap: 4px; cursor: pointer; font: inherit; position: relative; overflow: hidden; }
+.tv-short > span { position: absolute; top: 10px; left: 10px; font-size: 1.6em; } .tv-short b { font-size: .9em; line-height: 1.15; } .tv-short small { font-size: .72em; opacity: .85; line-height: 1.2; }
+.tv-mrizka { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px 14px; padding: 4px; }
+.tv-karta { display: flex; flex-direction: column; gap: 8px; border: none; background: none; color: inherit; text-align: left; padding: 0; cursor: pointer; font: inherit; }
+.tv-nahled { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: #222; }
+.tv-nahled img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .2s; }
+.tv-karta:hover .tv-nahled img { transform: scale(1.04); }
+.tv-stitek { position: absolute; right: 6px; bottom: 6px; padding: 2px 6px; border-radius: 5px; background: rgba(0,0,0,.82); color: #fff; font-size: .75em; font-weight: 600; }
+.tv-stitek.ok { background: #15803d; } .tv-kviz h3 .tv-stitek { position: static; margin-left: 6px; }
+.tv-cz { position: absolute; left: 6px; top: 6px; font-size: .95em; }
+.tv-zhlednuto { position: absolute; left: 0; bottom: 0; height: 4px; background: #ff0033; }
+.tv-info { display: flex; gap: 10px; align-items: flex-start; }
+.tv-info b { display: block; line-height: 1.25; font-size: .98em; } .tv-info small { display: block; opacity: .65; font-size: .8em; margin-top: 2px; }
+.tv-zdroj { opacity: .5 !important; }
+.tv-kanal-av { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; font-size: 1.05em; }
+.tv-karta.mala { flex-direction: row; gap: 8px; margin-bottom: 10px; } .tv-karta.mala .tv-nahled { width: 160px; flex: none; border-radius: 8px; }
+.tv-karta.mala .tv-kanal-av { display: none; } .tv-karta.mala b { font-size: .88em; }
+.tv-sloupce { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+@media (min-width: 960px) { .tv-sloupce { grid-template-columns: minmax(0, 1fr) 360px; } }
+.tv-prehravac { position: relative; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: #000; }
+.tv-prehravac iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.tv-play { position: absolute; inset: 0; border: none; padding: 0; background: #000; cursor: pointer; }
+.tv-play img { width: 100%; height: 100%; object-fit: cover; opacity: .85; }
+.tv-play span { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: grid; place-items: center; width: 72px; height: 50px; border-radius: 14px; background: #ff0033; color: #fff; font-size: 1.5em; }
+.tv-nejde { position: absolute; right: 8px; top: 8px; font-size: .72em; padding: 3px 8px; border-radius: 6px; background: rgba(0,0,0,.6); color: #fff; text-decoration: none; opacity: .75; }
+.tv-titulek { font-size: 1.25em; margin: 12px 0 8px; line-height: 1.25; }
+.tv-radek { display: flex; align-items: center; gap: 10px; }
+.tv-kanal { flex: 1; min-width: 0; } .tv-kanal b { display: block; } .tv-kanal small { opacity: .65; font-size: .8em; }
+.tv-odber { border: none; border-radius: 999px; padding: 8px 16px; background: #fff; color: #111; font: inherit; font-weight: 700; cursor: pointer; }
+.tv-odber.ano { background: rgba(255,255,255,.14); color: inherit; }
+.tv-akce { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0; }
+.tv-pil { border: none; border-radius: 999px; padding: 8px 14px; background: rgba(255,255,255,.1); color: inherit; font: inherit; font-size: .92em; cursor: pointer; text-decoration: none; }
+.tv-pil.ano { background: rgba(255,255,255,.25); } .tv-pil.hlavni { background: #ff0033; color: #fff; font-weight: 700; }
+.tv-popis { background: rgba(255,255,255,.07); border-radius: 14px; padding: 12px 16px; line-height: 1.5; }
+.tv-popis h3 { font-size: 1em; margin: 12px 0 4px; } .tv-popis h3:first-of-type { margin-top: 4px; } .tv-popis p, .tv-popis ul { margin: 0; } .tv-popis ul { padding-left: 1.2em; }
+.tv-puvodni { display: block; opacity: .55; font-size: .78em; margin-bottom: 4px; }
+.tv-zapamatuj { margin-top: 12px; padding: 8px 12px 10px; border-radius: 12px; background: linear-gradient(120deg, rgba(255, 207, 77, .18), rgba(255, 0, 51, .12)); border-left: 4px solid #ffcf4d; }
+.tv-zapamatuj h3 { margin-top: 2px !important; }
+.tv-kviz { margin: 16px 0; padding: 14px 16px; border-radius: 14px; background: rgba(124, 196, 255, .1); border: 1px solid rgba(124, 196, 255, .25); }
+.tv-kviz h3 { margin: 0 0 8px; font-size: 1.05em; } .tv-kviz h3 small { font-weight: 400; opacity: .7; font-size: .8em; }
+.tv-otazka > small { opacity: .6; } .tv-otazka > b { display: block; margin: 4px 0 10px; font-size: 1.05em; }
+.tv-moznosti { display: grid; gap: 8px; } @media (min-width: 640px) { .tv-moznosti { grid-template-columns: 1fr 1fr; } }
+.tv-moznost { padding: 12px 14px; border-radius: 12px; border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.06); color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.tv-moznost.ok, .tv-short-odp.ok { background: #15803d; border-color: #22c55e; } .tv-moznost.spatne, .tv-short-odp.spatne { background: #b91c1c; border-color: #ef4444; }
+.tv-vysv { margin: 10px 0 6px; } .tv-dal { margin-top: 4px; }
+.tv-vysledek { text-align: center; padding: 6px 0; } .tv-vysledek > span { font-size: 2.6em; display: block; } .tv-vysledek b { font-size: 1.2em; } .tv-vysledek .tv-akce { justify-content: center; }
+.tv-komentare h3 { font-size: 1em; } .tv-komentare h3 small { opacity: .6; font-weight: 400; }
+.tv-kom { display: flex; gap: 10px; margin: 12px 0; } .tv-kom p { margin: 2px 0; } .tv-kom small { opacity: .55; font-size: .78em; }
+.tv-kom-av { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; color: #fff; font-weight: 700; }
+.tv-dalsi h3 { font-size: 1em; margin: 4px 0 10px; }
+.tv-short-ov { position: fixed; inset: 0; z-index: 60; background: rgba(0,0,0,.88); display: grid; place-items: center; }
+.tv-short-velky { position: relative; width: min(420px, 100vw); height: min(760px, 100dvh); border-radius: 18px; padding: 54px 22px 22px; box-sizing: border-box; color: #fff; display: flex; flex-direction: column; overflow-y: auto; }
+@media (max-width: 480px) { .tv-short-velky { border-radius: 0; } }
+.tv-short-pruhy { position: absolute; top: 12px; left: 12px; right: 12px; display: flex; gap: 3px; } .tv-short-pruhy i { flex: 1; height: 3px; border-radius: 3px; background: rgba(255,255,255,.3); }
+.tv-short-pruhy i.hotovo, .tv-short-pruhy i.ted { background: #fff; }
+.tv-short-zavri { position: absolute; top: 22px; right: 12px; border: none; background: none; color: #fff; font-size: 1.4em; cursor: pointer; }
+.tv-short-kanal { opacity: .85; } .tv-short-text { font-size: 1.35em; line-height: 1.4; margin: auto 0 18px; }
+.tv-short-kviz { display: grid; gap: 8px; background: rgba(0,0,0,.25); padding: 12px; border-radius: 14px; } .tv-short-kviz b { margin-bottom: 4px; }
+.tv-short-odp { padding: 11px; border-radius: 11px; border: 1px solid rgba(255,255,255,.35); background: rgba(255,255,255,.12); color: #fff; font: inherit; cursor: pointer; }
+.tv-short-vysv { margin: 4px 0 0; font-size: .92em; }
+.tv-short-dalsi { margin-top: 12px; align-self: center; border: none; background: rgba(255,255,255,.18); color: #fff; padding: 8px 18px; border-radius: 999px; font: inherit; cursor: pointer; }
+.tv-nahled::before { content: attr(data-ikona); position: absolute; inset: 0; display: grid; place-items: center; font-size: 2.6em; opacity: .5; }
+.tv-nahled img { position: relative; }

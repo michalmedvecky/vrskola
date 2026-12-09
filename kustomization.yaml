@@ -326,6 +326,7 @@ configMapGenerator:
       - web/muzikal/text3d.js
       - web/muzikal/vr.js
       - web/muzikal/feed.js
+      - web/muzikal/tv.js
       - web/muzikal/obrazky.js
       - web/muzikal/ukazky.js        # hudební ukázky (témata volných děl) pro Zákulisí
       - web/muzikal/noty.woff2        # podmnožina písma Bravura (SIL OFL) pro notový zápis
@@ -339,6 +340,7 @@ configMapGenerator:
       - web/muzikal/data/dejiny.json
       - web/muzikal/data/cil.json
       - web/muzikal/data/ukazky.json
+      - web/muzikal/data/tv.json
   # Hudební ukázky Zákulisí nahranými nástroji (mp3 ≤ 600 kB na ConfigMapu), /muzikal/ukazky/. Vyrábí nastroje/muzikal-ukazky/render.py.
   - name: vrskola-muzikal-ukazky-1
     files:

@@ -8,6 +8,7 @@ import * as Z from './zvuk.js';
 import * as M from './mikrofon.js';
 import * as S from './sync.js';
 import { zakulisi } from './feed.js';
+import { tv, naucenoVidei } from './tv.js';
 import { FERMATA, POROTA, prstenec, jeviste } from './kresby.js';
 
 const app = document.getElementById('app');
@@ -180,6 +181,16 @@ function otevriZakulisi() {
   zakulisi({ st: () => st, kurz: () => kurz, data: () => data, J, h, na, esc, bublina, uloz, domu, vytvorUlohu, zapisVysledek, cisty: cistyText, setAktivni: (t) => { aktivniTema = t; } });
 }
 
+// ---------- MuzikálTV: Svět muzikálu jako YouTube (tv.js) ----------
+function tvBanner() {
+  const n = naucenoVidei(st);
+  return `<button class="tv-banner" data-akce="tv"><span class="tv-banner-logo">▶</span>
+    <span><b>MuzikálTV</b><small>videa z muzikálů s výkladem a otázkami${n ? ` · naučeno ${n}` : ''} · ⚡ Shorts</small></span><span class="pr-stav">▶</span></button>`;
+}
+function otevriTV(id = null) {
+  tv({ st: () => st, kurz: () => kurz, J, h, na, esc, bublina, uloz, domu, zapisVysledek, tema: obrazovkaTematu, setAktivni: (t) => { aktivniTema = t; } }, id);
+}
+
 // ---------- domovská obrazovka ----------
 function kartaTematu(t) {
   const p = J.porozumeni(st, t), u = J.uroven(p), ts = st.temata[t.id];
@@ -204,7 +215,7 @@ function domu() {
   ${kartaMelodie()}
   <section class="program"><h2>🎬 Dnešní program ${d.rozcvicka ? '<small>rozcvička ✓</small>' : ''}</h2>${program.map(radek).join('')}</section>
   ${kurz.oddily.map((o) => `<section class="oddil ${o.id}"><h2>${esc(o.nazev)} <small>${J.pripravenostOddilu(st, kurz, o.id)} % · ${esc(o.popis)}</small></h2>
-    ${o.id === 'dejiny' ? zakulisiBanner() : ''}
+    ${o.id === 'dejiny' ? zakulisiBanner() : ''}${o.id === 'svet' ? tvBanner() : ''}
     <div class="temata">${kurz.temata.filter((t) => t.oddil === o.id).map(kartaTematu).join('')}</div></section>`).join('')}
   <footer class="paticka">
     <button class="tl" data-akce="generalka">🎬 Generálka</button>
@@ -229,6 +240,7 @@ function domu() {
     else if (a === 'vr') spustVR();
     else if (a === 'hraj-melodii') hrajMojiMelodii();
     else if (a === 'zakulisi') otevriZakulisi();
+    else if (a === 'tv') otevriTV();
     else if (a === 'melodie') { document.querySelector('.melodie-dni')?.scrollIntoView({ behavior: 'smooth', block: 'center' }); hrajMojiMelodii(); }
   });
 }
@@ -248,7 +260,7 @@ function obrazovkaTematu(tid) {
     <p class="mala">${kurz.oddily.find((o) => o.id === t.oddil).nazev}</p></div>
   </section>
   <div class="pozadavek"><b>U zkoušky chtějí:</b> ${esc(t.pozadavek)}</div>
-  ${t.oddil === 'dejiny' ? zakulisiBanner() : ''}
+  ${t.oddil === 'dejiny' ? zakulisiBanner() : ''}${t.oddil === 'svet' ? tvBanner() : ''}
   <section class="kroky-tematu">
     <button class="krok-t ${ts.lekce ? 'hotovo' : 'dalsi'}" data-akce="lekce"><span>📖</span><b>1. Lekce</b><small>${ts.lekce ? 'přečteno – můžeš si ji zopakovat' : 'teorie s příklady, začni tady'}</small></button>
     <button class="krok-t ${ts.lekce && !porotaOK ? 'dalsi' : ''}" data-akce="trenink"><span>🏋️</span><b>2. Trénink</b><small>kolo ${J.KOLO} úloh, porozumění roste</small></button>
@@ -265,6 +277,7 @@ function obrazovkaTematu(tid) {
     else if (a === 'trenink') (ts.lekce ? trenink(t) : lekce(t));
     else if (a === 'porota' && porotaOK) porota(t);
     else if (a === 'zakulisi') otevriZakulisi();
+    else if (a === 'tv') otevriTV();
   });
 }
 
@@ -997,7 +1010,7 @@ async function start() {
   J.zapisHistorii(st, kurz);
   J.uloz(localStorage, st);
   document.getElementById('nacitani')?.remove();
-  window.__muzikal = { get st() { return st; }, kurz, data, cil, J, S, domu, obrazovkaTematu, trenink, porota, rozcvicka, generalka, rodice, uloha };
+  window.__muzikal = { get st() { return st; }, kurz, data, cil, J, S, domu, obrazovkaTematu, trenink, porota, rozcvicka, generalka, rodice, uloha, otevriTV, otevriZakulisi };
   try { await document.fonts.load('40px Noty'); } catch { /* nic */ }
   hlidejRadu();
   domu();

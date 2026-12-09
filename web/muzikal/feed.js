@@ -21,7 +21,7 @@ const UCTY = {
   lekce: { jmeno: 'zakulisi.skola', av: '🎓', g: ['#c2410c', '#be185d'] },
 };
 // kamarádi v komentářích, LIVE a notifikacích (jména zadal uživatel)
-const KAMARADI = ['Adam.Stranavsky', 'Mareček Ž', 'Olík', 'Otakar', 'Kája Zárybnická', 'Barborka', 'Gngn', 'Esterka'];
+export const KAMARADI = ['Adam.Stranavsky', 'Mareček Ž', 'Olík', 'Otakar', 'Kája Zárybnická', 'Barborka', 'Gngn', 'Esterka'];
 const HLASKY = ['Kdo ví? 🤔', 'Tohle mi minule nešlo 😅', 'Dáte to bez googlení?', 'Na přijímačkách tohle prý bylo!', 'Hádám… 👀', 'Hmm, tohle znám, ne? 🎶', 'Tohle dám levou zadní 😎', 'Tomáši, tohle je pro tebe 👆'];
 const KOMENTUJICI = KAMARADI.map((k, i) => [k, HLASKY[i % HLASKY.length]]);
 const nahodny = (a) => a[Math.floor(Math.random() * a.length)];
@@ -587,7 +587,7 @@ function levelUp(l) {
   setTimeout(() => ov.remove(), 6000);
 }
 // konfety z bodu (canvas, ~1,5 s)
-function konfety(odkud, n = 40) {
+export function konfety(odkud, n = 40) {
   const c = document.createElement('canvas'); c.className = 'zk-konfety';
   const W = c.width = innerWidth, H = c.height = innerHeight; document.body.append(c);
   const ctx = c.getContext('2d'), r = odkud?.getBoundingClientRect?.() || { left: W / 2, top: H / 2, width: 0, height: 0 };
@@ -618,7 +618,7 @@ function srdicka(el, n = 6, x, y) {
   }
 }
 // notifikace shora jako na Instagramu
-function notifikace(ikona, html) {
+export function notifikace(ikona, html) {
   let box = document.querySelector('.zk-notif-box');
   if (!box) { box = document.createElement('div'); box.className = 'zk-notif-box'; document.body.append(box); }
   const n = document.createElement('div'); n.className = 'zk-notif';

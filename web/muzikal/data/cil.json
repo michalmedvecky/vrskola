@@ -93,6 +93,24 @@
       "podtitul": "divadlo, opera a muzikál",
       "emoji": "🎭",
       "barva": "#991b1b"
+    },
+    "muzikaly": {
+      "nazev": "Noc hitů",
+      "podtitul": "od Show Boat po Hamiltona",
+      "emoji": "🎤",
+      "barva": "#9d174d"
+    },
+    "sceny": {
+      "nazev": "Světla Broadwaye",
+      "podtitul": "z Karlína až na Times Square",
+      "emoji": "🌃",
+      "barva": "#1e40af"
+    },
+    "herci": {
+      "nazev": "Hvězda večera",
+      "podtitul": "zpívat, tančit, hrát",
+      "emoji": "🌟",
+      "barva": "#a16207"
     }
   },
   "melodieRady": {
