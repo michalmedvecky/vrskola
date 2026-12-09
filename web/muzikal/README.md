@@ -36,3 +36,7 @@ s rychlou otázkou) a stránka videa s výkladem (Než pustíš video, Všimni s
 komentáři kamarádů a dalšími videi. Videa se vkládají přes `youtube-nocookie.com` až po ťuknutí na náhled; jsou hlavně
 z oficiálních kanálů (ověřeno přes YouTube oEmbed). Odpovědi se zapisují do dovedností témat jako trénink. Stav `st.tv`.
 Nové video = záznam v `tv.json` (YouTube id, téma, dovednost, výklad, 3 otázky se správnou odpovědí na indexu 0).
+
+**Podcasty Za oponou** (`podcast.js`, `podcast/seznam.json`) jsou samostatná sekce na domovské obrazovce (pod Dnešním
+programem): seznam epizod, přehrávač (části mp3 za sebou, ±15 s, rychlost, pokračování), Kahoot po poslechu 80 % a hodnocení
+bavilo / chce další díl. Stav zůstává v `st.tv.podcast` (kvůli zálohám a slučování), souhrn je v Pro rodiče.
