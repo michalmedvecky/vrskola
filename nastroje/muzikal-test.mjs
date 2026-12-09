@@ -191,6 +191,14 @@ for (const v of tvd) {
   ma(v.otazky?.length === 3 && v.otazky.every((o) => o.moznosti.length === 4 && new Set(o.moznosti).size === 4 && o.spravne === 0 && o.vysvetleni), 'video bez 3 otázek', v.id);
 }
 for (const tid of ['muzikaly', 'sceny', 'herci']) ma(tvd.filter((v) => v.tid === tid).length >= 5, 'málo videí k tématu', tid);
+// Podcast: části existují, jsou v kustomization, délky sedí, Kahoot má 4 různé možnosti
+const pod = JSON.parse(readFileSync(new URL('../web/muzikal/podcast/seznam.json', import.meta.url), 'utf8')).epizody;
+ma(kust.includes('web/muzikal/podcast/seznam.json'), 'seznam podcastů není v kustomization');
+for (const e of pod) {
+  ma(e.casti.length && e.casti.length === e.delky?.length, 'podcast bez délek', e.id);
+  for (const f of e.casti) { ma(existsSync(new URL('../web/muzikal/podcast/' + f, import.meta.url)), 'chybí část podcastu', f); ma(kust.includes('web/muzikal/podcast/' + f), 'část podcastu není v kustomization', f); }
+  ma(e.kahoot?.length >= 8 && e.kahoot.every((o) => o.moznosti.length === 4 && new Set(o.moznosti).size === 4 && o.spravne === 0), 'podcast bez Kahootu', e.id);
+}
 for (const f of ['web/muzikal/tv.js', 'web/muzikal/data/tv.json']) ma(kust.includes(f), 'chybí v kustomization', f);
 for (const t of k.temata.filter((x) => x.oddil === 'svet')) for (const d of t.dovednosti) ma(t.otazky.filter((o) => o.stitek === d.stitek).length >= 6, 'málo otázek k dovednosti', t.id + '/' + d.id);
 

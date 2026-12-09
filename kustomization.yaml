@@ -364,6 +364,29 @@ configMapGenerator:
     files:
       - web/muzikal/ukazky/turca.mp3
       - web/muzikal/ukazky/vltava.mp3
+  # Podcast Za oponou (AI hlasy ElevenLabs, nastroje/muzikal-podcast/generuj.mjs): jedna část mp3 na ConfigMapu, /muzikal/podcast/
+  - name: vrskola-muzikal-podcast-1
+    files:
+      - web/muzikal/podcast/dejiny-muzikalu-1-01.mp3
+      - web/muzikal/podcast/seznam.json
+  - name: vrskola-muzikal-podcast-2
+    files:
+      - web/muzikal/podcast/dejiny-muzikalu-1-02.mp3
+  - name: vrskola-muzikal-podcast-3
+    files:
+      - web/muzikal/podcast/dejiny-muzikalu-1-03.mp3
+  - name: vrskola-muzikal-podcast-4
+    files:
+      - web/muzikal/podcast/dejiny-muzikalu-1-04.mp3
+  - name: vrskola-muzikal-podcast-5
+    files:
+      - web/muzikal/podcast/dejiny-muzikalu-1-05.mp3
+  - name: vrskola-muzikal-podcast-6
+    files:
+      - web/muzikal/podcast/dejiny-muzikalu-1-06.mp3
+  - name: vrskola-muzikal-podcast-7
+    files:
+      - web/muzikal/podcast/dejiny-muzikalu-1-07.mp3
   - name: vrskola-muzikal-portrety   # portréty skladatelů (volná díla z Wikimedia Commons, autoři v seznam.json), /muzikal/portrety/
     files:
       - web/muzikal/portrety/seznam.json

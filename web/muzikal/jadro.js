@@ -271,6 +271,8 @@ export function sluc(a, b) {
   for (const x of [...(a.generalky || []), ...(b.generalky || [])]) g.set(x.t, x);
   out.generalky = [...g.values()].sort((p, q) => q.t - p.t).slice(0, 30);
   out.tv = { v: { ...a.tv?.v }, odber: { ...a.tv?.odber, ...b.tv?.odber }, like: { ...a.tv?.like, ...b.tv?.like } };
+  out.tv.podcast = { ...a.tv?.podcast };
+  for (const [k, v] of Object.entries(b.tv?.podcast || {})) { const p = out.tv.podcast[k] || {}; out.tv.podcast[k] = { ...p, ...v, poslech: Math.max(p.poslech || 0, v.poslech || 0), kahoot: Math.max(p.kahoot || 0, v.kahoot || 0), kahootSpravne: Math.max(p.kahootSpravne || 0, v.kahootSpravne || 0) }; }
   for (const [k, v] of Object.entries(b.tv?.v || {})) { const p = out.tv.v[k] || {}; out.tv.v[k] = { hrano: [p.hrano, v.hrano].filter(Boolean).sort()[0], hotovo: [p.hotovo, v.hotovo].filter(Boolean).sort()[0], ok: Math.max(p.ok || 0, v.ok || 0) }; }
   out.zakulisi = { ulozene: { ...a.zakulisi?.ulozene, ...b.zakulisi?.ulozene }, stories: { ...a.zakulisi?.stories } };
   for (const [k, v] of Object.entries(b.zakulisi?.stories || {})) if (!out.zakulisi.stories[k] || out.zakulisi.stories[k] < v) out.zakulisi.stories[k] = v;

@@ -1,0 +1,659 @@
+{
+ "id": "dejiny-muzikalu-1",
+ "nazev": "Za oponou #1: Jak muzikál dobyl svět",
+ "popis": "Dva moderátoři projedou sto let muzikálu: od Show Boat přes West Side Story, Cats, Bídníky a Fantoma opery až po Wicked a Hamiltona.",
+ "mluvci": {
+  "Ondra": {
+   "voice_id": "RxVyXZsJK1kay0fTKgd2",
+   "hlas": "Josef – Clear & Effortlessly Natural (knihovna ElevenLabs)"
+  },
+  "Bea": {
+   "voice_id": "3FbNtU0SWoXyAlLXAVK6",
+   "hlas": "Pipinka – Young & Fresh (knihovna ElevenLabs)"
+  }
+ },
+ "repliky": [
+  [
+   "Bea",
+   "[whispers] Představ si to. Tma. Plný sál. Dva tisíce lidí. A najednou… nad tvojí hlavou se rozsvítí obří křišťálový lustr. A začne padat. Přímo na jeviště."
+  ],
+  [
+   "Ondra",
+   "[gasps] Počkej, jako fakt? To je nějaký horor?"
+  ],
+  [
+   "Bea",
+   "[laughs] Ne, to je muzikál! Fantom opery. A ten lustr padá každý večer. Na Broadwayi to takhle šlo třicet pět let v kuse."
+  ],
+  [
+   "Ondra",
+   "Třicet pět let? To je víc, než je mýmu tátovi… teda skoro. [laughs] Dobře, máš mě. Čau, tady Ondra!"
+  ],
+  [
+   "Bea",
+   "A já jsem Bea a tohle je Za oponou – podcast, kde si o muzikálech povídáme tak, aby sis to fakt zapamatoval. Protože na konci tě čeká Kahoot. Takže poslouchej pozorně!"
+  ],
+  [
+   "Ondra",
+   "Dneska jedeme sto let historie za patnáct minut. Od úplných začátků až po rap na Broadwayi. Jdeme na to."
+  ],
+  [
+   "Bea",
+   "Nejdřív základ. Co je vlastně muzikál? Zkus to říct jednou větou."
+  ],
+  [
+   "Ondra",
+   "Hm… divadlo, kde se zpívá?"
+  ],
+  [
+   "Bea",
+   "Skoro! Muzikál spojuje tři věci: zpěv, mluvené slovo a tanec. A hudba bývá populární – swing, pop, rock, dneska klidně hip-hop."
+  ],
+  [
+   "Ondra",
+   "A čím se liší od opery? Tam se taky zpívá."
+  ],
+  [
+   "Bea",
+   "V opeře se zpívá skoro všechno a hraje klasický orchestr. V muzikálu se mluví, zpívá i tančí. A hele, muzikál má staršího bráchu – jmenuje se opereta. To je taková lehčí, veselejší opera s mluvenými dialogy a tanci. Typicky z Vídně nebo z Paříže."
+  ],
+  [
+   "Ondra",
+   "Dobře. Takže kdy se narodil první pořádný muzikál?"
+  ],
+  [
+   "Bea",
+   "Rok tisíc devět set dvacet sedm. Muzikál Show Boat – loď s divadlem, která pluje po řece Mississippi. Hudbu napsal Jerome Kern a texty Oscar Hammerstein."
+  ],
+  [
+   "Ondra",
+   "A co na něm bylo tak výjimečný?"
+  ],
+  [
+   "Bea",
+   "Do té doby byly písničky v divadle hlavně na zábavu – číslo, tanečky, potlesk, další číslo. Show Boat jako první vyprávěl písněmi vážný příběh. O lásce, o rasismu, o životě. To byla bomba."
+  ],
+  [
+   "Ondra",
+   "A pak přišla Oklahoma, ne? To jméno znám."
+  ],
+  [
+   "Bea",
+   "Jo! Rok tisíc devět set čtyřicet tři, autoři Rodgers a Hammerstein. Tam se ustálil takzvaný book musical. Book jako libreto. Mluvené scény se střídají s písněmi a každá písnička i tanec posouvají děj dál. Žádná vata."
+  ],
+  [
+   "Ondra",
+   "Takže písnička není přestávka, ale kus příběhu. Beru."
+  ],
+  [
+   "Bea",
+   "Přesně. A teď se přesuneme do zlaté éry Broadwaye. Padesátá léta, New York."
+  ],
+  [
+   "Ondra",
+   "[excited] Na tohle jsem čekal. West Side Story!"
+  ],
+  [
+   "Bea",
+   "Rok tisíc devět set padesát sedm. A víš, jaký je to příběh?"
+  ],
+  [
+   "Ondra",
+   "Romeo a Julie, ale v New Yorku. Místo dvou rodů jsou tam dva gangy."
+  ],
+  [
+   "Bea",
+   "Jets a Sharks! Jets jsou američtí kluci, Sharks jsou Portoričané. A mezi tím se zamilujou Tony a Maria."
+  ],
+  [
+   "Ondra",
+   "A ten tým autorů byl fakt nabušenej, ne?"
+  ],
+  [
+   "Bea",
+   "Totální dream team. Hudbu složil Leonard Bernstein – mimochodem slavný dirigent. Texty písní napsal Stephen Sondheim. A tance vymyslel choreograf Jerome Robbins. Tam totiž tanec nahrazuje rvačky. Gangy se perou tak, že tančí."
+  ],
+  [
+   "Ondra",
+   "[laughs] To bych chtěl vidět u nás na chodbě."
+  ],
+  [
+   "Bea",
+   "Film z roku tisíc devět set šedesát jedna dostal deset Oscarů. A v roce dva tisíce dvacet jedna natočil novou verzi Steven Spielberg."
+  ],
+  [
+   "Ondra",
+   "A teď můj tajný favorit. Za zvuků hudby. Anglicky The Sound of Music."
+  ],
+  [
+   "Bea",
+   "Rodina von Trappových v Salcburku v Rakousku. Vychovatelka Maria učí sedm dětí zpívat. Na Broadwayi tisíc devět set padesát devět, slavný film tisíc devět set šedesát pět s Julií Andrews."
+  ],
+  [
+   "Ondra",
+   "A teď pozor, tohle je důležitý pro přijímačky. Píseň Do-Re-Mi."
+  ],
+  [
+   "Bea",
+   "[sings] Do, re, mi, fa, sol, la, ti, do!"
+  ],
+  [
+   "Ondra",
+   "To je solmizace! Každá slabika je jeden stupeň stupnice. Do je základní tón. V céduru je to tón c."
+  ],
+  [
+   "Bea",
+   "Takže když Maria zpívá s dětmi Do-Re-Mi, vlastně je učí stupnici. Hudební nauka v muzikálu. Mňam."
+  ],
+  [
+   "Ondra",
+   "[laughs] Tohle bych si v hodině nauky klidně pustil."
+  ],
+  [
+   "Bea",
+   "A teď to přitvrdíme. Šedesátý léta, přichází rock."
+  ],
+  [
+   "Ondra",
+   "[excited] Kytary!"
+  ],
+  [
+   "Bea",
+   "Nejdřív muzikál Vlasy, anglicky Hair. Hippies, dlouhý vlasy, mír a láska. Rockový muzikál. U nás ho asi znáš z filmu Miloše Formana."
+  ],
+  [
+   "Ondra",
+   "A pak přijde Jesus Christ Superstar, ne?"
+  ],
+  [
+   "Bea",
+   "Jo. Rok tisíc devět set sedmdesát jedna. Napsali ho dva Britové: skladatel Andrew Lloyd Webber a textař Tim Rice. A zajímavost – nejdřív to vyšlo jako album. Lidi si to pouštěli doma z desky, a teprve pak to šlo na jeviště."
+  ],
+  [
+   "Ondra",
+   "Jakej je to žánr? Pořád muzikál?"
+  ],
+  [
+   "Bea",
+   "Říká se tomu rocková opera. Hraje rocková kapela a celý příběh se zpívá. Vypráví o posledních dnech Ježíše – a vypráví ho Jidáš."
+  ],
+  [
+   "Ondra",
+   "A v Česku to byl prý obří hit."
+  ],
+  [
+   "Bea",
+   "V roce tisíc devět set devadesát čtyři v pražském divadle Spirála. Odstartovalo to u nás celej muzikálovej boom devadesátek."
+  ],
+  [
+   "Ondra",
+   "Okej, stop. Je čas na mini kvíz. Bea, pal!"
+  ],
+  [
+   "Bea",
+   "[excited] Otázka číslo jedna. Který muzikál přenesl Romea a Julii do New Yorku?"
+  ],
+  [
+   "Ondra",
+   "[whispers] Mysli… tři… dva… jedna…"
+  ],
+  [
+   "Bea",
+   "West Side Story! Otázka dvě. Jak se jmenují slabiky do, re, mi, fa, sol?"
+  ],
+  [
+   "Ondra",
+   "Tři… dva… jedna… Solmizace!"
+  ],
+  [
+   "Bea",
+   "A trojka. Jaký žánr je Jesus Christ Superstar?"
+  ],
+  [
+   "Ondra",
+   "Rocková opera! Jestli máš tři z tří, dej si high five. Jestli ne, v klidu, za chvíli to přijde znova."
+  ],
+  [
+   "Bea",
+   "Pokračujeme. Osmdesátý léta a Londýn. Teď začíná éra, které se říká megamuzikály."
+  ],
+  [
+   "Ondra",
+   "Mega jako… velký?"
+  ],
+  [
+   "Bea",
+   "Obří! Velká výprava, efekty, kulisy jak z filmu. A hlavní hvězda té doby je zase Andrew Lloyd Webber."
+  ],
+  [
+   "Ondra",
+   "Ten chlap napsal snad všechno."
+  ],
+  [
+   "Bea",
+   "[laughs] Skoro. Rok tisíc devět set osmdesát jedna – Cats. Kočky."
+  ],
+  [
+   "Ondra",
+   "Muzikál o kočkách? Vážně?"
+  ],
+  [
+   "Bea",
+   "Vážně! Vznikl podle básní T. S. Eliota o kočkách. Herci jsou celý večer v kočičích kostýmech a hlavně tančí. A je tam jedna z nejslavnějších písní všech dob – Memory. Zpívá ji stará kočka Grizabella, která vzpomíná na svoje slavné časy."
+  ],
+  [
+   "Ondra",
+   "A dlouho se to hrálo?"
+  ],
+  [
+   "Bea",
+   "V Londýně dvacet jedna let!"
+  ],
+  [
+   "Ondra",
+   "[gasps] Dvacet jedna let o kočkách. To je víc než celej můj život."
+  ],
+  [
+   "Bea",
+   "A teď můj osobní top. Bídníci. Les Misérables."
+  ],
+  [
+   "Ondra",
+   "Tak to je ten s barikádama, ne?"
+  ],
+  [
+   "Bea",
+   "Přesně. Podle slavného románu Victora Huga. Hudbu složil Francouz Claude-Michel Schönberg. Premiéra byla v Paříži v roce tisíc devět set osmdesát, a od roku osmdesát pět v Londýně. A je to nejdéle hraný muzikál West Endu."
+  ],
+  [
+   "Ondra",
+   "O čem to je, ve zkratce?"
+  ],
+  [
+   "Bea",
+   "Jean Valjean je bývalý trestanec, který kdysi ukradl chleba. Snaží se začít znova a být dobrý člověk. Ale celý život ho pronásleduje inspektor Javert. A kolem toho revoluce, studenti na barikádách a píseň Do You Hear the People Sing."
+  ],
+  [
+   "Ondra",
+   "A tam se taky skoro nemluví, že jo?"
+  ],
+  [
+   "Bea",
+   "Jo! Tomu se říká sung-through. Skoro všechno se zpívá, i rozhovory. Stejně jako v Cats."
+  ],
+  [
+   "Ondra",
+   "Sung-through. Zapisuju. [laughs] A teď zpátky k tomu lustru z úvodu."
+  ],
+  [
+   "Bea",
+   "Fantom opery! Rok tisíc devět set osmdesát šest, zase Webber, podle románu Gastona Lerouxe. Děj se odehrává v pařížské opeře. V podzemí pod ní žije tajemný Fantom v masce a zamiluje se do mladé zpěvačky Christine."
+  ],
+  [
+   "Ondra",
+   "A kdo to hrál poprvé?"
+  ],
+  [
+   "Bea",
+   "Fantoma Michael Crawford – dostal za to cenu Tony. A Christine zpívala Sarah Brightman. Christine má vysoký soprán, takže to je pro zpěvačku fakt výzva."
+  ],
+  [
+   "Ondra",
+   "A na Broadwayi se to hrálo…"
+  ],
+  [
+   "Bea",
+   "Od roku osmdesát osm do roku dva tisíce dvacet tři. Třicet pět let. Nejdéle ze všech muzikálů v historii Broadwaye."
+  ],
+  [
+   "Ondra",
+   "[impressed] Respekt. A byla tam ještě helikoptéra, ne? Někde jsem to slyšel."
+  ],
+  [
+   "Bea",
+   "To je Miss Saigon! Rok tisíc devět set osmdesát devět, stejní autoři jako Bídníci. Odehrává se za války ve Vietnamu a na jevišti fakt přistává vrtulník. Inspirovali se Pucciniho operou Madama Butterfly. A hlavní roli Kim hrála Lea Salonga – mimochodem ta, která zpívá za Jasmínu v Aladinovi."
+  ],
+  [
+   "Ondra",
+   "Cože? Jasmína? To je crossover, který jsem nečekal."
+  ],
+  [
+   "Ondra",
+   "Hele, než půjdeme dál – druhý mini kvíz. Teď já zkouším tebe, Beo."
+  ],
+  [
+   "Bea",
+   "[laughs] Tak sem s tím."
+  ],
+  [
+   "Ondra",
+   "Podle čí knihy vznikli Bídníci? Tři… dva… jedna…"
+  ],
+  [
+   "Bea",
+   "Victor Hugo!"
+  ],
+  [
+   "Ondra",
+   "A kde žije Fantom? Tři… dva… jedna…"
+  ],
+  [
+   "Bea",
+   "V podzemí pod pařížskou operou!"
+  ],
+  [
+   "Ondra",
+   "A poslední: jak se jmenuje stará kočka, co zpívá Memory?"
+  ],
+  [
+   "Bea",
+   "Grizabella! [excited] Tři z tří, jsem legenda."
+  ],
+  [
+   "Ondra",
+   "[laughs] A ty doma? Kolik máš?"
+  ],
+  [
+   "Bea",
+   "[laughs] Muzikál a Disney jsou nejlepší kámoši. Což nás přivádí k moderní době."
+  ],
+  [
+   "Ondra",
+   "Lví král!"
+  ],
+  [
+   "Bea",
+   "Rok tisíc devět set devadesát sedm na Broadwayi. A hlavní hvězda tady není herec, ale režisérka Julie Taymor. Vymyslela masky a loutky zvířat, ve kterých je herec pořád vidět. Takže vidíš žirafu a zároveň člověka, který ji hraje."
+  ],
+  [
+   "Ondra",
+   "To je chytrý. Divák zapojí fantazii."
+  ],
+  [
+   "Bea",
+   "Přesně. A Julie Taymor byla první žena, která dostala cenu Tony za režii muzikálu. Písně napsali Elton John a Tim Rice."
+  ],
+  [
+   "Ondra",
+   "Tim Rice zase! Ten je všude."
+  ],
+  [
+   "Bea",
+   "[laughs] Je. Dál – Mamma Mia! Londýn, tisíc devět set devadesát devět."
+  ],
+  [
+   "Ondra",
+   "To je ten s písničkama od ABBY."
+  ],
+  [
+   "Bea",
+   "Jo, a to je nový pojem: jukebox muzikál. Nová hudba se nesložila žádná. Příběh se postavil na hitech, které už všichni znají. Jukebox je ten starý hrací automat na desky."
+  ],
+  [
+   "Ondra",
+   "Takže jukebox muzikál rovná se známý hity plus nový příběh. Jasný."
+  ],
+  [
+   "Bea",
+   "Pak Wicked, rok dva tisíce tři. Co se dělo před Čarodějem ze země Oz. Zelená Elphaba a blonďatá Glinda. Hudbu napsal Stephen Schwartz."
+  ],
+  [
+   "Ondra",
+   "A ta písnička, kde Elphaba letí! Defying Gravity!"
+  ],
+  [
+   "Bea",
+   "Ta je na konci prvního jednání. A zpívá se tam takzvaným beltingem. To je silný, zvučný zpěv hrudním hlasem ve vysoké poloze. Typický muzikálový zvuk. A první Elphabou byla Idina Menzel."
+  ],
+  [
+   "Ondra",
+   "Idina Menzel… počkej, to je přece Elsa z Ledového království! Let It Go!"
+  ],
+  [
+   "Bea",
+   "[laughs] Bingo! Zase muzikál a Disney."
+  ],
+  [
+   "Ondra",
+   "A finále. Hamilton."
+  ],
+  [
+   "Bea",
+   "Rok dva tisíce patnáct. Lin-Manuel Miranda vzal životopis Alexandra Hamiltona, jednoho ze zakladatelů Spojených států, a celý ho napsal jako hip-hop a rap. A sám v tom hrál hlavní roli."
+  ],
+  [
+   "Ondra",
+   "Historie jako rap. To je přesně to, co by mě bavilo v dějepise."
+  ],
+  [
+   "Bea",
+   "Získal jedenáct cen Tony. A začínal nejdřív na menší scéně, takzvaně Off-Broadway, a až pak se přesunul na Broadway."
+  ],
+  [
+   "Ondra",
+   "Mimochodem, všimla sis, kolik toho ti herci musí umět? Zpívat belting, tančit, ještě k tomu hrát."
+  ],
+  [
+   "Bea",
+   "Jo, a na to je anglický výraz – triple threat. Trojitá hrozba. Herec, který umí zpívat, tančit i hrát. Přesně tohle se učí na konzervatoři na muzikálové herectví."
+  ],
+  [
+   "Ondra",
+   "A proto u přijímaček chtějí i hudební nauku, že jo? Stupnice, intervaly, rytmus."
+  ],
+  [
+   "Bea",
+   "Přesně tak. Když v muzikálu stojíš na jevišti s orchestrem, musíš vědět, kde jsi v taktu, kdy nastoupit a jakou máš tóninu. Nauka není nuda, nauka je tvoje superschopnost."
+  ],
+  [
+   "Ondra",
+   "[laughs] To si napíšu na zeď. A ještě jedna věc, kterou jsem nevěděl: proč se hlavní role často alternují?"
+  ],
+  [
+   "Bea",
+   "Alternace znamená, že jednu roli střídají dva nebo i víc herců. Muzikál se hraje klidně osmkrát týdně a hlas potřebuje odpočinek. Kdyby jeden člověk zpíval Fantoma každý večer, za měsíc by nemluvil."
+  ],
+  [
+   "Ondra",
+   "A když někdo onemocní?"
+  ],
+  [
+   "Bea",
+   "Pak jde na řadu záskok. U velkých muzikálů jsou dokonce herci, kteří umí několik rolí najednou a v případě potřeby skočí do kterékoli z nich. Takovým se říká swing."
+  ],
+  [
+   "Ondra",
+   "Tak a teď si to srovnejme. Broadway a West End. Co je co?"
+  ],
+  [
+   "Bea",
+   "Broadway je divadelní čtvrť v New Yorku, kolem Times Square. Divadla tam mají víc než pět set míst. A ceny pro nejlepší se jmenují Tony."
+  ],
+  [
+   "Ondra",
+   "A West End je Londýn. Tam se dávají ceny Laurence Olivier Awards."
+  ],
+  [
+   "Bea",
+   "Výborně. A u nás? Hudební divadlo Karlín v Praze, Městské divadlo Brno, Divadlo Kalich s Krysařem. A z českých muzikálů je legenda Dracula od Karla Svobody, kde Draculu hraje Daniel Hůlka. A české divadelní ceny? Ceny Thálie."
+  ],
+  [
+   "Ondra",
+   "Tony, Olivier, Thálie. Mám to."
+  ],
+  [
+   "Ondra",
+   "Počkej, ještě se vrátím k Česku. Měli jsme my něco jako muzikál i dřív, než přišel Dracula?"
+  ],
+  [
+   "Bea",
+   "Jasně! Už mezi válkami Osvobozené divadlo – Voskovec a Werich a k tomu skladatel Jaroslav Ježek, který psal jazzové písničky. A od roku tisíc devět set padesát devět divadlo Semafor – Jiří Suchý a Jiří Šlitr. Psali hry s písničkami a sami v nich hráli."
+  ],
+  [
+   "Ondra",
+   "A Krysař?"
+  ],
+  [
+   "Bea",
+   "Krysař je od Daniela Landy, podle novely Viktora Dyka. Tajemný krysař vyžene píšťalou krysy z města, a když mu nezaplatí… no, to si poslechni sám."
+  ],
+  [
+   "Bea",
+   "Tak a teď rychlé shrnutí. Pět věcí, které si odneseš."
+  ],
+  [
+   "Ondra",
+   "Jedna: muzikál je zpěv plus mluvené slovo plus tanec. Předchůdce je opereta."
+  ],
+  [
+   "Bea",
+   "Dva: West Side Story je Romeo a Julie v New Yorku, hudba Leonard Bernstein."
+  ],
+  [
+   "Ondra",
+   "Tři: Andrew Lloyd Webber napsal Jesus Christ Superstar, Cats i Fantoma opery."
+  ],
+  [
+   "Bea",
+   "Čtyři: Bídníci jsou podle Victora Huga a jsou sung-through, skoro všechno se zpívá."
+  ],
+  [
+   "Ondra",
+   "Pět: jukebox muzikál je Mamma Mia z hitů ABBY a Hamilton je historie v rapu."
+  ],
+  [
+   "Bea",
+   "[excited] A teď to nejlepší. Kahoot! Deset otázek přesně z toho, co jsi právě slyšel. Rychlost se počítá!"
+  ],
+  [
+   "Ondra",
+   "Tak ukaž, co v tobě je. Tady Ondra…"
+  ],
+  [
+   "Bea",
+   "…a Bea. Za oponou. Čau a zlom vaz!"
+  ]
+ ],
+ "kahoot": [
+  {
+   "text": "Které tři věci spojuje muzikál?",
+   "moznosti": [
+    "zpěv, mluvené slovo a tanec",
+    "jen zpěv a orchestr",
+    "loutky a stínohru",
+    "rap a graffiti"
+   ],
+   "spravne": 0
+  },
+  {
+   "text": "Který muzikál z roku 1927 jako první vyprávěl písněmi vážný příběh?",
+   "moznosti": [
+    "Show Boat",
+    "Cats",
+    "Hamilton",
+    "Mamma Mia!"
+   ],
+   "spravne": 0
+  },
+  {
+   "text": "West Side Story je…",
+   "moznosti": [
+    "Romeo a Julie v New Yorku",
+    "příběh o kočkách",
+    "Hamlet v Londýně",
+    "pohádka o Popelce"
+   ],
+   "spravne": 0
+  },
+  {
+   "text": "Kdo složil hudbu k West Side Story?",
+   "moznosti": [
+    "Leonard Bernstein",
+    "Andrew Lloyd Webber",
+    "Elton John",
+    "Karel Svoboda"
+   ],
+   "spravne": 0
+  },
+  {
+   "text": "Co učí Maria děti v písni Do-Re-Mi?",
+   "moznosti": [
+    "solmizaci – stupně stupnice",
+    "násobilku",
+    "anglická slovíčka",
+    "tanec"
+   ],
+   "spravne": 0
+  },
+  {
+   "text": "Jaký žánr je Jesus Christ Superstar?",
+   "moznosti": [
+    "rocková opera",
+    "opereta",
+    "jukebox muzikál",
+    "balet"
+   ],
+   "spravne": 0
+  },
+  {
+   "text": "Muzikál Cats vznikl podle…",
+   "moznosti": [
+    "básní T. S. Eliota",
+    "románu Victora Huga",
+    "Shakespeara",
+    "filmu od Disneyho"
+   ],
+   "spravne": 0
+  },
+  {
+   "text": "Co znamená, že jsou Bídníci „sung-through“?",
+   "moznosti": [
+    "skoro všechno se zpívá",
+    "hraje se bez hudby",
+    "zpívá jen sbor",
+    "hraje se venku"
+   ],
+   "spravne": 0
+  },
+  {
+   "text": "Kde se odehrává Fantom opery?",
+   "moznosti": [
+    "v pařížské opeře",
+    "v New Yorku",
+    "ve Vietnamu",
+    "v Salcburku"
+   ],
+   "spravne": 0
+  },
+  {
+   "text": "Mamma Mia! je jukebox muzikál z hitů skupiny…",
+   "moznosti": [
+    "ABBA",
+    "Queen",
+    "The Beatles",
+    "Olympic"
+   ],
+   "spravne": 0
+  },
+  {
+   "text": "Kdo byla první Elphaba ve Wicked (a je i hlasem Elsy)?",
+   "moznosti": [
+    "Idina Menzel",
+    "Sarah Brightman",
+    "Lea Salonga",
+    "Julie Andrews"
+   ],
+   "spravne": 0
+  },
+  {
+   "text": "Jak se jmenují ceny pro nejlepší na Broadwayi?",
+   "moznosti": [
+    "Tony",
+    "Olivier",
+    "Thálie",
+    "Grammy"
+   ],
+   "spravne": 0
+  }
+ ]
+}
