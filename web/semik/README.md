@@ -121,6 +121,7 @@ a kývá hlavou a kdo je do 12 m, otáčí hlavu k hráči (`KAMERA`). Mrkat mod
   v klidových souřadnicích kostry, takže jedou s pohybem), kartáč se drží na povrchu (myš, prst i ovladač) a fleky mizí drhnutím.
 - **Jablko** letí ke kosti horního pysku (`BN_UP_Lip`).
 - **Chůze ve VR**: levá páčka chodí (do 12 m od místa, kam scéna hráče postavila), pravá otáčí po 30° s mrknutím.
+- **Chůze na tabletu a PC**: páčka vlevo dole (`#packa`, jen když hra běží a hráč nesedí na koni) a klávesy W A S D; stejný `chodPesky()` jako ve VR.
 - **Chalupy** `roubenka()` v svet.js: roubené stěny z kulatin (jeden draw), hliněná mazanice, došková střecha, prkenné štíty.
 - **Pole**: zoraný pás se skutečnými hřbety brázd, obilí ~16 000 trsů ze zkřížených průhledných ploch s větrem ve shaderu.
 - **Cesty** (`cestaTex`): vyjeté koleje, tráva uprostřed, kamínky, měkké okraje.
