@@ -36,7 +36,7 @@ const DLOUHE = { dur: 'dur', aiolska: 'moll přirozená (aiolská)', harmonicka:
 const toninyDo = (max, rod = null) => [...DUR.map((t) => t + '-dur'), ...MOLL.map((t) => t + '-moll')].filter((id) => predznamenani(id).pocet <= max && (!rod || rodToniny(id) === rod));
 
 // ---------- noty ----------
-const ROZSAH = { g: [5, 21], f: [-5, 9] }; // kroky: a – c³, E – e¹
+const ROZSAH = { g: [4, 21], f: [-5, 9] }; // kroky: malé g – c³ (požadavek konzervatoře), E – e¹
 function nahodnyTon(klic, posuvky) {
   const [a, b] = ROZSAH[klic];
   const k = Math.random() < 0.75 ? nahodneCislo(a + 2, b - 2) : nahodneCislo(a, b);
@@ -508,7 +508,7 @@ function skladatelFakta(d, data) {
 
 // ---------- teorie ----------
 function teorie(d, data, tema) {
-  const pool = (tema.otazky || []).filter((o) => !d.stitek || o.stitek === d.stitek), o = nahodny(pool);
+  const pool = (tema.otazky || []).filter((o) => (d.stitek ? o.stitek === d.stitek : !o.stitek)), o = nahodny(pool);
   return volba(esc(o.text), esc(o.moznosti[o.spravne]), o.moznosti.filter((_, i) => i !== o.spravne).map(esc), o.vysvetleni ? [esc(o.vysvetleni)] : [], { n: o.moznosti.length, klic: 'q' + o.text });
 }
 

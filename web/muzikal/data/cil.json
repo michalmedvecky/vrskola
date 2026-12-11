@@ -1,13 +1,14 @@
 {
   "jmeno": "Tomáš",
-  "zkouska": "2027-01-13",
+  "zkouska": "2027-01-06",
+  "dalsiZkousky": [{ "datum": "2027-01-13", "nazev": "druhá konzervatoř" }],
   "start": "2026-12-08",
   "cilPripravenosti": 85,
   "rezervaDnu": 3,
   "sen": {
     "nazev": "Muzikálové herectví",
     "skola": "konzervatoř",
-    "text": "Teoretická zkouška: písemný test z hudební nauky (45–60 min), nauka s rytmem a sluchem, dějiny hudby a kultury."
+    "text": "Teoretická zkouška: písemný test z hudební nauky (45–60 min), nauka s rytmem a sluchem, dějiny hudby a kultury. První zkouška 6. 1. 2027, druhá konzervatoř 13. 1. 2027 (noty malé g – c³, durové stupnice, takty a repetice, italské názvosloví, hlasy a soubory)."
   },
   "plakaty": {
     "noty": {

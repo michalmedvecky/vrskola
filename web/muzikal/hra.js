@@ -111,7 +111,7 @@ function cesta() {
       ${jeviste(p.ted)}
       <div class="sen"><small>Vysněný cíl</small><h2>🎭 ${esc(cil.sen.nazev)}</h2>
         <div class="dny">${dny > 0 ? `do zkoušky <b>${dny}</b> ${pl(dny, 'den', 'dny', 'dní')}` : dny === 0 ? '<b>Dnes je zkouška!</b> Zlom vaz!' : 'Zkouška proběhla.'}</div>
-        <small>talentovky ${datum(cil.zkouska)} ${cil.zkouska.slice(0, 4)}</small>
+        <small>talentovky ${datum(cil.zkouska)} ${cil.zkouska.slice(0, 4)}${(cil.dalsiZkousky || []).map((z) => ` · ${datum(z.datum)} ${esc(z.nazev)}`).join('')}</small>
         <span class="stav-plan ${p.stav}">${stavText}</span></div>
     </div>
     <div class="trat">
@@ -446,7 +446,7 @@ const RENDERERY = {
         });
       }
       const g0 = geometrie(u.klicOsnovy, 0);
-      const o = osnova({ klic: u.klicOsnovy, prvky, minSirka: akord ? 200 : 120 + N * 30, rozsah: [g0.k0 - 5, g0.k0 + 14] });
+      const o = osnova({ klic: u.klicOsnovy, prvky, minSirka: akord ? 200 : 120 + N * 30, rozsah: [g0.k0 - 6, g0.k0 + 14] });
       ed.innerHTML = o.svg; ed._o = o; ed.style.setProperty('--n', akord ? 2 : N);
       nahled.textContent = duch ? jmenoOkt(duch) : '';
     };

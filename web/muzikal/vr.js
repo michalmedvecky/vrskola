@@ -174,7 +174,7 @@ function postavHlediste() {
   // nápis snu na balkoně – rozsvítí se naplno, až je opona celá otevřená
   const sen = cedule({ w: 3.2, h: 0.55, px: 1024, styl: 'noc' });
   sen.position.set(0, 3.4, -8.6); scene.add(sen);
-  sen.userData.nastav({ nadpis: '🎭 ' + (api?.cil?.sen?.nazev || 'Muzikálové herectví'), text: 'konzervatoř · přijímací zkoušky 13. 1. 2027' });
+  sen.userData.nastav({ nadpis: '🎭 ' + (api?.cil?.sen?.nazev || 'Muzikálové herectví'), text: 'konzervatoř · přijímací zkoušky 6. 1. a 13. 1. 2027' });
 }
 
 // ---------- porota ----------
