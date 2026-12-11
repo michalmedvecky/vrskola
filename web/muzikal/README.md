@@ -1,7 +1,7 @@
 # Cesta na jeviště – příprava na teoretickou část talentovek (muzikálové herectví)
 
 Aplikace na `/muzikal/` pro PC, telefon a Quest (WebXR). Provede Tomáše vším, co chce konzervatoř u teoretické
-zkoušky oboru muzikál (13. 1. 2027): písemný test z hudební nauky, nauka s rytmem a sluchem, dějiny hudby a kultury.
+zkoušky oboru muzikál (6. 1. a 13. 1. 2027, dvě konzervatoře): písemný test z hudební nauky, nauka s rytmem a sluchem, dějiny hudby a kultury.
 
 - **Cesta na jeviště** (hlavní obrazovka): start, kde je teď, kolik chybí do cíle 85 %, kolik % denně, kolik dní
   zbývá, a bílá čárka s tím, kde by měl být podle plánu. Opona na obrázku se otvírá s připraveností.

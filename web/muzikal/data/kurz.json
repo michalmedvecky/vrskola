@@ -8,11 +8,12 @@
   "temata": [
     {
       "id": "noty", "oddil": "test", "nazev": "Noty a pomlky", "ikona": "🎵", "vaha": 1.3,
-      "pozadavek": "Čitelné a správné psaní not a pomlk (i jejich hodnot) v houslovém a basovém klíči, včetně not s béčky a křížky.",
+      "pozadavek": "Čitelné a správné psaní not a pomlk (i jejich hodnot) v houslovém a basovém klíči, včetně not s béčky a křížky. Názvy not v rozsahu malé g – c³.",
       "lekce": [
         { "nadpis": "Osnova a dva klíče", "text": "Noty píšeme do <b>osnovy</b> – pět linek a čtyři mezery. Linky počítáme <b>zdola</b>. Klíč na začátku řekne, který tón kde leží.<ul><li><b>Houslový klíč (G)</b> se točí kolem 2. linky: tam leží <b>g¹</b>.</li><li><b>Basový klíč (F)</b> má dvě tečky kolem 4. linky: tam leží <b>f</b> (malé).</li></ul>Mezi nimi leží <b>c¹</b> – v houslovém na 1. pomocné lince pod osnovou, v basovém na 1. pomocné lince nad ní.", "noty": { "klic": "g", "zapis": "c1 d1 e1 f1 g1 a1 h1 c2", "popisky": true }, "zvuk": { "zapis": "c1 d1 e1 f1 g1 a1 h1 c2", "tempo": 120 } },
         { "nadpis": "Basový klíč", "text": "V basovém klíči leží na spodní lince <b>G</b> (velké), na prostřední <b>d</b>, na horní <b>a</b>. Pomůcka pro linky zdola: <b>G – H – d – f – a</b> („<i>Gustav Hraje Do Flašinetu Arie</i>“), mezery: <b>A – c – e – g</b>.", "noty": { "klic": "f", "zapis": "G-1 A-1 H-1 c0 d0 e0 f0 g0 a0 h0 c1", "popisky": true } },
         { "nadpis": "Linky v houslovém klíči", "text": "Linky zdola: <b>e¹ – g¹ – h¹ – d² – f²</b> („<i>Eva Gustovala Hrušky, Daniel Fíky</i>“). Mezery: <b>f¹ – a¹ – c² – e²</b> – dohromady slovo <b>FACE</b>. Nad osnovou pokračuje g², a², h²…", "noty": { "klic": "g", "zapis": "e1 g1 h1 d2 f2 | f1 a1 c2 e2", "popisky": true } },
+        { "nadpis": "Rozsah malé g – c³", "text": "U zkoušky se ptají na noty v houslovém klíči od <b>malého g</b> do <b>c³</b>. Pod osnovou: <b>c¹</b> na 1. pomocné lince, <b>h</b> pod ní, <b>a</b> na 2. pomocné lince, <b>g</b> (malé) pod ní. Nad osnovou: <b>g²</b> nad 5. linkou, <b>a²</b> na 1. pomocné, <b>h²</b> nad ní, <b>c³</b> na 2. pomocné lince.<br>Pomůcka: pomocné linky pod osnovou jsou c¹ a a, nad osnovou a² a c³ – vždy ob jeden tón.", "noty": { "klic": "g", "zapis": "g0 a0 h0 c1 | g2 a2 h2 c3", "popisky": true } },
         { "nadpis": "Křížky a béčka", "text": "<b>Křížek ♯</b> tón zvýší o půltón a přidá <b>-is</b>: c → cis, f → fis. <b>Béčko ♭</b> sníží o půltón a přidá <b>-es</b>: d → des, g → ges. Výjimky: <b>e → es</b>, <b>a → as</b>, <b>h → b</b>. <b>Odrážka ♮</b> posuvku ruší. Posuvka se píše <b>před</b> notu, na stejnou linku nebo mezeru.", "noty": { "klic": "g", "zapis": "cis1 fis1 gis1 | es1 as1 b1 | des2 h1", "popisky": true }, "otazka": { "text": "Jak se jmenuje tón h snížený béčkem?", "moznosti": ["b", "hes", "his", "bes"], "spravne": 0, "vysvetleni": "h + béčko = b. Je to jedna ze tří výjimek (es, as, b)." } },
         { "nadpis": "Hodnoty not", "text": "<b>Celá</b> (prázdná bez nožičky) = 4 doby, <b>půlová</b> (prázdná s nožičkou) = 2 doby, <b>čtvrťová</b> (plná s nožičkou) = 1 doba, <b>osminová</b> (s praporkem) = ½ doby, <b>šestnáctinová</b> (dva praporky) = ¼ doby. <b>Tečka</b> za notou prodlouží notu o polovinu: půlová s tečkou = 3 doby.<br>Nožička: noty pod 3. linkou mají nožičku <b>nahoru vpravo</b>, od 3. linky výš <b>dolů vlevo</b>.", "noty": { "klic": "g", "zapis": "g1/1 | g1/2 g1/4 g1/8 g1/16 g1/16 | g1/2. g1/4" } },
         { "nadpis": "Pomlky", "text": "Pomlka = ticho stejné délky jako nota. <b>Celá pomlka visí</b> pod 4. linkou, <b>půlová sedí</b> na 3. lince (pomůcka: celá je těžší, tak visí). Čtvrťová je klikatá, osminová má jeden „háček“, šestnáctinová dva.", "noty": { "klic": "g", "zapis": "r/1 | r/2 r/4 r/8 r/16 r/16" }, "otazka": { "text": "Která pomlka visí pod 4. linkou?", "moznosti": ["celá", "půlová", "čtvrťová", "osminová"], "spravne": 0, "vysvetleni": "Celá pomlka visí, půlová sedí na 3. lince." } }
@@ -134,18 +135,46 @@
     },
     {
       "id": "takt", "oddil": "test", "nazev": "Takt a taktové čáry", "ikona": "🥢", "vaha": 1.2,
-      "pozadavek": "Rozpoznání taktu, doplnění taktových čar.",
+      "pozadavek": "Rozpoznání taktu, doplnění taktových čar, označení taktů a jejich rozlišení, repetice.",
       "lekce": [
         { "nadpis": "Co je takt", "text": "Takt dělí hudbu na stejně dlouhé úseky oddělené <b>taktovou čarou</b>. Na začátku je <b>označení taktu</b>: horní číslo = <b>kolik dob</b>, dolní = <b>jaká nota je doba</b> (4 = čtvrťová, 8 = osminová, 2 = půlová). Na konci skladby je dvojitá (závěrečná) čára.", "noty": { "klic": "g", "takt": "3/4", "zapis": "c1 d1 e1 | f1/2 e1 | d1/2. ||" } },
         { "nadpis": "Druhy taktů", "text": "<ul><li><b>2/4</b> – pochod: TĚŽ-ká, leh-ká</li><li><b>3/4</b> – valčík: RAZ-dva-tři</li><li><b>4/4</b> – nejčastější (pop, muzikál), značí se i <b>C</b></li><li><b>3/8, 6/8</b> – houpavé, doba je osmina; 6/8 = 2 skupiny po 3</li><li><b>2/2</b> (alla breve) – dvě půlové doby</li></ul>První doba taktu je <b>přízvučná</b> (těžká)." },
         { "nadpis": "Jak doplnit taktové čáry", "text": "Sečti hodnoty v <b>dobách</b> od začátku. Ve 3/4 dáš čáru vždy, když součet dojde na 3 (pak 6, 9…).<br>Čtvrťová = 1, půlová = 2, půlová s tečkou = 3, celá = 4, osminová = ½, čtvrťová s tečkou = 1½. Ve 3/8 a 6/8 počítej v osminách (osmina = 1).", "noty": { "klic": "g", "takt": "3/4", "zapis": "g1/2 a1 | h1/8 a1/8 g1/2 | d2/2. ||" }, "otazka": { "text": "Kolik čtvrťových dob má půlová nota s tečkou?", "moznosti": ["3", "2", "4", "1,5"], "spravne": 0, "vysvetleni": "Půlová = 2, tečka přidá polovinu (1) → 3 doby." } },
-        { "nadpis": "Jak poznat takt", "text": "Spočítej, kolik dob je v jednom taktu mezi čarami. 3 čtvrtě → 3/4. Pokud jsou noty seskupené po třech osminách, je to spíš 6/8 nebo 3/8. Součet 4 čtvrtí může být 4/4 i 2/2 – v testu se obvykle ptají na 2/4, 3/4, 4/4, 3/8 a 6/8." }
+        { "nadpis": "Jak poznat takt", "text": "Spočítej, kolik dob je v jednom taktu mezi čarami. 3 čtvrtě → 3/4. Pokud jsou noty seskupené po třech osminách, je to spíš 6/8 nebo 3/8. Součet 4 čtvrtí může být 4/4 i 2/2 – v testu se obvykle ptají na 2/4, 3/4, 4/4, 3/8 a 6/8." },
+        { "nadpis": "Označení taktů a jak je rozlišit", "text": "<b>Jednoduché takty</b> mají v taktu jen jednu přízvučnou (těžkou) dobu: <b>2/4</b>, <b>3/4</b>, <b>3/8</b>, <b>2/2</b>. <b>Složené takty</b> vzniknou spojením jednoduchých a mají i vedlejší přízvuk: <b>4/4</b> (2 + 2), <b>6/8</b> (3 + 3), <b>6/4</b>.<br><b>C</b> = 4/4 · <b>přeškrtnuté C</b> = 2/2, <b>alla breve</b> (počítá se na dvě půlové doby).<br>Pozor na záměnu: <b>3/4 a 6/8</b> mají stejně osmin (6), ale 3/4 = tři čtvrtě (RAZ-dva-tři), 6/8 = dvě skupiny po třech osminách (RAZ-dva-tři-ČTY-pět-šest). Stejně <b>4/4 a 2/2</b>: stejná délka taktu, jiný počet dob.", "noty": { "klic": "g", "takt": "6/8", "zapis": "c1/8 d1/8 e1/8 f1/8 e1/8 d1/8 | c1/4. g1/4. ||" } },
+        { "nadpis": "Repetice", "text": "<b>Repetice</b> = znaménka, která říkají, že se má část zopakovat (aby se nemusela psát dvakrát).<ul><li><b>Repetiční znaménko</b> – dvojitá čára se dvěma tečkami <b>‖: … :‖</b>. Úsek mezi nimi se hraje dvakrát. Když chybí začáteční ‖:, opakuje se od začátku skladby.</li><li><b>Prima volta a seconda volta</b> (1. a 2. závorka) – poprvé se zahraje takt pod závorkou 1, při opakování se přeskočí a hraje se závorka 2.</li><li><b>Da capo (D.C.)</b> – od začátku · <b>D.C. al Fine</b> – od začátku až po slovo <b>Fine</b> (konec).</li><li><b>Dal segno (D.S.)</b> – od znaménka <b>segno</b> (esovitá klička s tečkami).</li><li><b>Coda</b> (kroužek s křížem) – závěrečná část; <b>al Coda</b> = při opakování skoč na Codu.</li><li><b>Opakovací znak taktu</b> (šikmá čárka se dvěma tečkami) – zopakuj předchozí takt.</li></ul>" }
       ],
       "dovednosti": [
         { "id": "doby", "nazev": "Kolik dob? (počítání hodnot)", "gen": "dobySoucet" },
         { "id": "urci", "nazev": "Jaký je to takt?", "gen": "taktUrci" },
         { "id": "carky", "nazev": "Doplň taktové čáry", "gen": "taktCarky" },
-        { "id": "doplnit", "nazev": "Co chybí do plného taktu", "gen": "taktDoplnit" }
+        { "id": "doplnit", "nazev": "Co chybí do plného taktu", "gen": "taktDoplnit" },
+        { "id": "druhy", "nazev": "Označení taktů a jejich rozlišení", "typ": "teorie", "stitek": "druhy" },
+        { "id": "repetice", "nazev": "Repetice (‖: :‖, volty, D.C., Fine)", "typ": "teorie", "stitek": "repetice" }
+      ],
+      "otazky": [
+        {"stitek": "druhy", "text": "Co znamená horní číslo v označení taktu?", "moznosti": ["kolik dob je v taktu", "jaká nota je doba", "jak rychle hrát", "kolik taktů má skladba"], "spravne": 0, "vysvetleni": "Horní číslo = počet dob, dolní = jaká nota je jedna doba."},
+        {"stitek": "druhy", "text": "Co znamená dolní číslo v označení taktu 3/8?", "moznosti": ["doba je osminová nota", "v taktu je 8 dob", "hraje se 8krát", "takt má 8 not"], "spravne": 0, "vysvetleni": "Dolní číslo říká hodnotu doby: 8 = osmina."},
+        {"stitek": "druhy", "text": "Písmeno C na začátku osnovy místo čísel znamená takt…", "moznosti": ["4/4", "2/4", "3/4", "6/8"], "spravne": 0, "vysvetleni": "C = 4/4 (celý takt)."},
+        {"stitek": "druhy", "text": "Přeškrtnuté C (alla breve) znamená takt…", "moznosti": ["2/2", "4/4", "2/4", "3/2"], "spravne": 0, "vysvetleni": "Alla breve = 2/2, počítá se na dvě půlové doby."},
+        {"stitek": "druhy", "text": "Který takt je jednoduchý?", "moznosti": ["3/4", "4/4", "6/8", "6/4"], "spravne": 0, "vysvetleni": "Jednoduché takty mají jen jeden přízvuk: 2/4, 3/4, 3/8, 2/2."},
+        {"stitek": "druhy", "text": "Který takt je složený?", "moznosti": ["6/8", "3/4", "2/4", "3/8"], "spravne": 0, "vysvetleni": "6/8 = 3/8 + 3/8, má hlavní a vedlejší přízvuk."},
+        {"stitek": "druhy", "text": "Z jakých jednoduchých taktů se skládá 4/4?", "moznosti": ["2/4 + 2/4", "3/4 + 1/4", "3/8 + 3/8", "2/2 + 2/2"], "spravne": 0, "vysvetleni": "4/4 = dvakrát 2/4, přízvuk na 1. a slabší na 3. době."},
+        {"stitek": "druhy", "text": "Jak se liší 3/4 a 6/8, když mají oba šest osmin?", "moznosti": ["3/4 má 3 čtvrťové doby, 6/8 dvě skupiny po třech osminách", "nijak, je to totéž", "6/8 je vždycky rychlejší", "3/4 se píše jen v basovém klíči"], "spravne": 0, "vysvetleni": "3/4 = RAZ-dva-tři; 6/8 = RAZ-dva-tři-ČTY-pět-šest."},
+        {"stitek": "druhy", "text": "Kolik osminových not se vejde do jednoho taktu 6/8?", "moznosti": ["6", "8", "3", "4"], "spravne": 0, "vysvetleni": "6/8 = šest osminových dob."},
+        {"stitek": "druhy", "text": "Která doba taktu je přízvučná (těžká)?", "moznosti": ["první", "poslední", "druhá", "žádná"], "spravne": 0, "vysvetleni": "První doba každého taktu je přízvučná."},
+        {"stitek": "druhy", "text": "Valčík se obvykle píše v taktu…", "moznosti": ["3/4", "2/4", "4/4", "6/8"], "spravne": 0, "vysvetleni": "Valčík = RAZ-dva-tři, takt 3/4."},
+        {"stitek": "druhy", "text": "Pochod se nejčastěji píše v taktu…", "moznosti": ["2/4", "3/4", "3/8", "6/4"], "spravne": 0, "vysvetleni": "Pochod: levá-pravá, TĚŽ-ká leh-ká → 2/4."},
+        {"stitek": "repetice", "text": "Co znamená repetiční znaménko ‖: … :‖?", "moznosti": ["úsek mezi tečkami se zahraje dvakrát", "úsek se vynechá", "konec skladby", "hrát potichu"], "spravne": 0, "vysvetleni": "Repetice = zopakuj úsek mezi dvojtečkovými čarami."},
+        {"stitek": "repetice", "text": "Repetice má jen koncové :‖ a žádné začáteční ‖:. Odkud se opakuje?", "moznosti": ["od začátku skladby", "od předchozího taktu", "od konce", "neopakuje se"], "spravne": 0, "vysvetleni": "Bez začátečního znaménka se opakuje od začátku."},
+        {"stitek": "repetice", "text": "Co znamená prima volta (závorka 1)?", "moznosti": ["takt, který se hraje jen poprvé", "takt, který se hraje jen při opakování", "první takt skladby", "hrát první hlas"], "spravne": 0, "vysvetleni": "Prima volta = poprvé; při opakování se přeskočí na seconda voltu."},
+        {"stitek": "repetice", "text": "Co znamená seconda volta (závorka 2)?", "moznosti": ["takt, který se hraje při opakování místo 1. závorky", "druhý takt skladby", "hrát dvakrát rychleji", "druhý hlas"], "spravne": 0, "vysvetleni": "Při opakování se 1. závorka přeskočí a hraje se 2."},
+        {"stitek": "repetice", "text": "Co znamená D.C. (da capo)?", "moznosti": ["opakovat od začátku", "opakovat od znaménka segno", "konec", "zpomalit"], "spravne": 0, "vysvetleni": "Da capo = od hlavy, od začátku."},
+        {"stitek": "repetice", "text": "Co znamená D.C. al Fine?", "moznosti": ["od začátku až po slovo Fine", "od začátku do Cody", "od segna do konce", "zahrát celé třikrát"], "spravne": 0, "vysvetleni": "Fine = konec. Hraje se znovu od začátku a končí se u Fine."},
+        {"stitek": "repetice", "text": "Co znamená D.S. (dal segno)?", "moznosti": ["opakovat od znaménka segno", "opakovat od začátku", "hrát bez pedálu", "hrát sólo"], "spravne": 0, "vysvetleni": "Segno = znaménko (esovitá klička s tečkami)."},
+        {"stitek": "repetice", "text": "Co je Coda?", "moznosti": ["závěrečná část skladby, na kterou se skáče", "úvod skladby", "druh taktu", "hlasitost"], "spravne": 0, "vysvetleni": "Coda (kroužek s křížem) – při opakování se skočí na závěr."},
+        {"stitek": "repetice", "text": "Slovo Fine v notách znamená…", "moznosti": ["konec", "začátek", "opakuj", "zrychli"], "spravne": 0, "vysvetleni": "Fine = konec (u D.C. al Fine)."},
+        {"stitek": "repetice", "text": "Proč se v notách používají repetice?", "moznosti": ["aby se stejná hudba nemusela psát dvakrát", "aby se hrálo hlasitěji", "aby se změnil takt", "aby se změnila tónina"], "spravne": 0, "vysvetleni": "Repetice šetří místo a zpřehledňují zápis."}
       ]
     },
     {
@@ -195,18 +224,20 @@
     },
     {
       "id": "nazvoslovi", "oddil": "nauka", "nazev": "Italské názvosloví", "ikona": "🇮🇹", "vaha": 1,
-      "pozadavek": "Základní italské hudební názvosloví – tempové, dynamické a přednesové označení.",
+      "pozadavek": "Italské hudební názvosloví – způsob hry (legato, staccato, portamento, tenuto), tempa (grave … presto), dynamika a přednes.",
       "lekce": [
         { "nadpis": "Tempo – od nejpomalejšího", "text": "<b>Grave</b> (vážně, velmi pomalu) – <b>Largo</b> (široce) – <b>Lento</b> (pomalu) – <b>Adagio</b> (zvolna) – <b>Andante</b> (krokem) – <b>Moderato</b> (mírně) – <b>Allegretto</b> (dosti rychle) – <b>Allegro</b> (rychle, vesele) – <b>Vivace</b> (živě) – <b>Presto</b> (velmi rychle) – <b>Prestissimo</b> (co nejrychleji)." },
         { "nadpis": "Změny tempa", "text": "<b>accelerando</b> (accel.) – zrychlovat · <b>ritardando</b> (rit.) a <b>rallentando</b> (rall.) – zpomalovat · <b>ritenuto</b> – hned zdržet · <b>a tempo</b> – zpět v původním tempu · <b>rubato</b> – volně, pružně · <b>fermata</b> 𝄐 – prodloužit podle uvážení." },
         { "nadpis": "Dynamika", "text": "<b>pp</b> pianissimo (velmi slabě) · <b>p</b> piano (slabě) · <b>mp</b> mezzopiano (středně slabě) · <b>mf</b> mezzoforte (středně silně) · <b>f</b> forte (silně) · <b>ff</b> fortissimo (velmi silně) · <b>crescendo</b> (cresc., &lt;) – zesilovat · <b>decrescendo / diminuendo</b> (&gt;) – zeslabovat · <b>sforzato</b> (sfz) – náhlý důraz · <b>subito</b> – náhle." },
-        { "nadpis": "Přednes a způsob hry", "text": "<b>legato</b> – vázaně · <b>staccato</b> – krátce, odraženě (tečka nad notou) · <b>tenuto</b> – podržet plnou délku · <b>cantabile</b> – zpěvně · <b>dolce</b> – sladce, něžně · <b>espressivo</b> – výrazně · <b>con brio</b> – s ohněm, svěže · <b>maestoso</b> – vznešeně · <b>grazioso</b> – půvabně · <b>scherzando</b> – žertovně · <b>agitato</b> – rozrušeně · <b>marcato</b> – důrazně · <b>leggiero</b> – lehce · <b>tranquillo</b> – klidně · <b>a cappella</b> – zpěv bez doprovodu · <b>da capo (D.C.)</b> – od začátku · <b>fine</b> – konec · <b>tutti</b> – všichni · <b>solo</b> – sám." },
+        { "nadpis": "Způsob hry", "text": "Jak spojovat tóny:<ul><li><b>legato</b> – vázaně, tóny plynou jeden do druhého (značí se <b>obloučkem</b> přes noty)</li><li><b>staccato</b> – krátce, odraženě (<b>tečka</b> nad nebo pod notou)</li><li><b>portamento</b> – napůl odraženě, mezi legatem a staccatem (<b>tečky pod obloučkem</b> nebo čárky s tečkou); ve zpěvu i plynulé <b>sklouznutí</b> z tónu na tón</li><li><b>tenuto</b> – podržet plnou délku, lehce zdůraznit (<b>vodorovná čárka</b> nad notou, zkratka ten.)</li></ul>Od nejkratšího: <b>staccato – portamento – tenuto – legato</b>." },
+        { "nadpis": "Přednes", "text": "<b>cantabile</b> – zpěvně · <b>dolce</b> – sladce, něžně · <b>espressivo</b> – výrazně · <b>con brio</b> – s ohněm, svěže · <b>maestoso</b> – vznešeně · <b>grazioso</b> – půvabně · <b>scherzando</b> – žertovně · <b>agitato</b> – rozrušeně · <b>marcato</b> – důrazně · <b>leggiero</b> – lehce · <b>tranquillo</b> – klidně · <b>a cappella</b> – zpěv bez doprovodu · <b>da capo (D.C.)</b> – od začátku · <b>fine</b> – konec · <b>tutti</b> – všichni · <b>solo</b> – sám." },
         { "nadpis": "Malá slovíčka", "text": "<b>molto</b> – velmi · <b>poco</b> – trochu · <b>poco a poco</b> – postupně · <b>più</b> – více · <b>meno</b> – méně · <b>non troppo</b> – ne příliš · <b>sempre</b> – stále · <b>con</b> – s · <b>senza</b> – bez · <b>assai</b> – velmi. Příklad: <i>Allegro ma non troppo</i> = rychle, ale ne příliš; <i>più mosso</i> = pohyblivěji." }
       ],
       "dovednosti": [
         { "id": "tempo", "nazev": "Tempová označení", "gen": "slovnik", "druhy": ["tempo", "zmena"] },
         { "id": "poradi", "nazev": "Seřaď tempa", "gen": "poradiTemp" },
         { "id": "dynamika", "nazev": "Dynamika a značky", "gen": "slovnik", "druhy": ["dynamika"] },
+        { "id": "zpusob", "nazev": "Způsob hry: legato, staccato, portamento, tenuto", "gen": "slovnik", "druhy": ["zpusob"] },
         { "id": "prednes", "nazev": "Přednesová označení", "gen": "slovnik", "druhy": ["prednes", "ostatni"] }
       ]
     },
@@ -245,18 +276,38 @@
       ]
     },
     {
-      "id": "hlasy", "oddil": "nauka", "nazev": "Pěvecké hlasy", "ikona": "🎤", "vaha": 0.8,
-      "pozadavek": "Znalost pěveckých hlasů – soprán, mezzosoprán, alt, tenor, baryton, bas.",
+      "id": "hlasy", "oddil": "nauka", "nazev": "Pěvecké hlasy a soubory", "ikona": "🎤", "vaha": 0.9,
+      "pozadavek": "Názvy pěveckých hlasů (soprán, mezzosoprán, alt, tenor, baryton, bas) a hudební seskupení interpretů (sólista, duo, trio, kvarteto, kvinteto, sexteto, noneto).",
       "lekce": [
         { "nadpis": "Šest hlasů", "text": "Ženské (od nejvyššího): <b>soprán – mezzosoprán – alt</b>. Mužské: <b>tenor – baryton – bas</b>. Dětský hlas se dělí na <b>soprán a alt</b>. Mužský hlas zní o oktávu níž než ženský stejného jména.<table class='tab'><tr><th>hlas</th><th>přibližný rozsah</th></tr><tr><td>soprán</td><td>c¹ – c³</td></tr><tr><td>mezzosoprán</td><td>a – a²</td></tr><tr><td>alt</td><td>f – f²</td></tr><tr><td>tenor</td><td>c – c²</td></tr><tr><td>baryton</td><td>A – a¹</td></tr><tr><td>bas</td><td>E – e¹</td></tr></table>" },
         { "nadpis": "Hlasy v divadle", "text": "V opeře a muzikálu má hlas i „povahu“: <b>tenor</b> bývá hrdina a milovník, <b>soprán</b> hrdinka, <b>baryton</b> soupeř, otec nebo šibal, <b>bas</b> král, kněz, nebo komická postava, <b>mezzosoprán a alt</b> svůdnice, matky, čarodějnice.<br>Příklady: Jeník v Prodané nevěstě – tenor, Kecal – bas, Královna noci v Kouzelné flétně – koloraturní soprán, Carmen – mezzosoprán." },
-        { "nadpis": "Sbor a zvláštnosti", "text": "Smíšený sbor = <b>S A T B</b> (soprán, alt, tenor, bas). <b>Kontratenor</b> – muž zpívající falzetem v altové poloze. <b>Koloratura</b> – rychlé ozdobné běhy ve vysokém sopránu. V muzikálu se navíc zpívá technikou <b>belting</b> – silný hrudní hlas ve vyšší poloze." }
+        { "nadpis": "Sbor a zvláštnosti", "text": "Smíšený sbor = <b>S A T B</b> (soprán, alt, tenor, bas). <b>Kontratenor</b> – muž zpívající falzetem v altové poloze. <b>Koloratura</b> – rychlé ozdobné běhy ve vysokém sopránu. V muzikálu se navíc zpívá technikou <b>belting</b> – silný hrudní hlas ve vyšší poloze." },
+        { "nadpis": "Hudební seskupení", "text": "Kolik lidí hraje nebo zpívá spolu:<table class='tab'><tr><th>počet</th><th>název</th></tr><tr><td>1</td><td><b>sólista</b> (sólo)</td></tr><tr><td>2</td><td><b>duo</b> (zpěv: duet)</td></tr><tr><td>3</td><td><b>trio</b> (tercet)</td></tr><tr><td>4</td><td><b>kvarteto</b> (kvartet)</td></tr><tr><td>5</td><td><b>kvinteto</b></td></tr><tr><td>6</td><td><b>sexteto</b></td></tr><tr><td>7</td><td>septeto</td></tr><tr><td>8</td><td>okteto</td></tr><tr><td>9</td><td><b>noneto</b></td></tr></table>Názvy jsou z latinských číslovek: <i>duo</i> 2, <i>tres</i> 3, <i>quattuor</i> 4, <i>quinque</i> 5, <i>sex</i> 6, <i>septem</i> 7, <i>octo</i> 8, <i>novem</i> 9 (jako listopad – <i>November</i>, dřív 9. měsíc). Malým souborům se říká <b>komorní</b>; větší jsou <b>komorní orchestr</b>, <b>orchestr</b> a zpívající <b>sbor</b>. Známé: <b>smyčcové kvarteto</b> = 2 housle, viola, violoncello." }
       ],
       "dovednosti": [
         { "id": "poradi", "nazev": "Pořadí a rozdělení hlasů", "typ": "teorie" },
-        { "id": "rozsah", "nazev": "Rozsahy hlasů", "gen": "hlasRozsah" }
+        { "id": "rozsah", "nazev": "Rozsahy hlasů", "gen": "hlasRozsah" },
+        { "id": "soubory", "nazev": "Seskupení: sólista, duo … noneto", "typ": "teorie", "stitek": "soubory" }
       ],
       "otazky": [
+        {"stitek": "soubory", "text": "Jak se jmenuje skupina dvou hudebníků?", "moznosti": ["duo", "trio", "sólista", "kvarteto"], "spravne": 0, "vysvetleni": "2 = duo (u zpěvu duet)."},
+        {"stitek": "soubory", "text": "Jak se jmenuje skupina tří hudebníků?", "moznosti": ["trio", "duo", "kvarteto", "kvinteto"], "spravne": 0, "vysvetleni": "3 = trio."},
+        {"stitek": "soubory", "text": "Jak se jmenuje skupina čtyř hudebníků?", "moznosti": ["kvarteto", "kvinteto", "trio", "sexteto"], "spravne": 0, "vysvetleni": "4 = kvarteto (quattuor)."},
+        {"stitek": "soubory", "text": "Jak se jmenuje skupina pěti hudebníků?", "moznosti": ["kvinteto", "kvarteto", "sexteto", "noneto"], "spravne": 0, "vysvetleni": "5 = kvinteto (quinque)."},
+        {"stitek": "soubory", "text": "Jak se jmenuje skupina šesti hudebníků?", "moznosti": ["sexteto", "septeto", "kvinteto", "okteto"], "spravne": 0, "vysvetleni": "6 = sexteto (sex)."},
+        {"stitek": "soubory", "text": "Jak se jmenuje skupina devíti hudebníků?", "moznosti": ["noneto", "okteto", "septeto", "dekteto"], "spravne": 0, "vysvetleni": "9 = noneto (novem)."},
+        {"stitek": "soubory", "text": "Kolik hudebníků hraje v kvintetu?", "moznosti": ["5", "4", "6", "7"], "spravne": 0, "vysvetleni": "Kvinteto = 5."},
+        {"stitek": "soubory", "text": "Kolik hudebníků hraje v nonetu?", "moznosti": ["9", "8", "10", "7"], "spravne": 0, "vysvetleni": "Noneto = 9. Slavný je Český nonet."},
+        {"stitek": "soubory", "text": "Kolik hudebníků hraje v sextetu?", "moznosti": ["6", "5", "7", "8"], "spravne": 0, "vysvetleni": "Sexteto = 6."},
+        {"stitek": "soubory", "text": "Kolik lidí je v kvartetu?", "moznosti": ["4", "3", "5", "6"], "spravne": 0, "vysvetleni": "Kvarteto = 4."},
+        {"stitek": "soubory", "text": "Jak se říká interpretovi, který hraje nebo zpívá sám?", "moznosti": ["sólista", "dirigent", "korepetitor", "sbormistr"], "spravne": 0, "vysvetleni": "Sólista = hraje sólo, sám."},
+        {"stitek": "soubory", "text": "Seřaď soubory od nejmenšího:", "moznosti": ["duo – trio – kvarteto – kvinteto", "trio – duo – kvinteto – kvarteto", "duo – kvarteto – trio – kvinteto", "kvarteto – trio – duo – kvinteto"], "spravne": 0, "vysvetleni": "2 – 3 – 4 – 5."},
+        {"stitek": "soubory", "text": "Seřaď soubory od nejmenšího:", "moznosti": ["kvinteto – sexteto – noneto", "sexteto – kvinteto – noneto", "noneto – sexteto – kvinteto", "kvinteto – noneto – sexteto"], "spravne": 0, "vysvetleni": "5 – 6 – 9."},
+        {"stitek": "soubory", "text": "Kdo hraje ve smyčcovém kvartetu?", "moznosti": ["2 housle, viola, violoncello", "4 housle", "klavír, housle, flétna, buben", "2 kytary, basa, bicí"], "spravne": 0, "vysvetleni": "Smyčcové kvarteto: 1. a 2. housle, viola, violoncello."},
+        {"stitek": "soubory", "text": "Jak se jmenuje skupina sedmi hudebníků?", "moznosti": ["septeto", "sexteto", "okteto", "noneto"], "spravne": 0, "vysvetleni": "7 = septeto (septem)."},
+        {"stitek": "soubory", "text": "Jak se jmenuje skupina osmi hudebníků?", "moznosti": ["okteto", "noneto", "septeto", "sexteto"], "spravne": 0, "vysvetleni": "8 = okteto (octo)."},
+        {"stitek": "soubory", "text": "Píseň, kterou zpívají dva zpěváci spolu, je…", "moznosti": ["duet", "sólo", "tercet", "kvartet"], "spravne": 0, "vysvetleni": "Duet = zpěv dvou hlasů (v muzikálu častý milostný duet)."},
+        {"stitek": "soubory", "text": "Velká skupina zpěváků se jmenuje…", "moznosti": ["sbor", "orchestr", "kvarteto", "noneto"], "spravne": 0, "vysvetleni": "Sbor = mnoho zpěváků, dělí se na hlasy S A T B."},
         { "text": "Který ženský hlas je nejvyšší?", "moznosti": ["soprán", "mezzosoprán", "alt", "tenor"], "spravne": 0, "vysvetleni": "Soprán – mezzosoprán – alt (od nejvyššího)." },
         { "text": "Který ženský hlas je nejnižší?", "moznosti": ["alt", "mezzosoprán", "soprán", "baryton"], "spravne": 0, "vysvetleni": "Alt je nejnižší ženský hlas." },
         { "text": "Který mužský hlas je nejvyšší?", "moznosti": ["tenor", "baryton", "bas", "alt"], "spravne": 0, "vysvetleni": "Tenor – baryton – bas (od nejvyššího)." },
