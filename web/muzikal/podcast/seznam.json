@@ -729,24 +729,435 @@
      "spravne": 0
     }
    ]
+  },
+  {
+   "id": "stupnice-5",
+   "nazev": "Za oponou #5: Schody ke hvězdám",
+   "popis": "Durové stupnice jako schody: tónika, půltóny, předznamenání, triky na křížky a béčka, kvintový kruh a proč tónina maluje náladu.",
+   "zdroj": "ElevenLabs (eleven_v3, Text to Dialogue)",
+   "casti": [
+    "stupnice-5-01.mp3",
+    "stupnice-5-02a.mp3",
+    "stupnice-5-02b.mp3",
+    "stupnice-5-03.mp3",
+    "stupnice-5-04.mp3"
+   ],
+   "delky": [
+    146,
+    88,
+    88,
+    149,
+    36
+   ],
+   "kahoot": [
+    {
+     "text": "Kde má durová stupnice půltóny?",
+     "moznosti": [
+      "mezi III.–IV. a VII.–VIII. stupněm",
+      "mezi I.–II. a V.–VI. stupněm",
+      "mezi II.–III. a VI.–VII. stupněm",
+      "nikde, jen celé tóny"
+     ],
+     "spravne": 0
+    },
+    {
+     "text": "Jak se jmenuje první stupeň stupnice?",
+     "moznosti": [
+      "tónika",
+      "dominanta",
+      "oktáva",
+      "předznamenání"
+     ],
+     "spravne": 0
+    },
+    {
+     "text": "Která stupnice se hraje jen na bílých klávesách?",
+     "moznosti": [
+      "C dur",
+      "G dur",
+      "F dur",
+      "D dur"
+     ],
+     "spravne": 0
+    },
+    {
+     "text": "Kolik křížků má G dur?",
+     "moznosti": [
+      "1 (fis)",
+      "2 (fis, cis)",
+      "žádný",
+      "1 (cis)"
+     ],
+     "spravne": 0
+    },
+    {
+     "text": "V jakém pořadí přibývají křížky?",
+     "moznosti": [
+      "fis, cis, gis, dis",
+      "cis, fis, dis, gis",
+      "b, es, as, des",
+      "gis, dis, cis, fis"
+     ],
+     "spravne": 0
+    },
+    {
+     "text": "Tónina má 3 křížky (fis, cis, gis). Která to je?",
+     "moznosti": [
+      "A dur",
+      "D dur",
+      "E dur",
+      "G dur"
+     ],
+     "spravne": 0
+    },
+    {
+     "text": "Jaký trik platí pro křížkové tóniny?",
+     "moznosti": [
+      "poslední křížek je VII. stupeň, tónika je o půltón výš",
+      "předposlední křížek je jméno tóniny",
+      "první křížek je tónika",
+      "počet křížků = číslo tóniny"
+     ],
+     "spravne": 0
+    },
+    {
+     "text": "Tónina má 3 béčka (b, es, as). Která to je?",
+     "moznosti": [
+      "Es dur",
+      "As dur",
+      "B dur",
+      "F dur"
+     ],
+     "spravne": 0
+    },
+    {
+     "text": "Kolik béček má F dur?",
+     "moznosti": [
+      "1 (b)",
+      "2 (b, es)",
+      "žádné",
+      "1 (es)"
+     ],
+     "spravne": 0
+    },
+    {
+     "text": "Která moll je paralelní k C dur?",
+     "moznosti": [
+      "a moll",
+      "c moll",
+      "e moll",
+      "d moll"
+     ],
+     "spravne": 0
+    },
+    {
+     "text": "Podle čeho sluchem poznáš dur a moll?",
+     "moznosti": [
+      "podle tercie od tóniky – v dur velká, v moll malá",
+      "podle rychlosti",
+      "podle hlasitosti",
+      "podle počtu tónů"
+     ],
+     "spravne": 0
+    },
+    {
+     "text": "Co je modulace?",
+     "moznosti": [
+      "přechod do jiné tóniny",
+      "zpomalení skladby",
+      "opakování refrénu",
+      "zvýšení hlasitosti"
+     ],
+     "spravne": 0
+    }
+   ]
+  },
+  {
+   "id": "intervaly-6",
+   "nazev": "Za oponou #6: Intervaly v hitech",
+   "popis": "Intervaly podle začátků slavných melodií – od Čelistí po Over the Rainbow – a kvintakordy: dur, moll, zvětšený, zmenšený a obraty.",
+   "zdroj": "ElevenLabs (eleven_v3, Text to Dialogue)",
+   "casti": [
+    "intervaly-6-01.mp3",
+    "intervaly-6-02a.mp3",
+    "intervaly-6-02b.mp3",
+    "intervaly-6-03a.mp3",
+    "intervaly-6-03b.mp3",
+    "intervaly-6-04.mp3"
+   ],
+   "delky": [
+    150,
+    83,
+    83,
+    79,
+    79,
+    4
+   ],
+   "kahoot": [
+    {
+     "text": "Jak se jmenuje interval c–e?",
+     "moznosti": [
+      "velká tercie",
+      "malá tercie",
+      "čistá kvarta",
+      "velká sekunda"
+     ],
+     "spravne": 0
+    },
+    {
+     "text": "Které intervaly jsou čisté?",
+     "moznosti": [
+      "prima, kvarta, kvinta, oktáva",
+      "sekunda, tercie, sexta, septima",
+      "jen oktáva",
+      "tercie a sexta"
+     ],
+     "spravne": 0
+    },
+    {
+     "text": "O kolik je malý interval menší než velký?",
+     "moznosti": [
+      "o půltón",
+      "o celý tón",
+      "o oktávu",
+      "o tercii"
+     ],
+     "spravne": 0
+    },
+    {
+     "text": "Který interval zpívá kukačka (ku-kuk)?",
+     "moznosti": [
+      "malou tercii",
+      "oktávu",
+      "čistou kvintu",
+      "velkou sekundu"
+     ],
+     "spravne": 0
+    },
+    {
+     "text": "Somewhere Over the Rainbow začíná skokem o…",
+     "moznosti": [
+      "oktávu",
+      "malou sekundu",
+      "čistou kvartu",
+      "malou tercii"
+     ],
+     "spravne": 0
+    },
+    {
+     "text": "Twinkle, Twinkle, Little Star začíná skokem o…",
+     "moznosti": [
+      "čistou kvintu",
+      "malou sekundu",
+      "velkou sextu",
+      "oktávu"
+     ],
+     "spravne": 0
+    },
+    {
+     "text": "Melodie z Čelistí je…",
+     "moznosti": [
+      "malá sekunda",
+      "oktáva",
+      "čistá kvinta",
+      "velká tercie"
+     ],
+     "spravne": 0
+    },
+    {
+     "text": "Z jakých tercií je durový kvintakord?",
+     "moznosti": [
+      "dole velká, nahoře malá",
+      "dole malá, nahoře velká",
+      "dvě velké",
+      "dvě malé"
+     ],
+     "spravne": 0
+    },
+    {
+     "text": "Akord c – es – g je…",
+     "moznosti": [
+      "mollový kvintakord",
+      "durový kvintakord",
+      "zvětšený kvintakord",
+      "sextakord"
+     ],
+     "spravne": 0
+    },
+    {
+     "text": "Zmenšený kvintakord má…",
+     "moznosti": [
+      "dvě malé tercie",
+      "dvě velké tercie",
+      "velkou a malou tercii",
+      "kvartu a sextu"
+     ],
+     "spravne": 0
+    },
+    {
+     "text": "Jak se jmenuje první obrat kvintakordu (dole je tercie)?",
+     "moznosti": [
+      "sextakord",
+      "kvartsextakord",
+      "septakord",
+      "zvětšený kvintakord"
+     ],
+     "spravne": 0
+    },
+    {
+     "text": "Jak se počítá jméno intervalu?",
+     "moznosti": [
+      "počet stupňů včetně obou krajních tónů",
+      "počet černých kláves",
+      "počet půltónů",
+      "jen horní tón"
+     ],
+     "spravne": 0
+    }
+   ]
+  },
+  {
+   "id": "ceska-scena-7",
+   "nazev": "Za oponou #7: Česká muzikálová scéna",
+   "popis": "Od Osvobozeného divadla a Semaforu přes Noc na Karlštejně po Draculu a Krysaře. Divadla Karlín, Kalich, Hybernia, Brno a Ceny Thálie.",
+   "zdroj": "ElevenLabs (eleven_v3, Text to Dialogue)",
+   "casti": [
+    "ceska-scena-7-01.mp3",
+    "ceska-scena-7-02.mp3",
+    "ceska-scena-7-03a.mp3",
+    "ceska-scena-7-03b.mp3"
+   ],
+   "delky": [
+    136,
+    145,
+    75,
+    75
+   ],
+   "kahoot": [
+    {
+     "text": "Kdo tvořil v Osvobozeném divadle?",
+     "moznosti": [
+      "Voskovec, Werich a Jaroslav Ježek",
+      "Suchý a Šlitr",
+      "Karel Svoboda a Zdeněk Borovec",
+      "Daniel Landa"
+     ],
+     "spravne": 0
+    },
+    {
+     "text": "Co znamená název Semafor?",
+     "moznosti": [
+      "SEdm MAlých FORem",
+      "signál na železnici",
+      "Sedm Mužů Fotbalového Oddílu",
+      "jméno zakladatele"
+     ],
+     "spravne": 0
+    },
+    {
+     "text": "Kdy vzniklo divadlo Semafor?",
+     "moznosti": [
+      "1959",
+      "1927",
+      "1995",
+      "1881"
+     ],
+     "spravne": 0
+    },
+    {
+     "text": "Kdo složil hudbu k Draculovi a Noci na Karlštejně?",
+     "moznosti": [
+      "Karel Svoboda",
+      "Jaroslav Ježek",
+      "Daniel Landa",
+      "Jiří Šlitr"
+     ],
+     "spravne": 0
+    },
+    {
+     "text": "Kdo hraje Draculu od roku 1995?",
+     "moznosti": [
+      "Daniel Hůlka",
+      "Jan Werich",
+      "Václav Noid Bárta",
+      "Jiří Suchý"
+     ],
+     "spravne": 0
+    },
+    {
+     "text": "Muzikál Krysař napsal Daniel Landa podle…",
+     "moznosti": [
+      "Viktora Dyka",
+      "Jaroslava Vrchlického",
+      "Victora Huga",
+      "Karla Čapka"
+     ],
+     "spravne": 0
+    },
+    {
+     "text": "Který muzikál odstartoval v roce 1994 český muzikálový boom?",
+     "moznosti": [
+      "Jesus Christ Superstar",
+      "Dracula",
+      "Krysař",
+      "Bídníci"
+     ],
+     "spravne": 0
+    },
+    {
+     "text": "Ve kterém divadle se dlouhé roky hraje Krysař?",
+     "moznosti": [
+      "Divadlo Kalich",
+      "Hudební divadlo Karlín",
+      "Semafor",
+      "Divadlo Spirála"
+     ],
+     "spravne": 0
+    },
+    {
+     "text": "Co bylo původně v budově Hudebního divadla Karlín?",
+     "moznosti": [
+      "varieté",
+      "kino",
+      "nádraží",
+      "kostel"
+     ],
+     "spravne": 0
+    },
+    {
+     "text": "Jak se jmenují české divadelní ceny s kategorií muzikál?",
+     "moznosti": [
+      "Ceny Thálie",
+      "Tony",
+      "Oliviery",
+      "Český lev"
+     ],
+     "spravne": 0
+    },
+    {
+     "text": "Co je repríza?",
+     "moznosti": [
+      "každé další představení po premiéře",
+      "úplně poslední představení",
+      "zkouška herců",
+      "přestávka"
+     ],
+     "spravne": 0
+    },
+    {
+     "text": "Co je alternace?",
+     "moznosti": [
+      "jednu roli střídají dva i více herců",
+      "herec hraje dvě role najednou",
+      "změna kulis",
+      "přestávka uprostřed představení"
+     ],
+     "spravne": 0
+    }
+   ]
   }
  ],
  "pripravujeme": [
-  {
-   "cislo": 5,
-   "nazev": "Schody ke hvězdám",
-   "popis": "durové stupnice, předznamenání a kvintový kruh"
-  },
-  {
-   "cislo": 6,
-   "nazev": "Intervaly v hitech",
-   "popis": "intervaly podle začátků písní a kvintakordy"
-  },
-  {
-   "cislo": 7,
-   "nazev": "Česká muzikálová scéna",
-   "popis": "Semafor, Suchý a Šlitr, Kalich, Karlín, Krysař a Dracula"
-  },
   {
    "cislo": 8,
    "nazev": "Skladatelé, kteří změnili hudbu",
