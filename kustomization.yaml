@@ -515,6 +515,39 @@ configMapGenerator:
   - name: vrskola-muzikal-podcast-47
     files:
       - web/muzikal/podcast/ceska-scena-7-03b.mp3
+  - name: vrskola-muzikal-podcast-48
+    files:
+      - web/muzikal/podcast/skladatele-8-01.mp3
+  - name: vrskola-muzikal-podcast-49
+    files:
+      - web/muzikal/podcast/skladatele-8-02.mp3
+  - name: vrskola-muzikal-podcast-50
+    files:
+      - web/muzikal/podcast/skladatele-8-03.mp3
+  - name: vrskola-muzikal-podcast-51
+    files:
+      - web/muzikal/podcast/skladatele-8-04.mp3
+      - web/muzikal/podcast/zakulisi-9-01.mp3
+  - name: vrskola-muzikal-podcast-52
+    files:
+      - web/muzikal/podcast/zakulisi-9-02.mp3
+  - name: vrskola-muzikal-podcast-53
+    files:
+      - web/muzikal/podcast/zakulisi-9-03a.mp3
+  - name: vrskola-muzikal-podcast-54
+    files:
+      - web/muzikal/podcast/zakulisi-9-03b.mp3
+      - web/muzikal/podcast/zakulisi-9-04.mp3
+  - name: vrskola-muzikal-podcast-55
+    files:
+      - web/muzikal/podcast/disney-film-10-01.mp3
+  - name: vrskola-muzikal-podcast-56
+    files:
+      - web/muzikal/podcast/disney-film-10-02.mp3
+  - name: vrskola-muzikal-podcast-57
+    files:
+      - web/muzikal/podcast/disney-film-10-03.mp3
+      - web/muzikal/podcast/disney-film-10-04.mp3
   - name: vrskola-muzikal-portrety   # portréty skladatelů (volná díla z Wikimedia Commons, autoři v seznam.json), /muzikal/portrety/
     files:
       - web/muzikal/portrety/seznam.json

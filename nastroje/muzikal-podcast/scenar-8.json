@@ -1,0 +1,393 @@
+{
+ "id": "skladatele-8",
+ "nazev": "Za oponou #8: Skladatelé, kteří změnili hudbu",
+ "popis": "Čtyři sta let hudby: Bach, Mozart a Beethoven, Smetana, Dvořák a Janáček, Verdi a Puccini až po Gershwina, Bernsteina, Webbera a Karla Svobodu.",
+ "mluvci": {
+  "Ondra": {
+   "voice_id": "RxVyXZsJK1kay0fTKgd2"
+  },
+  "Bea": {
+   "voice_id": "3FbNtU0SWoXyAlLXAVK6"
+  }
+ },
+ "repliky": [
+  [
+   "Bea",
+   "Ondro, kdybys mohl na jeden večer pozvat na pizzu kteréhokoli skladatele v historii, koho bys vybral?"
+  ],
+  [
+   "Ondra",
+   "Hmm… Mozarta. Prý byl vtipný a trochu šílený."
+  ],
+  [
+   "Bea",
+   "[laughs] To byl. A přesně o takových lidech je dnešní díl. Čau, tady Bea a tohle je Za oponou, díl osmý: Skladatelé, kteří změnili hudbu."
+  ],
+  [
+   "Ondra",
+   "A já jsem Ondra. Projedeme čtyři sta let hudby, od baroka po muzikál. U zkoušky se ptají, kdo co složil a do které doby patří. A na konci Kahoot!"
+  ],
+  [
+   "Bea",
+   "Začneme barokem. Zhruba od roku šestnáct set do roku sedmnáct set padesát. Hudba plná ozdob, varhany, cembalo."
+  ],
+  [
+   "Ondra",
+   "A kdo je hlavní baroko?"
+  ],
+  [
+   "Bea",
+   "Johann Sebastian Bach. Varhaník a kantor kostela svatého Tomáše v Lipsku. Mistr fugy – to je skladba, kde se jedna melodie honí v několika hlasech za sebou."
+  ],
+  [
+   "Ondra",
+   "Jako když zpíváme Bratře Kubo v kánonu?"
+  ],
+  [
+   "Bea",
+   "Podobný princip, jen mnohem složitější. Bach měl dvacet dětí a několik jeho synů byli taky skladatelé. Znáš Toccatu a fugu d moll? Ta slavná varhanní, co zní jako z hororu?"
+  ],
+  [
+   "Ondra",
+   "[hums] Ta-da-dá… Jo! To je Bach?"
+  ],
+  [
+   "Bea",
+   "Bach. A jeho smrtí v roce 1750 se obvykle končí baroko. Ve stejném roce, 1685, se narodil i Georg Friedrich Händel. Ten se proslavil v Londýně oratoriem Mesiáš se slavným sborem Hallelujah."
+  ],
+  [
+   "Ondra",
+   "A Vivaldi? Čtvero ročních období?"
+  ],
+  [
+   "Bea",
+   "Ano, Antonio Vivaldi, benátský kněz s rudými vlasy. Říkali mu rudý kněz. Napsal stovky koncertů, hlavně pro housle."
+  ],
+  [
+   "Ondra",
+   "Dobře, baroko: Bach, Händel, Vivaldi. Co dál?"
+  ],
+  [
+   "Bea",
+   "Klasicismus, zhruba do roku osmnáct set dvacet. Hudba je jasná, vyvážená, elegantní. A hlavní hvězda – tvůj Mozart."
+  ],
+  [
+   "Ondra",
+   "Wolfgang Amadeus Mozart!"
+  ],
+  [
+   "Bea",
+   "Zázračné dítě ze Salcburku. Koncertoval od šesti let. Napsal opery Figarova svatba, Don Giovanni a Kouzelná flétna, Malou noční hudbu a Requiem, které nedokončil. Zemřel ve třiceti pěti letech."
+  ],
+  [
+   "Ondra",
+   "A měl nějaký vztah k Praze, ne?"
+  ],
+  [
+   "Bea",
+   "Velký. Opera Don Giovanni měla premiéru v Praze, ve Stavovském divadle, v roce 1787. A Mozart prý řekl: Moji Pražané mi rozumějí."
+  ],
+  [
+   "Ondra",
+   "To je hezký. Praha měla Mozarta ráda víc než Vídeň."
+  ],
+  [
+   "Bea",
+   "Přesně tak se to vypráví. A druhý velikán klasicismu: Ludwig van Beethoven. Narodil se v Bonnu, žil ve Vídni."
+  ],
+  [
+   "Ondra",
+   "Pro Elišku a Óda na radost."
+  ],
+  [
+   "Bea",
+   "Ano. Óda na radost je z jeho deváté symfonie a je to hymna Evropské unie. A teď to neuvěřitelné: Beethoven postupně ohluchl a devátou symfonii složil, když už vůbec neslyšel."
+  ],
+  [
+   "Ondra",
+   "[surprised] Počkej, složil symfonii a neslyšel ji? Jak?"
+  ],
+  [
+   "Bea",
+   "Slyšel ji v hlavě. Znal hudbu tak dobře, že ji nepotřeboval slyšet ušima. Napsal i jedinou operu, Fidelio."
+  ],
+  [
+   "Ondra",
+   "Respekt. Klasicismus: Mozart a Beethoven. Dál?"
+  ],
+  [
+   "Bea",
+   "Romantismus, devatenácté století. Hudba plná citů, příběhů a národní hrdosti. A tady jsou naši. Bedřich Smetana – zakladatel české národní opery."
+  ],
+  [
+   "Ondra",
+   "Prodaná nevěsta a Má vlast. S Vltavou."
+  ],
+  [
+   "Bea",
+   "Ano. A taky ohluchl, stejně jako Beethoven. A přesto složil Mou vlast. Jeho operou Libuše se otevřelo Národní divadlo. A festival Pražské jaro začíná každý rok v den výročí jeho smrti."
+  ],
+  [
+   "Ondra",
+   "A Dvořák?"
+  ],
+  [
+   "Bea",
+   "Antonín Dvořák, narodil se v Nelahozevsi. Několik let žil v Americe, v New Yorku, a tam vznikla Symfonie Z Nového světa. A opera Rusalka s árií Měsíčku na nebi hlubokém."
+  ],
+  [
+   "Ondra",
+   "Měsíčku na nebi hlubokém je od Dvořáka. A prý měl rád vlaky."
+  ],
+  [
+   "Bea",
+   "[laughs] Ano! Vlaky a holuby. Na nádraží chodil pozorovat lokomotivy. A na přelomu století z Moravy Leoš Janáček, který už patří spíš do dvacátého století. Narodil se na Hukvaldech, žil v Brně. Inspirovaly ho nápěvky mluvy – melodie, které má lidská řeč."
+  ],
+  [
+   "Ondra",
+   "Takže poslouchal, jak lidi mluví, a dělal z toho hudbu. To je jako rap. [laughs]"
+  ],
+  [
+   "Bea",
+   "Trochu jo! Opera Její pastorkyňa, Liška Bystrouška, Sinfonietta. A slávu získal až ve stáří."
+  ],
+  [
+   "Ondra",
+   "A Itálie? Tam byla opera doma."
+  ],
+  [
+   "Bea",
+   "Giuseppe Verdi – největší italský operní skladatel devatenáctého století. Nabucco, Rigoletto, La traviata, Aida. A Giacomo Puccini: Bohéma, Tosca, Turandot s árií Nessun dorma."
+  ],
+  [
+   "Ondra",
+   "Nessun dorma znám z fotbalu! Zpívá se to na velkých akcích."
+  ],
+  [
+   "Bea",
+   "Přesně. A zajímavost: slavný muzikál Rent vychází právě z Pucciniho Bohémy. Opera a muzikál jsou si blíž, než se zdá."
+  ],
+  [
+   "Ondra",
+   "A teď dvacáté století. Tam už je muzikál."
+  ],
+  [
+   "Bea",
+   "Ano. George Gershwin z Ameriky spojil jazz a klasickou hudbu. Rhapsody in Blue, opera Porgy a Bess s písní Summertime. Písně pro Broadway psal s bratrem Irou, který dělal texty."
+  ],
+  [
+   "Ondra",
+   "A Bernstein?"
+  ],
+  [
+   "Bea",
+   "Leonard Bernstein. Slavný dirigent Newyorské filharmonie a skladatel West Side Story z roku 1957. Romeo a Julie v New Yorku, písně Maria a America. A taky dělal televizní koncerty pro mladé posluchače."
+  ],
+  [
+   "Ondra",
+   "Takže první hudební youtuber. [laughs]"
+  ],
+  [
+   "Bea",
+   "[laughs] Skoro. A pak Andrew Lloyd Webber z Anglie. Nejúspěšnější skladatel muzikálů. Jesus Christ Superstar a Evita s textařem Timem Ricem, Cats s písní Memory a Fantom opery."
+  ],
+  [
+   "Ondra",
+   "A Česko ve dvacátém století?"
+  ],
+  [
+   "Bea",
+   "Jaroslav Ježek, skladatel Osvobozeného divadla Voskovce a Wericha. Byl téměř nevidomý a spojoval jazz s českou písní. Jiří Šlitr, hudba v Semaforu. A Karel Svoboda – Dracula, Monte Cristo a hudba k pohádce Tři oříšky pro Popelku."
+  ],
+  [
+   "Ondra",
+   "Popelka! Ta se hraje každé Vánoce. Takže Svobodu slyším každý rok a ani to nevím."
+  ],
+  [
+   "Bea",
+   "Přesně. Tak teď test. Já řeknu dílo, ty skladatele. Prodaná nevěsta?"
+  ],
+  [
+   "Ondra",
+   "Smetana."
+  ],
+  [
+   "Bea",
+   "Rusalka?"
+  ],
+  [
+   "Ondra",
+   "Dvořák."
+  ],
+  [
+   "Bea",
+   "Kouzelná flétna?"
+  ],
+  [
+   "Ondra",
+   "Mozart."
+  ],
+  [
+   "Bea",
+   "West Side Story?"
+  ],
+  [
+   "Ondra",
+   "Bernstein."
+  ],
+  [
+   "Bea",
+   "Fantom opery?"
+  ],
+  [
+   "Ondra",
+   "Webber."
+  ],
+  [
+   "Bea",
+   "Óda na radost?"
+  ],
+  [
+   "Ondra",
+   "Beethoven, devátá symfonie."
+  ],
+  [
+   "Bea",
+   "[excited] Všechno! Shrnutí: baroko Bach, Händel, Vivaldi. Klasicismus Mozart a Beethoven. Romantismus Smetana, Dvořák, Verdi a Puccini."
+  ],
+  [
+   "Ondra",
+   "A dvacáté století Janáček, Gershwin, Bernstein, Webber, u nás Ježek, Šlitr a Svoboda."
+  ],
+  [
+   "Bea",
+   "Tohle byl Za oponou. Teď hurá na Kahoot!"
+  ],
+  [
+   "Ondra",
+   "A Mozarte, kdybys to slyšel, pizza platí. Čau!"
+  ]
+ ],
+ "kahoot": [
+  {
+   "text": "Do které epochy patří Johann Sebastian Bach?",
+   "moznosti": [
+    "baroko",
+    "klasicismus",
+    "romantismus",
+    "20. století"
+   ],
+   "spravne": 0
+  },
+  {
+   "text": "Ve kterém městě měla premiéru opera Don Giovanni?",
+   "moznosti": [
+    "v Praze",
+    "ve Vídni",
+    "v Salcburku",
+    "v Londýně"
+   ],
+   "spravne": 0
+  },
+  {
+   "text": "Kdo složil 9. symfonii s Ódou na radost, když už neslyšel?",
+   "moznosti": [
+    "Ludwig van Beethoven",
+    "Wolfgang Amadeus Mozart",
+    "Antonín Dvořák",
+    "Johann Sebastian Bach"
+   ],
+   "spravne": 0
+  },
+  {
+   "text": "Kdo je zakladatelem české národní opery?",
+   "moznosti": [
+    "Bedřich Smetana",
+    "Antonín Dvořák",
+    "Leoš Janáček",
+    "Karel Svoboda"
+   ],
+   "spravne": 0
+  },
+  {
+   "text": "Symfonie Z Nového světa vznikla v…",
+   "moznosti": [
+    "Americe",
+    "Itálii",
+    "Anglii",
+    "Rusku"
+   ],
+   "spravne": 0
+  },
+  {
+   "text": "Árie Měsíčku na nebi hlubokém je z opery…",
+   "moznosti": [
+    "Rusalka",
+    "Prodaná nevěsta",
+    "Libuše",
+    "Kouzelná flétna"
+   ],
+   "spravne": 0
+  },
+  {
+   "text": "Co inspirovalo Leoše Janáčka?",
+   "moznosti": [
+    "nápěvky mluvy – melodie řeči",
+    "zpěv ptáků",
+    "zvuk vlaků",
+    "jazz z Ameriky"
+   ],
+   "spravne": 0
+  },
+  {
+   "text": "Kdo složil Mesiáše se sborem Hallelujah?",
+   "moznosti": [
+    "Georg Friedrich Händel",
+    "Antonio Vivaldi",
+    "Giuseppe Verdi",
+    "Giacomo Puccini"
+   ],
+   "spravne": 0
+  },
+  {
+   "text": "Ze které opery vychází muzikál Rent?",
+   "moznosti": [
+    "Bohéma (Puccini)",
+    "Carmen (Bizet)",
+    "Aida (Verdi)",
+    "Fidelio (Beethoven)"
+   ],
+   "spravne": 0
+  },
+  {
+   "text": "Kdo složil West Side Story?",
+   "moznosti": [
+    "Leonard Bernstein",
+    "George Gershwin",
+    "Andrew Lloyd Webber",
+    "Karel Svoboda"
+   ],
+   "spravne": 0
+  },
+  {
+   "text": "Kdo spojil jazz a klasiku v Rhapsody in Blue?",
+   "moznosti": [
+    "George Gershwin",
+    "Leonard Bernstein",
+    "Jaroslav Ježek",
+    "Andrew Lloyd Webber"
+   ],
+   "spravne": 0
+  },
+  {
+   "text": "Kdo složil hudbu k pohádce Tři oříšky pro Popelku?",
+   "moznosti": [
+    "Karel Svoboda",
+    "Jiří Šlitr",
+    "Jaroslav Ježek",
+    "Bedřich Smetana"
+   ],
+   "spravne": 0
+  }
+ ]
+}
