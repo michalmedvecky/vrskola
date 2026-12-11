@@ -423,6 +423,55 @@ configMapGenerator:
     files:
       - web/muzikal/podcast/dejiny-muzikalu-nlm-09.mp3
       - web/muzikal/podcast/dejiny-muzikalu-nlm-10.mp3
+  - name: vrskola-muzikal-podcast-18
+    files:
+      - web/muzikal/podcast/italske-nazvoslovi-2-01.mp3
+  - name: vrskola-muzikal-podcast-19
+    files:
+      - web/muzikal/podcast/italske-nazvoslovi-2-02.mp3
+  - name: vrskola-muzikal-podcast-20
+    files:
+      - web/muzikal/podcast/italske-nazvoslovi-2-03a.mp3
+  - name: vrskola-muzikal-podcast-21
+    files:
+      - web/muzikal/podcast/italske-nazvoslovi-2-03b.mp3
+  - name: vrskola-muzikal-podcast-22
+    files:
+      - web/muzikal/podcast/italske-nazvoslovi-2-04a.mp3
+  - name: vrskola-muzikal-podcast-23
+    files:
+      - web/muzikal/podcast/italske-nazvoslovi-2-04b.mp3
+      - web/muzikal/podcast/italske-nazvoslovi-2-05.mp3
+  - name: vrskola-muzikal-podcast-24
+    files:
+      - web/muzikal/podcast/hlasy-soubory-3-01.mp3
+  - name: vrskola-muzikal-podcast-25
+    files:
+      - web/muzikal/podcast/hlasy-soubory-3-02.mp3
+  - name: vrskola-muzikal-podcast-26
+    files:
+      - web/muzikal/podcast/hlasy-soubory-3-03a.mp3
+  - name: vrskola-muzikal-podcast-27
+    files:
+      - web/muzikal/podcast/hlasy-soubory-3-03b.mp3
+  - name: vrskola-muzikal-podcast-28
+    files:
+      - web/muzikal/podcast/hlasy-soubory-3-04.mp3
+  - name: vrskola-muzikal-podcast-29
+    files:
+      - web/muzikal/podcast/takty-repetice-4-01a.mp3
+  - name: vrskola-muzikal-podcast-30
+    files:
+      - web/muzikal/podcast/takty-repetice-4-01b.mp3
+  - name: vrskola-muzikal-podcast-31
+    files:
+      - web/muzikal/podcast/takty-repetice-4-02.mp3
+  - name: vrskola-muzikal-podcast-32
+    files:
+      - web/muzikal/podcast/takty-repetice-4-03.mp3
+  - name: vrskola-muzikal-podcast-33
+    files:
+      - web/muzikal/podcast/takty-repetice-4-04.mp3
   - name: vrskola-muzikal-portrety   # portréty skladatelů (volná díla z Wikimedia Commons, autoři v seznam.json), /muzikal/portrety/
     files:
       - web/muzikal/portrety/seznam.json

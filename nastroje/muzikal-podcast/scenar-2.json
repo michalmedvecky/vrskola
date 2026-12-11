@@ -1,0 +1,501 @@
+{
+ "id": "italske-nazvoslovi-2",
+ "nazev": "Za oponou #2: Tempo, prosím!",
+ "popis": "Mluv jako dirigent: tempa od grave po presto, dynamika, legato, staccato, portamento a tenuto. Proč se v hudbě mluví italsky.",
+ "mluvci": {
+  "Ondra": {
+   "voice_id": "RxVyXZsJK1kay0fTKgd2"
+  },
+  "Bea": {
+   "voice_id": "3FbNtU0SWoXyAlLXAVK6"
+  }
+ },
+ "repliky": [
+  [
+   "Bea",
+   "[excited] Ondro, já jsem včera byla na zkoušce muzikálu. Jako na té divadelní zkoušce, ne písemce."
+  ],
+  [
+   "Ondra",
+   "A? Viděla jsi nějakou hvězdu?"
+  ],
+  [
+   "Bea",
+   "Viděla jsem dirigenta, jak řve na orchestr: Presto! Piano! Legato! [laughs] A já si říkala, jestli kouzlí, nebo objednává pizzu."
+  ],
+  [
+   "Ondra",
+   "[laughs] Presto, piano… to zní fakt jako jídelní lístek v pizzerii."
+  ],
+  [
+   "Bea",
+   "Jenže to jsou italské hudební pojmy. A přesně ty se objevují u přijímaček na konzervatoř. Čau, tady Bea!"
+  ],
+  [
+   "Ondra",
+   "A já jsem Ondra. Tohle je Za oponou, díl druhý: Tempo, prosím! Dneska se naučíme mluvit jako dirigent. A na konci tě zase čeká Kahoot."
+  ],
+  [
+   "Bea",
+   "Nejdřív otázka: proč vůbec italsky? Proč dirigent v Praze nekřičí česky rychle, pomalu?"
+  ],
+  [
+   "Ondra",
+   "Protože Italové byli první?"
+  ],
+  [
+   "Bea",
+   "Skoro. Kolem roku šestnáct set vznikla v Itálii opera a italská hudba pak na dlouho udávala tón celé Evropě. Skladatelé začali do not psát italská slova, jak se má hrát. A zůstalo to dodnes, po celém světě."
+  ],
+  [
+   "Ondra",
+   "Takže když přijdu do orchestru v Japonsku a řeknu allegro, budou vědět, co chci."
+  ],
+  [
+   "Bea",
+   "Přesně. Je to takový mezinárodní jazyk hudby. Jdeme na první skupinu: tempo. Tempo je rychlost skladby."
+  ],
+  [
+   "Ondra",
+   "Dobře, a prý je to seřazené od nejpomalejšího po nejrychlejší, jo?"
+  ],
+  [
+   "Bea",
+   "Jo. A začíná to úplně nejpomaleji slovem grave. Grave znamená vážně, velmi pomalu."
+  ],
+  [
+   "Ondra",
+   "Grave… to zní jako anglicky hrob. [laughs] Hrob je vážná věc, tam se nespěchá."
+  ],
+  [
+   "Bea",
+   "[laughs] To je drsná, ale dobrá pomůcka! Grave, vážně, velmi pomalu. Pak přijde largo – široce, velmi pomalu. Představ si širokou řeku, která se pomalu valí."
+  ],
+  [
+   "Ondra",
+   "Largo, široká řeka. Dál?"
+  ],
+  [
+   "Bea",
+   "Lento – pomalu. Lento zní skoro jako lenoch, tak si to tak pamatuj."
+  ],
+  [
+   "Ondra",
+   "Lento je lenoch. To jsem já v pondělí ráno."
+  ],
+  [
+   "Bea",
+   "Potom adagio – zvolna. Adagio je takové klidné, zasněné. Jako když se díváš z okna vlaku."
+  ],
+  [
+   "Ondra",
+   "A teď přijde andante, to znám! To je… krokem?"
+  ],
+  [
+   "Bea",
+   "Ano! Andante znamená krokem, klidně. Jako by sis vyšel na procházku. Ani nespěcháš, ani se nevlečeš."
+  ],
+  [
+   "Ondra",
+   "Takže andante je tempo procházky. Pak moderato?"
+  ],
+  [
+   "Bea",
+   "Moderato – mírně. Takový střed. A odtud už to zrychluje. Allegretto – dosti rychle. Je to malé allegro."
+  ],
+  [
+   "Ondra",
+   "Protože koncovka -etto je zdrobnělina. Jako libreto je malá kniha."
+  ],
+  [
+   "Bea",
+   "[impressed] Wow, ty to máš! Přesně. A pak samotné allegro – rychle, vesele. Allegro je v italštině vlastně veselý."
+  ],
+  [
+   "Ondra",
+   "Allegro je veselý, tak to bude nejčastější tempo v muzikálech, ne?"
+  ],
+  [
+   "Bea",
+   "Rychlá veselá čísla určitě. Po allegru přijde vivace – živě. Vivace jako vitamíny, energie."
+  ],
+  [
+   "Ondra",
+   "Vivace, vitamíny. A nakonec presto!"
+  ],
+  [
+   "Bea",
+   "Presto – velmi rychle. A úplně na konci ještě prestissimo – co nejrychleji. To je jako když ti ujíždí poslední autobus."
+  ],
+  [
+   "Ondra",
+   "[laughs] Dobře, dáme si to celé za sebou? Já to zkusím."
+  ],
+  [
+   "Bea",
+   "Do toho."
+  ],
+  [
+   "Ondra",
+   "[slowly] Grave… largo… lento… adagio… [faster] andante, moderato, allegretto, allegro, [fast] vivace, presto, prestissimo!"
+  ],
+  [
+   "Bea",
+   "[laughs] Bravo! Ty jsi to i zrychloval podle tempa. To je nejlepší způsob, jak si to zapamatovat."
+  ],
+  [
+   "Ondra",
+   "Hele, a u zkoušky můžou dát seřadit čtyři tempa, že jo?"
+  ],
+  [
+   "Bea",
+   "Jo, třeba: allegro, lento, presto, andante. Seřaď od nejpomalejšího."
+  ],
+  [
+   "Ondra",
+   "Lento… andante… allegro… presto."
+  ],
+  [
+   "Bea",
+   "Správně. Malý trik: všechno, co zní jako L – largo, lento – je pomalé. Všechno na P – presto, prestissimo – je nejrychlejší."
+  ],
+  [
+   "Ondra",
+   "A co když chce dirigent během skladby zrychlit nebo zpomalit?"
+  ],
+  [
+   "Bea",
+   "Na to jsou změny tempa. Accelerando – zrychlovat. Jako když auto akceleruje."
+  ],
+  [
+   "Ondra",
+   "Akcelerovat, jasný. A zpomalovat?"
+  ],
+  [
+   "Bea",
+   "Ritardando, zkratka rit. Nebo rallentando, rall. Obojí znamená zpomalovat. A když se pak má vrátit původní tempo, napíše se a tempo."
+  ],
+  [
+   "Ondra",
+   "A tempo, zpátky do tempa. A co ta značka jako oko s obočím?"
+  ],
+  [
+   "Bea",
+   "[laughs] To je fermata! Oblouček s tečkou nad notou. Znamená: tuhle notu podrž, jak dlouho uznáš za vhodné. V muzikálech na ní zpěváci často drží ten poslední vysoký tón a sál šílí."
+  ],
+  [
+   "Ondra",
+   "Takže fermata je ten moment na konci písně, kdy herec drží tón a já mám husí kůži."
+  ],
+  [
+   "Bea",
+   "Přesně ten. Jdeme dál: dynamika. Dynamika je síla, hlasitost."
+  ],
+  [
+   "Ondra",
+   "Piano je slabě, forte je silně. To vím, protože klavír se italsky řekne pianoforte. Umí hrát slabě i silně."
+  ],
+  [
+   "Bea",
+   "[surprised] Teda, Ondro, dneska mě fakt překvapuješ. Ano! Piano, zkratka malé p, slabě. Forte, f, silně."
+  ],
+  [
+   "Ondra",
+   "A pak jsou tam ty mezi, ne? Mezzo-něco."
+  ],
+  [
+   "Bea",
+   "Mezzo znamená napůl, středně. Mezzopiano, mp – středně slabě. Mezzoforte, mf – středně silně. A když se písmeno zdvojí, je to velmi: pianissimo, pp, velmi slabě, a fortissimo, ff, velmi silně."
+  ],
+  [
+   "Ondra",
+   "Takže od nejtiššího: pp, p, mp, mf, f, ff."
+  ],
+  [
+   "Bea",
+   "Dokonale. A pak jsou dvě značky jako vidlička. Když se rozevírá, je to crescendo – postupně zesilovat."
+  ],
+  [
+   "Ondra",
+   "A když se zavírá, decrescendo. Zeslabovat."
+  ],
+  [
+   "Bea",
+   "Taky se říká diminuendo. A ještě sforzato, zkratka sfz – náhlý silný důraz na jednom tónu. Jako bouchnutí dveřmi."
+  ],
+  [
+   "Ondra",
+   "[laughs] Sforzato, bouchnutí dveřmi. Mám to."
+  ],
+  [
+   "Bea",
+   "A teď ta část, kterou dirigent křičel nejvíc: způsob hry. Jak spojovat tóny. Jsou čtyři, které musíš znát: legato, staccato, portamento a tenuto."
+  ],
+  [
+   "Ondra",
+   "Legato je vázaně, to se pamatuje přes lego – kostky do sebe zapadají."
+  ],
+  [
+   "Bea",
+   "To je super pomůcka! Legato – vázaně, tóny plynou jeden do druhého bez mezery. V notách se značí obloučkem přes noty."
+  ],
+  [
+   "Ondra",
+   "A staccato je opak, krátce."
+  ],
+  [
+   "Bea",
+   "Krátce, odraženě. Jako když skáče míček. Značí se tečkou nad notou nebo pod ní."
+  ],
+  [
+   "Ondra",
+   "Tečka, krátce. Jasný. A portamento? To jsem nikdy neslyšel."
+  ],
+  [
+   "Bea",
+   "Portamento je něco mezi legatem a staccatem. Napůl odraženě. Tóny nejsou úplně spojené, ale ani krátce useknuté. V notách to vypadá jako tečky pod obloučkem."
+  ],
+  [
+   "Ondra",
+   "Takže tečky jako staccato a oblouček jako legato. Mix obojího."
+  ],
+  [
+   "Bea",
+   "Přesně tak si to pamatuj. A ve zpěvu se slovem portamento myslí i plynulé sklouznutí z jednoho tónu na druhý. Zpěváci to dělají, když chtějí, aby to bylo hodně procítěné."
+  ],
+  [
+   "Ondra",
+   "A poslední, tenuto?"
+  ],
+  [
+   "Bea",
+   "Tenuto – podržet plnou délku. Každou notu vydržíš až do konce a lehce ji zdůrazníš. Značí se vodorovnou čárkou nad notou."
+  ],
+  [
+   "Ondra",
+   "Takže čárka znamená vydrž. Dobře, shrnu to: od nejkratšího staccato – tečka, portamento – tečky pod obloučkem, tenuto – čárka, legato – oblouček."
+  ],
+  [
+   "Bea",
+   "[happy] Přesně takhle. A víš, proč je to pro tebe důležité? Herec v muzikálu tohle dělá hlasem. Legato v baladě, staccato ve vtipné rychlé písničce."
+  ],
+  [
+   "Ondra",
+   "Jasně, smutná píseň plyne, vtipná poskakuje."
+  ],
+  [
+   "Bea",
+   "Tak, a ještě pár slov, kterými skladatelé popisují náladu. Dolce – sladce, něžně. Cantabile – zpěvně. Maestoso – vznešeně, majestátně."
+  ],
+  [
+   "Ondra",
+   "Maestoso, jako když vchází král."
+  ],
+  [
+   "Bea",
+   "Přesně. Con brio – s ohněm, svěže. Espressivo – výrazně. A a cappella – zpěv bez doprovodu nástrojů."
+  ],
+  [
+   "Ondra",
+   "A cappella znám, to je, když se zpívá jenom hlasy."
+  ],
+  [
+   "Bea",
+   "Ano. A úplně na konec malá slovíčka, která se lepí k ostatním: molto – velmi, poco – trochu, più – více, meno – méně."
+  ],
+  [
+   "Ondra",
+   "Takže molto allegro je velmi rychle a poco ritardando je trochu zpomalit."
+  ],
+  [
+   "Bea",
+   "Přesně. A moje oblíbené: ma non troppo – ale ne příliš. Allegro ma non troppo – rychle, ale ne moc."
+  ],
+  [
+   "Ondra",
+   "To bych si dal na tričko. Ma non troppo."
+  ],
+  [
+   "Bea",
+   "[laughs] Tak jo, závěrečná hra. Řeknu ti situaci a ty mi dáš italské slovo. Ukolébavka pro miminko?"
+  ],
+  [
+   "Ondra",
+   "Lento. Nebo adagio. A dolce, sladce."
+  ],
+  [
+   "Bea",
+   "Super. Honička na jevišti, všichni utíkají?"
+  ],
+  [
+   "Ondra",
+   "Presto! Možná i staccato."
+  ],
+  [
+   "Bea",
+   "Zpěvák drží poslední tón tak dlouho, jak chce?"
+  ],
+  [
+   "Ondra",
+   "Fermata."
+  ],
+  [
+   "Bea",
+   "Hudba postupně sílí až do velkého finále?"
+  ],
+  [
+   "Ondra",
+   "Crescendo. Až do fortissima."
+  ],
+  [
+   "Bea",
+   "Tóny jsou spojené obloučkem a plynou?"
+  ],
+  [
+   "Ondra",
+   "Legato. Jako lego."
+  ],
+  [
+   "Bea",
+   "Tečky pod obloučkem?"
+  ],
+  [
+   "Ondra",
+   "Portamento. Napůl odraženě."
+  ],
+  [
+   "Bea",
+   "[excited] Plný počet! Shrnutí na závěr: tempa od nejpomalejšího grave, largo, lento, adagio, andante, allegretto, allegro, vivace, presto. Dynamika od pp po ff. Způsob hry legato, staccato, portamento, tenuto."
+  ],
+  [
+   "Ondra",
+   "A dirigent na zkoušce vůbec neobjednával pizzu. [laughs] Díky za poslech, tohle byl Za oponou."
+  ],
+  [
+   "Bea",
+   "Teď hurá na Kahoot! Uvidíme, kolik sis zapamatoval. Ciao!"
+  ]
+ ],
+ "kahoot": [
+  {
+   "text": "Které tempo je nejpomalejší?",
+   "moznosti": [
+    "grave",
+    "andante",
+    "allegro",
+    "presto"
+   ],
+   "spravne": 0
+  },
+  {
+   "text": "Co znamená andante?",
+   "moznosti": [
+    "krokem, klidně",
+    "velmi rychle",
+    "vážně, velmi pomalu",
+    "živě"
+   ],
+   "spravne": 0
+  },
+  {
+   "text": "Seřaď od nejpomalejšího:",
+   "moznosti": [
+    "lento – andante – allegro – presto",
+    "andante – lento – presto – allegro",
+    "presto – allegro – andante – lento",
+    "lento – allegro – andante – presto"
+   ],
+   "spravne": 0
+  },
+  {
+   "text": "Co znamená allegretto?",
+   "moznosti": [
+    "dosti rychle (malé allegro)",
+    "velmi pomalu",
+    "postupně zesilovat",
+    "co nejrychleji"
+   ],
+   "spravne": 0
+  },
+  {
+   "text": "Které tempo je rychlejší než allegro?",
+   "moznosti": [
+    "vivace",
+    "adagio",
+    "moderato",
+    "largo"
+   ],
+   "spravne": 0
+  },
+  {
+   "text": "Co znamená ritardando?",
+   "moznosti": [
+    "zpomalovat",
+    "zrychlovat",
+    "zesilovat",
+    "hrát krátce"
+   ],
+   "spravne": 0
+  },
+  {
+   "text": "Jak se značí legato?",
+   "moznosti": [
+    "obloučkem přes noty",
+    "tečkou nad notou",
+    "vodorovnou čárkou",
+    "dvěma tečkami"
+   ],
+   "spravne": 0
+  },
+  {
+   "text": "Co je portamento?",
+   "moznosti": [
+    "napůl odraženě, mezi legatem a staccatem",
+    "velmi rychle",
+    "zpěv bez doprovodu",
+    "náhlý silný důraz"
+   ],
+   "spravne": 0
+  },
+  {
+   "text": "Co znamená tenuto?",
+   "moznosti": [
+    "podržet plnou délku",
+    "hrát co nejkratší",
+    "postupně zeslabovat",
+    "od začátku"
+   ],
+   "spravne": 0
+  },
+  {
+   "text": "Co znamená mf?",
+   "moznosti": [
+    "mezzoforte – středně silně",
+    "velmi slabě",
+    "fortissimo",
+    "mezzopiano – středně slabě"
+   ],
+   "spravne": 0
+  },
+  {
+   "text": "Co znamená crescendo?",
+   "moznosti": [
+    "postupně zesilovat",
+    "postupně zpomalovat",
+    "hrát vázaně",
+    "zpívat polohlasem"
+   ],
+   "spravne": 0
+  },
+  {
+   "text": "Proč se v hudbě používá italština?",
+   "moznosti": [
+    "v Itálii vznikla opera a italská hudba udávala tón Evropě",
+    "protože to nařídil papež",
+    "italská slova jsou nejkratší",
+    "italsky mluví všichni hudebníci"
+   ],
+   "spravne": 0
+  }
+ ]
+}

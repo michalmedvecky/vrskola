@@ -279,6 +279,38 @@ spec:
                   name: vrskola-muzikal-podcast-16
               - configMap:
                   name: vrskola-muzikal-podcast-17
+              - configMap:
+                  name: vrskola-muzikal-podcast-18
+              - configMap:
+                  name: vrskola-muzikal-podcast-19
+              - configMap:
+                  name: vrskola-muzikal-podcast-20
+              - configMap:
+                  name: vrskola-muzikal-podcast-21
+              - configMap:
+                  name: vrskola-muzikal-podcast-22
+              - configMap:
+                  name: vrskola-muzikal-podcast-23
+              - configMap:
+                  name: vrskola-muzikal-podcast-24
+              - configMap:
+                  name: vrskola-muzikal-podcast-25
+              - configMap:
+                  name: vrskola-muzikal-podcast-26
+              - configMap:
+                  name: vrskola-muzikal-podcast-27
+              - configMap:
+                  name: vrskola-muzikal-podcast-28
+              - configMap:
+                  name: vrskola-muzikal-podcast-29
+              - configMap:
+                  name: vrskola-muzikal-podcast-30
+              - configMap:
+                  name: vrskola-muzikal-podcast-31
+              - configMap:
+                  name: vrskola-muzikal-podcast-32
+              - configMap:
+                  name: vrskola-muzikal-podcast-33
         - name: muzikal-ukazky   # hudební ukázky v jedné složce
           projected:
             sources:
