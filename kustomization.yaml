@@ -472,6 +472,49 @@ configMapGenerator:
   - name: vrskola-muzikal-podcast-33
     files:
       - web/muzikal/podcast/takty-repetice-4-04.mp3
+  - name: vrskola-muzikal-podcast-34
+    files:
+      - web/muzikal/podcast/stupnice-5-01.mp3
+  - name: vrskola-muzikal-podcast-35
+    files:
+      - web/muzikal/podcast/stupnice-5-02a.mp3
+  - name: vrskola-muzikal-podcast-36
+    files:
+      - web/muzikal/podcast/stupnice-5-02b.mp3
+  - name: vrskola-muzikal-podcast-37
+    files:
+      - web/muzikal/podcast/stupnice-5-03.mp3
+  - name: vrskola-muzikal-podcast-38
+    files:
+      - web/muzikal/podcast/stupnice-5-04.mp3
+  - name: vrskola-muzikal-podcast-39
+    files:
+      - web/muzikal/podcast/intervaly-6-01.mp3
+  - name: vrskola-muzikal-podcast-40
+    files:
+      - web/muzikal/podcast/intervaly-6-02a.mp3
+  - name: vrskola-muzikal-podcast-41
+    files:
+      - web/muzikal/podcast/intervaly-6-02b.mp3
+  - name: vrskola-muzikal-podcast-42
+    files:
+      - web/muzikal/podcast/intervaly-6-03a.mp3
+  - name: vrskola-muzikal-podcast-43
+    files:
+      - web/muzikal/podcast/intervaly-6-03b.mp3
+      - web/muzikal/podcast/intervaly-6-04.mp3
+  - name: vrskola-muzikal-podcast-44
+    files:
+      - web/muzikal/podcast/ceska-scena-7-01.mp3
+  - name: vrskola-muzikal-podcast-45
+    files:
+      - web/muzikal/podcast/ceska-scena-7-02.mp3
+  - name: vrskola-muzikal-podcast-46
+    files:
+      - web/muzikal/podcast/ceska-scena-7-03a.mp3
+  - name: vrskola-muzikal-podcast-47
+    files:
+      - web/muzikal/podcast/ceska-scena-7-03b.mp3
   - name: vrskola-muzikal-portrety   # portréty skladatelů (volná díla z Wikimedia Commons, autoři v seznam.json), /muzikal/portrety/
     files:
       - web/muzikal/portrety/seznam.json

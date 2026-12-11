@@ -1,0 +1,409 @@
+{
+ "id": "intervaly-6",
+ "nazev": "Za oponou #6: Intervaly v hitech",
+ "popis": "Intervaly podle začátků slavných melodií – od Čelistí po Over the Rainbow – a kvintakordy: dur, moll, zvětšený, zmenšený a obraty.",
+ "mluvci": {
+  "Ondra": {
+   "voice_id": "RxVyXZsJK1kay0fTKgd2"
+  },
+  "Bea": {
+   "voice_id": "3FbNtU0SWoXyAlLXAVK6"
+  }
+ },
+ "repliky": [
+  [
+   "Bea",
+   "[hums] Dum… dum… dum-dum… dum-dum-dum-dum… [laughs] Ondro, poznáš to?"
+  ],
+  [
+   "Ondra",
+   "[scared] Čelisti! Žralok! Rychle z vody!"
+  ],
+  [
+   "Bea",
+   "[laughs] Přesně. A víš, že ty dva tóny jsou interval? Malá sekunda. Nejmenší krok v naší hudbě."
+  ],
+  [
+   "Ondra",
+   "Takže žralok učí hudební teorii. Čau, tady Ondra a tohle je Za oponou, díl šestý: Intervaly v hitech."
+  ],
+  [
+   "Bea",
+   "A já jsem Bea. Intervaly jsou v písemném testu i ve sluchové zkoušce. A dneska tě naučíme je poznat podle písniček. A pak Kahoot!"
+  ],
+  [
+   "Ondra",
+   "Nejdřív základ. Co je interval?"
+  ],
+  [
+   "Bea",
+   "Interval je vzdálenost mezi dvěma tóny. Jméno má podle počtu stupňů, a pozor, počítáme oba krajní tóny."
+  ],
+  [
+   "Ondra",
+   "Takže od c do e je… c, d, e, tři. Tercie."
+  ],
+  [
+   "Bea",
+   "Přesně. Jména jsou latinské číslovky: prima jedna, sekunda dvě, tercie tři, kvarta čtyři, kvinta pět, sexta šest, septima sedm, oktáva osm."
+  ],
+  [
+   "Ondra",
+   "Oktáva osm, jako chobotnice, octopus. To jsme měli minule u okteta!"
+  ],
+  [
+   "Bea",
+   "[laughs] Chobotnice se nám v podcastu zabydlela. Dál: intervaly jsou čisté, velké a malé."
+  ],
+  [
+   "Ondra",
+   "Které jsou čisté?"
+  ],
+  [
+   "Bea",
+   "Čisté jsou prima, kvarta, kvinta a oktáva. Zní prázdně, otevřeně, jako hrad na kopci. Ostatní, tedy sekunda, tercie, sexta a septima, můžou být velké nebo malé."
+  ],
+  [
+   "Ondra",
+   "A rozdíl mezi velkou a malou?"
+  ],
+  [
+   "Bea",
+   "Malý interval je o půltón menší než velký. Třeba c–e je velká tercie, čtyři půltóny. C–es je malá tercie, tři půltóny."
+  ],
+  [
+   "Ondra",
+   "A jak to poznám rychle, když mám napsat interval od nějakého tónu?"
+  ],
+  [
+   "Bea",
+   "Trik: představ si durovou stupnici od spodního tónu. Všechny její tóny tvoří se spodním tónem čisté nebo velké intervaly. Od c v C dur: c–d velká sekunda, c–e velká tercie, c–f čistá kvarta, c–g čistá kvinta."
+  ],
+  [
+   "Ondra",
+   "Super. A teď ty hity, ne? Kvůli tomu jsme tady."
+  ],
+  [
+   "Bea",
+   "Jasně. Sluchová zkouška: zahrají ti dva tóny a ty máš říct, jaký je to interval. A nejlíp to jde přes začátky známých melodií. Začneme od nejmenšího."
+  ],
+  [
+   "Ondra",
+   "Malá sekunda – Čelisti. Dum-dum. Napjaté, nebezpečné."
+  ],
+  [
+   "Bea",
+   "Ano. A taky začátek Pro Elišku od Beethovena, ty dva tóny, co se střídají. Velká sekunda je o kousek širší. Happy Birthday: po dvou stejných tónech na „hap-py“ jde melodie na slově „birth“ o velkou sekundu nahoru."
+  ],
+  [
+   "Ondra",
+   "[sings] Happy birthday to… Jo, ten skok je na slově birth-day."
+  ],
+  [
+   "Bea",
+   "Přesně. Malá tercie zní trochu smutně. To je kukačka. Ku-kuk."
+  ],
+  [
+   "Ondra",
+   "[imitates] Ku-kuk! Kukačka zpívá malou tercii. To je roztomilé."
+  ],
+  [
+   "Bea",
+   "Velká tercie zní jasně a vesele. Začátek písně When the Saints Go Marching In – Oh when the – první dva tóny."
+  ],
+  [
+   "Ondra",
+   "Dobře. Kvarta?"
+  ],
+  [
+   "Bea",
+   "Čistá kvarta – svatební pochod. Here comes the bride – ta-da-dá-dá. Ten první skok."
+  ],
+  [
+   "Ondra",
+   "[sings] Ta-dam-ta-dá… Jo! Svatba je kvarta."
+  ],
+  [
+   "Bea",
+   "Čistá kvinta – Twinkle, Twinkle, Little Star. U nás známá jako Hvězdičko, blikej. Twin-kle twin-kle, ten skok nahoru."
+  ],
+  [
+   "Ondra",
+   "[sings] Twinkle, twinkle, little star. Kvinta zní fakt jako hvězda, prázdně a čistě."
+  ],
+  [
+   "Bea",
+   "Velká sexta – My Bonnie Lies Over the Ocean. My Bon – ten velký skok na začátku."
+  ],
+  [
+   "Ondra",
+   "A septima?"
+  ],
+  [
+   "Bea",
+   "Malá septima je vzácnější. Původní znělka seriálu Star Trek začíná malou septimou. Zní ostře, napjatě, jako by se něco mělo stát."
+  ],
+  [
+   "Ondra",
+   "A nakonec oktáva."
+  ],
+  [
+   "Bea",
+   "Oktáva, nejslavnější muzikálová ukázka vůbec. Somewhere Over the Rainbow z filmového muzikálu Čaroděj ze země Oz. Some-where – obrovský skok o celou oktávu."
+  ],
+  [
+   "Ondra",
+   "[sings] Some-where… Jo! To je ten skok, kdy zpěvačka letí nahoru."
+  ],
+  [
+   "Bea",
+   "Přesně. A ještě obecná pomůcka: čisté intervaly znějí prázdně, velké jasně, malé tmavě. Sekundy a septimy znějí ostře, třou se o sebe."
+  ],
+  [
+   "Ondra",
+   "Teď zkusím seznam. Malá sekunda Čelisti, velká sekunda Happy Birthday, malá tercie kukačka, velká tercie When the Saints, kvarta svatba, kvinta Twinkle, velká sexta My Bonnie, malá septima Star Trek, oktáva Over the Rainbow."
+  ],
+  [
+   "Bea",
+   "[impressed] Celý playlist! Teď druhá polovina: kvintakordy. Co se stane, když zahraješ tři tóny najednou?"
+  ],
+  [
+   "Ondra",
+   "Akord?"
+  ],
+  [
+   "Bea",
+   "Ano. A nejzákladnější akord je kvintakord – tři tóny poskládané po terciích. Spodní tón, tercie a kvinta. Třeba c, e, g."
+  ],
+  [
+   "Ondra",
+   "A proč se jmenuje kvintakord?"
+  ],
+  [
+   "Bea",
+   "Protože krajní tóny tvoří kvintu. C až g je kvinta. A podle toho, jaké tercie v něm jsou, jsou čtyři druhy."
+  ],
+  [
+   "Ondra",
+   "Čtyři? Já znal jen dur a moll."
+  ],
+  [
+   "Bea",
+   "Dur a moll jsou nejčastější. Durový kvintakord: dole velká tercie, nahoře malá. C, e, g. Zní vesele. Mollový: dole malá tercie, nahoře velká. C, es, g. Zní smutně."
+  ],
+  [
+   "Ondra",
+   "Takže dur a moll mají stejné tercie, jen obráceně."
+  ],
+  [
+   "Bea",
+   "Přesně. A pak dva vzácnější. Zvětšený kvintakord: dvě velké tercie, c, e, gis. Zní tajemně, jako ve snu. A zmenšený: dvě malé tercie, c, es, ges. Zní napjatě, jako v hororu."
+  ],
+  [
+   "Ondra",
+   "Zvětšený sen, zmenšený horor. A ještě obraty, ne?"
+  ],
+  [
+   "Bea",
+   "Jo. Když přesuneš spodní tón nahoru, vznikne obrat. První obrat je sextakord – dole je tercie. Druhý obrat je kvartsextakord – dole je kvinta."
+  ],
+  [
+   "Ondra",
+   "Takže c, e, g je základní tvar. E, g, c je sextakord. G, c, e je kvartsextakord."
+  ],
+  [
+   "Bea",
+   "Bezchybně. Jména jsou podle intervalů od spodního tónu. U sextakordu e–c je sexta. U kvartsextakordu g–c kvarta a g–e sexta."
+  ],
+  [
+   "Ondra",
+   "A proč to potřebuje herec v muzikálu?"
+  ],
+  [
+   "Bea",
+   "Protože když korepetitor zahraje akord, zpěvák z něj musí najít svůj tón. A sluchem poznat, jestli je to dur, nebo moll. To po tobě chtějí i u zkoušky."
+  ],
+  [
+   "Ondra",
+   "Tak mě zkoušej."
+  ],
+  [
+   "Bea",
+   "Kukačka?"
+  ],
+  [
+   "Ondra",
+   "Malá tercie."
+  ],
+  [
+   "Bea",
+   "Twinkle, Twinkle?"
+  ],
+  [
+   "Ondra",
+   "Čistá kvinta."
+  ],
+  [
+   "Bea",
+   "Over the Rainbow?"
+  ],
+  [
+   "Ondra",
+   "Oktáva."
+  ],
+  [
+   "Bea",
+   "Akord c, es, g?"
+  ],
+  [
+   "Ondra",
+   "Mollový kvintakord. Dole malá tercie."
+  ],
+  [
+   "Bea",
+   "Akord, kde je dole tercie?"
+  ],
+  [
+   "Ondra",
+   "Sextakord. První obrat."
+  ],
+  [
+   "Bea",
+   "[excited] Perfektní! Shrnutí: interval je vzdálenost dvou tónů, počítáme oba krajní. Čisté jsou prima, kvarta, kvinta, oktáva. Malý je o půltón menší než velký."
+  ],
+  [
+   "Ondra",
+   "A kvintakord: dur velká plus malá tercie, moll malá plus velká, obraty sextakord a kvartsextakord."
+  ],
+  [
+   "Bea",
+   "Tohle byl Za oponou. Teď hurá na Kahoot!"
+  ],
+  [
+   "Ondra",
+   "A zkus si dneska pustit pár písniček a hádat intervaly. Čau!"
+  ]
+ ],
+ "kahoot": [
+  {
+   "text": "Jak se jmenuje interval c–e?",
+   "moznosti": [
+    "velká tercie",
+    "malá tercie",
+    "čistá kvarta",
+    "velká sekunda"
+   ],
+   "spravne": 0
+  },
+  {
+   "text": "Které intervaly jsou čisté?",
+   "moznosti": [
+    "prima, kvarta, kvinta, oktáva",
+    "sekunda, tercie, sexta, septima",
+    "jen oktáva",
+    "tercie a sexta"
+   ],
+   "spravne": 0
+  },
+  {
+   "text": "O kolik je malý interval menší než velký?",
+   "moznosti": [
+    "o půltón",
+    "o celý tón",
+    "o oktávu",
+    "o tercii"
+   ],
+   "spravne": 0
+  },
+  {
+   "text": "Který interval zpívá kukačka (ku-kuk)?",
+   "moznosti": [
+    "malou tercii",
+    "oktávu",
+    "čistou kvintu",
+    "velkou sekundu"
+   ],
+   "spravne": 0
+  },
+  {
+   "text": "Somewhere Over the Rainbow začíná skokem o…",
+   "moznosti": [
+    "oktávu",
+    "malou sekundu",
+    "čistou kvartu",
+    "malou tercii"
+   ],
+   "spravne": 0
+  },
+  {
+   "text": "Twinkle, Twinkle, Little Star začíná skokem o…",
+   "moznosti": [
+    "čistou kvintu",
+    "malou sekundu",
+    "velkou sextu",
+    "oktávu"
+   ],
+   "spravne": 0
+  },
+  {
+   "text": "Melodie z Čelistí je…",
+   "moznosti": [
+    "malá sekunda",
+    "oktáva",
+    "čistá kvinta",
+    "velká tercie"
+   ],
+   "spravne": 0
+  },
+  {
+   "text": "Z jakých tercií je durový kvintakord?",
+   "moznosti": [
+    "dole velká, nahoře malá",
+    "dole malá, nahoře velká",
+    "dvě velké",
+    "dvě malé"
+   ],
+   "spravne": 0
+  },
+  {
+   "text": "Akord c – es – g je…",
+   "moznosti": [
+    "mollový kvintakord",
+    "durový kvintakord",
+    "zvětšený kvintakord",
+    "sextakord"
+   ],
+   "spravne": 0
+  },
+  {
+   "text": "Zmenšený kvintakord má…",
+   "moznosti": [
+    "dvě malé tercie",
+    "dvě velké tercie",
+    "velkou a malou tercii",
+    "kvartu a sextu"
+   ],
+   "spravne": 0
+  },
+  {
+   "text": "Jak se jmenuje první obrat kvintakordu (dole je tercie)?",
+   "moznosti": [
+    "sextakord",
+    "kvartsextakord",
+    "septakord",
+    "zvětšený kvintakord"
+   ],
+   "spravne": 0
+  },
+  {
+   "text": "Jak se počítá jméno intervalu?",
+   "moznosti": [
+    "počet stupňů včetně obou krajních tónů",
+    "počet černých kláves",
+    "počet půltónů",
+    "jen horní tón"
+   ],
+   "spravne": 0
+  }
+ ]
+}

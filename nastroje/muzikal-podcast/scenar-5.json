@@ -1,0 +1,397 @@
+{
+ "id": "stupnice-5",
+ "nazev": "Za oponou #5: Schody ke hvězdám",
+ "popis": "Durové stupnice jako schody: tónika, půltóny, předznamenání, triky na křížky a béčka, kvintový kruh a proč tónina maluje náladu.",
+ "mluvci": {
+  "Ondra": {
+   "voice_id": "RxVyXZsJK1kay0fTKgd2"
+  },
+  "Bea": {
+   "voice_id": "3FbNtU0SWoXyAlLXAVK6"
+  }
+ },
+ "repliky": [
+  [
+   "Ondra",
+   "[singing] Do, re, mi, fa, sol, la, si, do! [laughs] Bea, víš, odkud to je?"
+  ],
+  [
+   "Bea",
+   "Jasně, Za zvuků hudby! Maria tam učí děti zpívat a celá písnička je vlastně jedna stupnice."
+  ],
+  [
+   "Ondra",
+   "Přesně. A o stupnicích je dnešní díl. Čau, tady Ondra a tohle je Za oponou, díl pátý: Schody ke hvězdám."
+  ],
+  [
+   "Bea",
+   "A já jsem Bea. Stupnice chtějí u zkoušek na obou konzervatořích. Hlavně durové. Tak jdeme po schodech nahoru. A na konci Kahoot!"
+  ],
+  [
+   "Ondra",
+   "Začneme otázkou. Co je vlastně stupnice?"
+  ],
+  [
+   "Bea",
+   "Stupnice je řada tónů jdoucích po sobě, od jednoho tónu až k tomu samému o oktávu výš. Má osm tónů a říká se jim stupně. Píšou se římskými čísly, od jedničky do osmičky."
+  ],
+  [
+   "Ondra",
+   "Takže jako schody. První schod je jedna, osmý je zase ten samý tón, jen výš."
+  ],
+  [
+   "Bea",
+   "Přesně. A první stupeň se jmenuje tónika. To je domov, tón, na kterém se stupnice staví a podle kterého se jmenuje."
+  ],
+  [
+   "Ondra",
+   "Dobře. A proč zní durová stupnice tak vesele?"
+  ],
+  [
+   "Bea",
+   "Kvůli tomu, jak velké jsou ty schody. Některé kroky jsou celé tóny, některé jen půltóny. Durová stupnice má půltóny mezi třetím a čtvrtým stupněm a mezi sedmým a osmým. Všude jinde jsou celé tóny."
+  ],
+  [
+   "Ondra",
+   "Tři-čtyři a sedm-osm. To se dá zapamatovat."
+  ],
+  [
+   "Bea",
+   "Schéma je: celý, celý, půl, celý, celý, celý, půl. Zkus to říct."
+  ],
+  [
+   "Ondra",
+   "Celý, celý, půl… celý, celý, celý, půl. [laughs] Zní to jako rytmus na tleskání."
+  ],
+  [
+   "Bea",
+   "A víš, která stupnice je nejjednodušší?"
+  ],
+  [
+   "Ondra",
+   "C dur. Ta se hraje jenom na bílých klávesách."
+  ],
+  [
+   "Bea",
+   "Přesně. C, d, e, f, g, a, h, c. A podívej se na klavír: mezi e a f a mezi h a c není černá klávesa. Tam jsou přirozeně ty půltóny. Proto C dur nepotřebuje žádné křížky ani béčka."
+  ],
+  [
+   "Ondra",
+   "A co když začnu jinde? Třeba na G?"
+  ],
+  [
+   "Bea",
+   "Pak musíš dodržet stejné schéma schodů. Jdeme: g, a, h, c, d, e… a teď by mělo přijít f. Jenže mezi šestým a sedmým stupněm musí být celý tón a mezi sedmým a osmým půltón."
+  ],
+  [
+   "Ondra",
+   "Takže f musím zvýšit na fis!"
+  ],
+  [
+   "Bea",
+   "Ano! G dur má jeden křížek, fis. A tomu, co je na začátku osnovy za klíčem, se říká předznamenání. Ukazuje, které tóny jsou celou skladbu zvýšené nebo snížené."
+  ],
+  [
+   "Ondra",
+   "Teď ten trik, jak poznat tóninu podle počtu křížků. To jsem nikdy nepochopil."
+  ],
+  [
+   "Bea",
+   "Křížkové tóniny jdou po kvintách nahoru. C dur nemá nic, G dur jeden křížek, D dur dva, A dur tři, E dur čtyři, H dur pět, Fis dur šest a Cis dur sedm."
+  ],
+  [
+   "Ondra",
+   "C, G, D, A, E, H, Fis, Cis. Na to je nějaká básnička, ne?"
+  ],
+  [
+   "Bea",
+   "Jo. Gustav Dostal Auto, Eva Hned Fičela Cizinou. Počáteční písmena: G, D, A, E, H, Fis, Cis."
+  ],
+  [
+   "Ondra",
+   "[laughs] Gustav dostal auto a Eva fičela cizinou. To si zapamatuju, protože je to absurdní."
+  ],
+  [
+   "Bea",
+   "Absurdní věci se pamatují nejlíp. A ještě: v jakém pořadí křížky přibývají? Fis, cis, gis, dis, ais, eis, his."
+  ],
+  [
+   "Ondra",
+   "Fis, cis, gis, dis… počkej, to jsou zase ty stejné písmena po kvintách, jen o krok posunuté!"
+  ],
+  [
+   "Bea",
+   "[impressed] Wow, všiml sis! Ano, i křížky jdou po kvintách. A teď superpomůcka: poslední křížek je vždycky sedmý stupeň. Tónika je o půltón výš."
+  ],
+  [
+   "Ondra",
+   "Takže když vidím tři křížky, fis, cis, gis, poslední je gis, o půltón výš je a, takže A dur!"
+  ],
+  [
+   "Bea",
+   "[excited] Přesně tak! Tímhle trikem poznáš jakoukoli křížkovou tóninu za dvě vteřiny."
+  ],
+  [
+   "Ondra",
+   "Super. A béčka?"
+  ],
+  [
+   "Bea",
+   "Béčkové tóniny jdou opačně, po kvartách nahoru. Neboli po kvintách dolů. C dur nic, F dur jedno béčko, B dur dvě, Es dur tři, As dur čtyři, Des dur pět, Ges dur šest, Ces dur sedm."
+  ],
+  [
+   "Ondra",
+   "F, B, Es, As, Des, Ges, Ces. A pořadí béček?"
+  ],
+  [
+   "Bea",
+   "B, es, as, des, ges, ces, fes. Přesně obráceně než křížky. A trik pro béčka: předposlední béčko je jméno tóniny."
+  ],
+  [
+   "Ondra",
+   "Takže tři béčka, b, es, as. Předposlední je es. Es dur!"
+  ],
+  [
+   "Bea",
+   "Ano! Jediná výjimka, kterou si musíš pamatovat zpaměti: F dur má jedno béčko, b. Tam předposlední béčko není."
+  ],
+  [
+   "Ondra",
+   "F dur jedno béčko. Dobře. A když to všechno dám dohromady, vyjde mi ten kvintový kruh?"
+  ],
+  [
+   "Bea",
+   "Přesně. Kvintový kruh je jako ciferník hodin. Nahoře C dur, doprava po kvintách křížkové tóniny, doleva béčkové. A dole se potkají, protože Fis dur a Ges dur znějí na klavíru úplně stejně."
+  ],
+  [
+   "Ondra",
+   "Jako když se na hodinách potkají ručičky."
+  ],
+  [
+   "Bea",
+   "Hezky řečeno. Tomu, že tón zní stejně, ale jinak se jmenuje, se říká enharmonická záměna. Fis a ges je stejná klávesa."
+  ],
+  [
+   "Ondra",
+   "A co molové stupnice? Ty chtějí taky?"
+  ],
+  [
+   "Bea",
+   "Hlavní jsou durové, ale moll se hodí znát taky. Tak rychle: mollová zní smutně, tmavě. Každá moll má svou paralelní dur se stejným předznamenáním. Leží o malou tercii výš."
+  ],
+  [
+   "Ondra",
+   "Takže a moll a C dur mají obě nula předznamenání."
+  ],
+  [
+   "Bea",
+   "Přesně, a moll je paralelní k C dur. E moll k G dur, obě jeden křížek. D moll k F dur, obě jedno béčko."
+  ],
+  [
+   "Ondra",
+   "A jak sluchem poznám dur a moll?"
+  ],
+  [
+   "Bea",
+   "Poslouchej třetí stupeň. V dur je od tóniky velká tercie a zní to jasně. V moll malá tercie a zní to smutně. Happy Birthday je dur. Smutná balada v muzikálu je často moll."
+  ],
+  [
+   "Ondra",
+   "Dobře, a proč to má zajímat herce v muzikálu? Já chci zpívat, ne počítat křížky."
+  ],
+  [
+   "Bea",
+   "Protože skladatel tóninou maluje náladu. Když se postava zamiluje, hudba často přejde z moll do dur. A když přijde tragédie, je to naopak. Tomu se říká modulace – přechod do jiné tóniny."
+  ],
+  [
+   "Ondra",
+   "A závěrečné písně v muzikálech občas na konci skočí o kus výš, ne? Aby to bylo ještě silnější."
+  ],
+  [
+   "Bea",
+   "Ano, to je oblíbený trik. Poslední refrén se posune o tón nahoru a lidi mají husí kůži."
+  ],
+  [
+   "Ondra",
+   "Tak teď mě zkoušej."
+  ],
+  [
+   "Bea",
+   "Kde má durová stupnice půltóny?"
+  ],
+  [
+   "Ondra",
+   "Mezi třetím a čtvrtým a mezi sedmým a osmým stupněm."
+  ],
+  [
+   "Bea",
+   "Kolik křížků má D dur?"
+  ],
+  [
+   "Ondra",
+   "Dva. Fis a cis."
+  ],
+  [
+   "Bea",
+   "Čtyři křížky, poslední dis. Jaká tónina?"
+  ],
+  [
+   "Ondra",
+   "O půltón výš od dis je e. E dur."
+  ],
+  [
+   "Bea",
+   "Dvě béčka?"
+  ],
+  [
+   "Ondra",
+   "B a es. Předposlední je b. B dur."
+  ],
+  [
+   "Bea",
+   "Kolik béček má F dur?"
+  ],
+  [
+   "Ondra",
+   "Jedno, b. Výjimka na zapamatování."
+  ],
+  [
+   "Bea",
+   "[happy] Bezchybně! Shrnutí: stupnice má osm stupňů, první je tónika. Dur má půltóny tři-čtyři a sedm-osm. Křížkové tóniny po kvintách nahoru: Gustav Dostal Auto, Eva Hned Fičela Cizinou."
+  ],
+  [
+   "Ondra",
+   "Poslední křížek je sedmý stupeň. U béček je předposlední béčko jméno tóniny a F dur má jedno béčko."
+  ],
+  [
+   "Bea",
+   "Tohle byl Za oponou. Teď hurá na Kahoot!"
+  ],
+  [
+   "Ondra",
+   "A pak si to zkus zahrát na klavír. Schody ke hvězdám čekají. Čau!"
+  ]
+ ],
+ "kahoot": [
+  {
+   "text": "Kde má durová stupnice půltóny?",
+   "moznosti": [
+    "mezi III.–IV. a VII.–VIII. stupněm",
+    "mezi I.–II. a V.–VI. stupněm",
+    "mezi II.–III. a VI.–VII. stupněm",
+    "nikde, jen celé tóny"
+   ],
+   "spravne": 0
+  },
+  {
+   "text": "Jak se jmenuje první stupeň stupnice?",
+   "moznosti": [
+    "tónika",
+    "dominanta",
+    "oktáva",
+    "předznamenání"
+   ],
+   "spravne": 0
+  },
+  {
+   "text": "Která stupnice se hraje jen na bílých klávesách?",
+   "moznosti": [
+    "C dur",
+    "G dur",
+    "F dur",
+    "D dur"
+   ],
+   "spravne": 0
+  },
+  {
+   "text": "Kolik křížků má G dur?",
+   "moznosti": [
+    "1 (fis)",
+    "2 (fis, cis)",
+    "žádný",
+    "1 (cis)"
+   ],
+   "spravne": 0
+  },
+  {
+   "text": "V jakém pořadí přibývají křížky?",
+   "moznosti": [
+    "fis, cis, gis, dis",
+    "cis, fis, dis, gis",
+    "b, es, as, des",
+    "gis, dis, cis, fis"
+   ],
+   "spravne": 0
+  },
+  {
+   "text": "Tónina má 3 křížky (fis, cis, gis). Která to je?",
+   "moznosti": [
+    "A dur",
+    "D dur",
+    "E dur",
+    "G dur"
+   ],
+   "spravne": 0
+  },
+  {
+   "text": "Jaký trik platí pro křížkové tóniny?",
+   "moznosti": [
+    "poslední křížek je VII. stupeň, tónika je o půltón výš",
+    "předposlední křížek je jméno tóniny",
+    "první křížek je tónika",
+    "počet křížků = číslo tóniny"
+   ],
+   "spravne": 0
+  },
+  {
+   "text": "Tónina má 3 béčka (b, es, as). Která to je?",
+   "moznosti": [
+    "Es dur",
+    "As dur",
+    "B dur",
+    "F dur"
+   ],
+   "spravne": 0
+  },
+  {
+   "text": "Kolik béček má F dur?",
+   "moznosti": [
+    "1 (b)",
+    "2 (b, es)",
+    "žádné",
+    "1 (es)"
+   ],
+   "spravne": 0
+  },
+  {
+   "text": "Která moll je paralelní k C dur?",
+   "moznosti": [
+    "a moll",
+    "c moll",
+    "e moll",
+    "d moll"
+   ],
+   "spravne": 0
+  },
+  {
+   "text": "Podle čeho sluchem poznáš dur a moll?",
+   "moznosti": [
+    "podle tercie od tóniky – v dur velká, v moll malá",
+    "podle rychlosti",
+    "podle hlasitosti",
+    "podle počtu tónů"
+   ],
+   "spravne": 0
+  },
+  {
+   "text": "Co je modulace?",
+   "moznosti": [
+    "přechod do jiné tóniny",
+    "zpomalení skladby",
+    "opakování refrénu",
+    "zvýšení hlasitosti"
+   ],
+   "spravne": 0
+  }
+ ]
+}
