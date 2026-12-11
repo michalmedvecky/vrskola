@@ -1,0 +1,465 @@
+{
+ "id": "hlasy-soubory-3",
+ "nazev": "Za oponou #3: Kdo zpívá Fantoma?",
+ "popis": "Soprán, mezzosoprán, alt, tenor, baryton a bas na slavných rolích – a skupiny hudebníků od sólisty po noneto.",
+ "mluvci": {
+  "Ondra": {
+   "voice_id": "RxVyXZsJK1kay0fTKgd2"
+  },
+  "Bea": {
+   "voice_id": "3FbNtU0SWoXyAlLXAVK6"
+  }
+ },
+ "repliky": [
+  [
+   "Ondra",
+   "[mysterious] Paříž. Opera. Ve sklepení pod divadlem žije záhadný muž v masce. A když zazpívá, celé divadlo ztichne."
+  ],
+  [
+   "Bea",
+   "Fantom opery! A teď otázka za milion: jakým hlasem Fantom zpívá?"
+  ],
+  [
+   "Ondra",
+   "Hlubokým? Strašidelným? [laughs] Nevím."
+  ],
+  [
+   "Bea",
+   "To se dneska dozvíš. Čau, tady Bea a tohle je Za oponou, díl třetí: Kdo zpívá Fantoma?"
+  ],
+  [
+   "Ondra",
+   "A já jsem Ondra. Dneska budou pěvecké hlasy a k tomu, jak se jmenují skupiny hudebníků, od sólisty po noneto. Obojí chtějí u zkoušek. A na konci je samozřejmě Kahoot."
+  ],
+  [
+   "Bea",
+   "Začneme jednoduše. Kolik je základních pěveckých hlasů?"
+  ],
+  [
+   "Ondra",
+   "Hádám… šest? Tři ženské a tři mužské?"
+  ],
+  [
+   "Bea",
+   "Přesně šest. Ženské od nejvyššího: soprán, mezzosoprán, alt. Mužské od nejvyššího: tenor, baryton, bas."
+  ],
+  [
+   "Ondra",
+   "Soprán, mezzosoprán, alt. Tenor, baryton, bas. To zní jako básnička."
+  ],
+  [
+   "Bea",
+   "Tak si to zapamatuj jako básničku. A všimni si, že v každé trojici je jeden prostřední hlas. U žen mezzosoprán, u mužů baryton."
+  ],
+  [
+   "Ondra",
+   "Mezzo znamená středně, to jsme měli minule u mezzoforte!"
+  ],
+  [
+   "Bea",
+   "[happy] Přesně! Mezzosoprán je napůl soprán – trochu nižší ženský hlas. A baryton je mezi tenorem a basem."
+  ],
+  [
+   "Ondra",
+   "A který hlas je nejvyšší vůbec?"
+  ],
+  [
+   "Bea",
+   "Soprán. A nejnižší je bas. Mimochodem, mužský hlas zní zhruba o oktávu níž než ženský stejné polohy. Takže tenor zpívá podobné melodie jako soprán, jen o oktávu níž."
+  ],
+  [
+   "Ondra",
+   "Dobře. A jak vysoko který hlas dosáhne? To se taky ptají, ne?"
+  ],
+  [
+   "Bea",
+   "Někdy jo. Soprán zhruba od c jedna do c tři. Alt je nižší, asi od malého f do f dva. Tenor zhruba od malého c do c dva. A bas sahá až dolů k velkému E."
+  ],
+  [
+   "Ondra",
+   "Velké E, to je hodně dole. To už bzučí reproduktor."
+  ],
+  [
+   "Bea",
+   "[laughs] Přesně tak. Ale hlavně si zapamatuj pořadí. Teď ta zábavnější část: v divadle má každý hlas i svou povahu."
+  ],
+  [
+   "Ondra",
+   "Jak povahu?"
+  ],
+  [
+   "Bea",
+   "Skladatelé vybírají hlas podle postavy. Tenor bývá hrdina a milovník. Soprán hrdinka, často mladá a nevinná. Baryton bývá soupeř, otec nebo šibal. A bas? Král, kněz, nebo naopak komická postava."
+  ],
+  [
+   "Ondra",
+   "A mezzosoprán a alt?"
+  ],
+  [
+   "Bea",
+   "Ty často dostávají svůdnice, matky nebo čarodějnice. Třeba Carmen z Bizetovy opery je slavný mezzosoprán."
+  ],
+  [
+   "Ondra",
+   "Dobře, teď mi to zkus na muzikálech. Bídníci?"
+  ],
+  [
+   "Bea",
+   "V Bídnících je Jean Valjean tenor – jeho modlitba Bring Him Home stoupá hodně vysoko. A jeho pronásledovatel Javert je baryton. Hrdina proti soupeři."
+  ],
+  [
+   "Ondra",
+   "Takže tenor hodný, baryton ten, co ho honí. Sedí to. A Wicked?"
+  ],
+  [
+   "Bea",
+   "Elphaba, zelená čarodějka, je mezzosoprán a zpívá technikou belting – silným hrudním hlasem ve vysoké poloze. Glinda, ta růžová, je soprán a umí vysoké, třpytivé tóny."
+  ],
+  [
+   "Ondra",
+   "Belting, to je ten křik, ale hezký, ne?"
+  ],
+  [
+   "Bea",
+   "[laughs] Není to křik! Je to silný, plný hlas, který zní jako volání. Pro muzikál typický. V opeře se zpívá spíš klasicky, v muzikálu je belting jako superschopnost."
+  ],
+  [
+   "Ondra",
+   "A co čeština? Máme taky něco?"
+  ],
+  [
+   "Bea",
+   "Jasně. Prodaná nevěsta od Bedřicha Smetany. Jeník je tenor, hrdina a milovník. A dohazovač Kecal je bas – komická postava, co pořád mluví o penězích."
+  ],
+  [
+   "Ondra",
+   "[laughs] Kecal je bas, protože kecá zhluboka. To si zapamatuju."
+  ],
+  [
+   "Bea",
+   "A ještě Kouzelná flétna od Mozarta. Královna noci je soprán s neuvěřitelně vysokými rychlými tóny. Tomu se říká koloratura – rychlé ozdobné běhy ve vysokém sopránu."
+  ],
+  [
+   "Ondra",
+   "Koloratura, rychlé běhy. A teď už mi řekni toho Fantoma!"
+  ],
+  [
+   "Bea",
+   "Dobře. Christine, mladá zpěvačka, kterou Fantom učí, je soprán. A Fantom je obvykle psaný pro baryton – ale hodně vysoký, aby zvládl i tenorové tóny."
+  ],
+  [
+   "Ondra",
+   "Takže Fantom je baryton. Tajemný, temný, ale ne úplně dole. To dává smysl."
+  ],
+  [
+   "Bea",
+   "Přesně. Ještě dvě zvláštnosti. Kontratenor je muž, který zpívá falzetem v altové poloze. Zní skoro jako žena."
+  ],
+  [
+   "Ondra",
+   "A dětský hlas?"
+  ],
+  [
+   "Bea",
+   "Dětské hlasy se dělí jen na dva: soprán a alt. A když se spojí ženy a muži do smíšeného sboru, zkratka je S A T B: soprán, alt, tenor, bas."
+  ],
+  [
+   "Ondra",
+   "S A T B. Takže ve sboru vynechají mezzosoprán a baryton."
+  ],
+  [
+   "Bea",
+   "Ve čtyřhlasém sboru ano. Tak, hlasy máme. Rychlý test?"
+  ],
+  [
+   "Ondra",
+   "Dej to."
+  ],
+  [
+   "Bea",
+   "Nejnižší ženský hlas?"
+  ],
+  [
+   "Ondra",
+   "Alt."
+  ],
+  [
+   "Bea",
+   "Prostřední mužský hlas?"
+  ],
+  [
+   "Ondra",
+   "Baryton."
+  ],
+  [
+   "Bea",
+   "Nejvyšší mužský?"
+  ],
+  [
+   "Ondra",
+   "Tenor. A nejnižší bas."
+  ],
+  [
+   "Bea",
+   "[laughs] Výborně. A teď druhá polovina dílu: hudební seskupení. Jak se jmenuje skupina podle toho, kolik lidí hraje nebo zpívá spolu."
+  ],
+  [
+   "Ondra",
+   "Jeden je sólista. To je jasné."
+  ],
+  [
+   "Bea",
+   "Ano. Sólista hraje nebo zpívá sólo, sám. Dva lidé jsou duo. Když dva zpívají spolu, říká se písni duet. V muzikálech je skoro vždycky nějaký milostný duet."
+  ],
+  [
+   "Ondra",
+   "Tři – trio."
+  ],
+  [
+   "Bea",
+   "Trio. Čtyři?"
+  ],
+  [
+   "Ondra",
+   "Kvarteto. To znám ze smyčcového kvarteta."
+  ],
+  [
+   "Bea",
+   "Super. A víš, kdo hraje ve smyčcovém kvartetu?"
+  ],
+  [
+   "Ondra",
+   "Čtyři houslisti?"
+  ],
+  [
+   "Bea",
+   "Skoro. Dvoje housle, viola a violoncello. Pět hudebníků je kvinteto, šest sexteto."
+  ],
+  [
+   "Ondra",
+   "[laughs] Sexteto. Promiň, to je prostě vtipný slovo."
+  ],
+  [
+   "Bea",
+   "[laughs] Je to z latiny, sex znamená šest. Ono to celé je z latinských číslovek. Duo – dva, tres – tři, quattuor – čtyři, quinque – pět, sex – šest."
+  ],
+  [
+   "Ondra",
+   "Takže když znám latinu, znám i soubory. Co dál?"
+  ],
+  [
+   "Bea",
+   "Sedm je septeto, osm okteto – jako chobotnice, octopus, má osm chapadel."
+  ],
+  [
+   "Ondra",
+   "Okteto, chobotnice. Mám to! A devět?"
+  ],
+  [
+   "Bea",
+   "Devět je noneto. To je v seznamu pro zkoušky, tak pozor. Pomůcka: latinsky devět je novem. A měsíc listopad se anglicky řekne November, protože to byl ve starém římském kalendáři devátý měsíc."
+  ],
+  [
+   "Ondra",
+   "Wow, to je dobrý fakt. Noneto, November, devět."
+  ],
+  [
+   "Bea",
+   "A víš, že máme slavný Český nonet? Hraje už od roku 1924 a patří k nejstarším komorním souborům na světě."
+  ],
+  [
+   "Ondra",
+   "Sto let devět lidí. Teda, ne pořád ti samí. [laughs]"
+  ],
+  [
+   "Bea",
+   "[laughs] To ne. Malým skupinám se říká komorní soubory. Větší je komorní orchestr, pak orchestr. A velká skupina zpěváků je sbor."
+  ],
+  [
+   "Ondra",
+   "A v muzikálu? Tam je taky sbor?"
+  ],
+  [
+   "Bea",
+   "V muzikálu se často říká ansámbl – herci, kteří zpívají a tančí za hlavními postavami. A hlavní role mají sólové písně, duety, a někdy i tercet nebo kvartet, když zpívají tři nebo čtyři postavy najednou."
+  ],
+  [
+   "Ondra",
+   "Dobře, teď mě zkoušej ty."
+  ],
+  [
+   "Bea",
+   "Pět hudebníků?"
+  ],
+  [
+   "Ondra",
+   "Kvinteto."
+  ],
+  [
+   "Bea",
+   "Devět?"
+  ],
+  [
+   "Ondra",
+   "Noneto. November."
+  ],
+  [
+   "Bea",
+   "Šest?"
+  ],
+  [
+   "Ondra",
+   "Sexteto. [laughs] Pořád vtipný."
+  ],
+  [
+   "Bea",
+   "Čtyři?"
+  ],
+  [
+   "Ondra",
+   "Kvarteto. A dva duo, tři trio."
+  ],
+  [
+   "Bea",
+   "[excited] Dokonalý! Takže shrnutí. Hlasy: ženské soprán, mezzosoprán, alt, mužské tenor, baryton, bas. Tenor hrdina, baryton soupeř, bas král nebo komik."
+  ],
+  [
+   "Ondra",
+   "A Fantom je baryton, Christine soprán, Valjean tenor, Javert baryton, Elphaba mezzosoprán."
+  ],
+  [
+   "Bea",
+   "A soubory: sólista, duo, trio, kvarteto, kvinteto, sexteto, septeto, okteto, noneto."
+  ],
+  [
+   "Ondra",
+   "Tohle byl Za oponou. Díky, že posloucháš, a teď hurá na Kahoot!"
+  ],
+  [
+   "Bea",
+   "A zkus si u toho zazpívat svým hlasem. Jestli jsi tenor, nebo baryton, to zjistíš na konzervatoři. Čau!"
+  ]
+ ],
+ "kahoot": [
+  {
+   "text": "Který ženský hlas je nejvyšší?",
+   "moznosti": [
+    "soprán",
+    "alt",
+    "mezzosoprán",
+    "baryton"
+   ],
+   "spravne": 0
+  },
+  {
+   "text": "Seřaď mužské hlasy od nejvyššího:",
+   "moznosti": [
+    "tenor – baryton – bas",
+    "bas – baryton – tenor",
+    "baryton – tenor – bas",
+    "tenor – bas – baryton"
+   ],
+   "spravne": 0
+  },
+  {
+   "text": "Který hlas je prostřední ženský?",
+   "moznosti": [
+    "mezzosoprán",
+    "alt",
+    "soprán",
+    "kontratenor"
+   ],
+   "spravne": 0
+  },
+  {
+   "text": "Jaký hlas má Kecal v Prodané nevěstě?",
+   "moznosti": [
+    "bas",
+    "tenor",
+    "soprán",
+    "alt"
+   ],
+   "spravne": 0
+  },
+  {
+   "text": "Jakým hlasem je obvykle psaný Fantom opery?",
+   "moznosti": [
+    "baryton",
+    "bas",
+    "soprán",
+    "alt"
+   ],
+   "spravne": 0
+  },
+  {
+   "text": "Co je belting?",
+   "moznosti": [
+    "silný hrudní hlas ve vysoké poloze, typický pro muzikál",
+    "zpěv bez doprovodu",
+    "rychlé ozdobné běhy",
+    "šeptání do mikrofonu"
+   ],
+   "spravne": 0
+  },
+  {
+   "text": "Co znamená zkratka sboru S A T B?",
+   "moznosti": [
+    "soprán, alt, tenor, bas",
+    "sólo, alt, trio, bas",
+    "soprán, alt, tenor, baryton",
+    "sbor, ansámbl, tenor, bas"
+   ],
+   "spravne": 0
+  },
+  {
+   "text": "Jak se jmenuje skupina pěti hudebníků?",
+   "moznosti": [
+    "kvinteto",
+    "kvarteto",
+    "sexteto",
+    "noneto"
+   ],
+   "spravne": 0
+  },
+  {
+   "text": "Kolik hudebníků hraje v nonetu?",
+   "moznosti": [
+    "9",
+    "8",
+    "7",
+    "10"
+   ],
+   "spravne": 0
+  },
+  {
+   "text": "Kdo hraje ve smyčcovém kvartetu?",
+   "moznosti": [
+    "dvoje housle, viola, violoncello",
+    "čtvery housle",
+    "klavír, housle, flétna, buben",
+    "kytara, basa, bicí, zpěv"
+   ],
+   "spravne": 0
+  },
+  {
+   "text": "Seřaď od nejmenšího:",
+   "moznosti": [
+    "duo – trio – kvarteto – sexteto",
+    "trio – duo – sexteto – kvarteto",
+    "duo – kvarteto – trio – sexteto",
+    "kvarteto – trio – duo – sexteto"
+   ],
+   "spravne": 0
+  },
+  {
+   "text": "Jak se říká písni, kterou zpívají dva zpěváci spolu?",
+   "moznosti": [
+    "duet",
+    "sólo",
+    "tercet",
+    "kvintet"
+   ],
+   "spravne": 0
+  }
+ ]
+}

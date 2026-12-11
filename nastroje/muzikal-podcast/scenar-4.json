@@ -1,0 +1,453 @@
+{
+ "id": "takty-repetice-4",
+ "nazev": "Za oponou #4: Jak číst noty a nezbláznit se",
+ "popis": "Takty 2/4, 3/4, 4/4 a 6/8, C a alla breve, a repetice: dvojtečky, volty, D.C. al Fine, segno a coda – jako checkpointy ve hře.",
+ "mluvci": {
+  "Ondra": {
+   "voice_id": "RxVyXZsJK1kay0fTKgd2"
+  },
+  "Bea": {
+   "voice_id": "3FbNtU0SWoXyAlLXAVK6"
+  }
+ },
+ "repliky": [
+  [
+   "Bea",
+   "[sighs] Ondro, já dneska otevřela noty a viděla jsem tam čísla jako zlomky, dvojtečky, závorky s jedničkou a dvojkou a nápis D.C. al Fine. Jako vážně? To je hudba, nebo matika?"
+  ],
+  [
+   "Ondra",
+   "[laughs] To je přesně ten moment, kdy se lidi v hudbě ztratí. Ale neboj, dneska to rozluštíme. Čau, tady Ondra!"
+  ],
+  [
+   "Bea",
+   "A já jsem Bea. Tohle je Za oponou, díl čtvrtý: Jak číst noty a nezbláznit se. Dneska takty a repetice. A na konci Kahoot!"
+  ],
+  [
+   "Ondra",
+   "Začneme taktem. Představ si, že hudba je dlouhá silnice. A takt je jako úsek silnice mezi dvěma patníky. Všechny úseky jsou stejně dlouhé."
+  ],
+  [
+   "Bea",
+   "A ty patníky jsou ty svislé čáry v notách?"
+  ],
+  [
+   "Ondra",
+   "Přesně. Říká se jim taktové čáry. A na úplném konci skladby je dvojitá čára, závěrečná. Jako cílová páska."
+  ],
+  [
+   "Bea",
+   "Dobře. A ty zlomky na začátku?"
+  ],
+  [
+   "Ondra",
+   "To je označení taktu. Vypadá to jako zlomek, ale bez čárky. Horní číslo říká, kolik dob je v jednom taktu. Dolní číslo říká, jaká nota je jedna doba."
+  ],
+  [
+   "Bea",
+   "Takže tři čtvrtě znamená…"
+  ],
+  [
+   "Ondra",
+   "Tři doby a každá doba je čtvrťová nota. Dolní čtyřka znamená čtvrťovou, osmička osminovou a dvojka půlovou."
+  ],
+  [
+   "Bea",
+   "Dobře. A jak dlouhé jsou noty? Abych věděla, kolik se jich do taktu vejde."
+  ],
+  [
+   "Ondra",
+   "Celá nota trvá čtyři doby. Půlová dvě. Čtvrťová jednu. Osminová půl doby. A tečka za notou ji prodlouží o polovinu."
+  ],
+  [
+   "Bea",
+   "Takže půlová s tečkou je dvě plus jedna, tři doby."
+  ],
+  [
+   "Ondra",
+   "Super. A pomlky fungují úplně stejně, jen je to ticho. Celá pomlka čtyři doby, půlová dvě a tak dál."
+  ],
+  [
+   "Bea",
+   "Teď mi řekni, které takty potřebuju znát."
+  ],
+  [
+   "Ondra",
+   "Hlavní čtyři. Dvě čtvrtě – to je pochod. Levá, pravá. TĚŽ-ká, leh-ká."
+  ],
+  [
+   "Bea",
+   "[marching] Raz, dva, raz, dva."
+  ],
+  [
+   "Ondra",
+   "Tři čtvrtě – valčík. RAZ, dva, tři, RAZ, dva, tři. Točíš se dokola."
+  ],
+  [
+   "Bea",
+   "[laughs] To je tanec na plese. Dál."
+  ],
+  [
+   "Ondra",
+   "Čtyři čtvrtě – nejčastější takt vůbec. Skoro všechny popové písničky a spousta muzikálových čísel. Raz, dva, tři, čtyři."
+  ],
+  [
+   "Bea",
+   "A šest osmin?"
+  ],
+  [
+   "Ondra",
+   "Šest osmin je houpavý. Šest osminových dob, ale počítáš je jako dvě skupiny po třech. RAZ-dva-tři, ČTY-ři-pět-šest. Jako houpací loďka."
+  ],
+  [
+   "Bea",
+   "Počkej, ale tři čtvrtě má taky šest osmin, ne? Tři čtvrtě jsou šest osmin."
+  ],
+  [
+   "Ondra",
+   "[impressed] To je přesně ta záludná otázka ze zkoušek! Délka taktu je stejná, ale rozdělení jiné. Tři čtvrtě mají tři doby – RAZ, dva, tři. Šest osmin má dvě skupiny po třech – RAZ-dva-tři, ČTY-ři-pět-šest."
+  ],
+  [
+   "Bea",
+   "Takže valčík se točí na tři, loďka se houpe na dvě."
+  ],
+  [
+   "Ondra",
+   "Perfektní věta. Další záludnost: někdy místo čísel uvidíš na začátku písmeno C."
+  ],
+  [
+   "Bea",
+   "C jako co?"
+  ],
+  [
+   "Ondra",
+   "C znamená čtyři čtvrtě. A když je to C přeškrtnuté svislou čarou, je to dvě poloviny, takzvaně alla breve. Počítá se na dvě půlové doby."
+  ],
+  [
+   "Bea",
+   "Takže C je čtyři čtvrtě a přeškrtnuté C je dvě poloviny. Délka stejná, jen se počítá na dvě."
+  ],
+  [
+   "Ondra",
+   "Přesně tak. A ještě jedna věc, co chtějí: jednoduché a složené takty."
+  ],
+  [
+   "Bea",
+   "To zní složitě."
+  ],
+  [
+   "Ondra",
+   "Je to jednoduché. [laughs] Jednoduchý takt má jen jednu přízvučnou, těžkou dobu. Třeba dvě čtvrtě, tři čtvrtě, tři osminy. Složený takt vznikne spojením dvou jednoduchých, takže má hlavní přízvuk a ještě slabší vedlejší."
+  ],
+  [
+   "Bea",
+   "Takže čtyři čtvrtě je složený, protože je to dvakrát dvě čtvrtě."
+  ],
+  [
+   "Ondra",
+   "Ano. A šest osmin je dvakrát tři osminy. A první doba každého taktu je vždycky přízvučná."
+  ],
+  [
+   "Bea",
+   "Rychlý kvíz. Valčík?"
+  ],
+  [
+   "Ondra",
+   "Tři čtvrtě."
+  ],
+  [
+   "Bea",
+   "Pochod?"
+  ],
+  [
+   "Ondra",
+   "Dvě čtvrtě."
+  ],
+  [
+   "Bea",
+   "Písmeno C?"
+  ],
+  [
+   "Ondra",
+   "Čtyři čtvrtě. A jestli je přeškrtnuté, alla breve, dvě poloviny."
+  ],
+  [
+   "Bea",
+   "Tak, takty máme. Teď ta druhá věc, co mě vyděsila. Ty dvojtečky a závorky."
+  ],
+  [
+   "Ondra",
+   "To jsou repetice. Repetice jsou znaménka, která říkají: tuhle část zahraj znovu. Aby skladatel nemusel psát stejnou hudbu dvakrát."
+  ],
+  [
+   "Bea",
+   "Jako když dáš písničku na repeat?"
+  ],
+  [
+   "Ondra",
+   "Přesně jako repeat. Základní repetiční znaménko je dvojitá čára se dvěma tečkami. Na začátku úseku jsou tečky za čarou, na konci před čarou. Všechno mezi tím se zahraje dvakrát."
+  ],
+  [
+   "Bea",
+   "A co když tam je jen ta koncová?"
+  ],
+  [
+   "Ondra",
+   "Pak se opakuje od začátku skladby."
+  ],
+  [
+   "Bea",
+   "Dobře. A ty závorky s jedničkou a dvojkou?"
+  ],
+  [
+   "Ondra",
+   "To jsou volty. Prima volta – první závorka – a seconda volta – druhá závorka. Představ si písničku, kde se sloka opakuje, ale pokaždé končí jinak."
+  ],
+  [
+   "Bea",
+   "Jako když první sloka končí normálně a druhá vede do refrénu?"
+  ],
+  [
+   "Ondra",
+   "Přesně. Poprvé zahraješ takt pod jedničkou. Pak se vrátíš na začátek repetice. A podruhé jedničku přeskočíš a zahraješ dvojku."
+  ],
+  [
+   "Bea",
+   "Takže jednička jen poprvé, dvojka jen podruhé. To je jako alternativní konec ve filmu."
+  ],
+  [
+   "Ondra",
+   "[laughs] Dobrý přirovnání. Teď ta italská slova. D.C. znamená da capo – od hlavy, od začátku."
+  ],
+  [
+   "Bea",
+   "A D.C. al Fine?"
+  ],
+  [
+   "Ondra",
+   "Od začátku až po slovo Fine. Fine znamená konec. Takže dojdeš na konec stránky, vrátíš se na začátek a hraješ, dokud neuvidíš nápis Fine. Tam skončíš."
+  ],
+  [
+   "Bea",
+   "Aha, takže ta skladba nekončí na konci stránky, ale někde uprostřed, kde je Fine."
+  ],
+  [
+   "Ondra",
+   "Přesně, to je ten trik. Pak je D.S., dal segno – od znaménka. Segno je taková esovitá klička se dvěma tečkami. Neopakuješ od začátku, ale od toho znaménka."
+  ],
+  [
+   "Bea",
+   "Jako checkpoint ve hře! Neumřeš a nezačínáš od začátku, ale od checkpointu."
+  ],
+  [
+   "Ondra",
+   "[laughs] To je nejlepší vysvětlení segna, co jsem kdy slyšel. A pak je coda. Coda vypadá jako kroužek se křížem, jako zaměřovač."
+  ],
+  [
+   "Bea",
+   "A co dělá?"
+  ],
+  [
+   "Ondra",
+   "Coda je závěrečná část. Když vidíš al Coda, znamená to: při opakování, až dojdeš k tomuhle místu, skoč rovnou na codu – na finále."
+  ],
+  [
+   "Bea",
+   "Takže D.S. al Coda je: vrať se na checkpoint, hraj, a pak skoč rovnou na finále."
+  ],
+  [
+   "Ondra",
+   "Přesně. A poslední: opakovací znak taktu. Šikmá čárka se dvěma tečkami uprostřed taktu. Znamená: zopakuj předchozí takt."
+  ],
+  [
+   "Bea",
+   "To je jako copy-paste."
+  ],
+  [
+   "Ondra",
+   "[laughs] Ano, hudební copy-paste. A proč je tohle pro tebe důležité? V muzikálu na zkouškách dirigent řekne: bereme to od segna, druhá volta. A ty musíš hned vědět, kam skočit."
+  ],
+  [
+   "Bea",
+   "Takže až budu v muzikálu, nesmím se ztratit v notách."
+  ],
+  [
+   "Ondra",
+   "Přesně. Tak závěrečný test. Dvojitá čára s tečkami?"
+  ],
+  [
+   "Bea",
+   "Repetice, zahraj dvakrát."
+  ],
+  [
+   "Ondra",
+   "Závorka s jedničkou?"
+  ],
+  [
+   "Bea",
+   "Prima volta. Hraju jen poprvé."
+  ],
+  [
+   "Ondra",
+   "D.C. al Fine?"
+  ],
+  [
+   "Bea",
+   "Od začátku po slovo Fine."
+  ],
+  [
+   "Ondra",
+   "D.S.?"
+  ],
+  [
+   "Bea",
+   "Od znaménka segno. Checkpoint!"
+  ],
+  [
+   "Ondra",
+   "Kroužek s křížem?"
+  ],
+  [
+   "Bea",
+   "Coda. Skok na finále."
+  ],
+  [
+   "Ondra",
+   "[excited] Plný počet! Shrnutí: horní číslo kolik dob, dolní jaká nota. Dvě čtvrtě pochod, tři čtvrtě valčík, čtyři čtvrtě pop, šest osmin houpačka. C čtyři čtvrtě, přeškrtnuté C alla breve."
+  ],
+  [
+   "Bea",
+   "A repetice: dvojtečky zahraj dvakrát, volty jedna a dva, D.C. od začátku, Fine konec, segno checkpoint, coda finále."
+  ],
+  [
+   "Ondra",
+   "Tohle byl Za oponou. Teď hurá na Kahoot!"
+  ],
+  [
+   "Bea",
+   "A pokud se ti díl líbil, dej ho na repeat. Však už víš, jak se to značí. [laughs] Čau!"
+  ]
+ ],
+ "kahoot": [
+  {
+   "text": "Co říká horní číslo v označení taktu?",
+   "moznosti": [
+    "kolik dob je v taktu",
+    "jaká nota je doba",
+    "jak rychle hrát",
+    "kolik taktů má skladba"
+   ],
+   "spravne": 0
+  },
+  {
+   "text": "Ve kterém taktu je typicky valčík?",
+   "moznosti": [
+    "3/4",
+    "2/4",
+    "4/4",
+    "6/8"
+   ],
+   "spravne": 0
+  },
+  {
+   "text": "Co znamená písmeno C místo označení taktu?",
+   "moznosti": [
+    "4/4",
+    "2/2",
+    "3/4",
+    "6/8"
+   ],
+   "spravne": 0
+  },
+  {
+   "text": "Přeškrtnuté C (alla breve) znamená…",
+   "moznosti": [
+    "2/2",
+    "4/4",
+    "3/8",
+    "2/4"
+   ],
+   "spravne": 0
+  },
+  {
+   "text": "Jak se liší 3/4 a 6/8?",
+   "moznosti": [
+    "3/4 má tři doby, 6/8 dvě skupiny po třech osminách",
+    "nijak, je to totéž",
+    "6/8 je jen pro bubny",
+    "3/4 má víc osmin"
+   ],
+   "spravne": 0
+  },
+  {
+   "text": "Který takt je složený?",
+   "moznosti": [
+    "4/4",
+    "2/4",
+    "3/4",
+    "3/8"
+   ],
+   "spravne": 0
+  },
+  {
+   "text": "Kolik dob trvá půlová nota s tečkou?",
+   "moznosti": [
+    "3",
+    "2",
+    "4",
+    "1,5"
+   ],
+   "spravne": 0
+  },
+  {
+   "text": "Co znamená repetice (dvojitá čára se dvěma tečkami)?",
+   "moznosti": [
+    "úsek se zahraje dvakrát",
+    "úsek se vynechá",
+    "konec skladby",
+    "zpomalit"
+   ],
+   "spravne": 0
+  },
+  {
+   "text": "Co je prima volta?",
+   "moznosti": [
+    "takt pod 1. závorkou, hraje se jen poprvé",
+    "první takt skladby",
+    "takt, který se hraje jen při opakování",
+    "první hlas"
+   ],
+   "spravne": 0
+  },
+  {
+   "text": "Co znamená D.C. al Fine?",
+   "moznosti": [
+    "od začátku až po slovo Fine",
+    "od znaménka segno do konce",
+    "skoč na codu",
+    "hraj potichu"
+   ],
+   "spravne": 0
+  },
+  {
+   "text": "Co znamená D.S. (dal segno)?",
+   "moznosti": [
+    "opakovat od znaménka segno",
+    "opakovat od začátku",
+    "hrát sólo",
+    "konec skladby"
+   ],
+   "spravne": 0
+  },
+  {
+   "text": "Co je coda?",
+   "moznosti": [
+    "závěrečná část, na kterou se při opakování skočí",
+    "úvod skladby",
+    "druh taktu",
+    "hlasitost"
+   ],
+   "spravne": 0
+  }
+ ]
+}

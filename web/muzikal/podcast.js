@@ -7,6 +7,7 @@ import * as Z from './zvuk.js';
 
 let X = null;                 // kontext z hra.js
 let EPIZODY = null;           // podcast/seznam.json
+let PRIPRAVUJEME = [];         // ohlášené další díly (seznam.json → pripravujeme)
 const zamichej = (a) => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
 const KAHOOT_BARVY = [['#e21b3c', '▲'], ['#1368ce', '◆'], ['#d89e00', '●'], ['#26890c', '■']];
 
@@ -19,7 +20,7 @@ function zapis(tid, did, zadani, ok, odpoved, spravne) {
 }
 
 export async function nactiEpizody() {
-  if (!EPIZODY) EPIZODY = await fetch('podcast/seznam.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : {})).then((j) => j.epizody || []).catch(() => []);
+  if (!EPIZODY) EPIZODY = await fetch('podcast/seznam.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : {})).then((j) => { PRIPRAVUJEME = j.pripravujeme || []; return j.epizody || []; }).catch(() => []);
   return EPIZODY;
 }
 // pro banner na domovské obrazovce (bez načítání seznamu)
@@ -55,8 +56,9 @@ function seznam() {
     ${lista('domu')}
     <div class="pod-hero"><span class="tv-pod-cover velky"><b>ZA<br>OPONOU</b><i>🎙️</i></span>
       <div><small>PODCAST</small><h1>Za oponou</h1><p>Příběhy muzikálů do sluchátek. Poslechni díl a pak si dej ⚡ Kahoot proti kámošům.</p>
-      <p class="pod-cisla">${EPIZODY.length} ${EPIZODY.length === 1 ? 'epizoda' : EPIZODY.length < 5 ? 'epizody' : 'epizod'} · dohráno ${dohrano} · posloucháno ${minut} min</p></div></div>
+      <p class="pod-cisla">${EPIZODY.length} ${EPIZODY.length === 1 ? 'epizoda' : EPIZODY.length < 5 ? 'epizody' : 'epizod'}${PRIPRAVUJEME.length ? ` · ${PRIPRAVUJEME.length} dalších brzy` : ''} · dohráno ${dohrano} · posloucháno ${minut} min</p></div></div>
     <section class="tv-pod-sekce"><h2>Epizody</h2>${EPIZODY.length ? EPIZODY.map(kartaPodcastu).join('') : '<p class="tv-nacitam">Zatím tu žádná epizoda není.</p>'}</section>
+    ${PRIPRAVUJEME.length ? `<section class="tv-pod-sekce pod-brzy"><h2>Připravujeme</h2>${PRIPRAVUJEME.map((p) => `<div class="pod-brzy-karta"><span>#${p.cislo}</span><div><b>${X.esc(p.nazev)}</b><small>${X.esc(p.popis)}</small></div><i>🔒</i></div>`).join('')}</section>` : ''}
     <p class="mala tv-pod-zdroj">Hlasy vygenerovala AI. Fakta jsou z lekcí v aplikaci. Řekni, jestli tě to baví – podle toho přibudou další díly.</p>
   </div>`);
   X.na('[data-p="domu"]', () => { X.uloz(); X.domu(); });

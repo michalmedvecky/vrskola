@@ -28,6 +28,9 @@ for (let i = 0; i < casti.length; i++) {
   const soubor = `${scenar.id}-${String(i + 1).padStart(2, '0')}.mp3`, cesta = join(CIL, soubor);
   soubory.push(soubor);
   if (existsSync(cesta)) { console.log('✓', soubor, '(už je)'); continue; }
+  // část rozdělená kvůli velikosti ConfigMapy na <id>-NNa.mp3 + -NNb.mp3 (nepřegenerovávat)
+  const pul = [cesta.replace(/\.mp3$/, 'a.mp3'), cesta.replace(/\.mp3$/, 'b.mp3')];
+  if (pul.every(existsSync)) { soubory.pop(); soubory.push(...pul.map((x) => x.split('/').pop())); console.log('✓', soubor, '(rozdělená a/b)'); continue; }
   if (!KLIC) throw new Error('chybí ELEVENLABS_API_KEY');
   for (let pokus = 1; ; pokus++) {
     const r = await fetch(`https://api.elevenlabs.io/v1/text-to-dialogue?output_format=${FORMAT}`, {

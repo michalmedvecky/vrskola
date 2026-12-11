@@ -299,6 +299,468 @@
      "spravne": 0
     }
    ]
+  },
+  {
+   "id": "italske-nazvoslovi-2",
+   "nazev": "Za oponou #2: Tempo, prosím!",
+   "popis": "Mluv jako dirigent: tempa od grave po presto, dynamika, legato, staccato, portamento a tenuto. Proč se v hudbě mluví italsky.",
+   "zdroj": "ElevenLabs (eleven_v3, Text to Dialogue)",
+   "casti": [
+    "italske-nazvoslovi-2-01.mp3",
+    "italske-nazvoslovi-2-02.mp3",
+    "italske-nazvoslovi-2-03a.mp3",
+    "italske-nazvoslovi-2-03b.mp3",
+    "italske-nazvoslovi-2-04a.mp3",
+    "italske-nazvoslovi-2-04b.mp3",
+    "italske-nazvoslovi-2-05.mp3"
+   ],
+   "delky": [
+    130,
+    136,
+    83,
+    83,
+    80,
+    80,
+    35
+   ],
+   "kahoot": [
+    {
+     "text": "Které tempo je nejpomalejší?",
+     "moznosti": [
+      "grave",
+      "andante",
+      "allegro",
+      "presto"
+     ],
+     "spravne": 0
+    },
+    {
+     "text": "Co znamená andante?",
+     "moznosti": [
+      "krokem, klidně",
+      "velmi rychle",
+      "vážně, velmi pomalu",
+      "živě"
+     ],
+     "spravne": 0
+    },
+    {
+     "text": "Seřaď od nejpomalejšího:",
+     "moznosti": [
+      "lento – andante – allegro – presto",
+      "andante – lento – presto – allegro",
+      "presto – allegro – andante – lento",
+      "lento – allegro – andante – presto"
+     ],
+     "spravne": 0
+    },
+    {
+     "text": "Co znamená allegretto?",
+     "moznosti": [
+      "dosti rychle (malé allegro)",
+      "velmi pomalu",
+      "postupně zesilovat",
+      "co nejrychleji"
+     ],
+     "spravne": 0
+    },
+    {
+     "text": "Které tempo je rychlejší než allegro?",
+     "moznosti": [
+      "vivace",
+      "adagio",
+      "moderato",
+      "largo"
+     ],
+     "spravne": 0
+    },
+    {
+     "text": "Co znamená ritardando?",
+     "moznosti": [
+      "zpomalovat",
+      "zrychlovat",
+      "zesilovat",
+      "hrát krátce"
+     ],
+     "spravne": 0
+    },
+    {
+     "text": "Jak se značí legato?",
+     "moznosti": [
+      "obloučkem přes noty",
+      "tečkou nad notou",
+      "vodorovnou čárkou",
+      "dvěma tečkami"
+     ],
+     "spravne": 0
+    },
+    {
+     "text": "Co je portamento?",
+     "moznosti": [
+      "napůl odraženě, mezi legatem a staccatem",
+      "velmi rychle",
+      "zpěv bez doprovodu",
+      "náhlý silný důraz"
+     ],
+     "spravne": 0
+    },
+    {
+     "text": "Co znamená tenuto?",
+     "moznosti": [
+      "podržet plnou délku",
+      "hrát co nejkratší",
+      "postupně zeslabovat",
+      "od začátku"
+     ],
+     "spravne": 0
+    },
+    {
+     "text": "Co znamená mf?",
+     "moznosti": [
+      "mezzoforte – středně silně",
+      "velmi slabě",
+      "fortissimo",
+      "mezzopiano – středně slabě"
+     ],
+     "spravne": 0
+    },
+    {
+     "text": "Co znamená crescendo?",
+     "moznosti": [
+      "postupně zesilovat",
+      "postupně zpomalovat",
+      "hrát vázaně",
+      "zpívat polohlasem"
+     ],
+     "spravne": 0
+    },
+    {
+     "text": "Proč se v hudbě používá italština?",
+     "moznosti": [
+      "v Itálii vznikla opera a italská hudba udávala tón Evropě",
+      "protože to nařídil papež",
+      "italská slova jsou nejkratší",
+      "italsky mluví všichni hudebníci"
+     ],
+     "spravne": 0
+    }
+   ]
+  },
+  {
+   "id": "hlasy-soubory-3",
+   "nazev": "Za oponou #3: Kdo zpívá Fantoma?",
+   "popis": "Soprán, mezzosoprán, alt, tenor, baryton a bas na slavných rolích – a skupiny hudebníků od sólisty po noneto.",
+   "zdroj": "ElevenLabs (eleven_v3, Text to Dialogue)",
+   "casti": [
+    "hlasy-soubory-3-01.mp3",
+    "hlasy-soubory-3-02.mp3",
+    "hlasy-soubory-3-03a.mp3",
+    "hlasy-soubory-3-03b.mp3",
+    "hlasy-soubory-3-04.mp3"
+   ],
+   "delky": [
+    132,
+    141,
+    82,
+    82,
+    81
+   ],
+   "kahoot": [
+    {
+     "text": "Který ženský hlas je nejvyšší?",
+     "moznosti": [
+      "soprán",
+      "alt",
+      "mezzosoprán",
+      "baryton"
+     ],
+     "spravne": 0
+    },
+    {
+     "text": "Seřaď mužské hlasy od nejvyššího:",
+     "moznosti": [
+      "tenor – baryton – bas",
+      "bas – baryton – tenor",
+      "baryton – tenor – bas",
+      "tenor – bas – baryton"
+     ],
+     "spravne": 0
+    },
+    {
+     "text": "Který hlas je prostřední ženský?",
+     "moznosti": [
+      "mezzosoprán",
+      "alt",
+      "soprán",
+      "kontratenor"
+     ],
+     "spravne": 0
+    },
+    {
+     "text": "Jaký hlas má Kecal v Prodané nevěstě?",
+     "moznosti": [
+      "bas",
+      "tenor",
+      "soprán",
+      "alt"
+     ],
+     "spravne": 0
+    },
+    {
+     "text": "Jakým hlasem je obvykle psaný Fantom opery?",
+     "moznosti": [
+      "baryton",
+      "bas",
+      "soprán",
+      "alt"
+     ],
+     "spravne": 0
+    },
+    {
+     "text": "Co je belting?",
+     "moznosti": [
+      "silný hrudní hlas ve vysoké poloze, typický pro muzikál",
+      "zpěv bez doprovodu",
+      "rychlé ozdobné běhy",
+      "šeptání do mikrofonu"
+     ],
+     "spravne": 0
+    },
+    {
+     "text": "Co znamená zkratka sboru S A T B?",
+     "moznosti": [
+      "soprán, alt, tenor, bas",
+      "sólo, alt, trio, bas",
+      "soprán, alt, tenor, baryton",
+      "sbor, ansámbl, tenor, bas"
+     ],
+     "spravne": 0
+    },
+    {
+     "text": "Jak se jmenuje skupina pěti hudebníků?",
+     "moznosti": [
+      "kvinteto",
+      "kvarteto",
+      "sexteto",
+      "noneto"
+     ],
+     "spravne": 0
+    },
+    {
+     "text": "Kolik hudebníků hraje v nonetu?",
+     "moznosti": [
+      "9",
+      "8",
+      "7",
+      "10"
+     ],
+     "spravne": 0
+    },
+    {
+     "text": "Kdo hraje ve smyčcovém kvartetu?",
+     "moznosti": [
+      "dvoje housle, viola, violoncello",
+      "čtvery housle",
+      "klavír, housle, flétna, buben",
+      "kytara, basa, bicí, zpěv"
+     ],
+     "spravne": 0
+    },
+    {
+     "text": "Seřaď od nejmenšího:",
+     "moznosti": [
+      "duo – trio – kvarteto – sexteto",
+      "trio – duo – sexteto – kvarteto",
+      "duo – kvarteto – trio – sexteto",
+      "kvarteto – trio – duo – sexteto"
+     ],
+     "spravne": 0
+    },
+    {
+     "text": "Jak se říká písni, kterou zpívají dva zpěváci spolu?",
+     "moznosti": [
+      "duet",
+      "sólo",
+      "tercet",
+      "kvintet"
+     ],
+     "spravne": 0
+    }
+   ]
+  },
+  {
+   "id": "takty-repetice-4",
+   "nazev": "Za oponou #4: Jak číst noty a nezbláznit se",
+   "popis": "Takty 2/4, 3/4, 4/4 a 6/8, C a alla breve, a repetice: dvojtečky, volty, D.C. al Fine, segno a coda – jako checkpointy ve hře.",
+   "zdroj": "ElevenLabs (eleven_v3, Text to Dialogue)",
+   "casti": [
+    "takty-repetice-4-01a.mp3",
+    "takty-repetice-4-01b.mp3",
+    "takty-repetice-4-02.mp3",
+    "takty-repetice-4-03.mp3",
+    "takty-repetice-4-04.mp3"
+   ],
+   "delky": [
+    75,
+    75,
+    147,
+    141,
+    77
+   ],
+   "kahoot": [
+    {
+     "text": "Co říká horní číslo v označení taktu?",
+     "moznosti": [
+      "kolik dob je v taktu",
+      "jaká nota je doba",
+      "jak rychle hrát",
+      "kolik taktů má skladba"
+     ],
+     "spravne": 0
+    },
+    {
+     "text": "Ve kterém taktu je typicky valčík?",
+     "moznosti": [
+      "3/4",
+      "2/4",
+      "4/4",
+      "6/8"
+     ],
+     "spravne": 0
+    },
+    {
+     "text": "Co znamená písmeno C místo označení taktu?",
+     "moznosti": [
+      "4/4",
+      "2/2",
+      "3/4",
+      "6/8"
+     ],
+     "spravne": 0
+    },
+    {
+     "text": "Přeškrtnuté C (alla breve) znamená…",
+     "moznosti": [
+      "2/2",
+      "4/4",
+      "3/8",
+      "2/4"
+     ],
+     "spravne": 0
+    },
+    {
+     "text": "Jak se liší 3/4 a 6/8?",
+     "moznosti": [
+      "3/4 má tři doby, 6/8 dvě skupiny po třech osminách",
+      "nijak, je to totéž",
+      "6/8 je jen pro bubny",
+      "3/4 má víc osmin"
+     ],
+     "spravne": 0
+    },
+    {
+     "text": "Který takt je složený?",
+     "moznosti": [
+      "4/4",
+      "2/4",
+      "3/4",
+      "3/8"
+     ],
+     "spravne": 0
+    },
+    {
+     "text": "Kolik dob trvá půlová nota s tečkou?",
+     "moznosti": [
+      "3",
+      "2",
+      "4",
+      "1,5"
+     ],
+     "spravne": 0
+    },
+    {
+     "text": "Co znamená repetice (dvojitá čára se dvěma tečkami)?",
+     "moznosti": [
+      "úsek se zahraje dvakrát",
+      "úsek se vynechá",
+      "konec skladby",
+      "zpomalit"
+     ],
+     "spravne": 0
+    },
+    {
+     "text": "Co je prima volta?",
+     "moznosti": [
+      "takt pod 1. závorkou, hraje se jen poprvé",
+      "první takt skladby",
+      "takt, který se hraje jen při opakování",
+      "první hlas"
+     ],
+     "spravne": 0
+    },
+    {
+     "text": "Co znamená D.C. al Fine?",
+     "moznosti": [
+      "od začátku až po slovo Fine",
+      "od znaménka segno do konce",
+      "skoč na codu",
+      "hraj potichu"
+     ],
+     "spravne": 0
+    },
+    {
+     "text": "Co znamená D.S. (dal segno)?",
+     "moznosti": [
+      "opakovat od znaménka segno",
+      "opakovat od začátku",
+      "hrát sólo",
+      "konec skladby"
+     ],
+     "spravne": 0
+    },
+    {
+     "text": "Co je coda?",
+     "moznosti": [
+      "závěrečná část, na kterou se při opakování skočí",
+      "úvod skladby",
+      "druh taktu",
+      "hlasitost"
+     ],
+     "spravne": 0
+    }
+   ]
+  }
+ ],
+ "pripravujeme": [
+  {
+   "cislo": 5,
+   "nazev": "Schody ke hvězdám",
+   "popis": "durové stupnice, předznamenání a kvintový kruh"
+  },
+  {
+   "cislo": 6,
+   "nazev": "Intervaly v hitech",
+   "popis": "intervaly podle začátků písní a kvintakordy"
+  },
+  {
+   "cislo": 7,
+   "nazev": "Česká muzikálová scéna",
+   "popis": "Semafor, Suchý a Šlitr, Kalich, Karlín, Krysař a Dracula"
+  },
+  {
+   "cislo": 8,
+   "nazev": "Skladatelé, kteří změnili hudbu",
+   "popis": "od Mozarta a Smetany po Gershwina, Bernsteina a Webbera"
+  },
+  {
+   "cislo": 9,
+   "nazev": "Muzikál zevnitř",
+   "popis": "konkurz, zkoušky, swing a understudy, korepetitor – a jak zvládnout talentovky"
+  },
+  {
+   "cislo": 10,
+   "nazev": "Disney a film",
+   "popis": "od Lvího krále po Ledové království – proč se z filmů dělají muzikály"
   }
  ]
 }
