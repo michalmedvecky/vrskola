@@ -1,0 +1,397 @@
+{
+ "id": "zakulisi-9",
+ "nazev": "Za oponou #9: Muzikál zevnitř",
+ "popis": "Od konkurzu po derniéru: korepetitor, inspicient, choreograf, alternace, swing a understudy. A na konci tipy, jak zvládnout talentovky.",
+ "mluvci": {
+  "Ondra": {
+   "voice_id": "RxVyXZsJK1kay0fTKgd2"
+  },
+  "Bea": {
+   "voice_id": "3FbNtU0SWoXyAlLXAVK6"
+  }
+ },
+ "repliky": [
+  [
+   "Ondra",
+   "[whispers] Pět minut do začátku. Za oponou je tma, slyšíš, jak se sál plní lidmi. Orchestr ladí. A ty stojíš v kulisách a srdce ti buší."
+  ],
+  [
+   "Bea",
+   "A pak se ozve hlas z reproduktoru: Pět minut, prosím, pět minut. [laughs] Čau, tady Bea a tohle je Za oponou, díl devátý: Muzikál zevnitř."
+  ],
+  [
+   "Ondra",
+   "A já jsem Ondra. Dneska se podíváme, jak muzikál vzniká od konkurzu po premiéru, kdo všechno v divadle pracuje a co znamenají slova, která v zákulisí uslyšíš. A na konci pár tipů na talentovky. Pak Kahoot!"
+  ],
+  [
+   "Bea",
+   "Začneme úplně od začátku. Divadlo chce uvést nový muzikál. Co se stane jako první?"
+  ],
+  [
+   "Ondra",
+   "Musí najít herce."
+  ],
+  [
+   "Bea",
+   "Přesně. A na to je konkurz. Zkouška, na které se vybírají herci. Přijdeš, zazpíváš píseň, zatančíš kus choreografie a zahraješ scénu."
+  ],
+  [
+   "Ondra",
+   "Takže muzikálový herec musí umět všechno tři."
+  ],
+  [
+   "Bea",
+   "Ano, zpívat, tančit a hrát. Anglicky se tomu říká triple threat, trojnásobná hrozba. Proto se na konzervatoři učí zpěv, tanec, herectví i hudební teorie."
+  ],
+  [
+   "Ondra",
+   "A to je důvod, proč teď dělám tu teorii. [laughs] Dobře, herci jsou vybraní. Co dál?"
+  ],
+  [
+   "Bea",
+   "Pak začnou zkoušky. Často to začíná čtenou zkouškou – všichni sedí kolem stolu a čtou text nahlas. Pak se zkouší písně s korepetitorem."
+  ],
+  [
+   "Ondra",
+   "Korepetitor. To jsme už měli. To je ten pianista?"
+  ],
+  [
+   "Bea",
+   "Ano. Korepetitor je pianista, který se zpěváky nacvičuje role. Hraje jim doprovod, opravuje je a pomáhá jim najít tón. Pro zpěváka je to často nejdůležitější člověk na zkouškách."
+  ],
+  [
+   "Ondra",
+   "A tance?"
+  ],
+  [
+   "Bea",
+   "Ty vymýšlí choreograf. Choreograf vytvoří kroky a celý pohyb na scéně. A celé představení dohromady drží režisér – rozhoduje, jak se hraje, kdo kde stojí a jakou má celá věc náladu."
+  ],
+  [
+   "Ondra",
+   "A hudbu vede dirigent."
+  ],
+  [
+   "Bea",
+   "Přesně. Dirigent stojí v orchestřišti. To je prostor pro orchestr před jevištěm, trochu níž, aby orchestr nezakrýval herce."
+  ],
+  [
+   "Ondra",
+   "Orchestřiště, prostor pro orchestr. Dobře. A kdo řídí představení, když už se hraje?"
+  ],
+  [
+   "Bea",
+   "Inspicient. To je takový velitel představení. Sedí u pultu v zákulisí a říká, kdy jde kdo na scénu, kdy se rozsvítí světla, kdy jede opona. To on hlásí do reproduktoru: pět minut, prosím."
+  ],
+  [
+   "Ondra",
+   "Takže inspicient je jako řídící věž na letišti."
+  ],
+  [
+   "Bea",
+   "[laughs] Přesně tak. Bez něj by se všechno rozsypalo. A pak jsou tu zvukaři, osvětlovači, kostyméři, maskéři, technici, kteří stěhují kulisy."
+  ],
+  [
+   "Ondra",
+   "Wow, za jedním představením je tolik lidí."
+  ],
+  [
+   "Bea",
+   "Desítky, u velkých muzikálů i přes sto. Tak, zkoušky běží několik týdnů. Na konci přijdou generálky – zkoušky v kostýmech a se vším, jako by to bylo naostro."
+  ],
+  [
+   "Ondra",
+   "Generálka, to je jako nanečisto."
+  ],
+  [
+   "Bea",
+   "Ano. A pak velký den: premiéra. První představení pro diváky."
+  ],
+  [
+   "Ondra",
+   "A každé další je repríza."
+  ],
+  [
+   "Bea",
+   "Přesně. Premiéra je první, repríza každé další a derniéra poslední. Když muzikál končí, je derniéra a herci často pláčou."
+  ],
+  [
+   "Ondra",
+   "Premiéra, repríza, derniéra. To se pamatuje dobře."
+  ],
+  [
+   "Bea",
+   "Teď slova, která v muzikálu uslyšíš hlavně. Alternace. Jednu roli střídají dva i víc herců."
+  ],
+  [
+   "Ondra",
+   "Proč? Nestačí jeden?"
+  ],
+  [
+   "Bea",
+   "Protože muzikál se hraje třeba osmkrát týdně a hlas potřebuje odpočinek. Takže Draculu nebo Fantoma hrají často dva nebo tři herci a střídají se."
+  ],
+  [
+   "Ondra",
+   "A když někdo onemocní?"
+  ],
+  [
+   "Bea",
+   "Pak je tu záskok. Herec, který náhle zaskočí za kolegu. Na Broadwayi mají na to přesné role. Understudy je herec, který se naučí hlavní roli, aby mohl v případě potřeby zaskočit."
+  ],
+  [
+   "Ondra",
+   "A swing? To jsem slyšel taky."
+  ],
+  [
+   "Bea",
+   "Swing je ještě větší borec. Umí několik rolí ze sboru, z ansámblu, najednou. Když kdokoli ze sboru chybí, swing nastoupí na jeho místo. Musí znát pohyby a písně všech."
+  ],
+  [
+   "Ondra",
+   "[impressed] To je jako mít v hlavě deset choreografií najednou. Swing je superhrdina."
+  ],
+  [
+   "Bea",
+   "Opravdu je. A slovo ansámbl – to je skupina herců, kteří zpívají a tančí za hlavními postavami. Většina muzikálových herců začíná právě v ansámblu."
+  ],
+  [
+   "Ondra",
+   "A jak se to vlastně hraje fyzicky? Jak zpěvák zpívá a tancuje zároveň a nezadýchá se?"
+  ],
+  [
+   "Bea",
+   "Trénink. Zpěváci pracují s dechem, posilují, každý den se rozezpívají. A mají na sobě malý mikroport, mikrofon schovaný ve vlasech nebo u ucha."
+  ],
+  [
+   "Ondra",
+   "Ve vlasech? Tak proto mají někteří herci tak divné účesy. [laughs]"
+  ],
+  [
+   "Bea",
+   "[laughs] Často ano. A teď to nejdůležitější pro tebe: tipy na talentovky. Platí jak pro praktickou část, tak pro teorii."
+  ],
+  [
+   "Ondra",
+   "Dej to."
+  ],
+  [
+   "Bea",
+   "Zaprvé: spánek. Unavený hlas a unavená hlava fungují hůř. Večer před zkouškou se nic nového neuč, jen si zopakuj, co umíš."
+  ],
+  [
+   "Ondra",
+   "Jasný. Zadruhé?"
+  ],
+  [
+   "Bea",
+   "Hlas. Pij hodně vody, nekřič den předem, a ráno se rozezpívej. Klidně jen broukáním a stupnicí."
+  ],
+  [
+   "Ondra",
+   "Stupnicí. Takže si ráno zazpívám C dur. Celý, celý, půl."
+  ],
+  [
+   "Bea",
+   "[laughs] Ty si to pamatuješ z pátého dílu! Zatřetí: u písemného testu si nejdřív projdi všechny úlohy a začni těmi, které umíš jistě. Pak se vrať k těžším."
+  ],
+  [
+   "Ondra",
+   "A když něco nevím?"
+  ],
+  [
+   "Bea",
+   "Nezasekni se. Napiš, co víš, a jdi dál. U sluchové části si klidně pomoz písničkami jako v šestém díle – kukačka je malá tercie."
+  ],
+  [
+   "Ondra",
+   "A začtvrté?"
+  ],
+  [
+   "Bea",
+   "Komise není nepřítel. Chtějí vidět, kdo jsi a jestli tě to baví. Chyba neznamená konec. Usměj se, nadechni se a pokračuj. Přesně jako herec, když na jevišti zapomene text."
+  ],
+  [
+   "Ondra",
+   "A to se stává?"
+  ],
+  [
+   "Bea",
+   "Pořád. A dobrý herec to zahraje tak, že si toho nikdo nevšimne. Tak teď test. Kdo nacvičuje se zpěváky role na klavír?"
+  ],
+  [
+   "Ondra",
+   "Korepetitor."
+  ],
+  [
+   "Bea",
+   "Kdo řídí představení ze zákulisí?"
+  ],
+  [
+   "Ondra",
+   "Inspicient. Řídící věž."
+  ],
+  [
+   "Bea",
+   "Poslední představení?"
+  ],
+  [
+   "Ondra",
+   "Derniéra."
+  ],
+  [
+   "Bea",
+   "Herec, který umí několik rolí ze sboru?"
+  ],
+  [
+   "Ondra",
+   "Swing. Superhrdina."
+  ],
+  [
+   "Bea",
+   "Dva herci se střídají v jedné roli?"
+  ],
+  [
+   "Ondra",
+   "Alternace."
+  ],
+  [
+   "Bea",
+   "[excited] Výborně! Shrnutí: konkurz, zkoušky s korepetitorem, choreograf, režisér, dirigent v orchestřišti, generálka, premiéra, reprízy a derniéra."
+  ],
+  [
+   "Ondra",
+   "Inspicient řídí představení, alternace střídá herce, záskok zaskočí, understudy umí hlavní roli a swing role ze sboru."
+  ],
+  [
+   "Bea",
+   "Tohle byl Za oponou. Teď hurá na Kahoot!"
+  ],
+  [
+   "Ondra",
+   "A pamatuj: pět minut, prosím. Zlom vaz! Čau!"
+  ]
+ ],
+ "kahoot": [
+  {
+   "text": "Jak se jmenuje zkouška, na které se vybírají herci?",
+   "moznosti": [
+    "konkurz",
+    "generálka",
+    "premiéra",
+    "derniéra"
+   ],
+   "spravne": 0
+  },
+  {
+   "text": "Co znamená triple threat?",
+   "moznosti": [
+    "herec umí zpívat, tančit a hrát",
+    "tři herci v jedné roli",
+    "tři premiéry za týden",
+    "trojitá opona"
+   ],
+   "spravne": 0
+  },
+  {
+   "text": "Kdo je korepetitor?",
+   "moznosti": [
+    "pianista, který se zpěváky nacvičuje role",
+    "vedoucí osvětlovačů",
+    "herec v ansámblu",
+    "autor textů"
+   ],
+   "spravne": 0
+  },
+  {
+   "text": "Kdo řídí chod představení ze zákulisí (nástupy, světla, opona)?",
+   "moznosti": [
+    "inspicient",
+    "choreograf",
+    "korepetitor",
+    "dramaturg"
+   ],
+   "spravne": 0
+  },
+  {
+   "text": "Kdo vymýšlí tance?",
+   "moznosti": [
+    "choreograf",
+    "inspicient",
+    "dirigent",
+    "maskér"
+   ],
+   "spravne": 0
+  },
+  {
+   "text": "Co je orchestřiště?",
+   "moznosti": [
+    "prostor pro orchestr před jevištěm",
+    "místnost pro kostýmy",
+    "zákulisí",
+    "první řada diváků"
+   ],
+   "spravne": 0
+  },
+  {
+   "text": "Jak se jmenuje úplně poslední představení?",
+   "moznosti": [
+    "derniéra",
+    "repríza",
+    "premiéra",
+    "generálka"
+   ],
+   "spravne": 0
+  },
+  {
+   "text": "Co je alternace?",
+   "moznosti": [
+    "jednu roli střídají dva i více herců",
+    "změna kulis",
+    "přestávka",
+    "zkouška v kostýmech"
+   ],
+   "spravne": 0
+  },
+  {
+   "text": "Kdo je swing?",
+   "moznosti": [
+    "herec, který umí několik rolí ze sboru",
+    "zpěvák jazzu",
+    "vedoucí orchestru",
+    "hlavní hvězda"
+   ],
+   "spravne": 0
+  },
+  {
+   "text": "Kdo je understudy?",
+   "moznosti": [
+    "herec připravený zaskočit v hlavní roli",
+    "režisér",
+    "osvětlovač",
+    "sbormistr"
+   ],
+   "spravne": 0
+  },
+  {
+   "text": "Co je generálka?",
+   "moznosti": [
+    "poslední zkouška v kostýmech jako naostro",
+    "první představení pro diváky",
+    "konkurz",
+    "derniéra"
+   ],
+   "spravne": 0
+  },
+  {
+   "text": "Jaký tip platí pro písemný test?",
+   "moznosti": [
+    "začni úlohami, které umíš jistě, a k těžším se vrať",
+    "začni nejtěžší úlohou",
+    "nic nepiš, dokud si nejsi stoprocentně jistý",
+    "odevzdej co nejdřív"
+   ],
+   "spravne": 0
+  }
+ ]
+}

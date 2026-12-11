@@ -1155,23 +1155,429 @@
      "spravne": 0
     }
    ]
+  },
+  {
+   "id": "skladatele-8",
+   "nazev": "Za oponou #8: Skladatelé, kteří změnili hudbu",
+   "popis": "Čtyři sta let hudby: Bach, Mozart a Beethoven, Smetana, Dvořák a Janáček, Verdi a Puccini až po Gershwina, Bernsteina, Webbera a Karla Svobodu.",
+   "zdroj": "ElevenLabs (eleven_v3, Text to Dialogue)",
+   "casti": [
+    "skladatele-8-01.mp3",
+    "skladatele-8-02.mp3",
+    "skladatele-8-03.mp3",
+    "skladatele-8-04.mp3"
+   ],
+   "delky": [
+    139,
+    147,
+    149,
+    3
+   ],
+   "kahoot": [
+    {
+     "text": "Do které epochy patří Johann Sebastian Bach?",
+     "moznosti": [
+      "baroko",
+      "klasicismus",
+      "romantismus",
+      "20. století"
+     ],
+     "spravne": 0
+    },
+    {
+     "text": "Ve kterém městě měla premiéru opera Don Giovanni?",
+     "moznosti": [
+      "v Praze",
+      "ve Vídni",
+      "v Salcburku",
+      "v Londýně"
+     ],
+     "spravne": 0
+    },
+    {
+     "text": "Kdo složil 9. symfonii s Ódou na radost, když už neslyšel?",
+     "moznosti": [
+      "Ludwig van Beethoven",
+      "Wolfgang Amadeus Mozart",
+      "Antonín Dvořák",
+      "Johann Sebastian Bach"
+     ],
+     "spravne": 0
+    },
+    {
+     "text": "Kdo je zakladatelem české národní opery?",
+     "moznosti": [
+      "Bedřich Smetana",
+      "Antonín Dvořák",
+      "Leoš Janáček",
+      "Karel Svoboda"
+     ],
+     "spravne": 0
+    },
+    {
+     "text": "Symfonie Z Nového světa vznikla v…",
+     "moznosti": [
+      "Americe",
+      "Itálii",
+      "Anglii",
+      "Rusku"
+     ],
+     "spravne": 0
+    },
+    {
+     "text": "Árie Měsíčku na nebi hlubokém je z opery…",
+     "moznosti": [
+      "Rusalka",
+      "Prodaná nevěsta",
+      "Libuše",
+      "Kouzelná flétna"
+     ],
+     "spravne": 0
+    },
+    {
+     "text": "Co inspirovalo Leoše Janáčka?",
+     "moznosti": [
+      "nápěvky mluvy – melodie řeči",
+      "zpěv ptáků",
+      "zvuk vlaků",
+      "jazz z Ameriky"
+     ],
+     "spravne": 0
+    },
+    {
+     "text": "Kdo složil Mesiáše se sborem Hallelujah?",
+     "moznosti": [
+      "Georg Friedrich Händel",
+      "Antonio Vivaldi",
+      "Giuseppe Verdi",
+      "Giacomo Puccini"
+     ],
+     "spravne": 0
+    },
+    {
+     "text": "Ze které opery vychází muzikál Rent?",
+     "moznosti": [
+      "Bohéma (Puccini)",
+      "Carmen (Bizet)",
+      "Aida (Verdi)",
+      "Fidelio (Beethoven)"
+     ],
+     "spravne": 0
+    },
+    {
+     "text": "Kdo složil West Side Story?",
+     "moznosti": [
+      "Leonard Bernstein",
+      "George Gershwin",
+      "Andrew Lloyd Webber",
+      "Karel Svoboda"
+     ],
+     "spravne": 0
+    },
+    {
+     "text": "Kdo spojil jazz a klasiku v Rhapsody in Blue?",
+     "moznosti": [
+      "George Gershwin",
+      "Leonard Bernstein",
+      "Jaroslav Ježek",
+      "Andrew Lloyd Webber"
+     ],
+     "spravne": 0
+    },
+    {
+     "text": "Kdo složil hudbu k pohádce Tři oříšky pro Popelku?",
+     "moznosti": [
+      "Karel Svoboda",
+      "Jiří Šlitr",
+      "Jaroslav Ježek",
+      "Bedřich Smetana"
+     ],
+     "spravne": 0
+    }
+   ]
+  },
+  {
+   "id": "zakulisi-9",
+   "nazev": "Za oponou #9: Muzikál zevnitř",
+   "popis": "Od konkurzu po derniéru: korepetitor, inspicient, choreograf, alternace, swing a understudy. A na konci tipy, jak zvládnout talentovky.",
+   "zdroj": "ElevenLabs (eleven_v3, Text to Dialogue)",
+   "casti": [
+    "zakulisi-9-01.mp3",
+    "zakulisi-9-02.mp3",
+    "zakulisi-9-03a.mp3",
+    "zakulisi-9-03b.mp3",
+    "zakulisi-9-04.mp3"
+   ],
+   "delky": [
+    143,
+    139,
+    84,
+    84,
+    8
+   ],
+   "kahoot": [
+    {
+     "text": "Jak se jmenuje zkouška, na které se vybírají herci?",
+     "moznosti": [
+      "konkurz",
+      "generálka",
+      "premiéra",
+      "derniéra"
+     ],
+     "spravne": 0
+    },
+    {
+     "text": "Co znamená triple threat?",
+     "moznosti": [
+      "herec umí zpívat, tančit a hrát",
+      "tři herci v jedné roli",
+      "tři premiéry za týden",
+      "trojitá opona"
+     ],
+     "spravne": 0
+    },
+    {
+     "text": "Kdo je korepetitor?",
+     "moznosti": [
+      "pianista, který se zpěváky nacvičuje role",
+      "vedoucí osvětlovačů",
+      "herec v ansámblu",
+      "autor textů"
+     ],
+     "spravne": 0
+    },
+    {
+     "text": "Kdo řídí chod představení ze zákulisí (nástupy, světla, opona)?",
+     "moznosti": [
+      "inspicient",
+      "choreograf",
+      "korepetitor",
+      "dramaturg"
+     ],
+     "spravne": 0
+    },
+    {
+     "text": "Kdo vymýšlí tance?",
+     "moznosti": [
+      "choreograf",
+      "inspicient",
+      "dirigent",
+      "maskér"
+     ],
+     "spravne": 0
+    },
+    {
+     "text": "Co je orchestřiště?",
+     "moznosti": [
+      "prostor pro orchestr před jevištěm",
+      "místnost pro kostýmy",
+      "zákulisí",
+      "první řada diváků"
+     ],
+     "spravne": 0
+    },
+    {
+     "text": "Jak se jmenuje úplně poslední představení?",
+     "moznosti": [
+      "derniéra",
+      "repríza",
+      "premiéra",
+      "generálka"
+     ],
+     "spravne": 0
+    },
+    {
+     "text": "Co je alternace?",
+     "moznosti": [
+      "jednu roli střídají dva i více herců",
+      "změna kulis",
+      "přestávka",
+      "zkouška v kostýmech"
+     ],
+     "spravne": 0
+    },
+    {
+     "text": "Kdo je swing?",
+     "moznosti": [
+      "herec, který umí několik rolí ze sboru",
+      "zpěvák jazzu",
+      "vedoucí orchestru",
+      "hlavní hvězda"
+     ],
+     "spravne": 0
+    },
+    {
+     "text": "Kdo je understudy?",
+     "moznosti": [
+      "herec připravený zaskočit v hlavní roli",
+      "režisér",
+      "osvětlovač",
+      "sbormistr"
+     ],
+     "spravne": 0
+    },
+    {
+     "text": "Co je generálka?",
+     "moznosti": [
+      "poslední zkouška v kostýmech jako naostro",
+      "první představení pro diváky",
+      "konkurz",
+      "derniéra"
+     ],
+     "spravne": 0
+    },
+    {
+     "text": "Jaký tip platí pro písemný test?",
+     "moznosti": [
+      "začni úlohami, které umíš jistě, a k těžším se vrať",
+      "začni nejtěžší úlohou",
+      "nic nepiš, dokud si nejsi stoprocentně jistý",
+      "odevzdej co nejdřív"
+     ],
+     "spravne": 0
+    }
+   ]
+  },
+  {
+   "id": "disney-film-10",
+   "nazev": "Za oponou #10: Disney a film",
+   "popis": "Z divadla na film a z filmu do divadla: Čaroděj ze země Oz, Za zvuků hudby, Lví král, Ledové království – a muzikálové hvězdy, které dávají hlas Disney postavám.",
+   "zdroj": "ElevenLabs (eleven_v3, Text to Dialogue)",
+   "casti": [
+    "disney-film-10-01.mp3",
+    "disney-film-10-02.mp3",
+    "disney-film-10-03.mp3",
+    "disney-film-10-04.mp3"
+   ],
+   "delky": [
+    146,
+    129,
+    134,
+    9
+   ],
+   "kahoot": [
+    {
+     "text": "Kdo nazpíval Elsu v Ledovém království?",
+     "moznosti": [
+      "Idina Menzel",
+      "Lea Salonga",
+      "Julie Andrews",
+      "Lucie Bílá"
+     ],
+     "spravne": 0
+    },
+    {
+     "text": "Kdo složil písně k muzikálu Lví král?",
+     "moznosti": [
+      "Elton John a Tim Rice",
+      "Andrew Lloyd Webber",
+      "Leonard Bernstein",
+      "Lin-Manuel Miranda"
+     ],
+     "spravne": 0
+    },
+    {
+     "text": "Kdo vymyslel masky a loutky zvířat v divadelním Lvím králi?",
+     "moznosti": [
+      "režisérka Julie Taymor",
+      "Walt Disney",
+      "Steven Spielberg",
+      "Elton John"
+     ],
+     "spravne": 0
+    },
+    {
+     "text": "Který Disney film se jako první stal muzikálem na Broadwayi (1994)?",
+     "moznosti": [
+      "Kráska a zvíře",
+      "Ledové království",
+      "Aladin",
+      "Mulan"
+     ],
+     "spravne": 0
+    },
+    {
+     "text": "Ve kterém filmu zazní Somewhere Over the Rainbow?",
+     "moznosti": [
+      "Čaroděj ze země Oz",
+      "Za zvuků hudby",
+      "Mamma Mia!",
+      "La La Land"
+     ],
+     "spravne": 0
+    },
+    {
+     "text": "Kdo režíroval film West Side Story z roku 2021?",
+     "moznosti": [
+      "Steven Spielberg",
+      "Julie Taymor",
+      "Lin-Manuel Miranda",
+      "Hugh Jackman"
+     ],
+     "spravne": 0
+    },
+    {
+     "text": "Kdo hrál Jeana Valjeana ve filmu Bídníci (2012)?",
+     "moznosti": [
+      "Hugh Jackman",
+      "Alfie Boe",
+      "Daniel Hůlka",
+      "Michael Crawford"
+     ],
+     "spravne": 0
+    },
+    {
+     "text": "Lea Salonga zpívá v Disney filmech za…",
+     "moznosti": [
+      "Jasmínu a Mulan",
+      "Elsu a Annu",
+      "Arielu a Bellu",
+      "Vaianu a Mirabel"
+     ],
+     "spravne": 0
+    },
+    {
+     "text": "Kdo napsal písně k filmu Odvážná Vaiana?",
+     "moznosti": [
+      "Lin-Manuel Miranda",
+      "Elton John",
+      "Karel Svoboda",
+      "George Gershwin"
+     ],
+     "spravne": 0
+    },
+    {
+     "text": "Proč se z filmů dělají divadelní muzikály?",
+     "moznosti": [
+      "lidé znají příběh a písně a divadlo nabídne živý zážitek",
+      "filmy jsou zakázané",
+      "divadlo je levnější než film",
+      "aby se nemusely psát nové písně"
+     ],
+     "spravne": 0
+    },
+    {
+     "text": "Jaký je hlavní rozdíl mezi zpěvem pro film a pro jeviště?",
+     "moznosti": [
+      "na jevišti musí hlas i hra dosáhnout do poslední řady",
+      "ve filmu se nezpívá",
+      "na jevišti se zpívá jen playback",
+      "ve filmu musí být hlas hlasitější"
+     ],
+     "spravne": 0
+    },
+    {
+     "text": "Který muzikál byl natočen přímo v divadle a vyšel na Disney+?",
+     "moznosti": [
+      "Hamilton",
+      "Cats",
+      "Dracula",
+      "Krysař"
+     ],
+     "spravne": 0
+    }
+   ]
   }
  ],
- "pripravujeme": [
-  {
-   "cislo": 8,
-   "nazev": "Skladatelé, kteří změnili hudbu",
-   "popis": "od Mozarta a Smetany po Gershwina, Bernsteina a Webbera"
-  },
-  {
-   "cislo": 9,
-   "nazev": "Muzikál zevnitř",
-   "popis": "konkurz, zkoušky, swing a understudy, korepetitor – a jak zvládnout talentovky"
-  },
-  {
-   "cislo": 10,
-   "nazev": "Disney a film",
-   "popis": "od Lvího krále po Ledové království – proč se z filmů dělají muzikály"
-  }
- ]
+ "pripravujeme": []
 }
