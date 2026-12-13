@@ -272,6 +272,14 @@ configMapGenerator:
       - web/nasobilka/grafy.js
       - web/nasobilka/manifest.json
       - web/nasobilka/ikona.svg
+  - name: vrskola-ladicka   # samostatná ladička na kytaru na /ladicka/ (mikrofon, YIN; telefon, tablet, PC)
+    files:
+      - web/ladicka/index.html
+      - web/ladicka/styl.css
+      - web/ladicka/ladicka.js
+      - web/ladicka/vyska.js
+      - web/ladicka/manifest.json
+      - web/ladicka/ikona.svg
   - name: vrskola-casy   # samostatná hra Hotel Kuriózum na /casy/ (anglické časy, PC/tablet i VR na Questu)
     files:
       - web/casy/index.html
