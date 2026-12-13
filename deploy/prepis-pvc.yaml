@@ -1,0 +1,10 @@
+# Přepis písniček: Python knihovny (~1,5 GB), modely Whisper + Demucs (~1 GB) a hotové přepisy.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: vrskola-prepis-data
+spec:
+  accessModes: [ReadWriteOnce]
+  resources:
+    requests:
+      storage: 12Gi

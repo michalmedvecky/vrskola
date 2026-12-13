@@ -19,6 +19,9 @@ resources:
   - deploy/api-pvc.yaml
   - deploy/api-deployment.yaml
   - deploy/api-service.yaml
+  - deploy/prepis-pvc.yaml
+  - deploy/prepis-deployment.yaml
+  - deploy/prepis-service.yaml
 configMapGenerator:
   - name: vrskola-web      # kořen webu: rozcestník všech her + sdílené soubory (three.js, sada.js)
     files:
@@ -280,6 +283,12 @@ configMapGenerator:
       - web/ladicka/vyska.js
       - web/ladicka/manifest.json
       - web/ladicka/ikona.svg
+  - name: vrskola-prepis   # přepis písniček na text a akordy (/api/prepis), Python služba, knihovny instaluje init kontejner
+    files:
+      - server/prepis/sluzba.py
+      - server/prepis/prepis.py
+      - server/prepis/akordy.py
+      - server/prepis/pozadavky.txt
   - name: vrskola-akordy   # pokusný poznávač akordů na /akordy/ (mikrofon, chroma, sledování písničky; telefon, tablet, PC)
     files:
       - web/akordy/index.html

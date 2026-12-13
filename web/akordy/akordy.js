@@ -9,12 +9,13 @@ const stav = {
   capo: ulozene.capo || 0,
   rozsah: ulozene.rozsah || 'vse',
   pisenId: ulozene.pisen || 'skakal-pes',
-  vlastni: ulozene.vlastni || '',
+  // vlastní písničky (i z přepisu): [{ id: 'v-…', text }]; starší verze měla jen jednu (vlastni)
+  vlastniPisne: ulozene.vlastniPisne || (ulozene.vlastni ? [{ id: 'vlastni', text: ulozene.vlastni }] : []),
   zalozka: 'poznavani',
   historie: [],
   posledni: null,
 };
-const uloz = () => localStorage.setItem(KLIC, JSON.stringify({ zapis: stav.zapis, capo: stav.capo, rozsah: stav.rozsah, pisen: stav.pisenId, vlastni: stav.vlastni }));
+const uloz = () => localStorage.setItem(KLIC, JSON.stringify({ zapis: stav.zapis, capo: stav.capo, rozsah: stav.rozsah, pisen: stav.pisenId, vlastniPisne: stav.vlastniPisne }));
 const ZAKLADNI = new Set(['dur', 'moll']);
 const povolene = () => stav.rozsah === 'zakladni' ? ZAKLADNI : null;
 const posun = (a, o) => a && ({ zaklad: (a.zaklad + o + 120) % 12, druh: a.druh });
@@ -43,7 +44,10 @@ const PISNE = [
 [C]raz dva tři [Ami]čtyři, [Dmi]raz dva tři [G7]čtyři,
 [C]hotovo!` },
 ];
-const textPisne = (id) => id === 'vlastni' ? (stav.vlastni || '{title: Vlastní písnička}\n[C]Sem napiš [G]svou písničku') : (PISNE.find((p) => p.id === id) || PISNE[0]).text;
+const vlastniPisen = (id) => stav.vlastniPisne.find((p) => p.id === id);
+const textPisne = (id) => (vlastniPisen(id) || PISNE.find((p) => p.id === id) || PISNE[0]).text;
+// kapodastr: písnička může mít vlastní ({capo: 2} z přepisu), jinak platí nastavení
+const capo = () => stav.zalozka === 'pisen' && pisen && pisen.capo != null ? pisen.capo : stav.capo;
 
 // ---------- Hmaty (od 6. struny po 1.; x = nehraje se) ----------
 const HMATY = {
@@ -148,14 +152,14 @@ function smycka(ted) {
     posledniVysledek = r;
     if (r.zni && sledovac) {
       const pred = sledovac.i;
-      sledovac.krok(r.chroma, r.basy, ted, r.uder, stav.capo);
+      sledovac.krok(r.chroma, r.basy, ted, r.uder, capo());
       if (sledovac.i !== pred) zvyrazniPisen(true);
     }
     if (r.akord && !stejny(r.akord, stav.posledni)) {
       stav.posledni = r.akord;
       stav.historie.unshift(r.akord);
       if (stav.historie.length > 12) stav.historie.pop();
-      $('historie').innerHTML = stav.historie.map((a) => `<span>${nazevAkordu(posun(a, -stav.capo), stav.zapis)}</span>`).join('');
+      $('historie').innerHTML = stav.historie.map((a) => `<span>${nazevAkordu(posun(a, -capo()), stav.zapis)}</span>`).join('');
     }
     vykresli(r);
   }
@@ -163,12 +167,12 @@ function smycka(ted) {
 }
 
 function vykresli(r) {
-  const a = r.akord, hmat = posun(a, -stav.capo);
+  const a = r.akord, hmat = posun(a, -capo());
   const el = $('akord');
   el.innerHTML = hmat ? html(hmat) : '–';
   el.classList.toggle('zni', !!a && r.zni);
   el.classList.toggle('dozniva', !!a && !r.zni);
-  $('hmatPozn').textContent = a && stav.capo ? `s kapodastrem na ${stav.capo}. pražci zní jako ${nazevAkordu(a, stav.zapis)}` : '';
+  $('hmatPozn').textContent = a && capo() ? `s kapodastrem na ${capo()}. pražci zní jako ${nazevAkordu(a, stav.zapis)}` : '';
   $('jistota').style.width = (r.zni ? Math.round(r.jistota * 100) : 0) + '%';
   $('vyzva').textContent = !analyza ? 'Klepni na Zapnout mikrofon' : r.zni ? (a ? ' ' : 'Poslouchám…') : (a ? 'Zahraj další akord' : 'Zahraj akord');
   const klic = hmat ? hmat.zaklad + ':' + hmat.druh : '';
@@ -176,7 +180,7 @@ function vykresli(r) {
   kresliKruh(r.zni ? r.chroma : null, a);
   if (stav.zalozka === 'pisen') {
     const nej = r.zni && r.poradi && r.poradi[0];
-    $('slysim').textContent = nej ? nazevAkordu(posun(nej, -stav.capo), stav.zapis) : '–';
+    $('slysim').textContent = nej ? nazevAkordu(posun(nej, -capo()), stav.zapis) : '–';
   }
 }
 
@@ -206,6 +210,8 @@ function nactiPisen() {
   }
   box.innerHTML = h;
   box.scrollTop = 0;
+  $('capoPisne').hidden = !pisen.capo;
+  $('capoPisne').textContent = pisen.capo ? `Kapodastr na ${pisen.capo}. pražci (akordy jsou hmaty)` : '';
   zvyrazniPisen(false);
 }
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -237,16 +243,133 @@ $('textPisne').addEventListener('click', (e) => {
 $('odZacatku').addEventListener('click', () => { if (sledovac) { sledovac.nastav(0); zvyrazniPisen(true); } });
 
 function naplnVyber() {
-  $('vyberPisne').innerHTML = PISNE.map((p) => `<option value="${p.id}">${esc(prectiPisen(p.text).nazev)}</option>`).join('')
-    + `<option value="vlastni">Vlastní písnička</option>`;
+  const nazev = (t) => esc(prectiPisen(t).nazev || 'Bez názvu');
+  $('vyberPisne').innerHTML = `<optgroup label="Ukázky">${PISNE.map((p) => `<option value="${p.id}">${nazev(p.text)}</option>`).join('')}</optgroup>`
+    + (stav.vlastniPisne.length ? `<optgroup label="Moje písničky">${stav.vlastniPisne.map((p) => `<option value="${p.id}">${nazev(p.text)}</option>`).join('')}</optgroup>` : '')
+    + `<option value="nova">＋ Nová písnička…</option>`;
+  if (!vlastniPisen(stav.pisenId) && !PISNE.some((p) => p.id === stav.pisenId)) stav.pisenId = PISNE[0].id;
   $('vyberPisne').value = stav.pisenId;
 }
-$('vyberPisne').addEventListener('change', (e) => { stav.pisenId = e.target.value; uloz(); nactiPisen(); });
-$('upravit').addEventListener('click', () => { $('vlastniText').value = textPisne('vlastni'); $('vlastni').showModal(); });
+let upravuji = null;   // id upravované vlastní písničky, null = nová
+function otevriEditor(id, text) {
+  upravuji = id;
+  $('vlastniNadpis').textContent = id ? 'Upravit písničku' : 'Nová písnička';
+  $('vlastniSmazat').hidden = !id;
+  $('vlastniText').value = text;
+  $('vlastni').showModal();
+}
+$('vyberPisne').addEventListener('change', (e) => {
+  if (e.target.value === 'nova') { e.target.value = stav.pisenId; otevriEditor(null, '{title: Moje písnička}\n[C]Sem napiš [G]svou písničku'); return; }
+  stav.pisenId = e.target.value; uloz(); nactiPisen();
+});
+// ukázku nejde přepsat: úprava ukázky uloží kopii mezi Moje písničky
+$('upravit').addEventListener('click', () => otevriEditor(vlastniPisen(stav.pisenId) ? stav.pisenId : null, textPisne(stav.pisenId)));
 $('vlastniZrusit').addEventListener('click', () => $('vlastni').close());
-$('vlastniUlozit').addEventListener('click', () => {
-  stav.vlastni = $('vlastniText').value; stav.pisenId = 'vlastni'; uloz();
-  $('vlastni').close(); naplnVyber(); nactiPisen();
+$('vlastniSmazat').addEventListener('click', () => {
+  stav.vlastniPisne = stav.vlastniPisne.filter((p) => p.id !== upravuji);
+  stav.pisenId = PISNE[0].id; uloz(); $('vlastni').close(); naplnVyber(); nactiPisen();
+});
+function ulozVlastni(id, text) {
+  const p = id && vlastniPisen(id);
+  if (p) p.text = text;
+  else { id = 'v-' + Date.now().toString(36); stav.vlastniPisne.push({ id, text }); }
+  stav.pisenId = id; uloz(); naplnVyber(); nactiPisen();
+}
+$('vlastniUlozit').addEventListener('click', () => { ulozVlastni(upravuji, $('vlastniText').value); $('vlastni').close(); });
+
+// ---------- Přepis písničky na serveru (/api/prepis) ----------
+const API = '/api/prepis';
+const KROKY = [['stahuji', 'Stahuji zvuk'], ['nacitam', 'Načítám'], ['oddeluji', 'Odděluji zpěv od hudby'], ['akordy', 'Hledám akordy'], ['text', 'Přepisuji text'], ['hotovo', 'Hotovo']];
+let sledovanaUloha = null, casovac = null;
+const heslo = () => localStorage.getItem('akordy-heslo') || '';
+async function api(cesta, volby = {}) {
+  const r = await fetch(API + cesta, { ...volby, headers: { 'X-Heslo': heslo(), ...(volby.headers || {}) } });
+  let d = null;
+  try { d = await r.json(); } catch { throw new Error('Přepis na serveru není zapnutý.'); }
+  if (r.status === 401) { $('prepisHesloPole').hidden = false; throw new Error(d.chyba || 'Je potřeba heslo.'); }
+  if (!r.ok) throw new Error(d.chyba || 'Chyba serveru ' + r.status);
+  return d;
+}
+function chybaPrepisu(t) { const p = $('prepisChyba'); p.textContent = t; p.hidden = !t; }
+async function nactiSeznamPrepisu() {
+  try {
+    const d = await api('');
+    if (d.heslo && !heslo()) $('prepisHesloPole').hidden = false;
+    const seznam = d.ulohy;
+    $('prepisSeznam').innerHTML = seznam.length ? seznam.map((u) => {
+      const kdy = new Date(u.vytvoreno * 1000).toLocaleString('cs', { day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' });
+      const stavText = u.stav === 'hotovo' ? `<button type="button" data-id="${u.id}">Otevřít</button>` : u.stav === 'chyba' ? '<small>nepovedlo se</small>' : `<small>${u.procenta || 0} %</small>`;
+      return `<li><span>${esc(u.nazev || 'Bez názvu')}</span><small>${kdy}</small>${stavText}</li>`;
+    }).join('') : '<li class="tlumene">zatím žádné</li>';
+    const bezi = seznam.find((u) => u.stav === 'ceka' || u.stav === 'bezi');
+    if (bezi && !sledovanaUloha) sleduj(bezi.id);
+  } catch (e) { $('prepisSeznam').innerHTML = `<li class="tlumene">${esc(e.message)}</li>`; }
+}
+function ukazPrubeh(u) {
+  $('prepisZadani').hidden = true; $('prepisPrubeh').hidden = false;
+  const i = KROKY.findIndex(([k]) => k === u.krok);
+  const nazev = i >= 0 ? KROKY[i][1] : (u.poradi > 1 ? `Ve frontě (${u.poradi}.)` : 'Ve frontě');
+  $('prepisKrok').textContent = (u.nazev ? u.nazev + ': ' : '') + nazev + (u.procenta && u.krok !== 'hotovo' ? ` ${u.procenta} %` : '…');
+  const celkem = i < 0 ? 2 : Math.min(100, (i / (KROKY.length - 1)) * 100 + (u.procenta || 0) / (KROKY.length - 1));
+  $('prepisBar').style.width = celkem + '%';
+  $('prepisKroky').innerHTML = KROKY.slice(u.url ? 0 : 1, -1).map(([k, t]) => {
+    const j = KROKY.findIndex(([x]) => x === k);
+    return `<li class="${j < i ? 'hotovo-k' : j === i ? 'ted-k' : ''}">${t}${j < i ? ' ✓' : ''}</li>`;
+  }).join('');
+}
+function sleduj(id) {
+  sledovanaUloha = id;
+  clearTimeout(casovac);
+  const krok = async () => {
+    try {
+      const u = await api('/' + id);
+      if (u.stav === 'hotovo') { sledovanaUloha = null; hotovyPrepis(u); return; }
+      if (u.stav === 'chyba') { sledovanaUloha = null; $('prepisZadani').hidden = false; $('prepisPrubeh').hidden = true; chybaPrepisu('Přepis se nepovedl: ' + u.chyba); nactiSeznamPrepisu(); return; }
+      if ($('prepis').open) ukazPrubeh(u);
+    } catch (e) { /* výpadek spojení: zkusíme znovu */ }
+    casovac = setTimeout(krok, 2000);
+  };
+  krok();
+}
+function hotovyPrepis(u) {
+  if (!u.vysledek) return;
+  // uloží se mezi Moje písničky (jednou: podle id přepisu) a otevře v editoru ke kontrole
+  const id = 'p-' + u.id;
+  if (!vlastniPisen(id)) stav.vlastniPisne.push({ id, text: u.vysledek.chordpro });
+  stav.pisenId = id; uloz(); naplnVyber(); nactiPisen();
+  $('prepisZadani').hidden = false; $('prepisPrubeh').hidden = true;
+  $('prepisUrl').value = ''; $('prepisSoubor').value = ''; $('prepisNazev').value = '';
+  if ($('prepis').open) $('prepis').close();
+  prepni('pisen');
+}
+$('prepisSeznam').addEventListener('click', async (e) => {
+  const b = e.target.closest('button[data-id]'); if (!b) return;
+  try { hotovyPrepis(await api('/' + b.dataset.id)); } catch (err) { chybaPrepisu(err.message); }
+});
+$('otevritPrepis').addEventListener('click', () => {
+  chybaPrepisu('');
+  $('prepisHeslo').value = heslo();
+  if (!sledovanaUloha) { $('prepisZadani').hidden = false; $('prepisPrubeh').hidden = true; }
+  $('prepis').showModal();
+  nactiSeznamPrepisu();
+});
+$('prepisZavrit').addEventListener('click', () => $('prepis').close());
+$('prepisZavrit2').addEventListener('click', () => $('prepis').close());
+$('prepisHeslo').addEventListener('change', (e) => localStorage.setItem('akordy-heslo', e.target.value));
+$('prepisStart').addEventListener('click', async () => {
+  chybaPrepisu('');
+  const url = $('prepisUrl').value.trim(), soubor = $('prepisSoubor').files[0];
+  const nazev = $('prepisNazev').value.trim(), jazyk = $('prepisJazyk').value;
+  if (!url && !soubor) return chybaPrepisu('Vlož odkaz, nebo vyber soubor.');
+  $('prepisStart').disabled = true;
+  try {
+    const d = soubor
+      ? await api('', { method: 'POST', body: soubor, headers: { 'Content-Type': soubor.type || 'application/octet-stream', 'X-Nazev': encodeURIComponent(nazev || soubor.name), 'X-Jazyk': jazyk } })
+      : await api('', { method: 'POST', body: JSON.stringify({ url, nazev, jazyk }), headers: { 'Content-Type': 'application/json' } });
+    ukazPrubeh({ krok: 've frontě', poradi: d.poradi, nazev, url });
+    sleduj(d.id);
+  } catch (e) { chybaPrepisu(e.message); }
+  $('prepisStart').disabled = false;
 });
 
 // ---------- Záložky a nastavení ----------

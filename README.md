@@ -142,6 +142,21 @@ seřazení příběhu a zlatá podkova. Ovládání: VR paprsek + spoušť (boč
 namluvenými hlasy z ElevenLabs (`web/semik/hlasy/`, záloha speechSynthesis). Podrobnosti v [`web/semik/README.md`](web/semik/README.md). V k3s ConfigMapa
 `vrskola-semik`, nginx ji servíruje z `/semik/`; hlasy jsou v ConfigMapách `vrskola-semik-hlasy-N` na `/semik/hlasy/`, realistický kůň (model „Horse“ od henrysteve973, CC BY 4.0) v `vrskola-semik-kun-N` na `/semik/kun/`, další modely (předměty, stromy, kníže, stráže; CC BY 4.0, autoři v `web/semik/README.md`) v `vrskola-semik-modely-N` na `/semik/modely/`.
 
+## Poznávač akordů a přepis písniček (`/akordy/`, `/api/prepis`)
+
+Pokusná verze zpěvníku ve `web/akordy/`: z mikrofonu pozná hraný akord (chroma + šablony, `jadro.js`) a v záložce
+Písnička sleduje text s akordy (ChordPro) a sám posouvá na další akord. Test: `node nastroje/akordy-test.mjs`.
+
+**Přepis písničky** (tlačítko 🎧 Přepsat): služba `server/prepis/` (Python) dostane odkaz na YouTube (yt-dlp) nebo
+nahraný zvukový soubor, Demucs oddělí zpěv od doprovodu, faster-whisper přepíše text se slovy v čase a librosa najde
+akordy po dobách (Viterbi přes celou píseň, tónina, návrh kapodastru). Výsledek je ChordPro, který se uloží mezi
+Moje písničky. Úlohy jdou jedna po druhé, výsledky leží na PVC `vrskola-prepis-data` (60 dní).
+Nasazení: Deployment `vrskola-prepis` s neupraveným `python:3.12-slim`, knihovny si init kontejner nainstaluje do PVC
+(poprvé pár minut, potřebuje internet), modely se stáhnou při prvním přepisu. Ingress posílá `/api/prepis` na Service
+`vrskola-prepis`. Nastavení v env: `PREPIS_WHISPER` (výchozí `medium`), `PREPIS_DEMUCS`, nepovinné heslo v Secretu
+`vrskola-prepis` (klíč `heslo`). Zkouška z příkazové řádky: `cd server/prepis && python prepis.py pisen.mp3`.
+Na 4 CPU trvá přepis 4minutové písničky asi 2–4 minuty (s modelem `small`).
+
 ## Soubory
 
 | Cesta | Co to je |

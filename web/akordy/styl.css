@@ -109,3 +109,27 @@ button { cursor: pointer; }
 .okno textarea { width: 100%; background: var(--pozadi); border: 1px solid var(--panel2); border-radius: 12px; padding: 10px; font-family: ui-monospace, Menlo, monospace; font-size: 14px; margin-bottom: 12px; }
 .napoveda { color: #c3cad6; font-size: 14px; line-height: 1.4; }
 .napoveda code { background: var(--pozadi); padding: 1px 5px; border-radius: 5px; }
+
+/* Přepis písničky */
+.male.akcent { background: var(--akcent); color: #08201b; white-space: nowrap; }
+.capo-pisne { margin: 6px 2px 0; color: var(--akcent2); font-size: 14px; font-weight: 600; }
+.capo-pisne[hidden] { display: none; }
+.pole { display: flex; flex-direction: column; gap: 4px; margin: 10px 0; font-size: 14px; color: var(--tlumene); }
+.pole input, .pole select { background: var(--pozadi); border: 1px solid var(--panel2); border-radius: 10px; padding: 10px; color: var(--text); font-size: 15px; width: 100%; }
+.pole[hidden] { display: none; }
+.dvoj-pole { display: flex; gap: 10px; }
+.dvoj-pole .pole { flex: 1; min-width: 0; }
+.nebo { text-align: center; color: var(--tlumene); font-size: 13px; }
+.prubeh-krok { font-weight: 700; font-size: 18px; margin: 8px 0; }
+.prubeh { height: 8px; border-radius: 4px; background: var(--panel2); overflow: hidden; }
+.prubeh i { display: block; height: 100%; width: 0; background: var(--akcent); transition: width .4s; }
+.kroky { color: var(--tlumene); padding-left: 20px; line-height: 1.7; font-size: 14px; }
+.kroky .hotovo-k { color: var(--akcent); }
+.kroky .ted-k { color: var(--text); font-weight: 700; }
+.historie-prepisu { list-style: none; padding: 0; margin: 0; max-height: 180px; overflow-y: auto; }
+.historie-prepisu li { display: flex; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--panel2); font-size: 14px; }
+.historie-prepisu li span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.historie-prepisu li small { color: var(--tlumene); }
+.historie-prepisu button { background: var(--panel2); border: 0; border-radius: 8px; padding: 6px 10px; }
+.tlumene { color: var(--tlumene); }
+.smazat { color: #ff8f84; }

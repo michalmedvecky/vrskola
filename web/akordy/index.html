@@ -46,8 +46,10 @@
   <section class="panel" id="pPisen" hidden>
     <div class="pisen-hlava">
       <select id="vyberPisne" aria-label="Písnička"></select>
-      <button type="button" class="male" id="upravit">Vlastní</button>
+      <button type="button" class="male" id="upravit" aria-label="Upravit písničku">✎</button>
+      <button type="button" class="male akcent" id="otevritPrepis">🎧 Přepsat</button>
     </div>
+    <p class="capo-pisne" id="capoPisne" hidden></p>
     <div class="ted-dalsi">
       <div><small>teď</small><b id="tedAkord">–</b></div>
       <div class="sipka">→</div>
@@ -97,13 +99,48 @@
 
 <dialog class="okno" id="vlastni">
   <form method="dialog">
-    <h2>Vlastní písnička</h2>
+    <h2 id="vlastniNadpis">Vlastní písnička</h2>
     <p class="napoveda">Akordy piš do hranatých závorek přímo do textu (formát ChordPro), např. <code>[G]Skákal pes přes [C]oves</code>. První řádek může být <code>{title: Název}</code>.</p>
     <textarea id="vlastniText" rows="12" spellcheck="false"></textarea>
     <div class="radek">
+      <button type="button" id="vlastniSmazat" class="smazat">Smazat</button>
       <button type="button" id="vlastniZrusit">Zrušit</button>
       <button type="button" class="hlavni" id="vlastniUlozit">Uložit a hrát</button>
     </div>
+  </form>
+</dialog>
+
+<dialog class="okno" id="prepis">
+  <form method="dialog">
+    <h2>Přepsat písničku</h2>
+    <div id="prepisZadani">
+      <p class="napoveda">Server písničku poslechne, přepíše text a doplní kytarové akordy. Trvá to pár minut, výsledek si pak zkontroluj a oprav.</p>
+      <label class="pole"><span>Odkaz na YouTube</span><input type="url" id="prepisUrl" placeholder="https://www.youtube.com/watch?v=…" autocomplete="off"></label>
+      <div class="nebo">nebo</div>
+      <label class="pole"><span>Zvukový soubor (mp3, m4a, wav…)</span><input type="file" id="prepisSoubor" accept="audio/*,video/*"></label>
+      <div class="dvoj-pole">
+        <label class="pole"><span>Název</span><input type="text" id="prepisNazev" placeholder="vyplní se sám"></label>
+        <label class="pole"><span>Jazyk zpěvu</span><select id="prepisJazyk">
+          <option value="">poznat sám</option><option value="cs">čeština</option><option value="sk">slovenština</option>
+          <option value="en">angličtina</option><option value="de">němčina</option><option value="es">španělština</option><option value="fr">francouzština</option>
+        </select></label>
+      </div>
+      <label class="pole" id="prepisHesloPole" hidden><span>Heslo</span><input type="password" id="prepisHeslo" autocomplete="current-password"></label>
+      <p class="chyba" id="prepisChyba" hidden></p>
+      <div class="radek">
+        <button type="button" id="prepisZavrit">Zavřít</button>
+        <button type="button" class="hlavni" id="prepisStart">Přepsat</button>
+      </div>
+    </div>
+    <div id="prepisPrubeh" hidden>
+      <p class="prubeh-krok" id="prepisKrok">Ve frontě…</p>
+      <div class="prubeh"><i id="prepisBar"></i></div>
+      <ol class="kroky" id="prepisKroky"></ol>
+      <p class="napoveda">Okno můžeš zavřít, přepis poběží dál. Hotové přepisy najdeš níž.</p>
+      <div class="radek"><button type="button" id="prepisZavrit2">Zavřít</button></div>
+    </div>
+    <h3>Poslední přepisy</h3>
+    <ul class="historie-prepisu" id="prepisSeznam"><li class="tlumene">zatím žádné</li></ul>
   </form>
 </dialog>
 

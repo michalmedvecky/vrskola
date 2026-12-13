@@ -16,6 +16,13 @@ spec:
     - host: vrskola.example.com
       http:
         paths:
+          - path: /api/prepis       # přepis písniček na text a akordy (Python, delší úlohy)
+            pathType: Prefix
+            backend:
+              service:
+                name: vrskola-prepis
+                port:
+                  name: http
           - path: /api              # mini server pro online souboje
             pathType: Prefix
             backend:
