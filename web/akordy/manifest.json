@@ -1,0 +1,11 @@
+{
+  "name": "Poznávač akordů",
+  "short_name": "Akordy",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#101521",
+  "theme_color": "#101521",
+  "icons": [{ "src": "ikona.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

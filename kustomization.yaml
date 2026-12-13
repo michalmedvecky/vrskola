@@ -280,6 +280,14 @@ configMapGenerator:
       - web/ladicka/vyska.js
       - web/ladicka/manifest.json
       - web/ladicka/ikona.svg
+  - name: vrskola-akordy   # pokusný poznávač akordů na /akordy/ (mikrofon, chroma, sledování písničky; telefon, tablet, PC)
+    files:
+      - web/akordy/index.html
+      - web/akordy/styl.css
+      - web/akordy/akordy.js
+      - web/akordy/jadro.js
+      - web/akordy/manifest.json
+      - web/akordy/ikona.svg
   - name: vrskola-casy   # samostatná hra Hotel Kuriózum na /casy/ (anglické časy, PC/tablet i VR na Questu)
     files:
       - web/casy/index.html
