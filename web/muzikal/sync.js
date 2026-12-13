@@ -23,6 +23,9 @@ async function api(metoda, cesta, telo) {
 export async function spust(getStav, setStav, onZmena) {
   ziskej = getStav; nastav = setStav; posluchac = onZmena || posluchac;
   window.addEventListener('focus', () => stahni());
+  // offline: postup se dál ukládá do zařízení; po návratu sítě se sloučí se serverem a odešle
+  window.addEventListener('online', () => (stav.kod ? stahni() : zaloz()));
+  setInterval(() => { if (stav.ok === false && navigator.onLine) (stav.kod ? stahni() : zaloz()); }, 60000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) stahni(); else odesliHned(); });
   if (!stav.kod) await zaloz(); else await stahni();
 }
@@ -33,7 +36,7 @@ async function zaloz() {
     if (status !== 200) throw new Error(data.chyba || 'server neodpovídá');
     stav.kod = data.kod; stav.verze = data.verze; stav.ok = true; stav.chyba = ''; stav.naposledy = Date.now();
     ulozKod();
-  } catch (e) { stav.ok = false; stav.chyba = 'bez spojení se serverem – postup se ukládá jen tady'; }
+  } catch (e) { stav.ok = false; stav.chyba = navigator.onLine ? 'bez spojení se serverem – postup se ukládá jen tady' : 'offline – postup se ukládá tady a odešle se, až budeš online'; }
   hlas();
 }
 
@@ -50,7 +53,7 @@ export async function stahni() {
     nastav(spolu);
     stav.ok = true; stav.chyba = ''; stav.naposledy = Date.now();
     if (!data.stav || JSON.stringify(spolu) !== JSON.stringify(sluc(data.stav, data.stav))) odesli();
-  } catch { stav.ok = false; stav.chyba = 'bez spojení – zkusím to znovu'; }
+  } catch { stav.ok = false; stav.chyba = navigator.onLine ? 'bez spojení – zkusím to znovu' : 'offline – odešlu, až budeš online'; }
   hlas();
 }
 
@@ -69,7 +72,7 @@ export async function odesliHned() {
       if (status === 409) { stav.verze = data.verze; if (data.stav) nastav(sluc(s, data.stav)); continue; }
       throw new Error(data.chyba || 'chyba serveru');
     }
-  } catch { stav.ok = false; stav.chyba = 'bez spojení – odešlu později'; }
+  } catch { stav.ok = false; stav.chyba = navigator.onLine ? 'bez spojení – odešlu později' : 'offline – odešlu, až budeš online'; }
   bezi = false; hlas();
   if (znovu) { znovu = false; odesli(); }
 }

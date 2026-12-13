@@ -1026,6 +1026,7 @@ async function start() {
   J.zapisHistorii(st, kurz);
   J.uloz(localStorage, st);
   document.getElementById('nacitani')?.remove();
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {}); // offline appka + stažené podcasty (sw.js)
   nactiEpizody();
   window.__muzikal = { get st() { return st; }, kurz, data, cil, J, S, domu, obrazovkaTematu, trenink, porota, rozcvicka, generalka, rodice, uloha, otevriTV, otevriZakulisi, otevriPodcasty };
   try { await document.fonts.load('40px Noty'); } catch { /* nic */ }

@@ -40,3 +40,11 @@ Nové video = záznam v `tv.json` (YouTube id, téma, dovednost, výklad, 3 otá
 **Podcasty Za oponou** (`podcast.js`, `podcast/seznam.json`) jsou samostatná sekce na domovské obrazovce (pod Dnešním
 programem): seznam epizod, přehrávač (části mp3 za sebou, ±15 s, rychlost, pokračování), Kahoot po poslechu 80 % a hodnocení
 bavilo / chce další díl. Stav zůstává v `st.tv.podcast` (kvůli zálohám a slučování), souhrn je v Pro rodiče.
+
+## Offline
+
+`sw.js` (registruje ho `hra.js`) drží appku v cache „muzikal-app-v1“: síť napřed, bez sítě z cache, takže po první návštěvě
+jde trénink i bez internetu. Postup se ukládá do localStorage a `sync.js` ho po události `online` (a každou minutu, když
+odeslání selhalo) sloučí se serverem. Podcasty: tlačítko Stáhnout uloží části do cache „muzikal-podcast“, service worker je
+pak servíruje i s Range (206) pro posun v přehrávači; „Uložit jako MP3“ spojí části do jednoho souboru. YouTube videa
+a hudební ukázky offline nejdou.
