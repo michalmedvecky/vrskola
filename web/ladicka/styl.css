@@ -1,0 +1,134 @@
+:root {
+  --pozadi: #12161d;
+  --panel: #1d232d;
+  --panel2: #262e3a;
+  --text: #eef1f5;
+  --tlumene: #8b96a6;
+  --akcent: #ffb547;   /* jantar: značka ladičky */
+  --ok: #3fd18b;       /* naladěno */
+  --skoro: #f2c94c;
+  --vedle: #ff6b5e;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; height: 100%; background: var(--pozadi); color: var(--text); overflow: hidden; }
+button { font: inherit; color: inherit; cursor: pointer; }
+
+.appka {
+  height: 100%; max-width: 520px; margin: 0 auto;
+  display: flex; flex-direction: column;
+  padding: max(10px, env(safe-area-inset-top)) 18px max(12px, env(safe-area-inset-bottom));
+}
+
+/* Hlavička */
+.hlava { display: flex; align-items: center; gap: 10px; }
+.zpet { color: var(--tlumene); text-decoration: none; font-size: 30px; line-height: 1; padding: 0 4px 4px 0; }
+.hlava h1 { margin: 0; font-size: 30px; font-weight: 800; letter-spacing: -0.5px; flex: 1; }
+.hlava h1 span { color: var(--akcent); }
+.auto { display: flex; align-items: center; gap: 10px; font-size: 14px; letter-spacing: 1px; color: var(--tlumene); cursor: pointer; }
+.auto input { position: absolute; opacity: 0; pointer-events: none; }
+.auto i { width: 56px; height: 32px; border-radius: 16px; background: var(--panel2); position: relative; transition: background .2s; }
+.auto i::after { content: ""; position: absolute; top: 3px; left: 3px; width: 26px; height: 26px; border-radius: 50%; background: #fff; transition: transform .2s; }
+.auto input:checked + i { background: var(--akcent); }
+.auto input:checked + i::after { transform: translateX(24px); }
+.auto input:focus-visible + i { outline: 2px solid var(--akcent); outline-offset: 2px; }
+
+.vyber-ladeni { background: none; border: 0; padding: 6px 0 0; text-align: left; align-self: flex-start; }
+.vyber-ladeni b { display: block; font-size: 18px; font-weight: 600; }
+.vyber-ladeni em { font-style: normal; color: var(--tlumene); margin-left: 4px; }
+.vyber-ladeni small { color: var(--tlumene); font-size: 15px; }
+
+/* Měřič odchylky */
+.meric { position: relative; flex: 1 1 auto; min-height: 170px; margin: 6px -18px 0; }
+.meric canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.znak { position: absolute; top: 14px; font-size: 28px; color: var(--tlumene); opacity: .7; }
+.znak.b { left: 22px; } .znak.k { right: 22px; }
+.bublina {
+  position: absolute; top: 14px; left: 50%;
+  display: flex; align-items: center; gap: 8px;
+  transform: translateX(-50%); transition: left .08s linear;
+  pointer-events: none;
+}
+.bublina[hidden] { display: none; }
+.kruh {
+  min-width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center;
+  font-size: 19px; font-weight: 700; background: var(--pozadi);
+  border: 3px solid var(--barva, var(--vedle)); position: relative; font-variant-numeric: tabular-nums;
+}
+.kruh::after { content: ""; position: absolute; bottom: -9px; left: 50%; transform: translateX(-50%); border: 6px solid transparent; border-top-color: var(--barva, var(--vedle)); }
+.pokyn {
+  position: absolute; right: calc(100% + 8px); white-space: nowrap;
+  background: var(--panel2); padding: 8px 14px; border-radius: 20px; font-size: 18px;
+}
+.bublina.vlevo .pokyn { right: auto; left: calc(100% + 8px); }
+.bublina.ok .pokyn { background: var(--ok); color: #08281a; font-weight: 700; }
+.vyzva { position: absolute; top: 26px; left: 0; right: 0; text-align: center; margin: 0; color: var(--tlumene); font-size: 17px; }
+.nota {
+  position: absolute; left: 50%; bottom: 6px; transform: translateX(-50%);
+  width: 64px; height: 64px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  background: var(--panel); border: 2px solid var(--panel2); font-size: 26px; font-weight: 600;
+  transition: border-color .2s, background .2s;
+}
+.nota sup { font-size: 14px; margin: -14px 0 0 1px; }
+.nota.ok { border-color: var(--ok); background: #143326; }
+
+/* Hlavice kytary */
+.hlavice {
+  position: relative; flex: 0 0 auto; display: grid; grid-template-columns: 64px 1fr 64px; grid-template-rows: 100%; align-items: stretch;
+  height: min(52vh, 440px); width: calc(100% + 16px); max-width: 440px; margin: 0 auto;
+}
+#kresba { width: 100%; height: 100%; min-height: 0; overflow: visible; display: block; }
+.tlacitka { position: relative; }
+.struna {
+  position: absolute; left: 50%; transform: translate(-50%, -50%);
+  width: 58px; height: 58px; border-radius: 50%; border: 3px solid transparent;
+  background: var(--panel); font-size: 22px; font-weight: 600;
+  transition: border-color .15s, background .15s;
+}
+.struna.aktivni { border-color: var(--akcent); }
+.struna.naladena { background: #143326; color: var(--ok); }
+.struna.naladena::after { content: "✓"; position: absolute; top: -4px; right: -4px; width: 20px; height: 20px; border-radius: 50%; background: var(--ok); color: #08281a; font-size: 13px; display: grid; place-items: center; }
+.kolicek { transition: filter .2s; }
+.kolicek .hlavicka { transition: fill .2s; }
+.kolicek.aktivni .hlavicka { fill: url(#kovAktivni); }
+.kolicek.naladeny .hlavicka { fill: url(#kovOk); }
+.kolicek.otaci { animation: otoc .5s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }
+@keyframes otoc { from { transform: scaleY(1); } to { transform: scaleY(.72); } }
+.zarovka { opacity: 0; transition: opacity .2s; }
+.kolicek.aktivni .zarovka { opacity: 1; }
+
+.pata { display: flex; flex-direction: column; align-items: center; gap: 4px; padding-top: 8px; }
+.znovu { background: var(--akcent); color: #2b1b00; border: 0; border-radius: 28px; padding: 13px 34px; font-size: 18px; font-weight: 700; }
+.znovu:active { transform: scale(.97); }
+.pata small { color: var(--tlumene); font-size: 12px; font-variant-numeric: tabular-nums; min-height: 1em; }
+
+/* Úvodní obrazovka (mikrofon potřebuje klepnutí) */
+.start { position: fixed; inset: 0; background: rgba(10, 13, 18, .92); display: grid; place-items: center; padding: 24px; z-index: 5; }
+.start[hidden] { display: none; }
+.start-karta { max-width: 360px; text-align: center; }
+.start-karta h2 { margin: 10px 0 8px; font-size: 26px; }
+.start-karta p { color: var(--tlumene); line-height: 1.45; margin: 0 0 22px; }
+.start-karta button { background: var(--akcent); color: #2b1b00; border: 0; border-radius: 30px; padding: 16px 32px; font-size: 20px; font-weight: 700; }
+.start-karta .chyba { color: var(--vedle); margin-top: 18px; }
+
+/* Nastavení ladění */
+.nastaveni { background: var(--panel); color: var(--text); border: 0; border-radius: 20px; padding: 20px; width: min(92vw, 420px); max-height: 88vh; }
+.nastaveni::backdrop { background: rgba(0, 0, 0, .6); }
+.nastaveni h2 { margin: 0 0 12px; }
+.nastaveni h3 { margin: 18px 0 8px; font-size: 15px; color: var(--tlumene); font-weight: 600; }
+.seznam { display: grid; gap: 6px; }
+.seznam button { display: flex; justify-content: space-between; gap: 10px; text-align: left; background: var(--panel2); border: 2px solid transparent; border-radius: 12px; padding: 10px 14px; }
+.seznam button small { color: var(--tlumene); letter-spacing: 1px; }
+.seznam button[aria-pressed="true"] { border-color: var(--akcent); }
+.radek { display: flex; align-items: center; gap: 10px; }
+.radek > button { background: var(--panel2); border: 0; border-radius: 10px; min-width: 46px; height: 42px; font-size: 20px; }
+.radek output { font-size: 18px; min-width: 80px; text-align: center; font-variant-numeric: tabular-nums; }
+.prepinac button { flex: 1; font-size: 15px; border: 2px solid transparent; }
+.prepinac button[aria-pressed="true"] { border-color: var(--akcent); }
+.hotovo { width: 100%; margin-top: 20px; background: var(--akcent); color: #2b1b00; border: 0; border-radius: 24px; padding: 12px; font-weight: 700; font-size: 17px; }
+
+@media (max-height: 640px) {
+  .hlavice { height: 46vh; }
+  .hlava h1 { font-size: 24px; }
+}

@@ -107,6 +107,9 @@ spec:
             - name: nasobilka
               mountPath: /usr/share/nginx/nasobilka
               readOnly: true
+            - name: ladicka
+              mountPath: /usr/share/nginx/ladicka
+              readOnly: true
             - name: casy
               mountPath: /usr/share/nginx/casy
               readOnly: true
@@ -218,6 +221,9 @@ spec:
         - name: nasobilka
           configMap:
             name: vrskola-nasobilka
+        - name: ladicka
+          configMap:
+            name: vrskola-ladicka
         - name: casy
           configMap:
             name: vrskola-casy

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#12161d">
+<title>Ladička na kytaru</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="ikona.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="ikona.svg">
+<link rel="stylesheet" href="styl.css">
+</head>
+<body>
+<div class="appka">
+  <header class="hlava">
+    <a class="zpet" href="/" aria-label="Zpět na rozcestník">‹</a>
+    <h1>Ladička<span>.</span></h1>
+    <label class="auto">
+      <span>AUTO</span>
+      <input type="checkbox" id="auto" checked>
+      <i aria-hidden="true"></i>
+    </label>
+  </header>
+  <button class="vyber-ladeni" id="vyberLadeni" type="button">
+    <b>Kytara 6strunná <em>›</em></b>
+    <small id="nazevLadeni">Standard</small>
+  </button>
+
+  <section class="meric" id="meric" aria-live="polite">
+    <canvas id="stopa"></canvas>
+    <span class="znak b" aria-hidden="true">♭</span>
+    <span class="znak k" aria-hidden="true">♯</span>
+    <div class="bublina" id="bublina" hidden>
+      <span class="pokyn" id="pokyn">Přitáhni</span>
+      <span class="kruh" id="kruh">0</span>
+    </div>
+    <p class="vyzva" id="vyzva">Zahraj strunu</p>
+    <div class="nota" id="nota"><span id="notaJmeno">E</span><sup id="notaOktava">2</sup></div>
+  </section>
+
+  <section class="hlavice" id="hlavice">
+    <div class="tlacitka vlevo" id="vlevo"></div>
+    <svg id="kresba" viewBox="0 0 300 470" aria-hidden="true"></svg>
+    <div class="tlacitka vpravo" id="vpravo"></div>
+  </section>
+
+  <footer class="pata">
+    <button class="znovu" id="znovu" type="button">Začít znovu</button>
+    <small id="hz">&nbsp;</small>
+  </footer>
+</div>
+
+<div class="start" id="start">
+  <div class="start-karta">
+    <svg viewBox="0 0 64 64" width="72" height="72" aria-hidden="true"><use href="#vidlicka"/></svg>
+    <h2>Ladička na kytaru</h2>
+    <p>Ladička poslouchá mikrofon a ukáže, jestli máš strunu povolit, nebo přitáhnout. Nic se nenahrává ani neodesílá.</p>
+    <button id="zapnout" type="button">🎤 Zapnout ladičku</button>
+    <p class="chyba" id="chyba" hidden></p>
+  </div>
+</div>
+
+<dialog class="nastaveni" id="nastaveni">
+  <form method="dialog">
+    <h2>Ladění</h2>
+    <div class="seznam" id="seznamLadeni"></div>
+    <h3>Komorní a</h3>
+    <div class="radek">
+      <button type="button" id="a4minus" aria-label="Snížit">−</button>
+      <output id="a4">440 Hz</output>
+      <button type="button" id="a4plus" aria-label="Zvýšit">+</button>
+    </div>
+    <h3>Názvy not</h3>
+    <div class="radek prepinac" id="zapis">
+      <button type="button" data-zapis="H">E A D G <b>H</b> E</button>
+      <button type="button" data-zapis="B">E A D G <b>B</b> E</button>
+    </div>
+    <button class="hotovo" value="ok">Hotovo</button>
+  </form>
+</dialog>
+
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="vidlicka" viewBox="0 0 64 64"><path d="M22 6v24a10 10 0 0 0 20 0V6h-6v24a4 4 0 0 1-8 0V6z M29 40h6v18h-6z" fill="#ffb547"/></symbol>
+</svg>
+<script type="module" src="ladicka.js"></script>
+</body>
+</html>
