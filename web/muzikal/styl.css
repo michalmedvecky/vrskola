@@ -698,3 +698,7 @@ a { color: var(--zlata); }
 .pod-brzy-karta { display: flex; align-items: center; gap: 12px; padding: 10px 12px; margin-bottom: 8px; border-radius: 14px; background: rgba(255,255,255,.05); opacity: .8; }
 .pod-brzy-karta > span { flex: none; width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; font-weight: 800; background: rgba(109, 40, 217, .4); }
 .pod-brzy-karta div { flex: 1; min-width: 0; display: flex; flex-direction: column; } .pod-brzy-karta small { opacity: .75; } .pod-brzy-karta i { font-style: normal; }
+/* stahování podcastů pro offline */
+.pod-stahni { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; margin: 12px 4px; }
+.pod-offline { color: #86efac; font-weight: 700; font-size: .92em; }
+.pod-prubeh { font-variant-numeric: tabular-nums; opacity: .8; font-size: .9em; }
