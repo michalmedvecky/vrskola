@@ -132,3 +132,4 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .hlavice { height: 46vh; }
   .hlava h1 { font-size: 24px; }
 }
+.bublina.drzi { opacity: .55; }

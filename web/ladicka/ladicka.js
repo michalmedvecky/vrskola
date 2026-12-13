@@ -1,5 +1,5 @@
 // Ladička na kytaru: mikrofon → YIN → nejbližší struna → odchylka v centech, kresba hlavice a pokyny Povol / Přitáhni.
-import { yin, zmensi, hlasitost, centy, midiNaHz, jmenoNoty, nejblizsiStruna, Vyhlazovac } from './vyska.js';
+import { zmensi, centy, midiNaHz, jmenoNoty, Detektor } from './vyska.js';
 
 // Struny od nejhlubší (6.) po nejvyšší (1.), MIDI čísla.
 const LADENI = [
@@ -30,8 +30,6 @@ const stav = {
   hz: null,
   historie: [],
   drzeni: null,
-  posledniTon: 0,
-  kandidat: null,
   ztlumitDo: 0,     // během referenčního tónu mikrofon neposloucháme
 };
 const uloz = () => localStorage.setItem(KLIC, JSON.stringify({ ladeni: stav.ladeni.id, a4: stav.a4, zapis: stav.zapis }));
@@ -129,7 +127,7 @@ function popisStruny() {
 
 // ---------- Zvuk ----------
 let ac = null, analyza = null, proud = null, surovy = null, maly = null, srAnalyzy = 0;
-const vyhlazovac = new Vyhlazovac(5);
+let detektor = new Detektor(24000);
 
 async function zapniMikrofon() {
   ac = ac || new (window.AudioContext || window.webkitAudioContext)();
@@ -146,42 +144,45 @@ async function zapniMikrofon() {
     const pul = ac.sampleRate >= 44100;
     maly = pul ? new Float32Array(analyza.fftSize / 2) : surovy;
     srAnalyzy = pul ? ac.sampleRate / 2 : ac.sampleRate;
+    detektor = new Detektor(srAnalyzy);
   }
   drzVzhuru();
 }
 
-// Referenční tón struny: drnknutí syntézou Karplus–Strong.
+// Referenční tón struny: drnknutí poskládané z harmonických přesně na frekvenci struny
+// (vyšší harmonické doznívají rychleji, jako u skutečné struny).
+const DELKA_TONU = 1.6;
 function zahrajStrunu(midi) {
   if (!ac) return;
-  const hz = midiNaHz(midi, stav.a4), sr = ac.sampleRate, delka = Math.floor(sr * 2.2);
+  const hz = midiNaHz(midi, stav.a4), sr = ac.sampleRate, delka = Math.floor(sr * DELKA_TONU);
   const buf = ac.createBuffer(1, delka, sr), d = buf.getChannelData(0);
-  const N = sr / hz, n = Math.floor(N), zlomek = N - n;
-  const smycka = new Float32Array(n + 2);
-  for (let i = 0; i < smycka.length; i++) smycka[i] = Math.random() * 2 - 1;
-  let p = 0, pred = 0;
-  for (let i = 0; i < delka; i++) {
-    const a = smycka[p], b = smycka[(p + 1) % (n + 1)];
-    const v = a * (1 - zlomek) + b * zlomek;
-    const nova = 0.996 * 0.5 * (v + pred);
-    pred = v;
-    smycka[p] = nova;
-    d[i] = a * 0.5;
-    p = (p + 1) % (n + 1);
+  const poloha = 0.2;  // drnknutí v pětině struny
+  let max = 0;
+  for (let k = 1; k <= 12; k++) {
+    const f = hz * k;
+    if (f > sr * 0.45) break;
+    const a = Math.abs(Math.sin(Math.PI * k * poloha)) / (k * (k > 1 ? 0.9 : 1));
+    const tlum = 1.5 + 1.1 * (k - 1), w = 2 * Math.PI * f / sr, faze = Math.random() * 6.28;
+    for (let i = 0; i < delka; i++) d[i] += a * Math.exp(-tlum * i / sr) * Math.sin(w * i + faze);
   }
-  const zdroj = ac.createBufferSource(), zes = ac.createGain();
+  for (let i = 0; i < delka; i++) {
+    const nabeh = Math.min(1, i / (sr * 0.004)), dobeh = Math.min(1, (delka - i) / (sr * 0.08));
+    d[i] *= nabeh * dobeh;
+    max = Math.max(max, Math.abs(d[i]));
+  }
+  for (let i = 0; i < delka; i++) d[i] *= 0.7 / max;
+  const zdroj = ac.createBufferSource();
   zdroj.buffer = buf;
-  zes.gain.setValueAtTime(0.8, ac.currentTime);
-  zes.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + 2.2);
-  zdroj.connect(zes).connect(ac.destination);
+  zdroj.connect(ac.destination);
   zdroj.start();
-  stav.ztlumitDo = performance.now() + 1800;
-  vyhlazovac.vymaz();
+  // dokud zní referenční tón, mikrofon nevyhodnocujeme (jinak by ladička ladila sama sebe)
+  stav.ztlumitDo = performance.now() + DELKA_TONU * 1000;
 }
 
 function cinknuti() {
   if (!ac) return;
   const t = ac.currentTime;
-  [[880, 0], [1318.5, 0.09]].forEach(([f, z]) => {
+  [[1760, 0], [2637, 0.09]].forEach(([f, z]) => {
     const o = ac.createOscillator(), g = ac.createGain();
     o.frequency.value = f;
     g.gain.setValueAtTime(0.0001, t + z);
@@ -190,7 +191,6 @@ function cinknuti() {
     o.connect(g).connect(ac.destination);
     o.start(t + z); o.stop(t + z + 0.4);
   });
-  stav.ztlumitDo = performance.now() + 450;
 }
 
 let zamek = null;
@@ -200,35 +200,30 @@ async function drzVzhuru() {
 
 // ---------- Měření ----------
 function zmer(ted) {
-  if (!analyza || ted < stav.ztlumitDo) return null;
-  if (analyza.simulace) return stav.simHz;
+  if (!analyza) return null;
+  if (ted < stav.ztlumitDo) { stav.byloZtlumeno = true; return null; }
+  if (stav.byloZtlumeno) { stav.byloZtlumeno = false; detektor = new Detektor(srAnalyzy || 24000); }
+  const volby = { struny: stav.ladeni.struny, a4: stav.a4, rucne: stav.auto ? null : stav.struna };
+  if (analyza.simulace) {
+    if (stav.simHz == null) return detektor.krok(new Float32Array(2048), ted, volby);
+    const b = new Float32Array(2048);
+    for (let i = 0; i < b.length; i++) b[i] = 0.1 * Math.sin(2 * Math.PI * stav.simHz * i / 24000) + 0.05 * Math.sin(4 * Math.PI * stav.simHz * i / 24000);
+    return detektor.krok(b, ted, volby);
+  }
   analyza.getFloatTimeDomainData(surovy);
-  if (hlasitost(surovy) < 0.006) return null;
   if (maly !== surovy) zmensi(surovy, maly);
-  const r = yin(maly, srAnalyzy, { minHz: 55, maxHz: 1100 });
-  return r && r.jistota > 0.8 ? r.hz : null;
+  return detektor.krok(maly, ted, volby);
 }
 
-function zpracuj(hzSurove, ted) {
-  if (hzSurove == null) {
-    if (ted - stav.posledniTon > 350) { stav.centy = null; stav.hz = null; stav.drzeni = null; vyhlazovac.vymaz(); }
-    return;
-  }
-  const hz = vyhlazovac.vloz(hzSurove);
-  stav.posledniTon = ted;
-  stav.hz = hz;
-  if (stav.auto) {
-    // hystereze: na jinou strunu přepni až po několika shodných odhadech
-    const { index } = nejblizsiStruna(hz, stav.ladeni.struny, stav.a4);
-    if (index !== stav.struna) {
-      if (stav.kandidat && stav.kandidat.index === index) stav.kandidat.n++;
-      else stav.kandidat = { index, n: 1 };
-      if (stav.kandidat.n >= 4 || stav.centy == null) { stav.struna = index; stav.kandidat = null; stav.drzeni = null; }
-    } else stav.kandidat = null;
-  }
-  const c = centy(hz, midiNaHz(stav.ladeni.struny[stav.struna], stav.a4));
-  stav.centy = stav.centy == null || Math.abs(c - stav.centy) > 40 ? c : stav.centy + (c - stav.centy) * 0.4;
+function zpracuj(r, ted) {
+  if (!r) { stav.centy = null; stav.hz = null; stav.drzeni = null; stav.cerstve = false; return; }
+  if (stav.auto && r.struna !== stav.struna) { stav.struna = r.struna; stav.drzeni = null; stav.centy = null; }
+  stav.hz = r.hz;
+  stav.cerstve = r.cerstve;
+  const c = r.centy;
+  stav.centy = stav.centy == null || Math.abs(c - stav.centy) > 40 ? c : stav.centy + (c - stav.centy) * 0.35;
 
+  if (!r.cerstve) return; // jen držíme poslední hodnotu, než tón úplně dozní
   if (Math.abs(stav.centy) <= TOLERANCE) {
     if (!stav.drzeni || stav.drzeni.index !== stav.struna) stav.drzeni = { index: stav.struna, od: ted };
     else if (ted - stav.drzeni.od > DRZET_MS && !stav.naladene.has(stav.struna)) naladeno(stav.struna);
@@ -318,6 +313,7 @@ function aktualizujUI(ted) {
     if (stav.naladene.size < 6) vyzva.textContent = analyza ? (stav.auto ? 'Zahraj kteroukoli strunu' : `Zahraj strunu ${jmeno}`) : 'Klepni na Zapnout ladičku';
   } else {
     bub.hidden = false; vyzva.hidden = true;
+    bub.classList.toggle('drzi', !stav.cerstve);
     const zaokr = Math.round(c);
     bub.style.left = xProCenty(c) + 'px';
     bub.style.setProperty('--barva', barva(c));
@@ -354,14 +350,14 @@ function vyberStrunu(i) {
   stav.struna = i;
   stav.drzeni = null;
   stav.centy = null;
-  vyhlazovac.vymaz();
+  detektor = new Detektor(srAnalyzy || 24000);
 }
 function klikNaStrunu(i) {
   if (stav.auto) { stav.auto = false; $('auto').checked = false; }
   vyberStrunu(i);
   zahrajStrunu(stav.ladeni.struny[i]);
 }
-$('auto').addEventListener('change', (e) => { stav.auto = e.target.checked; stav.kandidat = null; });
+$('auto').addEventListener('change', (e) => { stav.auto = e.target.checked; });
 $('znovu').addEventListener('click', () => { stav.naladene.clear(); stav.drzeni = null; if (!stav.auto) vyberStrunu(0); });
 
 function vykresliNastaveni() {
