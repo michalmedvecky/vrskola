@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#101521">
+<title>Poznávač akordů</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="ikona.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="ikona.svg">
+<link rel="stylesheet" href="styl.css">
+</head>
+<body>
+<div class="appka">
+  <header class="hlava">
+    <a class="zpet" href="/" aria-label="Zpět na rozcestník">‹</a>
+    <h1>Akordy<span>.</span></h1>
+    <span class="pokus">pokusná verze</span>
+    <button class="ikona-tl" id="otevritNastaveni" type="button" aria-label="Nastavení">⚙</button>
+  </header>
+  <nav class="zalozky" role="tablist">
+    <button type="button" role="tab" id="zPoznavani" aria-selected="true">Poznávání</button>
+    <button type="button" role="tab" id="zPisen" aria-selected="false">Písnička</button>
+  </nav>
+
+  <!-- Volné poznávání -->
+  <section class="panel" id="pPoznavani">
+    <div class="velky" id="velky" aria-live="polite">
+      <div class="akord" id="akord">–</div>
+      <div class="hmat-pozn" id="hmatPozn"></div>
+      <div class="jistota"><i id="jistota"></i></div>
+      <p class="vyzva" id="vyzva">Zahraj akord</p>
+    </div>
+    <div class="dvojice">
+      <figure class="diagram"><svg id="diagram" viewBox="0 0 120 150" aria-hidden="true"></svg><figcaption id="tony"></figcaption></figure>
+      <figure class="kruh"><svg id="kruh" viewBox="0 0 160 160" aria-label="Které tóny zní"></svg><figcaption>tóny, které teď zní</figcaption></figure>
+    </div>
+    <div class="historie" id="historie" aria-label="Poslední akordy"></div>
+    <p class="tip">Tip: akord nech chvilku znít. Nejlíp to funguje s telefonem do metru od kytary.</p>
+  </section>
+
+  <!-- Sledování písničky -->
+  <section class="panel" id="pPisen" hidden>
+    <div class="pisen-hlava">
+      <select id="vyberPisne" aria-label="Písnička"></select>
+      <button type="button" class="male" id="upravit">Vlastní</button>
+    </div>
+    <div class="ted-dalsi">
+      <div><small>teď</small><b id="tedAkord">–</b></div>
+      <div class="sipka">→</div>
+      <div class="dalsi"><small>další</small><b id="dalsiAkord">–</b></div>
+      <div class="slyset"><small>slyším</small><span id="slysim">–</span></div>
+    </div>
+    <div class="text-pisne" id="textPisne"></div>
+    <div class="pisen-pata">
+      <button type="button" class="male" id="odZacatku">⟲ Od začátku</button>
+      <small>Klepnutím na akord skočíš na jiné místo.</small>
+    </div>
+  </section>
+</div>
+
+<div class="start" id="start">
+  <div class="start-karta">
+    <div class="start-ikona" aria-hidden="true">🎸</div>
+    <h2>Poznávač akordů</h2>
+    <p>Poslouchá mikrofon a pozná, jaký akord hraješ. V záložce Písnička sleduje text a sám posouvá na další akord. Nic se nenahrává ani neodesílá.</p>
+    <button id="zapnout" type="button">🎤 Zapnout mikrofon</button>
+    <p class="chyba" id="chyba" hidden></p>
+  </div>
+</div>
+
+<dialog class="okno" id="nastaveni">
+  <form method="dialog">
+    <h2>Nastavení</h2>
+    <h3>Názvy akordů</h3>
+    <div class="radek prepinac" id="zapis">
+      <button type="button" data-zapis="cz">česky <b>Ami, H</b></button>
+      <button type="button" data-zapis="int">mezinárodně <b>Am, B</b></button>
+    </div>
+    <h3>Kapodastr</h3>
+    <div class="radek">
+      <button type="button" id="capoMinus" aria-label="Méně">−</button>
+      <output id="capo">bez kapodastru</output>
+      <button type="button" id="capoPlus" aria-label="Více">+</button>
+    </div>
+    <h3>Poznávat</h3>
+    <div class="radek prepinac" id="rozsah">
+      <button type="button" data-rozsah="zakladni">jen dur a moll</button>
+      <button type="button" data-rozsah="vse">i 7, maj7, sus, dim</button>
+    </div>
+    <button class="hotovo" value="ok">Hotovo</button>
+  </form>
+</dialog>
+
+<dialog class="okno" id="vlastni">
+  <form method="dialog">
+    <h2>Vlastní písnička</h2>
+    <p class="napoveda">Akordy piš do hranatých závorek přímo do textu (formát ChordPro), např. <code>[G]Skákal pes přes [C]oves</code>. První řádek může být <code>{title: Název}</code>.</p>
+    <textarea id="vlastniText" rows="12" spellcheck="false"></textarea>
+    <div class="radek">
+      <button type="button" id="vlastniZrusit">Zrušit</button>
+      <button type="button" class="hlavni" id="vlastniUlozit">Uložit a hrát</button>
+    </div>
+  </form>
+</dialog>
+
+<script type="module" src="akordy.js"></script>
+</body>
+</html>

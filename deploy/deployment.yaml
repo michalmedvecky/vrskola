@@ -110,6 +110,9 @@ spec:
             - name: ladicka
               mountPath: /usr/share/nginx/ladicka
               readOnly: true
+            - name: akordy
+              mountPath: /usr/share/nginx/akordy
+              readOnly: true
             - name: casy
               mountPath: /usr/share/nginx/casy
               readOnly: true
@@ -224,6 +227,9 @@ spec:
         - name: ladicka
           configMap:
             name: vrskola-ladicka
+        - name: akordy
+          configMap:
+            name: vrskola-akordy
         - name: casy
           configMap:
             name: vrskola-casy
