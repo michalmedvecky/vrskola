@@ -11,6 +11,7 @@ export const HLASY = {
   domKopanie: 'Teraz kocky berieš späť. Ťukni na kocku a zmizne.',
   domOprava: 'Keď sa pomýliš, ťukni na žltú šípku späť. Alebo na kocku polož prst a chvíľu ho podrž.',
   domSpat: 'Kocka je späť v batohu.',
+  domChod: 'Ťukni, kam má tvoja postavička ísť. Vylezie aj na kocky.',
   domPosun: 'Pozemok je veľký! Dvoma prstami ho môžeš posúvať a približovať.',
   domStavanie: 'Teraz kocky kladieš.',
 

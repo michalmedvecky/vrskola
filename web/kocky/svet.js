@@ -343,9 +343,18 @@ export function vytvorSvet(canvas) {
     }
     return out;
   }
+  // výška povrchu v každom stĺpci (kam sa dá postaviť postavička)
+  const povrch = new Map();
+  const vyskaPovrchu = (x, z) => povrch.get(`${Math.floor(x)},${Math.floor(z)}`) || 0;
   function prestavDom() {
     const k = new Kocky(), figy = [];
-    for (const [kl, id] of Object.entries(domKocky)) { const [x, y, z] = kl.split(',').map(Number); if (id.startsWith('f:')) figy.push([x, y, z, id]); else k.daj(x, y, z, id); }
+    povrch.clear();
+    for (const [kl, id] of Object.entries(domKocky)) {
+      const [x, y, z] = kl.split(',').map(Number);
+      if (id.startsWith('f:')) { figy.push([x, y, z, id]); continue; }
+      k.daj(x, y, z, id);
+      const c = `${x},${z}`; povrch.set(c, Math.max(povrch.get(c) || 0, y + 1));
+    }
     for (const o of domMeshe) { domSkupina.remove(o); o.dispose?.(); }
     for (const o of figurkyDom) domSkupina.remove(o);
     const pomocna = new THREE.Group();
@@ -390,11 +399,26 @@ export function vytvorSvet(canvas) {
     const hop = Math.abs(Math.sin(t / 380)) * 0.05;
     if (!animacie.size && kubko.userData.hlava) kubko.userData.hlava.position.y = 0.75 + hop;
     if (domKubko.userData.hlava) domKubko.userData.hlava.position.y = 0.75 + hop;
+    // chôdza postavičky po dedine
+    if (chodza) {
+      const p = domKubko.position, dx = chodza.x - p.x, dz = chodza.z - p.z, d = Math.hypot(dx, dz);
+      if (d < 0.08) { chodza = null; const n = domKubko.userData.nohy; if (n) n.forEach((x) => (x.position.z = 0)); }
+      else {
+        const krok = Math.min(d, 4.5 * dt);
+        p.x += dx / d * krok; p.z += dz / d * krok;
+        domKubko.rotation.y = Math.atan2(dx, dz);
+        const n = domKubko.userData.nohy; if (n) { n[0].position.z = Math.sin(t / 90) * 0.12; n[1].position.z = -n[0].position.z; }
+        if (Math.floor(t / 280) !== chodza.zvuk) { chodza.zvuk = Math.floor(t / 280); naKrok?.(); }
+      }
+    }
+    { const ciel = vyskaPovrchu(domKubko.position.x, domKubko.position.z), p = domKubko.position;
+      p.y += (ciel - p.y) * Math.min(1, dt * (ciel > p.y ? 14 : 9)); }
+    if (sleduj && kam.rezim === 'dom') { kamDom.ciel.x += (domKubko.position.x - kamDom.ciel.x) * Math.min(1, dt * 2.5); kamDom.ciel.z += (domKubko.position.z - kamDom.ciel.z) * Math.min(1, dt * 2.5); }
     nastavKameru();
     renderer.render(kam.rezim === 'dom' ? domScena : ostrov, kamera);
     poSnimke?.(dt);
   }
-  let poSnimke = null;
+  let poSnimke = null, chodza = null, sleduj = false, naKrok = null;
   velkost(); requestAnimationFrame(slucka);
 
   return {
@@ -428,6 +452,17 @@ export function vytvorSvet(canvas) {
       if (p[0] < 0 || p[2] < 0 || p[0] >= S || p[2] >= S || p[1] < 0 || p[1] >= DEDINA.vyska) return { mimo: true };
       return { poloz: p };
     },
+    // ťuknutie v režime chôdze: kam má postavička ísť (stĺpec x, z)
+    domCiel(e) {
+      const h = zasah(e, [...domMeshe, ...zakladMeshe]);
+      if (!h || h.instanceId == null) return null;
+      const [x, , z] = h.object.userData.coords[h.instanceId];
+      const c = [x, z];   // ťuknutie na stenu = vylez na ten stĺpec
+      return [Math.min(S - 1, Math.max(0, c[0])), Math.min(S - 1, Math.max(0, c[1]))];
+    },
+    chod([x, z]) { chodza = { x: x + 0.5, z: z + 0.5, zvuk: -1 }; },
+    sledujPostavu(v) { if (v && !sleduj) kamDom.vzdial = Math.min(kamDom.vzdial, 22); sleduj = v; },
+    naKrok(fn) { naKrok = fn; },
     ukazRamik(p) { if (!p) { ramik.visible = false; return; } ramik.visible = true; ramik.position.set(p[0] + 0.5, p[1] + 0.5, p[2] + 0.5); },
     otocDom(o) { kamDom.uhol += o; },
     prestavDom,

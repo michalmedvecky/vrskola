@@ -56,6 +56,7 @@ img { -webkit-user-drag: none; }
 .prepinac .nastroj { width: 72px; height: 72px; font-size: 38px; background: #c9b79a; opacity: .7; }
 .prepinac .nastroj.aktivny { background: #9fe07f; opacity: 1; box-shadow: 0 0 0 4px #fff, inset 0 -7px 0 rgba(0,0,0,.2); }
 .prepinac .nastroj.kop.aktivny { background: #ff9d7a; }
+.prepinac .nastroj.chod.aktivny { background: #8fd3ff; }
 .spat-krok { background: #ffd23f; }
 .spat-krok.prazdny { opacity: .45; }
 
