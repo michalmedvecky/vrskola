@@ -310,7 +310,6 @@ configMapGenerator:
       - web/kocky/data.js
       - web/kocky/manifest.json
       - web/kocky/ikona.svg
-      - web/kocky/README.md
   # Hlas Kockového ostrova (ElevenLabs, mp3) v niekoľkých ConfigMapách kvôli limitu 1 MiB, servíruje sa z /kocky/hlasy/.
   # Blok prepisuje nastroje/kocky-hlasy.mjs – ručne neupravovať.
   # >>> kocky-hlasy
