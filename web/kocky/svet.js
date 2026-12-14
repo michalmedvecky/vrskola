@@ -295,11 +295,17 @@ export function vytvorSvet(canvas) {
 
   // --- ovládanie dotykom: ťahanie otáča, dva prsty približujú ---
   const dotyky = new Map(); let tah = null, pinch = null;
-  let naTuk = null, naPohyb = null;
+  let naTuk = null, naPohyb = null, naDrz = null, drzCasovac = null;
   canvas.addEventListener('pointerdown', (e) => {
     canvas.setPointerCapture(e.pointerId);
     dotyky.set(e.pointerId, { x: e.clientX, y: e.clientY });
-    if (dotyky.size === 1) tah = { x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY, t: performance.now(), pohol: false };
+    clearTimeout(drzCasovac);
+    if (dotyky.size === 1) {
+      const t = tah = { x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY, t: performance.now(), pohol: false };
+      // podržanie prsta na mieste (dlhé ťuknutie)
+      const ev = { clientX: e.clientX, clientY: e.clientY };
+      drzCasovac = setTimeout(() => { if (tah === t && !t.pohol && dotyky.size === 1) { t.pohol = true; naDrz?.(ev); } }, 550);
+    }
     if (dotyky.size === 2) { const [a, b] = [...dotyky.values()]; pinch = Math.hypot(a.x - b.x, a.y - b.y); tah = null; }
   });
   canvas.addEventListener('pointermove', (e) => {
@@ -320,6 +326,7 @@ export function vytvorSvet(canvas) {
     }
   });
   const pusti = (e) => {
+    clearTimeout(drzCasovac);
     if (tah && !tah.pohol && dotyky.size === 1 && performance.now() - tah.t < 700) naTuk?.(e);
     dotyky.delete(e.pointerId); if (dotyky.size < 2) pinch = null; if (!dotyky.size) tah = null;
   };
@@ -397,6 +404,7 @@ export function vytvorSvet(canvas) {
     poSnimke(fn) { poSnimke = fn; },
     premietni,
     naTuk(fn) { naTuk = fn; },
+    naDrz(fn) { naDrz = fn; },
     naPohyb(fn) { naPohyb = fn; },
     kubko,
     async kubkoKStanici(id) {

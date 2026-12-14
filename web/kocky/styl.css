@@ -52,7 +52,12 @@ img { -webkit-user-drag: none; }
 .slot.vybrana { background: #fff; box-shadow: 0 0 0 5px #ffd23f, inset 0 -7px 0 rgba(0,0,0,.18); transform: translateY(-6px); }
 .slot.prazdny { opacity: .4; }
 .nastroj { flex: 0 0 auto; width: 84px; height: 84px; font-size: 46px; background: #9fe07f; }
-.nastroj.kopanie { background: #ff9d7a; }
+.prepinac { display: flex; gap: 6px; background: rgba(0,0,0,.25); border-radius: 18px; padding: 5px; }
+.prepinac .nastroj { width: 72px; height: 72px; font-size: 38px; background: #c9b79a; opacity: .7; }
+.prepinac .nastroj.aktivny { background: #9fe07f; opacity: 1; box-shadow: 0 0 0 4px #fff, inset 0 -7px 0 rgba(0,0,0,.2); }
+.prepinac .nastroj.kop.aktivny { background: #ff9d7a; }
+.spat-krok { background: #ffd23f; }
+.spat-krok.prazdny { opacity: .45; }
 
 /* prekryvy (stanica, odmena, rodičia, úvod) */
 .prekryv { position: fixed; inset: 0; z-index: 10; }

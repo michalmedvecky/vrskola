@@ -8,7 +8,9 @@ export const HLASY = {
   domIntro: 'Toto je tvoj pozemok. Postav si tu dom z kociek, ktoré získaš na ostrove.',
   domPoloz: 'Vyber si kocku dole a ťukni, kam ju chceš položiť.',
   domDosli: 'Tieto kocky ti už došli. Nové získaš na ostrove.',
-  domKopanie: 'Teraz kocky berieš späť.',
+  domKopanie: 'Teraz kocky berieš späť. Ťukni na kocku a zmizne.',
+  domOprava: 'Keď sa pomýliš, ťukni na žltú šípku späť. Alebo na kocku polož prst a chvíľu ho podrž.',
+  domSpat: 'Kocka je späť v batohu.',
   domStavanie: 'Teraz kocky kladieš.',
 
   stavbaIntro: 'Vitaj na stavenisku! Budeme stavať z kociek.',
