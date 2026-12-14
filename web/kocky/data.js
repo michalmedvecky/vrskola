@@ -76,3 +76,36 @@ export const ODMENY = {
   pismenka: ['drevo', 'listie', 'piesok', 'dosky'],
   cesta: ['vlnaCervena', 'vlnaModra', 'vlnaZlta', 'vlnaZelena'],
 };
+
+// ---------- Kocková hora ----------
+// Písmenková žila: krátke slová na čítanie (3–5 písmen, bez dĺžňov a mäkčeňov). Obrázok pomáha, keď ešte nečíta.
+export const CITANIE = [
+  { id: 'dom', slovo: 'DOM', obr: '🏠' }, { id: 'pes', slovo: 'PES', obr: '🐶' }, { id: 'lev', slovo: 'LEV', obr: '🦁' },
+  { id: 'nos', slovo: 'NOS', obr: '👃' }, { id: 'oko', slovo: 'OKO', obr: '👁️' }, { id: 'had', slovo: 'HAD', obr: '🐍' },
+  { id: 'syr', slovo: 'SYR', obr: '🧀' }, { id: 'med', slovo: 'MED', obr: '🍯' }, { id: 'les', slovo: 'LES', obr: '🌲' },
+  { id: 'zub', slovo: 'ZUB', obr: '🦷' }, { id: 'luk', slovo: 'LUK', obr: '🏹' }, { id: 'bus', slovo: 'BUS', obr: '🚌' },
+  { id: 'auto', slovo: 'AUTO', obr: '🚗' }, { id: 'sova', slovo: 'SOVA', obr: '🦉' }, { id: 'ryba', slovo: 'RYBA', obr: '🐟' },
+  { id: 'noha', slovo: 'NOHA', obr: '🦵' }, { id: 'ucho', slovo: 'UCHO', obr: '👂' }, { id: 'vlak', slovo: 'VLAK', obr: '🚂' },
+  { id: 'mama', slovo: 'MAMA', obr: '👩' }, { id: 'tato', slovo: 'TATO', obr: '👨' }, { id: 'koza', slovo: 'KOZA', obr: '🐐' },
+  { id: 'kolo', slovo: 'KOLO', obr: '🚲' }, { id: 'ruka', slovo: 'RUKA', obr: '✋' }, { id: 'voda', slovo: 'VODA', obr: '💧' },
+  { id: 'list', slovo: 'LIST', obr: '🍃' }, { id: 'most', slovo: 'MOST', obr: '🌉' }, { id: 'mapa', slovo: 'MAPA', obr: '🗺️' },
+  { id: 'slon', slovo: 'SLON', obr: '🐘' }, { id: 'ovca', slovo: 'OVCA', obr: '🐑' },
+  { id: 'lopta', slovo: 'LOPTA', obr: '⚽' }, { id: 'krava', slovo: 'KRAVA', obr: '🐄' }, { id: 'torta', slovo: 'TORTA', obr: '🎂' },
+  { id: 'robot', slovo: 'ROBOT', obr: '🤖' }, { id: 'oblak', slovo: 'OBLAK', obr: '☁️' }, { id: 'bubon', slovo: 'BUBON', obr: '🥁' },
+];
+// Ako hlas číta písmeno pri hláskovaní slova.
+export const NAZVY_PISMEN = {
+  A: 'á', B: 'bé', C: 'cé', D: 'dé', E: 'é', H: 'há', I: 'í', J: 'jé', K: 'ká', L: 'el', M: 'em', N: 'en', O: 'ó',
+  P: 'pé', R: 'er', S: 'es', T: 'té', U: 'ú', V: 'vé', Y: 'ypsilon', Z: 'zet',
+};
+
+Object.assign(ODMENY, {
+  pocty: ['zlato', 'kamen', 'tehla', 'dosky'],
+  zila: ['diamant', 'zlato', 'diamant', 'kamen'],
+  slova: ['dosky', 'drevo', 'listie', 'sklo'],
+  rady: ['vlnaCervena', 'vlnaModra', 'vlnaZlta', 'vlnaZelena', 'vlnaBiela'],
+  bludisko: ['kamen', 'zlato', 'diamant', 'sklo'],
+  hodiny: ['sklo', 'zlato', 'tehla', 'dosky'],
+  eura: ['zlato', 'zlato', 'piesok', 'kamen'],
+  tvary: ['vlnaModra', 'vlnaCervena', 'sklo', 'tehla'],
+});

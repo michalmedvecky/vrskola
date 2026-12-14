@@ -1,11 +1,14 @@
 // Kockový ostrov – hlavná slučka: ostrov → stanica (5 úloh) → odmena v kockách → stavanie vlastného domu.
 import { vytvorSvet, STANICE, POZEMOK } from './svet.js';
-import { hrajKolo, kubkoSVG, h, zatras, MAX_UROVEN, nastavPostavu2D } from './stanice.js';
+import { hrajKolo, kubkoSVG, h, zatras, MAX_UROVEN, nastavPostavu2D, nastavKreslenie, maxUroven } from './stanice.js';
+import { HORA } from './hora.js';
+import { nastavLampas } from './bludisko.js';
+import { VYBAVA, VYBAVA_ID, urovneVybavy, vykony, postavaSVGsVybavou, ukazSatnik, ukazNovuVec } from './vybava.js';
 import { POSTAVY, POSTAVY_ID, FIGURKY, ZVIERATA, figurkaIkona, postavaSVG } from './postavy.js';
-import { kockaURL, STAVEBNE, MATERIALY } from './textury.js';
+import { kockaURL, texturaURL, STAVEBNE, MATERIALY } from './textury.js';
 import { ODMENY } from './data.js';
 import { zvuk, povedz, odomkni, nastavTicho, ztlmene, umlkni, prednacitaj } from './zvuk.js';
-import { migruj, batoh, pridaj, nastavUroven } from './stav.js';
+import { migruj, batoh, pridaj, nastavUroven, zariadenie } from './stav.js';
 import * as sync from './sync.js';
 
 const KLUC = 'kocky-v1';
@@ -20,13 +23,43 @@ const uloz = () => { kocky = batoh(stav); ulozLokalne(); sync.odesli(); };
 const $ = (id) => document.getElementById(id);
 const svet = vytvorSvet($('svet'));
 svet.nastavDom(stav.dom);
+const JE_HORA = new Set(HORA.map((p) => p.id));
+
+// ---------- výbava (kto čo nosí) ----------
+function aplikujVybavu() {
+  const urovne = urovneVybavy(stav), fig = {};
+  for (const [k, v] of Object.entries(stav.oblek || {})) if (k !== 'hrac') fig[k] = v;
+  svet.nastavVybavu({ hrac: stav.oblek?.hrac || [], fig, urovne });
+  nastavLampas(urovne.lampas);
+}
+nastavKreslenie((id, cls) => postavaSVGsVybavou(id, stav.oblek?.hrac || [], urovneVybavy(stav), cls));
+// výkony v hore (počítadlá pre výbavu); ukladajú sa po zariadeniach
+function vykon(k) {
+  const v = ((stav.vykon ||= {})[zariadenie] ||= {});
+  if (k === 'pocty_ok') { v.pocty_teraz = (v.pocty_teraz || 0) + 1; v.pocty_seria = Math.max(v.pocty_seria || 0, v.pocty_teraz); }
+  else if (k === 'pocty_zle') v.pocty_teraz = 0;
+  else v[k] = (v[k] || 0) + 1;
+  ulozLokalne();
+}
+const dnes = () => new Date().toLocaleDateString('sv-SE');
+// nové veci (alebo vyšší stupeň), ktoré dieťa ešte nevidelo → oslava a hneď si ich oblečie
+async function oslavNoveVeci() {
+  const urovne = urovneVybavy(stav), nove = [];
+  for (const id of VYBAVA_ID) if (urovne[id] > (stav.videl['v:' + id] || 0)) { nove.push([id, urovne[id]]); stav.videl['v:' + id] = urovne[id]; }
+  if (!nove.length) return;
+  const hrac = (stav.oblek.hrac ||= []);
+  for (const [id] of nove) if (!hrac.includes(id)) hrac.push(id);
+  stav.oblekZmena = Date.now();
+  uloz(); aplikujVybavu();
+  for (const [id, t] of nove) await ukazNovuVec($('nova-vec'), id, t, kubkoSVG('nova-vec-svg'));
+}
 
 // ---------- ostrov ----------
 const znacky = {};
 for (const [id, s] of Object.entries(STANICE)) {
   if (id === 'dom') continue;
   const b = h('button', 'znacka ' + id, { 'aria-label': id }, h('span', 'ikona', {}, s.ikona), h('span', 'hviezdy'));
-  b.addEventListener('click', () => chodNaStanicu(id));
+  b.addEventListener('click', () => (id === 'hora' ? chodNaHoru() : chodNaStanicu(id)));
   $('znacky').append(b);
   znacky[id] = b;
 }
@@ -46,7 +79,7 @@ svet.poSnimke(() => {
   for (const [id, b] of Object.entries(znacky)) {
     const s = STANICE[id];
     const p = id === 'dom' ? svet.premietni(POZEMOK.x + POZEMOK.velkost / 2, POZEMOK.y + 7, POZEMOK.z + POZEMOK.velkost / 2)
-      : svet.premietni(s.x + 0.5, id === 'bana' ? 7.5 : 6.5, s.z + 0.5);
+      : svet.premietni(s.x + 0.5, id === 'bana' ? 7.5 : id === 'hora' ? 15 : 6.5, s.z + 0.5);
     b.style.transform = `translate(${p.x}px, ${p.y}px) translate(-50%, -100%)`;
     b.style.visibility = p.vidno ? 'visible' : 'hidden';
   }
@@ -55,7 +88,7 @@ svet.poSnimke(() => {
 let zaneprazdneny = false;
 function ukazOstrov() {
   svet.rezim('ostrov'); svet.pozastav(false);
-  $('ostrov-ui').hidden = false; $('dom-ui').hidden = true; $('stanica').hidden = true; $('odmena').hidden = true;
+  $('ostrov-ui').hidden = false; $('dom-ui').hidden = true; $('stanica').hidden = true; $('odmena').hidden = true; $('hora').hidden = true;
   kreslHviezdy();
   zaneprazdneny = false;
 }
@@ -70,16 +103,19 @@ async function chodNaStanicu(id) {
 }
 
 async function hrajStanicu(id) {
-  $('ostrov-ui').hidden = true; $('odmena').hidden = true;
+  const hora = JE_HORA.has(id);
+  $('ostrov-ui').hidden = true; $('odmena').hidden = true; $('hora').hidden = true;
   const el = $('stanica'); el.hidden = false;
   svet.pozastav(true);
   const prvyRaz = !stav.videl[id];
   stav.videl[id] = true; uloz();
   const uroven = stav.uroven[id] || 1;
   const info = {};
-  const chyby = await hrajKolo(id, uroven, el, { prvyRaz, info });
+  if (hora) nastavLampas(urovneVybavy(stav).lampas);
+  const chyby = await hrajKolo(id, uroven, el, { prvyRaz, info, vykon, trieda: hora ? 'hora-poschodie' : '' });
   el.hidden = true;
-  if (chyby == null) { ukazOstrov(); povedz('kam'); return; }
+  if (chyby == null) { uloz(); if (hora) { ukazHoru(); povedz('horaKam'); } else { ukazOstrov(); povedz('kam'); } return; }
+  if (hora) stav.dni[dnes()] = 1;
   // odmena
   stav.kola[id] = (stav.kola[id] || 0) + 1;
   const ziskane = [];
@@ -88,18 +124,20 @@ async function hrajStanicu(id) {
   const figurka = id === 'cesta' && info.zviera ? info.zviera : FIGURKY[Math.floor(Math.random() * FIGURKY.length)];
   pridaj(stav, 'f:' + figurka);
   let novaUroven = false;
-  if (chyby <= 1 && uroven < MAX_UROVEN) { nastavUroven(stav, id, uroven + 1); novaUroven = true; }
+  if (chyby <= 1 && uroven < maxUroven(id)) { nastavUroven(stav, id, uroven + 1); novaUroven = true; }
   uloz();
+  await oslavNoveVeci();
   ukazOdmenu(id, ziskane, novaUroven, figurka);
 }
 
 function ukazOdmenu(id, ziskane, novaUroven, figurka) {
   const el = $('odmena');
   const kocky = h('div', 'odmena-kocky', {}, ziskane.map((m, i) => { const k = h('img', 'kocka', { src: kockaURL(m), alt: MATERIALY[m].nazov }); k.style.animationDelay = `${0.3 + i * 0.25}s`; return k; }));
-  const ostrov = h('button', 'tl-velke', { 'aria-label': 'Na ostrov' }, '🏝️');
+  const hora = JE_HORA.has(id);
+  const ostrov = h('button', 'tl-velke', { 'aria-label': hora ? 'Do hory' : 'Na ostrov' }, hora ? '⛰️' : '🏝️');
   const znova = h('button', 'tl-velke', { 'aria-label': 'Ešte raz' }, '🔁');
   const dom = h('button', 'tl-velke hlavne', { 'aria-label': 'Stavať dom' }, '🏠');
-  ostrov.addEventListener('click', () => { umlkni(); ukazOstrov(); povedz('kam'); });
+  ostrov.addEventListener('click', () => { umlkni(); if (hora) { ukazHoru(); povedz('horaKam'); } else { ukazOstrov(); povedz('kam'); } });
   znova.addEventListener('click', () => { umlkni(); hrajStanicu(id); });
   dom.addEventListener('click', () => { umlkni(); ukazDom(); });
   el.replaceChildren(h('div', 'odmena-obsah', {},
@@ -107,12 +145,56 @@ function ukazOdmenu(id, ziskane, novaUroven, figurka) {
     h('div', 'truhla-velka', {}, '🎁'),
     kocky,
     h('div', 'odmena-figurka', {}, figurkaIkona(figurka, 'odmena-fig')),
-    novaUroven ? h('div', 'nova-uroven', {}, '⭐'.repeat(stav.uroven[id])) : null,
+    novaUroven ? h('div', 'nova-uroven', {}, stav.uroven[id] > 5 ? '⭐×' + stav.uroven[id] : '⭐'.repeat(stav.uroven[id])) : null,
     h('div', 'odmena-tl', {}, ostrov, znova, dom)));
   el.hidden = false;
   zvuk.fanfara();
   ziskane.forEach((_, i) => setTimeout(() => zvuk.cink(), 300 + i * 250));
   povedz(novaUroven ? ['kolo', 'figurkaOdmena', 'levelUp'] : ['kolo', 'figurkaOdmena']);
+}
+
+// ---------- Kocková hora: rez horou s poschodiami ----------
+async function chodNaHoru() {
+  if (zaneprazdneny) return;
+  zaneprazdneny = true; zvuk.klik(); umlkni();
+  znacky.hora.classList.add('stlacena');
+  await svet.kubkoKStanici('hora');
+  znacky.hora.classList.remove('stlacena');
+  zaneprazdneny = false;
+  ukazHoru();
+  if (!stav.videl.hora) { stav.videl.hora = true; uloz(); povedz('horaIntro'); } else povedz('horaKam');
+}
+function otvorSatnik(kto, spat) {
+  ukazSatnik($('satnik'), stav, kto, spat);
+}
+function satnikHraca(spat) {
+  otvorSatnik({ postava, veci: [...(stav.oblek.hrac || [])], nastav: (v) => { stav.oblek.hrac = v; stav.oblekZmena = Date.now(); uloz(); aplikujVybavu(); } }, spat);
+}
+function ukazHoru() {
+  svet.pozastav(true);
+  for (const id of ['ostrov-ui', 'dom-ui', 'stanica', 'odmena']) $(id).hidden = true;
+  const el = $('hora');
+  const poschodia = HORA.map((p, i) => {
+    const u = stav.uroven[p.id] || 1, max = maxUroven(p.id);
+    const b = h('button', 'poschodie', { 'aria-label': p.nazov, 'data-id': p.id },
+      h('span', 'poschodie-ikona', {}, p.ikona),
+      h('span', 'poschodie-hviezdy' + (max > 5 ? ' vela' : ''), {}, '⭐'.repeat(u)));
+    b.style.setProperty('--i', i);
+    b.addEventListener('click', () => { zvuk.klik(); umlkni(); hrajStanicu(p.id); });
+    return b;
+  });
+  const spat = h('button', 'tl-kruh', { 'aria-label': 'Späť na ostrov' }, '🏝️');
+  spat.addEventListener('click', () => { umlkni(); ukazOstrov(); povedz('kam'); });
+  const satnik = h('button', 'tl-kruh satnik-tl', { 'aria-label': 'Výbava' }, kubkoSVG('satnik-tl-svg'), h('b', '', {}, '🛡️'));
+  satnik.addEventListener('click', () => { zvuk.klik(); satnikHraca(() => ukazHoru()); });
+  el.replaceChildren(h('div', 'hora-obal', {},
+    h('div', 'hora-kopec', {}, h('div', 'hora-sneh')),
+    h('div', 'hora-poschodia', {}, poschodia),
+    h('div', 'hora-banik', {}, kubkoSVG('hora-banik-svg')),
+    h('div', 'roh vlavo-hore', {}, spat),
+    h('div', 'roh vpravo-hore', {}, satnik)));
+  el.style.setProperty('--kamen', `url(${texturaURL('kamen')})`); el.style.setProperty('--sneh', `url(${texturaURL('vlnaBiela')})`); el.style.setProperty('--dosky', `url(${texturaURL('dosky')})`);
+  el.hidden = false;
 }
 
 // ---------- dom ----------
@@ -139,6 +221,7 @@ function kreslNastroj() {
   $('rezim-klad').classList.toggle('aktivny', !kopanie && !chodenie); $('rezim-kop').classList.toggle('aktivny', kopanie && !chodenie);
   $('rezim-chod').classList.toggle('aktivny', chodenie);
   svet.sledujPostavu(chodenie);
+  if (!chodenie && svet.chodec) svet.zvolChodca(null);
   $('spat-krok').classList.toggle('prazdny', !historia.length);
 }
 // posledné položené kocky (na tlačidlo späť)
@@ -153,6 +236,7 @@ function zoberKocku(k, zvukom = true) {
 }
 
 function ukazDom() {
+  $('hora').hidden = true; vypniOci(); svet.zvolChodca(null);
   $('ostrov-ui').hidden = true; $('odmena').hidden = true; $('stanica').hidden = true; $('dom-ui').hidden = false;
   svet.rezim('dom'); svet.pozastav(false);
   kopanie = false; chodenie = false; historia.length = 0; kreslListu(); kreslNastroj();
@@ -170,8 +254,16 @@ async function chodDomov() {
 }
 
 svet.naTuk((e) => {
-  if ($('dom-ui').hidden) return;
-  if (chodenie) { const c = svet.domCiel(e); if (c) { svet.chod(c); zvuk.klik(); } return; }
+  if ($('dom-ui').hidden || svet.fpvZapnute) return;
+  if (chodenie) {
+    // ťuknutie na figúrku (alebo na seba) = s ňou budem chodiť
+    const v = svet.domVyberChodca(e);
+    if (v) { svet.zvolChodca(v.hrac ? null : v.kluc); zvuk.cink(); kreslNastroj(); return; }
+    const c = svet.domCiel(e);
+    if (!c) return;
+    if (svet.chodec && stav.dom[`${c[0]},${svet.vyska(c[0], c[1])},${c[1]}`]) { zvuk.zle(); return; }
+    svet.chod(c); zvuk.klik(); return;
+  }
   const z = svet.domZasah(e, kopanie);
   if (!z || z.mimo) { if (z?.mimo) zvuk.zle(); return; }
   if (z.zober) { zoberKocku(z.zober.join(',')); return; }
@@ -184,17 +276,96 @@ svet.naTuk((e) => {
 });
 // podržať prst na kocke = zobrať ju (v ktoromkoľvek režime)
 svet.naDrz((e) => {
-  if ($('dom-ui').hidden) return;
+  if ($('dom-ui').hidden || svet.fpvZapnute) return;
   const z = svet.domZasah(e, true);
   if (z?.zober && zoberKocku(z.zober.join(','))) { navigator.vibrate?.(40); povedz('domSpat'); }
 });
 svet.naPohyb((e) => {
-  if ($('dom-ui').hidden || e.pointerType !== 'mouse') return;
+  if ($('dom-ui').hidden || e.pointerType !== 'mouse' || svet.fpvZapnute) return;
   const z = svet.domZasah(e, kopanie);
   svet.ukazRamik(z?.poloz || z?.zober || null);
 });
 
-$('rezim-chod').addEventListener('click', () => { chodenie = true; zvuk.klik(); kreslNastroj(); kreslListu(); povedz('domChod'); });
+$('rezim-chod').addEventListener('click', () => {
+  chodenie = true; zvuk.klik(); kreslNastroj(); kreslListu();
+  const maFigurky = Object.values(stav.dom).some((m) => m.startsWith('f:'));
+  povedz(maFigurky && (stav.videl.vyberChodca || 0) < 3 ? ['domChod', 'domVyber'] : 'domChod');
+  if (maFigurky) stav.videl.vyberChodca = (stav.videl.vyberChodca || 0) + 1;
+});
+// ---------- pohľad vlastnými očami: prechádzka po dedine ----------
+const klavesy = new Set();
+let ociSlucka = 0;
+function zapniOci() {
+  if (svet.fpvZapnute) return;
+  umlkni(); zvuk.klik();
+  svet.fpv(true);
+  $('dom-ui').classList.add('fpv'); $('fpv-ui').hidden = false;
+  povedz((stav.videl.oci || 0) < 3 ? 'domOci' : 'domOciZ');
+  stav.videl.oci = (stav.videl.oci || 0) + 1; uloz();
+  // klávesnica: W/S/šípky hore-dole idú, A/D úkrok, šípky vľavo-vpravo otáčajú, medzera skok
+  const krok = () => {
+    if (!svet.fpvZapnute) return;
+    const k = (a) => a.some((x) => klavesy.has(x));
+    svet.fpvKlavesy((k(['d', 'D']) ? 1 : 0) - (k(['a', 'A']) ? 1 : 0), (k(['w', 'W', 'ArrowUp']) ? 1 : 0) - (k(['s', 'S', 'ArrowDown']) ? 1 : 0));
+    const ot = (k(['ArrowRight', 'e', 'E']) ? 1 : 0) - (k(['ArrowLeft', 'q', 'Q']) ? 1 : 0);
+    if (ot) svet.fpvOtoc(ot * 0.045, 0);
+    ociSlucka = requestAnimationFrame(krok);
+  };
+  ociSlucka = requestAnimationFrame(krok);
+}
+function vypniOci() {
+  if (!svet.fpvZapnute) return;
+  cancelAnimationFrame(ociSlucka); klavesy.clear();
+  svet.fpvPohyb(0, 0); svet.fpvKlavesy(0, 0);
+  svet.fpv(false);
+  $('dom-ui').classList.remove('fpv'); $('fpv-ui').hidden = true;
+  pakaDoStredu();
+}
+$('rezim-oci').addEventListener('click', zapniOci);
+$('fpv-von').addEventListener('click', () => { zvuk.klik(); vypniOci(); chodenie = true; kreslNastroj(); });
+$('fpv-skok').addEventListener('pointerdown', (e) => { e.preventDefault(); svet.fpvSkok(); });
+window.addEventListener('keydown', (e) => {
+  if (!svet.fpvZapnute) return;
+  if (e.key === ' ') { svet.fpvSkok(); e.preventDefault(); return; }
+  if (e.key === 'Escape') { vypniOci(); chodenie = true; kreslNastroj(); return; }
+  klavesy.add(e.key); if (e.key.startsWith('Arrow')) e.preventDefault();
+});
+window.addEventListener('keyup', (e) => klavesy.delete(e.key));
+window.addEventListener('blur', () => klavesy.clear());
+// joystick pod ľavým palcom
+const joy = $('fpv-joy'), paka = joy.querySelector('.fpv-paka');
+let joyPrst = null;
+function pakaDoStredu() { joyPrst = null; paka.style.transform = ''; svet.fpvPohyb(0, 0); }
+function joyPohyb(e) {
+  const r = joy.getBoundingClientRect(), R = r.width / 2;
+  let dx = e.clientX - (r.left + R), dy = e.clientY - (r.top + R);
+  const d = Math.hypot(dx, dy); if (d > R) { dx *= R / d; dy *= R / d; }
+  paka.style.transform = `translate(${dx}px, ${dy}px)`;
+  svet.fpvPohyb(dx / R, -dy / R);
+}
+joy.addEventListener('pointerdown', (e) => { e.preventDefault(); joy.setPointerCapture(e.pointerId); joyPrst = e.pointerId; joyPohyb(e); });
+joy.addEventListener('pointermove', (e) => { if (e.pointerId === joyPrst) joyPohyb(e); });
+for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) joy.addEventListener(ev, (e) => { if (e.pointerId === joyPrst) pakaDoStredu(); });
+
+// figúrka došla na nové miesto → presuň ju v dome (aj s výbavou)
+svet.naPresun((stary, novy) => {
+  const m = stav.dom[stary];
+  if (!m || stav.dom[novy]) return false;
+  delete stav.dom[stary]; stav.dom[novy] = m; stav.domZmena = Date.now();
+  if (stav.oblek[stary]) { stav.oblek[novy] = stav.oblek[stary]; delete stav.oblek[stary]; stav.oblekZmena = Date.now(); }
+  const i = historia.indexOf(stary); if (i >= 0) historia[i] = novy;
+  uloz(); aplikujVybavu(); svet.nastavDom(stav.dom); kreslListu();
+  return true;
+});
+// šatník v dedine: oblieka toho, kto práve chodí (seba alebo figúrku postavičky)
+$('tl-satnik').addEventListener('click', () => {
+  zvuk.klik();
+  const k = chodenie ? svet.chodec : null, m = k && stav.dom[k];
+  const id = m && m.startsWith('f:') ? m.slice(2) : null;
+  if (k && !POSTAVY[id]) { zatras($('tl-satnik')); povedz('vybavaLenPostavy'); return; }
+  if (!k) { satnikHraca(); return; }
+  otvorSatnik({ postava: id, veci: [...(stav.oblek[k] || [])], nastav: (v) => { if (v.length) stav.oblek[k] = v; else delete stav.oblek[k]; stav.oblekZmena = Date.now(); uloz(); aplikujVybavu(); } });
+});
 svet.naKrok(() => zvuk.krok());
 $('rezim-klad').addEventListener('click', () => { kopanie = false; chodenie = false; zvuk.klik(); kreslNastroj(); kreslListu(); povedz('domStavanie'); });
 $('rezim-kop').addEventListener('click', () => { kopanie = true; chodenie = false; zvuk.klik(); kreslNastroj(); kreslListu(); povedz('domKopanie'); });
@@ -203,7 +374,7 @@ $('spat-krok').addEventListener('click', () => {
   if (!historia.length) { zatras($('spat-krok')); return; }
   zoberKocku(historia.at(-1)); povedz('domSpat');
 });
-$('dom-spat').addEventListener('click', () => { umlkni(); ukazOstrov(); povedz('kam'); });
+$('dom-spat').addEventListener('click', () => { umlkni(); vypniOci(); ukazOstrov(); povedz('kam'); });
 $('dom-otoc-l').addEventListener('click', () => { svet.otocDom(-Math.PI / 4); zvuk.klik(); });
 $('dom-otoc-p').addEventListener('click', () => { svet.otocDom(Math.PI / 4); zvuk.klik(); });
 $('tl-dom').addEventListener('click', () => chodDomov());
@@ -217,14 +388,15 @@ kreslZvuk();
 let drz = null;
 $('tl-rodic').addEventListener('pointerdown', () => { $('tl-rodic').classList.add('drzi'); drz = setTimeout(ukazRodicom, 1500); });
 for (const ev of ['pointerup', 'pointerleave', 'pointercancel']) $('tl-rodic').addEventListener(ev, () => { clearTimeout(drz); $('tl-rodic').classList.remove('drzi'); });
-const NAZVY = { stavba: '🧱 Stavenisko (počty, farby, vzory, obrázky)', bana: '⛏️ Baňa (počítanie, porovnávanie, + a −)', pismenka: '🔤 Písmenká (prvá hláska)', cesta: '🐑 Cestička (smery, plánovanie)' };
+const NAZVY = { stavba: '🧱 Stavenisko (počty, farby, vzory, obrázky)', bana: '⛏️ Baňa (počítanie, porovnávanie, + a −)', pismenka: '🔤 Písmenká (prvá hláska)', cesta: '🐑 Cestička (smery, plánovanie)',
+  ...Object.fromEntries(HORA.map((p) => [p.id, `⛰️ ${p.ikona} ${p.nazov} (${p.popis})`])) };
 function ukazRodicom() {
   const el = $('rodic-panel');
   const riadky = Object.entries(NAZVY).map(([id, nazov]) => {
-    const u = h('b', '', {}, String(stav.uroven[id]));
+    const u = h('b', '', {}, String(stav.uroven[id] || 1));
     const minus = h('button', '', {}, '−'), plus = h('button', '', {}, '+');
-    minus.onclick = () => { nastavUroven(stav, id, Math.max(1, stav.uroven[id] - 1)); u.textContent = stav.uroven[id]; uloz(); };
-    plus.onclick = () => { nastavUroven(stav, id, Math.min(MAX_UROVEN, stav.uroven[id] + 1)); u.textContent = stav.uroven[id]; uloz(); };
+    minus.onclick = () => { nastavUroven(stav, id, Math.max(1, (stav.uroven[id] || 1) - 1)); u.textContent = stav.uroven[id]; uloz(); };
+    plus.onclick = () => { nastavUroven(stav, id, Math.min(maxUroven(id), (stav.uroven[id] || 1) + 1)); u.textContent = stav.uroven[id]; uloz(); };
     return h('div', 'riadok', {}, h('span', '', {}, nazov), h('span', 'kola', {}, `kôl: ${stav.kola[id] || 0}`), h('span', 'uroven', {}, minus, u, plus));
   });
   const darcek = h('button', 'tl-text', {}, 'Pridať 10 kociek z každého druhu');
@@ -239,9 +411,23 @@ function ukazRodicom() {
     h('p', '', {}, 'Úroveň (1–5) sa sama zvýši po kole s najviac jednou chybou. Tu ju môžete upraviť.'),
     ...riadky,
     h('p', '', {}, `Postavených kociek v dome: ${Object.keys(stav.dom).length}`),
+    panelVybava(),
     panelSync(),
     h('div', 'tlacidla', {}, darcek, zmaz, zavri)));
   el.hidden = false;
+}
+
+function panelVybava() {
+  const urovne = urovneVybavy(stav), s = vykony(stav);
+  const STUPNE = ['ešte nemá', 'železná', 'zlatá', 'diamantová'];
+  return h('div', 'sync', {},
+    h('h3', '', {}, 'Výbava za výkony v hore'),
+    h('p', '', {}, 'Každá vec má tri stupne. Dieťa ju dostane za mimoriadny výkon, nedá sa stratiť.'),
+    ...VYBAVA.map((v) => {
+      const t = urovne[v.id], dalsi = v.prahy[t];
+      const stav2 = v.kluc === 'vsetko' ? '' : ` – ${[v.kluc].flat().reduce((a, k) => a + (s[k] || 0), 0)}${dalsi ? ' / ' + dalsi : ''} ${v.ako}`;
+      return h('div', 'riadok', {}, h('span', '', {}, `${t ? v.nazvy[t - 1] : v.nazvy[0].split(' ').pop() + ' (' + STUPNE[0] + ')'}${v.kluc === 'vsetko' ? ' – ' + v.ako : stav2}`));
+    }));
 }
 
 // ---------- viac zariadení: ten istý ostrov cez kód ----------
@@ -274,7 +460,7 @@ let kresliSync = () => {};
 // zmena prišla zo servera (alebo zlúčenie): prevezmi ju a prekresli
 function prevezmi(novy) {
   stav = migruj(novy); kocky = batoh(stav); ulozLokalne();
-  svet.nastavDom(stav.dom); kreslHviezdy();
+  svet.nastavDom(stav.dom); kreslHviezdy(); aplikujVybavu();
   if (!$('dom-ui').hidden) { kreslListu(); kreslNastroj(); }
 }
 sync.spust(() => stav, prevezmi, (st) => kresliSync(st));
@@ -304,5 +490,7 @@ $('hraj').addEventListener('click', () => {
   if (!stav.videl.ahoj) { stav.videl.ahoj = true; uloz(); povedz('ahoj'); } else povedz('kam');
 });
 setTimeout(() => { if (!$('uvod').hidden) povedz('vyberPostavu'); }, 600);
+aplikujVybavu();
+if (window.__kockyTest) Object.assign(window.__kockyTest, { svet, stav: () => stav });
 svet.pozastav(false);
 kreslHviezdy();

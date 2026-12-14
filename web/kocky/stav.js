@@ -2,7 +2,7 @@
 //
 // Kocky v batohu sa neukladajú priamo: počítajú sa ako „všetky získané“ mínus „položené v dome“.
 // Získané sa vedú zvlášť pre každé zariadenie (zisk[zariadenie][materiál]), takže pri zlúčení stačí maximum
-// pre každé zariadenie a nič sa nestratí ani nezdvojí. Dom vyhráva novšia zmena, úroveň každej stanice tiež (pri rovnakom čase vyššia), kolá a „videl“ maximum.
+// pre každé zariadenie a nič sa nestratí ani nezdvojí. Dom (aj kto čo nosí z výbavy) vyhráva novšia zmena, výkony z hory sa vedú po zariadeniach ako zisk, úroveň každej stanice tiež (pri rovnakom čase vyššia), kolá a „videl“ maximum.
 
 export const ZACIATOK = { trava: 10, dosky: 12, tehla: 6, sklo: 4, drevo: 4 };
 export const STANICE_ID = ['stavba', 'bana', 'pismenka', 'cesta'];
@@ -17,7 +17,8 @@ export const zariadenie = (() => {
 
 export function novyStav() {
   return { verzia: 2, uroven: Object.fromEntries(STANICE_ID.map((s) => [s, 1])), urovenCas: {}, kola: {}, videl: {},
-    dom: {}, domZmena: 0, pozemok: POZEMOK, zisk: { zaciatok: { ...ZACIATOK } } };
+    dom: {}, domZmena: 0, pozemok: POZEMOK, zisk: { zaciatok: { ...ZACIATOK } },
+    vykon: {}, dni: {}, oblek: {}, oblekZmena: 0 };
 }
 // Veľkosť pozemku dediny (96×96). Starší ostrov mal 10×10: dom sa posunie do stredu nového pozemku.
 export const POZEMOK = 96;
@@ -66,13 +67,17 @@ export function sluc(a, b) {
     uroven[id] = ta === tb ? Math.max(a.uroven[id] || 1, b.uroven[id] || 1) : (tb > ta ? b.uroven[id] : a.uroven[id]) || 1;
     if (Math.max(ta, tb)) urovenCas[id] = Math.max(ta, tb);
   }
-  const zisk = {};
+  const zisk = {}, vykon = {};
   for (const d of [...new Set([...Object.keys(a.zisk), ...Object.keys(b.zisk)])].sort()) zisk[d] = maxMapa(a.zisk[d], b.zisk[d]);
+  for (const d of [...new Set([...Object.keys(a.vykon || {}), ...Object.keys(b.vykon || {})])].sort()) vykon[d] = maxMapa(a.vykon?.[d], b.vykon?.[d]);
+  const novsiOblek = (b.oblekZmena || 0) > (a.oblekZmena || 0) ? b : a;
   return {
     verzia: 2,
     uroven, urovenCas,
     kola: maxMapa(a.kola, b.kola), videl: maxMapa(a.videl, b.videl),
     dom: zorad({ ...novsiDom.dom }), domZmena: novsiDom.domZmena || 0, pozemok: POZEMOK,
     zisk,
+    vykon, dni: maxMapa(a.dni, b.dni),
+    oblek: zorad({ ...(novsiOblek.oblek || {}) }), oblekZmena: novsiOblek.oblekZmena || 0,
   };
 }
