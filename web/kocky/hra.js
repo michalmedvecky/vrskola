@@ -4,15 +4,17 @@ import { hrajKolo, kubkoSVG, h, zatras, MAX_UROVEN } from './stanice.js';
 import { kockaURL, STAVEBNE, MATERIALY } from './textury.js';
 import { ODMENY } from './data.js';
 import { zvuk, povedz, odomkni, nastavTicho, ztlmene, umlkni, prednacitaj } from './zvuk.js';
+import { migruj, batoh, pridaj, nastavUroven } from './stav.js';
+import * as sync from './sync.js';
 
 const KLUC = 'kocky-v1';
-const ZACIATOK = { trava: 10, dosky: 12, tehla: 6, sklo: 4, drevo: 4 };
 function nacitaj() {
-  try { const s = JSON.parse(localStorage.getItem(KLUC)); if (s && s.verzia === 1) return s; } catch {}
-  return { verzia: 1, uroven: { stavba: 1, bana: 1, pismenka: 1, cesta: 1 }, kola: {}, kocky: { ...ZACIATOK }, dom: {}, videl: {} };
+  try { return migruj(JSON.parse(localStorage.getItem(KLUC))); } catch { return migruj(null); }
 }
-const stav = nacitaj();
-const uloz = () => localStorage.setItem(KLUC, JSON.stringify(stav));
+let stav = nacitaj();
+let kocky = batoh(stav);   // čo je v batohu (odvodené zo stavu)
+const ulozLokalne = () => { try { localStorage.setItem(KLUC, JSON.stringify(stav)); } catch {} };
+const uloz = () => { kocky = batoh(stav); ulozLokalne(); sync.odesli(); };
 
 const $ = (id) => document.getElementById(id);
 const svet = vytvorSvet($('svet'));
@@ -35,7 +37,7 @@ function kreslHviezdy() {
   for (const id of ['stavba', 'bana', 'pismenka', 'cesta']) {
     znacky[id].querySelector('.hviezdy').textContent = '⭐'.repeat(stav.uroven[id] || 1);
   }
-  $('pocet-kociek').textContent = Object.values(stav.kocky).reduce((a, b) => a + b, 0);
+  $('pocet-kociek').textContent = Object.values(kocky).reduce((a, b) => a + b, 0);
 }
 
 svet.poSnimke(() => {
@@ -79,9 +81,9 @@ async function hrajStanicu(id) {
   // odmena
   stav.kola[id] = (stav.kola[id] || 0) + 1;
   const ziskane = [];
-  for (let i = 0; i < 6; i++) { const m = ODMENY[id][Math.floor(Math.random() * ODMENY[id].length)]; ziskane.push(m); stav.kocky[m] = (stav.kocky[m] || 0) + 1; }
+  for (let i = 0; i < 6; i++) { const m = ODMENY[id][Math.floor(Math.random() * ODMENY[id].length)]; ziskane.push(m); pridaj(stav, m); }
   let novaUroven = false;
-  if (chyby <= 1 && uroven < MAX_UROVEN) { stav.uroven[id] = uroven + 1; novaUroven = true; }
+  if (chyby <= 1 && uroven < MAX_UROVEN) { nastavUroven(stav, id, uroven + 1); novaUroven = true; }
   uloz();
   ukazOdmenu(id, ziskane, novaUroven);
 }
@@ -111,10 +113,10 @@ function ukazOdmenu(id, ziskane, novaUroven) {
 let vybrana = null, kopanie = false;
 function kreslListu() {
   const l = $('lista-kocky'); l.replaceChildren();
-  const mam = STAVEBNE.filter((m) => (stav.kocky[m] || 0) > 0);
+  const mam = STAVEBNE.filter((m) => (kocky[m] || 0) > 0);
   if (!mam.includes(vybrana)) vybrana = mam[0] || null;
   for (const m of STAVEBNE) {
-    const n = stav.kocky[m] || 0;
+    const n = kocky[m] || 0;
     if (!n && !Object.values(stav.dom).includes(m)) continue;
     const b = h('button', 'slot' + (m === vybrana && !kopanie ? ' vybrana' : '') + (n ? '' : ' prazdny'), { 'aria-label': MATERIALY[m].nazov },
       h('img', '', { src: kockaURL(m), alt: '' }), h('b', '', {}, String(n)));
@@ -133,7 +135,7 @@ function kreslNastroj() {
 const historia = [];
 function zoberKocku(k, zvukom = true) {
   const m = stav.dom[k]; if (!m) return false;
-  delete stav.dom[k]; stav.kocky[m] = (stav.kocky[m] || 0) + 1;
+  delete stav.dom[k]; stav.domZmena = Date.now();
   const i = historia.lastIndexOf(k); if (i >= 0) historia.splice(i, 1);
   if (zvukom) zvuk.zober();
   uloz(); svet.nastavDom(stav.dom); kreslListu(); kreslNastroj();
@@ -161,11 +163,11 @@ svet.naTuk((e) => {
   const z = svet.domZasah(e, kopanie);
   if (!z || z.mimo) { if (z?.mimo) zvuk.zle(); return; }
   if (z.zober) { zoberKocku(z.zober.join(',')); return; }
-  if (!vybrana || !(stav.kocky[vybrana] > 0)) { povedz('domDosli'); zatras($('lista')); return; }
+  if (!vybrana || !(kocky[vybrana] > 0)) { povedz('domDosli'); zatras($('lista')); return; }
   const k = z.poloz.join(',');
-  stav.dom[k] = vybrana; stav.kocky[vybrana]--; zvuk.poloz(); historia.push(k);
-  if (!stav.kocky[vybrana]) { kreslListu(); povedz('domDosli'); }
-  uloz(); svet.nastavDom(stav.dom); kreslListu(); kreslNastroj();
+  stav.dom[k] = vybrana; stav.domZmena = Date.now(); zvuk.poloz(); historia.push(k);
+  uloz();
+  if (!kocky[vybrana]) povedz('domDosli'); svet.nastavDom(stav.dom); kreslListu(); kreslNastroj();
 });
 // podržať prst na kocke = zobrať ju (v ktoromkoľvek režime)
 svet.naDrz((e) => {
@@ -206,15 +208,15 @@ function ukazRodicom() {
   const riadky = Object.entries(NAZVY).map(([id, nazov]) => {
     const u = h('b', '', {}, String(stav.uroven[id]));
     const minus = h('button', '', {}, '−'), plus = h('button', '', {}, '+');
-    minus.onclick = () => { stav.uroven[id] = Math.max(1, stav.uroven[id] - 1); u.textContent = stav.uroven[id]; uloz(); };
-    plus.onclick = () => { stav.uroven[id] = Math.min(MAX_UROVEN, stav.uroven[id] + 1); u.textContent = stav.uroven[id]; uloz(); };
+    minus.onclick = () => { nastavUroven(stav, id, Math.max(1, stav.uroven[id] - 1)); u.textContent = stav.uroven[id]; uloz(); };
+    plus.onclick = () => { nastavUroven(stav, id, Math.min(MAX_UROVEN, stav.uroven[id] + 1)); u.textContent = stav.uroven[id]; uloz(); };
     return h('div', 'riadok', {}, h('span', '', {}, nazov), h('span', 'kola', {}, `kôl: ${stav.kola[id] || 0}`), h('span', 'uroven', {}, minus, u, plus));
   });
   const darcek = h('button', 'tl-text', {}, 'Pridať 10 kociek z každého druhu');
-  darcek.onclick = () => { for (const m of STAVEBNE) stav.kocky[m] = (stav.kocky[m] || 0) + 10; uloz(); kreslHviezdy(); darcek.textContent = 'Pridané ✓'; };
+  darcek.onclick = () => { for (const m of STAVEBNE) pridaj(stav, m, 10); uloz(); kreslHviezdy(); darcek.textContent = 'Pridané ✓'; };
   let istota = false;
   const zmaz = h('button', 'tl-text cervene', {}, 'Začať odznova');
-  zmaz.onclick = () => { if (!istota) { istota = true; zmaz.textContent = 'Naozaj zmazať dom aj postup? Ťukni znova.'; return; } localStorage.removeItem(KLUC); location.reload(); };
+  zmaz.onclick = () => { if (!istota) { istota = true; zmaz.textContent = 'Naozaj zmazať dom aj postup? Ťukni znova.'; return; } sync.odpoj(); localStorage.removeItem(KLUC); location.reload(); };
   const zavri = h('button', 'tl-text', {}, 'Zavrieť');
   zavri.onclick = () => { el.hidden = true; kreslHviezdy(); };
   el.replaceChildren(h('div', 'panel', {},
@@ -222,9 +224,45 @@ function ukazRodicom() {
     h('p', '', {}, 'Úroveň (1–5) sa sama zvýši po kole s najviac jednou chybou. Tu ju môžete upraviť.'),
     ...riadky,
     h('p', '', {}, `Postavených kociek v dome: ${Object.keys(stav.dom).length}`),
+    panelSync(),
     h('div', 'tlacidla', {}, darcek, zmaz, zavri)));
   el.hidden = false;
 }
+
+// ---------- viac zariadení: ten istý ostrov cez kód ----------
+function panelSync() {
+  const info = h('p', 'sync-info');
+  const kod = h('b', 'sync-kod');
+  const kresli = (st = sync.stav) => {
+    kod.textContent = st.kod ? sync.hezkyKod(st.kod) : '…';
+    info.textContent = st.ok === false ? '⚠️ ' + st.chyba : st.naposledy ? '✓ Uložené na serveri o ' + new Date(st.naposledy).toLocaleTimeString('sk-SK', { hour: '2-digit', minute: '2-digit' }) : 'Pripájam sa k serveru…';
+  };
+  kresliSync = kresli; kresli();
+  const vstup = h('input', 'sync-vstup', { placeholder: 'ABCD-EFGH', maxlength: '9', autocapitalize: 'characters', autocomplete: 'off', spellcheck: 'false' });
+  const chyba = h('span', 'sync-chyba');
+  const pripoj = h('button', 'tl-text', {}, 'Pripojiť');
+  pripoj.onclick = async () => {
+    pripoj.disabled = true; chyba.textContent = '';
+    const c = await sync.pripoj(vstup.value);
+    pripoj.disabled = false;
+    if (c) chyba.textContent = c; else { vstup.value = ''; chyba.textContent = 'Pripojené ✓ Ostrovy sa spojili.'; }
+    kresli();
+  };
+  return h('div', 'sync', {},
+    h('h3', '', {}, 'Hrať na viacerých zariadeniach'),
+    h('p', '', {}, 'Kód tohto ostrova: ', kod),
+    info,
+    h('p', '', {}, 'Na druhom tablete otvorte tento panel a zadajte kód. Úrovne, kocky aj dom budú na oboch zariadeniach rovnaké.'),
+    h('div', 'sync-riadok', {}, vstup, pripoj), chyba);
+}
+let kresliSync = () => {};
+// zmena prišla zo servera (alebo zlúčenie): prevezmi ju a prekresli
+function prevezmi(novy) {
+  stav = migruj(novy); kocky = batoh(stav); ulozLokalne();
+  svet.nastavDom(stav.dom); kreslHviezdy();
+  if (!$('dom-ui').hidden) { kreslListu(); kreslNastroj(); }
+}
+sync.spust(() => stav, prevezmi, (st) => kresliSync(st));
 
 // ---------- úvod ----------
 $('uvod-kubko').append(kubkoSVG('kubko-uvod'));

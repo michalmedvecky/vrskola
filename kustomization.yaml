@@ -308,6 +308,8 @@ configMapGenerator:
       - web/kocky/zvuk.js
       - web/kocky/hlasy.js
       - web/kocky/data.js
+      - web/kocky/stav.js
+      - web/kocky/sync.js
       - web/kocky/manifest.json
       - web/kocky/ikona.svg
   # Hlas Kockového ostrova (ElevenLabs, mp3) v niekoľkých ConfigMapách kvôli limitu 1 MiB, servíruje sa z /kocky/hlasy/.
@@ -1151,4 +1153,5 @@ configMapGenerator:
       - server/server.mjs
       - server/dostihy.mjs     # Dukáty a dostihy spolu: profily, klub, zprávy, dárky, společný dostih
       - server/muzikal.mjs     # Příprava na talentovky: jeden postup na telefonu, PC i v Questu (kód)
+      - server/kocky.mjs       # Kockový ostrov: ten istý ostrov na viacerých tabletoch (kód)
       - web/sada.js
