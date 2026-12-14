@@ -33,35 +33,35 @@ const PISNE = [
 
 {c: Sloka 1}
 [E]· · · · · · · · · ·
-· · · · · · · · · · ·
-· · · · · · · · · ·
-· · · · · · · · · · ·
-· · · · · · · · · ·
-· · [A]· · · · · · · · [H]·
+· · [A]· · · · [H]· · · · [E]·
 [E]· · · · · · · · · ·
-· · [A]· · · · · · · · [H]·
+· · [A]· · · · [H]· · · · [E]·
+[E]· · · · · · · · · ·
+· · [A]· · · · [H]· · · · [E]·
+[E]· · · · · · · · · ·
+· · [A]· · · · [H]· · · · [E]·
 
 {c: Refrén}
-· · · [E]· · · ·
-· · · [A]· · · [H]·
+[E]· · · · · · ·
+· [A]· · · [H]· · ·
 · · [E]· · · · · · · [A]·
-· · · · · [H]·
+· · · [H]· · ·
 
 {c: Sloka 2}
 [E]· · · · · · · · · ·
-· · · · · · · · · · ·
-· · · · · · · · · ·
-· · · · · · · · · · ·
-· · · · · · · · · ·
-· · [A]· · · · · · · · [H]·
+· · [A]· · · · [H]· · · · [E]·
 [E]· · · · · · · · · ·
-· · [A]· · · · · · · · [H]·
+· · [A]· · · · [H]· · · · [E]·
+[E]· · · · · · · · · ·
+· · [A]· · · · [H]· · · · [E]·
+[E]· · · · · · · · · ·
+· · [A]· · · · [H]· · · · [E]·
 
 {c: Refrén}
-· · · [E]· · · ·
-· · · [A]· · · [H]·
+[E]· · · · · · ·
+· [A]· · · [H]· · ·
 · · [E]· · · · · · · [A]·
-· · · · · [H]·
+· · · [H]· · ·
 
 {c: Da da da}
 [E]· · · · ·
@@ -73,20 +73,20 @@ const PISNE = [
 
 {c: Sloka 3}
 [E]· · · · · · · · · ·
-· · · · · · · · · · ·
-· · · · · · · · · ·
-· · · · · · · · · · ·
-· · · · · · · · · ·
-· · [A]· · · · · · · · [H]·
+· · [A]· · · · [H]· · · · [E]·
 [E]· · · · · · · · · ·
-· · [A]· · · · · · · · [H]·
-· · [A]· · · · · · · · [H]·
+· · [A]· · · · [H]· · · · [E]·
+[E]· · · · · · · · · ·
+· · [A]· · · · [H]· · · · [E]·
+[E]· · · · · · · · · ·
+· · [A]· · · · [H]· · · · [E]·
+· · [A]· · · · [H]· · · · [E]·
 
 {c: Refrén}
-· · · [E]· · · ·
-· · · [A]· · · [H]·
+[E]· · · · · · ·
+· [A]· · · [H]· · ·
 · · [E]· · · · · · · [A]·
-· · · · · [H]·
+· · · [H]· · ·
 
 {c: Da da da}
 [E]· · · · ·
@@ -103,10 +103,10 @@ const PISNE = [
 [A]· · · · · [H]· · · · ·
 
 {c: Refrén}
-· · · [E]· · · ·
-· · · [A]· · · [H]·
+[E]· · · · · · ·
+· [A]· · · [H]· · ·
 · · [E]· · · · · · · [A]·
-· · · · · [H]·
+· · · [H]· · ·
 [E]` },
   { id: 'kolecko-g', text: `{title: Cvičení: kolečko G – Emi – C – D}
 {c: každý akord jeden takt, pak znovu}
@@ -124,7 +124,9 @@ const PISNE = [
 [C]raz dva tři [Ami]čtyři, [Dmi]raz dva tři [G7]čtyři,
 [C]hotovo!` },
 ];
-const vlastniPisen = (id) => stav.vlastniPisne.find((p) => p.id === id);
+// smazané písničky zůstávají jako {id, smazano, zmeneno}, ať se smazání přenese i na ostatní zařízení
+const mojePisne = () => stav.vlastniPisne.filter((p) => !p.smazano);
+const vlastniPisen = (id) => mojePisne().find((p) => p.id === id);
 const textPisne = (id) => (vlastniPisen(id) || PISNE.find((p) => p.id === id) || PISNE[0]).text;
 // kapodastr: písnička může mít vlastní ({capo: 2} z přepisu), jinak platí nastavení
 const capo = () => stav.zalozka === 'pisen' && pisen && pisen.capo != null ? pisen.capo : stav.capo;
@@ -386,7 +388,7 @@ $('odZacatku').addEventListener('click', () => { if (sledovac) { sledovac.nastav
 function naplnVyber() {
   const nazev = (t) => esc(prectiPisen(t).nazev || 'Bez názvu');
   $('vyberPisne').innerHTML = `<optgroup label="Ukázky">${PISNE.map((p) => `<option value="${p.id}">${nazev(p.text)}</option>`).join('')}</optgroup>`
-    + (stav.vlastniPisne.length ? `<optgroup label="Moje písničky">${stav.vlastniPisne.map((p) => `<option value="${p.id}">${nazev(p.text)}</option>`).join('')}</optgroup>` : '')
+    + (mojePisne().length ? `<optgroup label="Moje písničky">${mojePisne().map((p) => `<option value="${p.id}">${nazev(p.text)}</option>`).join('')}</optgroup>` : '')
     + `<option value="nova">＋ Nová písnička…</option>`;
   if (!vlastniPisen(stav.pisenId) && !PISNE.some((p) => p.id === stav.pisenId)) stav.pisenId = PISNE[0].id;
   $('vyberPisne').value = stav.pisenId;
@@ -416,21 +418,45 @@ $('vlastniText').addEventListener('paste', (e) => {
   e.preventDefault();
   $('vlastniText').value = spojTextSAkordy(kostra, vkladany);
 });
-$('vlozitText').addEventListener('click', () => { $('textPisneVstup').value = ''; $('spojit').showModal(); });
+$('vlozitText').addEventListener('click', () => {
+  $('textPisneVstup').value = ''; $('hledatChyba').hidden = true; $('hledatVysledky').hidden = true;
+  // do hledání předvyplníme název z {title:} (bez poznámek v závorkách), „Píseň – Interpret“ i „Interpret – Píseň“ projde
+  $('hledatText').value = (prectiPisen($('vlastniText').value).nazev || '').replace(/\(.*?\)/g, ' ').replace(/[–—-]/g, ' ').replace(/\s+/g, ' ').trim();
+  $('spojit').showModal();
+});
+let nalezeneTexty = [];
+$('hledatTlacitko').addEventListener('click', async () => {
+  const q = $('hledatText').value.trim(), chyba = $('hledatChyba');
+  chyba.hidden = true; $('hledatVysledky').hidden = true;
+  if (!q) return;
+  $('hledatTlacitko').disabled = true;
+  try {
+    nalezeneTexty = (await api('/text?q=' + encodeURIComponent(q))).vysledky;
+    if (!nalezeneTexty.length) throw new Error('Text jsem nenašel. Zkus jiný zápis názvu, nebo ho vlož ručně.');
+    const delka = (s) => s ? ` (${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')})` : '';
+    $('hledatVysledky').innerHTML = nalezeneTexty.map((v, i) => `<option value="${i}">${esc(v.umelec)} – ${esc(v.nazev)}${v.album ? ' · ' + esc(v.album) : ''}${delka(v.delka)}</option>`).join('');
+    $('hledatVysledky').hidden = nalezeneTexty.length < 2;
+    $('textPisneVstup').value = nalezeneTexty[0].text;
+  } catch (e) { chyba.textContent = e.message; chyba.hidden = false; }
+  $('hledatTlacitko').disabled = false;
+});
+$('hledatText').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); $('hledatTlacitko').click(); } });
+$('hledatVysledky').addEventListener('change', (e) => { $('textPisneVstup').value = nalezeneTexty[+e.target.value]?.text || ''; });
 $('spojitZrusit').addEventListener('click', () => $('spojit').close());
 $('spojitOk').addEventListener('click', () => {
   $('vlastniText').value = spojTextSAkordy($('vlastniText').value, $('textPisneVstup').value);
   $('spojit').close();
 });
 $('vlastniSmazat').addEventListener('click', () => {
-  stav.vlastniPisne = stav.vlastniPisne.filter((p) => p.id !== upravuji);
-  stav.pisenId = PISNE[0].id; uloz(); $('vlastni').close(); naplnVyber(); nactiPisen();
+  const p = vlastniPisen(upravuji);
+  if (p) { delete p.text; p.smazano = true; p.zmeneno = Date.now(); }
+  stav.pisenId = PISNE[0].id; uloz(); $('vlastni').close(); naplnVyber(); nactiPisen(); synchronizuj();
 });
 function ulozVlastni(id, text) {
   const p = id && vlastniPisen(id);
-  if (p) p.text = text;
-  else { id = 'v-' + Date.now().toString(36); stav.vlastniPisne.push({ id, text }); }
-  stav.pisenId = id; uloz(); naplnVyber(); nactiPisen();
+  if (p) { p.text = text; p.zmeneno = Date.now(); }
+  else { id = 'v-' + Date.now().toString(36); stav.vlastniPisne.push({ id, text, zmeneno: Date.now() }); }
+  stav.pisenId = id; uloz(); naplnVyber(); nactiPisen(); synchronizuj();
 }
 $('vlastniUlozit').addEventListener('click', () => { ulozVlastni(upravuji, $('vlastniText').value); $('vlastni').close(); });
 
@@ -447,6 +473,34 @@ async function api(cesta, volby = {}) {
   if (!r.ok) throw new Error(d.chyba || 'Chyba serveru ' + r.status);
   return d;
 }
+// ---------- Moje písničky na serveru: sloučí se podle id, novější změna vyhrává ----------
+let synchronizuji = false, znovu = false;
+async function synchronizuj() {
+  if (synchronizuji) { znovu = true; return; }
+  synchronizuji = true;
+  try {
+    const d = await api('/pisne', { method: 'POST', body: JSON.stringify({ pisne: stav.vlastniPisne }), headers: { 'Content-Type': 'application/json' } });
+    const mistni = new Map(stav.vlastniPisne.map((p) => [p.id, p]));
+    for (const p of d.pisne) {
+      const m = mistni.get(p.id);
+      if (!m || (p.zmeneno || 0) > (m.zmeneno || 0)) mistni.set(p.id, p);
+    }
+    const predtim = JSON.stringify(stav.vlastniPisne);
+    stav.vlastniPisne = [...mistni.values()];
+    uloz();
+    if (JSON.stringify(stav.vlastniPisne) !== predtim) { naplnVyber(); if (vlastniPisen(stav.pisenId)) nactiPisen(); }
+    stavSynchronizace('☁️ Moje písničky jsou uložené i na serveru.');
+  } catch (e) {
+    stavSynchronizace('Moje písničky jsou zatím jen v tomhle zařízení (' + e.message + ')');
+  }
+  synchronizuji = false;
+  if (znovu) { znovu = false; synchronizuj(); }
+}
+function stavSynchronizace(t) { const p = $('stavSync'); if (p) p.textContent = t; }
+synchronizuj();
+window.addEventListener('online', synchronizuj);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') synchronizuj(); });
+
 function chybaPrepisu(t) { const p = $('prepisChyba'); p.textContent = t; p.hidden = !t; }
 async function nactiSeznamPrepisu() {
   try {
@@ -492,8 +546,8 @@ function hotovyPrepis(u) {
   if (!u.vysledek) return;
   // uloží se mezi Moje písničky (jednou: podle id přepisu) a otevře v editoru ke kontrole
   const id = 'p-' + u.id;
-  if (!vlastniPisen(id)) stav.vlastniPisne.push({ id, text: u.vysledek.chordpro });
-  stav.pisenId = id; uloz(); naplnVyber(); nactiPisen();
+  if (!stav.vlastniPisne.some((p) => p.id === id)) stav.vlastniPisne.push({ id, text: u.vysledek.chordpro, zmeneno: Date.now() });
+  stav.pisenId = id; uloz(); naplnVyber(); nactiPisen(); synchronizuj();
   $('prepisZadani').hidden = false; $('prepisPrubeh').hidden = true;
   $('prepisUrl').value = ''; $('prepisSoubor').value = ''; $('prepisNazev').value = '';
   if ($('prepis').open) $('prepis').close();

@@ -157,6 +157,12 @@ Nasazení: Deployment `vrskola-prepis` s neupraveným `python:3.12-slim`, knihov
 `vrskola-prepis` (klíč `heslo`). Zkouška z příkazové řádky: `cd server/prepis && python prepis.py pisen.mp3`.
 Na 4 CPU trvá přepis 4minutové písničky asi 2–4 minuty (s modelem `small`).
 
+**Moje písničky na serveru**: `POST /api/prepis/pisne` sloučí písničky ze zařízení s uloženými (podle id, novější
+změna vyhrává, smazané zůstanou jako `smazano`), leží v `/data/pisne/pisne.json` na PVC, ne v gitu. Texty písní
+proto do repozitáře nepatří (je veřejný): kostra v ukázkách má tečky a text si každý doplní sám.
+**Najít text** (✎ → 📋): `GET /api/prepis/text?q=interpret název` hledá na LRCLIB (`TEXTY_URL`), text se pak
+spojí s akordy kostry.
+
 ## Soubory
 
 | Cesta | Co to je |
