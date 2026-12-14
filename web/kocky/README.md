@@ -14,6 +14,9 @@ a vymyslenou postavičkou Kubkom. Všetko hovorí hlas, čítať netreba.
 - Postavička hráča sa vyberá na úvodnej obrazovke (`postavy.js`, vlastné návrhy – žiadne postavy z iných hier).
 - Úroveň 1–5 pre každú stanicu stúpne po kole s najviac jednou chybou. Pre rodičov: podržať ⚙️ na ostrove.
 - V režime 🚶 sa dá ťuknúť na figúrku v dedine a chodiť s ňou (presun = zmena kľúča v `stav.dom`).
+- 👀 = pohľad vlastnými očami (FPV, `svet.fpv()`): joystick vľavo, ťahanie prstom = rozhliadanie, ⬆️ skok; na PC W/S/šípky,
+  A/D úkrok, šípky ←/→ otáčanie, medzera, Esc. Kolízie s kockami, schodík o 1 kocku vyjde sám, skok ~1,4 kocky.
+  Chodí ten, kto je vybraný v 🚶 (aj figúrka – po návrate zostane, kam došla). Postavička v dome stojí na podlahe, nie na streche.
 
 ## Kocková hora (učivo 1. triedy)
 Hora na severe ostrova (`hora.js`, `bludisko.js`), v nej poschodia; dieťa vždy najprv samo vyrieši, potom hra ukáže prečo.
@@ -28,6 +31,8 @@ Hora na severe ostrova (`hora.js`, `bludisko.js`), v nej poschodia; dieťa vždy
 - **Výbava** (`vybava.js`): prilba, meč, kuša, štít, lampáš, brnenie, koruna, každá v stupni železná/zlatá/diamantová.
   Stupeň sa počíta z výkonov (`stav.vykon` po zariadeniach, `stav.dni`), kto čo nosí je `stav.oblek` (`hrac` alebo
   súradnice figúrky). Šatník: tlačidlo v hore a 🛡️ v dedine (oblieka toho, kto práve chodí).
+- **Bonusové poschodia** (`bonus.js`): ⏰ Hodiny (celé a pol, čítanie aj nastavenie ručičiek), 💶 Eurá (spočítaj, zaplať
+  presne, kto má viac; do 20 €), 🔺 Tvary (nájdi všetky, koľko ich je; rovinné aj telesá). Rátajú sa do lampáša.
 
 Postup je v `localStorage` (`kocky-v1`) a synchronizuje sa cez server (`/api/kocky`, `server/kocky.mjs`)
 pod 8-znakovým kódom: panel pre rodičov ukáže kód, na druhom tablete sa zadá. Zlúčenie stavov je v `stav.js`

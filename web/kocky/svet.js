@@ -306,12 +306,22 @@ export function vytvorSvet(canvas) {
       const ev = { clientX: e.clientX, clientY: e.clientY };
       drzCasovac = setTimeout(() => { if (tah === t && !t.pohol && dotyky.size === 1) { t.pohol = true; naDrz?.(ev); } }, 550);
     }
+    if (dotyky.size === 2 && fpv) { tah = { x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY, t: 0, pohol: true, id: e.pointerId }; return; }
     if (dotyky.size === 2) { const [a, b] = [...dotyky.values()]; pinch = Math.hypot(a.x - b.x, a.y - b.y); stredPinch = null; tah = null; }
   });
   canvas.addEventListener('pointermove', (e) => {
     if (!dotyky.has(e.pointerId)) { naPohyb?.(e); return; }
     dotyky.set(e.pointerId, { x: e.clientX, y: e.clientY });
     const k = kam.rezim === 'dom' ? kamDom : kam;
+    if (fpv) {
+      if (tah) {
+        const dx = e.clientX - tah.x, dy = e.clientY - tah.y;
+        if (Math.hypot(e.clientX - tah.sx, e.clientY - tah.sy) > 12) tah.pohol = true;
+        fpv.yaw -= dx * 0.006; fpv.pitch = Math.min(1.3, Math.max(-1.3, fpv.pitch - dy * 0.006));
+        tah.x = e.clientX; tah.y = e.clientY;
+      }
+      return;
+    }
     if (dotyky.size === 2 && pinch) {
       const [a, b] = [...dotyky.values()]; const d = Math.hypot(a.x - b.x, a.y - b.y);
       k.vzdial = Math.min(kam.rezim === 'dom' ? 170 : 130, Math.max(kam.rezim === 'dom' ? 8 : 40, k.vzdial * pinch / d)); pinch = d;
@@ -343,7 +353,7 @@ export function vytvorSvet(canvas) {
   };
   canvas.addEventListener('pointerup', pusti);
   canvas.addEventListener('pointercancel', (e) => { dotyky.delete(e.pointerId); tah = null; pinch = null; });
-  canvas.addEventListener('wheel', (e) => { const k = kam.rezim === 'dom' ? kamDom : kam; k.vzdial = Math.min(kam.rezim === 'dom' ? 170 : 130, Math.max(8, k.vzdial * (e.deltaY > 0 ? 1.1 : 0.9))); e.preventDefault(); }, { passive: false });
+  canvas.addEventListener('wheel', (e) => { if (fpv) { e.preventDefault(); return; } const k = kam.rezim === 'dom' ? kamDom : kam; k.vzdial = Math.min(kam.rezim === 'dom' ? 170 : 130, Math.max(8, k.vzdial * (e.deltaY > 0 ? 1.1 : 0.9))); e.preventDefault(); }, { passive: false });
 
   // --- pomocné ---
   const ray = new THREE.Raycaster(), mys = new THREE.Vector2();
@@ -376,15 +386,15 @@ export function vytvorSvet(canvas) {
     return out;
   }
   // výška povrchu v každom stĺpci (kam sa dá postaviť postavička)
-  const povrch = new Map();
+  const povrch = new Map(), plne = new Set();
   const vyskaPovrchu = (x, z) => povrch.get(`${Math.floor(x)},${Math.floor(z)}`) || 0;
   function prestavDom() {
     const k = new Kocky(), figy = [];
-    povrch.clear();
+    povrch.clear(); plne.clear();
     for (const [kl, id] of Object.entries(domKocky)) {
       const [x, y, z] = kl.split(',').map(Number);
       if (id.startsWith('f:')) { figy.push([x, y, z, id]); continue; }
-      k.daj(x, y, z, id);
+      k.daj(x, y, z, id); plne.add(kl);
       const c = `${x},${z}`; povrch.set(c, Math.max(povrch.get(c) || 0, y + 1));
     }
     for (const o of domMeshe) { domSkupina.remove(o); o.dispose?.(); }
@@ -417,6 +427,54 @@ export function vytvorSvet(canvas) {
     });
   }
 
+  // --- pohľad vlastnými očami (FPV): chôdza po dedine s kolíziami ---
+  const pevna = (x, y, z) => y < 0 || plne.has(`${x},${y},${z}`);
+  // najvyššia pevná kocka pod nohami (nie strecha nad hlavou)
+  function podlaha(x, y, z) {
+    const fx = Math.floor(x), fz = Math.floor(z);
+    for (let yy = Math.floor(y + 0.6) - 1; yy >= 0; yy--) if (plne.has(`${fx},${yy},${fz}`)) return yy + 1;
+    return 0;
+  }
+  const R = 0.28, VYSKA = 1.7, OCI = 1.45;
+  function narazi(px, py, pz) {
+    if (px - R < 0 || pz - R < 0 || px + R > S || pz + R > S) return true;
+    for (let x = Math.floor(px - R); x <= Math.floor(px + R); x++)
+      for (let z = Math.floor(pz - R); z <= Math.floor(pz + R); z++)
+        for (let y = Math.floor(py + 0.001); y <= Math.floor(py + VYSKA - 0.001); y++) if (pevna(x, y, z)) return true;
+    return false;
+  }
+  let fpv = null;   // { telo, yaw, pitch, vy, zem, oko, pohyb:{x,y}, klav:{x,y}, skok }
+  function krokFpv(dt, t) {
+    const f = fpv, p = f.telo.position;
+    const vx = f.pohyb.x + f.klav.x, vy = f.pohyb.y + f.klav.y, dlzka = Math.min(1, Math.hypot(vx, vy));
+    let posun = false;
+    if (dlzka > 0.08) {
+      const uhol = Math.atan2(vx, vy), smer = f.yaw - uhol, rych = 4.2 * dlzka * dt;
+      const dx = -Math.sin(smer) * rych, dz = -Math.cos(smer) * rych;
+      // po osiach zvlášť, aby sa dalo kĺzať popri stene; schodík o 1 kocku vyjde sám
+      for (const [ax, d] of [['x', dx], ['z', dz]]) {
+        const nx = ax === 'x' ? p.x + d : p.x, nz = ax === 'z' ? p.z + d : p.z;
+        if (!narazi(nx, p.y, nz)) { p.x = nx; p.z = nz; posun = true; }
+        else if (f.zem && !narazi(nx, Math.floor(p.y + 0.01) + 1, nz) && !narazi(p.x, Math.floor(p.y + 0.01) + 1, p.z)) {
+          p.y = Math.floor(p.y + 0.01) + 1; p.x = nx; p.z = nz; posun = true;
+        }
+      }
+    }
+    if (f.skok && f.zem) { f.vy = 8.2; f.zem = false; }
+    f.skok = false;
+    f.vy = Math.max(-30, f.vy - 24 * dt);
+    const ny = p.y + f.vy * dt;
+    if (!narazi(p.x, ny, p.z)) { p.y = ny; f.zem = false; }
+    else { if (f.vy < 0) { p.y = Math.ceil(ny - 0.001); f.zem = true; } f.vy = 0; }
+    if (p.y < -5) { p.y = podlaha(p.x, 40, p.z); f.vy = 0; }
+    if (posun && f.zem && Math.floor(t / 300) !== f.zvuk) { f.zvuk = Math.floor(t / 300); naKrok?.(); }
+    // oko ide za telom plynulo (schodíky nehádžu kamerou)
+    f.oko += (p.y + OCI - f.oko) * Math.min(1, dt * 16);
+    kamera.position.set(p.x, f.oko, p.z);
+    const cp = Math.cos(f.pitch);
+    kamera.lookAt(p.x - Math.sin(f.yaw) * cp, f.oko + Math.sin(f.pitch), p.z - Math.cos(f.yaw) * cp);
+  }
+
   let bezi = true, predtym = performance.now();
   function slucka(t) {
     requestAnimationFrame(slucka);
@@ -435,6 +493,7 @@ export function vytvorSvet(canvas) {
     if (domKubko.userData.hlava) domKubko.userData.hlava.position.y = 0.75 + hop;
     // chôdza postavičky (alebo vybranej figúrky) po dedine
     const ch = chodec?.mesh || domKubko;
+    if (fpv) chodza = null;
     if (chodza) {
       const p = ch.position, dx = chodza.x - p.x, dz = chodza.z - p.z, d = Math.hypot(dx, dz);
       if (d < 0.08) {
@@ -455,14 +514,17 @@ export function vytvorSvet(canvas) {
       }
     }
     for (const o of chodec ? [domKubko, chodec.mesh] : [domKubko]) {
-      const ciel = vyskaPovrchu(o.position.x, o.position.z), p = o.position;
-      if (o === domKubko || chodza || Math.abs(ciel - p.y) > 0.01) p.y += (ciel - p.y) * Math.min(1, dt * (ciel > p.y ? 14 : 9));
+      if (fpv?.telo === o) continue;
+      const p = o.position, ide = chodza && o === ch;
+      // kto ide na ťuknutie, vylezie na vrch stĺpca; kto stojí, stojí na podlahe pod sebou (aj v dome pod strechou)
+      const ciel = ide ? vyskaPovrchu(p.x, p.z) : podlaha(p.x, p.y, p.z);
+      if (Math.abs(ciel - p.y) > 0.01) p.y += (ciel - p.y) * Math.min(1, dt * (ciel > p.y ? 14 : 9));
     }
-    kruh.visible = sleduj && kam.rezim === 'dom';
+    kruh.visible = sleduj && kam.rezim === 'dom' && !fpv;
     if (kruh.visible) kruh.position.set(ch.position.x, ch.position.y + 0.04, ch.position.z);
     { const ch2 = ch;
     if (sleduj && kam.rezim === 'dom') { kamDom.ciel.x += (ch2.position.x - kamDom.ciel.x) * Math.min(1, dt * 2.5); kamDom.ciel.z += (ch2.position.z - kamDom.ciel.z) * Math.min(1, dt * 2.5); } }
-    nastavKameru();
+    if (fpv && kam.rezim === 'dom') krokFpv(dt, t); else nastavKameru();
     renderer.render(kam.rezim === 'dom' ? domScena : ostrov, kamera);
     poSnimke?.(dt);
   }
@@ -531,6 +593,42 @@ export function vytvorSvet(canvas) {
     nastavVybavu(v) { vybava = v; nastavPostavu(); prestavDom(); },
     sledujPostavu(v) { if (v && !sleduj) kamDom.vzdial = Math.min(kamDom.vzdial, 22); sleduj = v; },
     naKrok(fn) { naKrok = fn; },
+    // pohľad vlastnými očami: chodí ten, kto je vybraný (hráč alebo figúrka)
+    fpv(zapni) {
+      if (zapni) {
+        if (fpv) return;
+        const telo = chodec?.mesh || domKubko;
+        chodza = null;
+        telo.visible = false;
+        const p = telo.position;
+        p.y = podlaha(p.x, p.y, p.z);
+        if (narazi(p.x, p.y, p.z)) p.y = vyskaPovrchu(p.x, p.z);
+        fpv = { telo, yaw: telo.rotation.y + Math.PI, pitch: -0.12, vy: 0, zem: true, oko: p.y + OCI, pohyb: { x: 0, y: 0 }, klav: { x: 0, y: 0 }, skok: false, zvuk: -1 };
+        kamera.fov = 70; kamera.near = 0.08; kamera.updateProjectionMatrix();
+        return;
+      }
+      if (!fpv) return;
+      const { telo } = fpv; fpv = null;
+      telo.visible = true;
+      kamera.fov = 38; kamera.near = 0.5; kamera.updateProjectionMatrix();
+      const p = telo.position;
+      p.x = Math.floor(p.x) + 0.5; p.z = Math.floor(p.z) + 0.5; p.y = podlaha(p.x, p.y, p.z);
+      kamDom.ciel.x = p.x; kamDom.ciel.z = p.z; kamDom.vzdial = Math.min(kamDom.vzdial, 22);
+      // figúrka zostane tam, kam došla (uloží sa do dediny)
+      if (chodec && chodec.mesh === telo) {
+        const stary = chodec.kluc, novy = `${Math.floor(p.x)},${p.y},${Math.floor(p.z)}`;
+        if (novy !== stary) {
+          chodec.kluc = novy;
+          if (!naPresun?.(stary, novy)) { chodec.kluc = stary; const [ox, oy, oz] = stary.split(',').map(Number); telo.position.set(ox + 0.5, oy, oz + 0.5); }
+        }
+      }
+    },
+    get fpvZapnute() { return !!fpv; },
+    fpvPohyb(x, y) { if (fpv) { fpv.pohyb.x = x; fpv.pohyb.y = y; } },
+    fpvKlavesy(x, y) { if (fpv) { fpv.klav.x = x; fpv.klav.y = y; } },
+    fpvOtoc(dx, dy) { if (fpv) { fpv.yaw -= dx; fpv.pitch = Math.min(1.3, Math.max(-1.3, fpv.pitch - dy)); } },
+    fpvSkok() { if (fpv) fpv.skok = true; },
+    get fpvStav() { return fpv && { x: fpv.telo.position.x, y: fpv.telo.position.y, z: fpv.telo.position.z, yaw: fpv.yaw, zem: fpv.zem }; },
     ukazRamik(p) { if (!p) { ramik.visible = false; return; } ramik.visible = true; ramik.position.set(p[0] + 0.5, p[1] + 0.5, p[2] + 0.5); },
     otocDom(o) { kamDom.uhol += o; },
     prestavDom,

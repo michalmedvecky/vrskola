@@ -236,7 +236,7 @@ function zoberKocku(k, zvukom = true) {
 }
 
 function ukazDom() {
-  $('hora').hidden = true; svet.zvolChodca(null);
+  $('hora').hidden = true; vypniOci(); svet.zvolChodca(null);
   $('ostrov-ui').hidden = true; $('odmena').hidden = true; $('stanica').hidden = true; $('dom-ui').hidden = false;
   svet.rezim('dom'); svet.pozastav(false);
   kopanie = false; chodenie = false; historia.length = 0; kreslListu(); kreslNastroj();
@@ -254,7 +254,7 @@ async function chodDomov() {
 }
 
 svet.naTuk((e) => {
-  if ($('dom-ui').hidden) return;
+  if ($('dom-ui').hidden || svet.fpvZapnute) return;
   if (chodenie) {
     // ťuknutie na figúrku (alebo na seba) = s ňou budem chodiť
     const v = svet.domVyberChodca(e);
@@ -276,12 +276,12 @@ svet.naTuk((e) => {
 });
 // podržať prst na kocke = zobrať ju (v ktoromkoľvek režime)
 svet.naDrz((e) => {
-  if ($('dom-ui').hidden) return;
+  if ($('dom-ui').hidden || svet.fpvZapnute) return;
   const z = svet.domZasah(e, true);
   if (z?.zober && zoberKocku(z.zober.join(','))) { navigator.vibrate?.(40); povedz('domSpat'); }
 });
 svet.naPohyb((e) => {
-  if ($('dom-ui').hidden || e.pointerType !== 'mouse') return;
+  if ($('dom-ui').hidden || e.pointerType !== 'mouse' || svet.fpvZapnute) return;
   const z = svet.domZasah(e, kopanie);
   svet.ukazRamik(z?.poloz || z?.zober || null);
 });
@@ -292,6 +292,61 @@ $('rezim-chod').addEventListener('click', () => {
   povedz(maFigurky && (stav.videl.vyberChodca || 0) < 3 ? ['domChod', 'domVyber'] : 'domChod');
   if (maFigurky) stav.videl.vyberChodca = (stav.videl.vyberChodca || 0) + 1;
 });
+// ---------- pohľad vlastnými očami: prechádzka po dedine ----------
+const klavesy = new Set();
+let ociSlucka = 0;
+function zapniOci() {
+  if (svet.fpvZapnute) return;
+  umlkni(); zvuk.klik();
+  svet.fpv(true);
+  $('dom-ui').classList.add('fpv'); $('fpv-ui').hidden = false;
+  povedz((stav.videl.oci || 0) < 3 ? 'domOci' : 'domOciZ');
+  stav.videl.oci = (stav.videl.oci || 0) + 1; uloz();
+  // klávesnica: W/S/šípky hore-dole idú, A/D úkrok, šípky vľavo-vpravo otáčajú, medzera skok
+  const krok = () => {
+    if (!svet.fpvZapnute) return;
+    const k = (a) => a.some((x) => klavesy.has(x));
+    svet.fpvKlavesy((k(['d', 'D']) ? 1 : 0) - (k(['a', 'A']) ? 1 : 0), (k(['w', 'W', 'ArrowUp']) ? 1 : 0) - (k(['s', 'S', 'ArrowDown']) ? 1 : 0));
+    const ot = (k(['ArrowRight', 'e', 'E']) ? 1 : 0) - (k(['ArrowLeft', 'q', 'Q']) ? 1 : 0);
+    if (ot) svet.fpvOtoc(ot * 0.045, 0);
+    ociSlucka = requestAnimationFrame(krok);
+  };
+  ociSlucka = requestAnimationFrame(krok);
+}
+function vypniOci() {
+  if (!svet.fpvZapnute) return;
+  cancelAnimationFrame(ociSlucka); klavesy.clear();
+  svet.fpvPohyb(0, 0); svet.fpvKlavesy(0, 0);
+  svet.fpv(false);
+  $('dom-ui').classList.remove('fpv'); $('fpv-ui').hidden = true;
+  pakaDoStredu();
+}
+$('rezim-oci').addEventListener('click', zapniOci);
+$('fpv-von').addEventListener('click', () => { zvuk.klik(); vypniOci(); chodenie = true; kreslNastroj(); });
+$('fpv-skok').addEventListener('pointerdown', (e) => { e.preventDefault(); svet.fpvSkok(); });
+window.addEventListener('keydown', (e) => {
+  if (!svet.fpvZapnute) return;
+  if (e.key === ' ') { svet.fpvSkok(); e.preventDefault(); return; }
+  if (e.key === 'Escape') { vypniOci(); chodenie = true; kreslNastroj(); return; }
+  klavesy.add(e.key); if (e.key.startsWith('Arrow')) e.preventDefault();
+});
+window.addEventListener('keyup', (e) => klavesy.delete(e.key));
+window.addEventListener('blur', () => klavesy.clear());
+// joystick pod ľavým palcom
+const joy = $('fpv-joy'), paka = joy.querySelector('.fpv-paka');
+let joyPrst = null;
+function pakaDoStredu() { joyPrst = null; paka.style.transform = ''; svet.fpvPohyb(0, 0); }
+function joyPohyb(e) {
+  const r = joy.getBoundingClientRect(), R = r.width / 2;
+  let dx = e.clientX - (r.left + R), dy = e.clientY - (r.top + R);
+  const d = Math.hypot(dx, dy); if (d > R) { dx *= R / d; dy *= R / d; }
+  paka.style.transform = `translate(${dx}px, ${dy}px)`;
+  svet.fpvPohyb(dx / R, -dy / R);
+}
+joy.addEventListener('pointerdown', (e) => { e.preventDefault(); joy.setPointerCapture(e.pointerId); joyPrst = e.pointerId; joyPohyb(e); });
+joy.addEventListener('pointermove', (e) => { if (e.pointerId === joyPrst) joyPohyb(e); });
+for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) joy.addEventListener(ev, (e) => { if (e.pointerId === joyPrst) pakaDoStredu(); });
+
 // figúrka došla na nové miesto → presuň ju v dome (aj s výbavou)
 svet.naPresun((stary, novy) => {
   const m = stav.dom[stary];
@@ -319,7 +374,7 @@ $('spat-krok').addEventListener('click', () => {
   if (!historia.length) { zatras($('spat-krok')); return; }
   zoberKocku(historia.at(-1)); povedz('domSpat');
 });
-$('dom-spat').addEventListener('click', () => { umlkni(); ukazOstrov(); povedz('kam'); });
+$('dom-spat').addEventListener('click', () => { umlkni(); vypniOci(); ukazOstrov(); povedz('kam'); });
 $('dom-otoc-l').addEventListener('click', () => { svet.otocDom(-Math.PI / 4); zvuk.klik(); });
 $('dom-otoc-p').addEventListener('click', () => { svet.otocDom(Math.PI / 4); zvuk.klik(); });
 $('tl-dom').addEventListener('click', () => chodDomov());

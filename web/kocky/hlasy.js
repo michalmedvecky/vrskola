@@ -54,6 +54,8 @@ export const HLASY = {
   horaIntro: 'Vitaj v kockovej hore! Na každom poschodí sú iné úlohy. Ťukni na poschodie.',
   horaKam: 'Ktoré poschodie skúsime?',
   domVyber: 'Ťukni na figúrku v dedine a môžeš chodiť aj s ňou.',
+  domOci: 'Teraz sa pozeráš vlastnými očami. Palcom na kruhu choď, prstom po obrazovke sa rozhliadni a šípkou hore vyskoč.',
+  domOciZ: 'Pozri sa, čo si postavil!',
   vybavaNova: 'Za skvelý výkon dostávaš novú výbavu!',
   vybavaPanel: 'Toto je tvoja výbava. Ťukni na vec a postavička si ju oblečie.',
   vybavaZamknute: 'Túto vec ešte nemáš. Získaš ju za super výkon v hore.',

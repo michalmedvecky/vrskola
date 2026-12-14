@@ -498,3 +498,18 @@ img { -webkit-user-drag: none; }
 .tvar-sloty { display: flex; gap: 8px; }
 .tvar-sloty .tvar-slot { display: inline-block; width: 26px; height: 26px; border-radius: 6px; border: 3px dashed #ffffff55; }
 .tvar-sloty .tvar-slot.plny { background: #ffd23f; border: 3px solid #ffd23f; }
+
+/* ---------- pohľad vlastnými očami (FPV) ---------- */
+#dom-ui.fpv #lista, #dom-ui.fpv .vpravo-hore { display: none; }
+#fpv-ui { position: absolute; inset: 0; pointer-events: none; }
+#fpv-ui > * { pointer-events: auto; }
+.fpv-zameriavac { position: absolute; left: 50%; top: 50%; width: 22px; height: 22px; margin: -11px 0 0 -11px; pointer-events: none !important;
+  background: linear-gradient(#fff, #fff) center / 3px 100% no-repeat, linear-gradient(#fff, #fff) center / 100% 3px no-repeat; opacity: .7; filter: drop-shadow(0 0 2px #0008); }
+.fpv-joy { position: absolute; left: max(28px, env(safe-area-inset-left)); bottom: max(28px, env(safe-area-inset-bottom)); width: 170px; height: 170px; border-radius: 50%;
+  background: radial-gradient(circle, #ffffff30 0 55%, #ffffff18 56%); border: 4px solid #ffffff90; touch-action: none; }
+.fpv-paka { position: absolute; left: 50%; top: 50%; width: 76px; height: 76px; margin: -38px 0 0 -38px; border-radius: 50%; background: #ffd23f; border: 4px solid #fff; box-shadow: 0 4px 10px #0005; pointer-events: none; }
+.fpv-skok { position: absolute; right: max(28px, env(safe-area-inset-right)); bottom: max(40px, env(safe-area-inset-bottom)); width: 110px; height: 110px; border-radius: 50%;
+  font-size: 54px; background: #ffffffd0; border: 4px solid #fff; box-shadow: 0 6px 0 #0003; touch-action: none; }
+.fpv-skok:active { transform: translateY(4px); box-shadow: 0 2px 0 #0003; }
+.fpv-von { position: absolute; right: max(14px, env(safe-area-inset-right)); top: max(14px, env(safe-area-inset-top)); }
+@media (max-width: 600px) { .fpv-joy { width: 140px; height: 140px; } .fpv-skok { width: 92px; height: 92px; font-size: 44px; } }
