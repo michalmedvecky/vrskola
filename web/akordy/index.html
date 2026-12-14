@@ -105,6 +105,7 @@
     <p class="napoveda">Akordy piš do hranatých závorek přímo do textu (formát ChordPro), např. <code>[G]Skákal pes přes [C]oves</code>. První řádek může být <code>{title: Název}</code>.</p>
     <textarea id="vlastniText" rows="12" spellcheck="false"></textarea>
     <button type="button" class="male" id="vlozitText">📋 Vložit text k akordům</button>
+    <p class="napoveda" id="stavSync"></p>
     <div class="radek">
       <button type="button" id="vlastniSmazat" class="smazat">Smazat</button>
       <button type="button" id="vlastniZrusit">Zrušit</button>
@@ -116,7 +117,13 @@
 <dialog class="okno" id="spojit">
   <form method="dialog">
     <h2>Vložit text k akordům</h2>
-    <p class="napoveda">Vlož text písničky (třeba zkopírovaný z webu). Řádky se postupně doplní místo teček pod akordy. Výsledek pak zkontroluj a ulož.</p>
+    <p class="napoveda">Najdi text podle interpreta a názvu (stáhne ho tvůj server), nebo ho sem vlož ručně. Řádky se postupně doplní místo teček pod akordy. Výsledek pak zkontroluj a ulož.</p>
+    <div class="radek hledat">
+      <input id="hledatText" placeholder="Interpret a název, např. Proclaimers 500 Miles">
+      <button type="button" id="hledatTlacitko">🔎 Najít text</button>
+    </div>
+    <select id="hledatVysledky" hidden></select>
+    <p class="chyba" id="hledatChyba" hidden></p>
     <textarea id="textPisneVstup" rows="12"></textarea>
     <div class="radek">
       <button type="button" id="spojitZrusit">Zrušit</button>

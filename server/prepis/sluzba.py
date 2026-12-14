@@ -4,7 +4,11 @@ POST /api/prepis              tělo = zvukový soubor (Content-Type audio/* nebo
 POST /api/prepis              {"url": "https://www.youtube.com/watch?v=…", "jazyk": "cs"}  (JSON)
 GET  /api/prepis/<id>         stav úlohy: {id, stav: ceka|bezi|hotovo|chyba, krok, procenta, poradi, vysledek?, chyba?}
 GET  /api/prepis              posledních 30 úloh (bez výsledků)
+POST /api/prepis/pisne        {"pisne": [{id, text, zmeneno, smazano?}]} → sloučí s uloženými (novější vyhrává), vrátí všechny
+GET  /api/prepis/text?q=…     najde text písničky (LRCLIB), vrací {vysledky: [{umelec, nazev, album, delka, text}]}
 GET  /healthz
+
+Vlastní písničky leží v PISNE_DIR/pisne.json (na disku serveru, ne v gitu).
 
 Úlohy se zpracují jedna po druhé (přepis bere celé CPU). Výsledky leží v DATA_DIR/<id>/vysledek.json.
 Volitelné heslo: PREPIS_HESLO → klient posílá hlavičku X-Heslo.
@@ -26,7 +30,10 @@ PORT = int(os.environ.get('PORT', '8082'))
 HESLO = os.environ.get('PREPIS_HESLO', '')
 MAX_MB = int(os.environ.get('PREPIS_MAX_MB', '80'))
 UCHOVAT_DNI = int(os.environ.get('PREPIS_UCHOVAT_DNI', '60'))
+PISNE_DIR = os.environ.get('PISNE_DIR', os.path.join(os.path.dirname(DATA.rstrip('/')) or '.', 'pisne'))
+TEXTY_URL = os.environ.get('TEXTY_URL', 'https://lrclib.net/api/search')
 os.makedirs(DATA, exist_ok=True)
+os.makedirs(PISNE_DIR, exist_ok=True)
 
 ulohy = {}            # id → stav (v paměti; hotové se načtou z disku)
 fronta = queue.Queue()
@@ -93,6 +100,68 @@ def pracant():
         uloz_stav(u)
 
 
+# ---------- vlastní písničky (synchronizace mezi zařízeními) ----------
+zamek_pisni = threading.Lock()
+SOUBOR_PISNI = os.path.join(PISNE_DIR, 'pisne.json')
+
+
+def nacti_pisne():
+    try:
+        return {p['id']: p for p in json.load(open(SOUBOR_PISNI))}
+    except Exception:
+        return {}
+
+
+def sluc_pisne(prichozi):
+    with zamek_pisni:
+        ulozene = nacti_pisne()
+        zmena = False
+        for p in prichozi if isinstance(prichozi, list) else []:
+            if not isinstance(p, dict):
+                continue
+            pid = str(p.get('id', ''))[:60]
+            if not re.fullmatch(r'[\w-]+', pid):
+                continue
+            try:
+                kdy = float(p.get('zmeneno') or 0)
+            except (TypeError, ValueError):
+                kdy = 0
+            nova = {'id': pid, 'zmeneno': kdy}
+            if p.get('smazano'):
+                nova['smazano'] = True
+            else:
+                nova['text'] = str(p.get('text', ''))[:200000]
+            if pid not in ulozene or kdy > float(ulozene[pid].get('zmeneno') or 0):
+                ulozene[pid] = nova
+                zmena = True
+        if zmena:
+            docasny = SOUBOR_PISNI + '.tmp'
+            with open(docasny, 'w') as f:
+                json.dump(list(ulozene.values()), f, ensure_ascii=False)
+            os.replace(docasny, SOUBOR_PISNI)
+        return list(ulozene.values())
+
+
+def najdi_text(q):
+    import urllib.request
+    url = TEXTY_URL + '?' + urllib.parse.urlencode({'q': q})
+    req = urllib.request.Request(url, headers={'User-Agent': 'vrskola-akordy/1.0'})
+    with urllib.request.urlopen(req, timeout=15) as r:
+        data = json.load(r)
+    vysledky = []
+    for d in data if isinstance(data, list) else []:
+        text = d.get('plainLyrics') or ''
+        if not text and d.get('syncedLyrics'):  # jen časovaný text → odstraníme časy [mm:ss.xx]
+            text = re.sub(r'^\[[\d:.]+\]\s?', '', d['syncedLyrics'], flags=re.M)
+        if not text.strip():
+            continue
+        vysledky.append({'umelec': d.get('artistName', ''), 'nazev': d.get('trackName', ''), 'album': d.get('albumName', ''),
+                         'delka': d.get('duration'), 'text': text.strip()})
+        if len(vysledky) >= 8:
+            break
+    return vysledky
+
+
 def srozumitelna_chyba(e):
     t = str(e)
     if 'Sign in to confirm' in t or 'bot' in t.lower():
@@ -144,6 +213,16 @@ class Obsluha(BaseHTTPRequestHandler):
             return self.odpoved(200, {'ok': True})
         if not self.povoleno():
             return
+        if cesta == '/api/prepis/text':
+            q = (urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query).get('q') or [''])[0].strip()[:200]
+            if not q:
+                return self.odpoved(400, {'chyba': 'Napiš interpreta a název písničky.'})
+            try:
+                return self.odpoved(200, {'vysledky': najdi_text(q)})
+            except Exception as e:
+                return self.odpoved(502, {'chyba': 'Hledání textu se nepovedlo: ' + str(e)[:200]})
+        if cesta == '/api/prepis/pisne':
+            return self.odpoved(200, {'pisne': sluc_pisne([])})
         if cesta == '/api/prepis':
             seznam = sorted(ulohy.values(), key=lambda x: -x['vytvoreno'])[:30]
             return self.odpoved(200, {'ulohy': [{k: u.get(k) for k in ('id', 'stav', 'nazev', 'krok', 'procenta', 'vytvoreno')} for u in seznam],
@@ -163,10 +242,19 @@ class Obsluha(BaseHTTPRequestHandler):
 
     def do_POST(self):
         cesta = urllib.parse.urlparse(self.path).path.rstrip('/')
-        if cesta != '/api/prepis':
+        if cesta not in ('/api/prepis', '/api/prepis/pisne'):
             return self.odpoved(404, {'chyba': 'Nenalezeno.'})
         if not self.povoleno():
             return
+        if cesta == '/api/prepis/pisne':
+            delka = int(self.headers.get('Content-Length') or 0)
+            if delka > 20 * 1024 * 1024:
+                return self.odpoved(413, {'chyba': 'Moc velké.'})
+            try:
+                d = json.loads(self.rfile.read(delka) or b'{}')
+            except Exception:
+                return self.odpoved(400, {'chyba': 'Neplatný JSON.'})
+            return self.odpoved(200, {'pisne': sluc_pisne(d.get('pisne'))})
         delka = int(self.headers.get('Content-Length') or 0)
         if delka <= 0:
             return self.odpoved(400, {'chyba': 'Chybí soubor nebo odkaz.'})
