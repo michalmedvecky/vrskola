@@ -1,0 +1,12 @@
+{
+  "name": "Kockový ostrov",
+  "short_name": "Kocky",
+  "lang": "sk",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#5dbb3f",
+  "theme_color": "#5dbb3f",
+  "icons": [{ "src": "ikona.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

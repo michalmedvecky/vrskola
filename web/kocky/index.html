@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#5dbb3f">
+<title>Kockový ostrov</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="ikona.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="ikona.svg">
+<link rel="stylesheet" href="styl.css">
+</head>
+<body>
+<canvas id="svet"></canvas>
+
+<!-- ostrov: tlačidlá staníc nad 3D scénou -->
+<div id="ostrov-ui" class="vrstva" hidden>
+  <div id="znacky"></div>
+  <div class="roh vlavo-hore"><button id="tl-dom" class="tl-kruh" aria-label="Môj dom">🏠<b id="pocet-kociek">0</b></button></div>
+  <div class="roh vpravo-hore">
+    <button id="tl-zvuk" class="tl-kruh male" aria-label="Zvuk">🔊</button>
+    <button id="tl-rodic" class="tl-kruh male rodic" aria-label="Pre rodičov (podrž)">⚙️</button>
+  </div>
+</div>
+
+<!-- stavanie domu -->
+<div id="dom-ui" class="vrstva" hidden>
+  <div class="roh vlavo-hore"><button id="dom-spat" class="tl-kruh" aria-label="Späť na ostrov">🏝️</button></div>
+  <div class="roh vpravo-hore">
+    <button id="dom-otoc-l" class="tl-kruh male" aria-label="Otoč doľava">⟲</button>
+    <button id="dom-otoc-p" class="tl-kruh male" aria-label="Otoč doprava">⟳</button>
+  </div>
+  <div id="lista">
+    <button id="nastroj" class="nastroj" aria-label="Kladiem / beriem">🧱</button>
+    <div id="lista-kocky"></div>
+  </div>
+</div>
+
+<!-- stanica a odmena -->
+<div id="stanica" class="prekryv" hidden></div>
+<div id="odmena" class="prekryv odmena" hidden></div>
+
+<!-- pre rodičov -->
+<div id="rodic-panel" class="prekryv rodic-panel" hidden></div>
+
+<div id="uvod" class="prekryv uvod">
+  <div class="uvod-obsah">
+    <div id="uvod-kubko"></div>
+    <h1>Kockový ostrov</h1>
+    <button id="hraj" class="tl-hraj" aria-label="Hraj">▶</button>
+  </div>
+</div>
+
+<script type="module" src="hra.js"></script>
+</body>
+</html>
