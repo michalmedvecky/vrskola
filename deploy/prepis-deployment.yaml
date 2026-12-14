@@ -37,18 +37,25 @@ spec:
             - -c
             - |
               set -e
-              export HOME=/data/home PIP_CACHE_DIR=/data/pip-cache PIP_DISABLE_PIP_VERSION_CHECK=1
-              mkdir -p /data/home /data/py
+              # Vše na PVC (i dočasné soubory pipu): balíčky mají přes 1 GB a do emptyDiru /tmp se nevejdou.
+              export HOME=/data/home TMPDIR=/data/tmp PIP_DISABLE_PIP_VERSION_CHECK=1 PIP_NO_CACHE_DIR=1
+              rm -rf /data/py /data/py-yt /data/pip-cache /data/tmp   # pozůstatky starší verze instalace
+              mkdir -p /data/home /data/tmp
               ZNAK=$(cat /app/pozadavky.txt | sha256sum | cut -c1-16)
-              if [ "$(cat /data/py/.znacka 2>/dev/null)" != "$ZNAK" ]; then
+              # venv (ne pip --target): druhý pip pak vidí už nainstalovaný CPU torch a nestahuje z PyPI verzi s CUDA (~3 GB)
+              if [ "$(cat /data/venv/.znacka 2>/dev/null)" != "$ZNAK" ]; then
                 echo "Instaluji knihovny (poprvé to trvá pár minut)…"
-                rm -rf /data/py && mkdir -p /data/py
-                pip install --no-warn-script-location --target /data/py --index-url https://download.pytorch.org/whl/cpu torch==2.15.0
-                pip install --no-warn-script-location --target /data/py -r /app/pozadavky.txt
-                echo "$ZNAK" > /data/py/.znacka
+                rm -rf /data/venv
+                python -m venv /data/venv
+                /data/venv/bin/pip install --index-url https://download.pytorch.org/whl/cpu torch==2.15.0 \
+                  || /data/venv/bin/pip install --index-url https://download.pytorch.org/whl/cpu torch
+                /data/venv/bin/pip install -r /app/pozadavky.txt
+                echo "$ZNAK" > /data/venv/.znacka
+                echo "Knihovny nainstalované."
               fi
               # yt-dlp musí být co nejnovější (YouTube se často mění); deno = JS runtime, který yt-dlp pro YouTube potřebuje
-              pip install --no-warn-script-location --target /data/py-yt --upgrade "yt-dlp[default]" deno || echo "yt-dlp se nepodařilo aktualizovat"
+              /data/venv/bin/pip install --upgrade "yt-dlp[default]" deno || echo "yt-dlp se nepodařilo aktualizovat"
+              rm -rf /data/tmp/*
           volumeMounts:
             - name: app
               mountPath: /app
@@ -65,7 +72,7 @@ spec:
       containers:
         - name: prepis
           image: python@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64
-          command: ["python", "/app/sluzba.py"]
+          command: ["/data/venv/bin/python", "/app/sluzba.py"]
           workingDir: /app
           env:
             - name: PORT
@@ -73,9 +80,11 @@ spec:
             - name: DATA_DIR
               value: /data/prepisy
             - name: PYTHONPATH
-              value: /app:/data/py-yt:/data/py
+              value: /app
             - name: PATH
-              value: /data/py-yt/bin:/data/py/bin:/usr/local/bin:/usr/bin:/bin
+              value: /data/venv/bin:/usr/local/bin:/usr/bin:/bin
+            - name: TMPDIR
+              value: /data/tmp
             - name: HOME
               value: /data/home
             - name: HF_HOME
