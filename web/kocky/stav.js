@@ -1,0 +1,72 @@
+// Stav ostrova (localStorage `kocky-v1`) a zlúčenie dvoch stavov z rôznych zariadení.
+//
+// Kocky v batohu sa neukladajú priamo: počítajú sa ako „všetky získané“ mínus „položené v dome“.
+// Získané sa vedú zvlášť pre každé zariadenie (zisk[zariadenie][materiál]), takže pri zlúčení stačí maximum
+// pre každé zariadenie a nič sa nestratí ani nezdvojí. Dom vyhráva novšia zmena, úroveň každej stanice tiež (pri rovnakom čase vyššia), kolá a „videl“ maximum.
+
+export const ZACIATOK = { trava: 10, dosky: 12, tehla: 6, sklo: 4, drevo: 4 };
+export const STANICE_ID = ['stavba', 'bana', 'pismenka', 'cesta'];
+
+export const zariadenie = (() => {
+  try {
+    let id = localStorage.getItem('kocky-zariadenie');
+    if (!id) { id = 'z' + Math.random().toString(36).slice(2, 10); localStorage.setItem('kocky-zariadenie', id); }
+    return id;
+  } catch { return 'z-docasne'; }
+})();
+
+export function novyStav() {
+  return { verzia: 2, uroven: Object.fromEntries(STANICE_ID.map((s) => [s, 1])), urovenCas: {}, kola: {}, videl: {},
+    dom: {}, domZmena: 0, zisk: { zaciatok: { ...ZACIATOK } } };
+}
+
+// Starý stav (verzia 1 mal priamo `kocky`) → verzia 2.
+export function migruj(s) {
+  if (!s || typeof s !== 'object') return novyStav();
+  if (s.verzia === 2) return { ...novyStav(), ...s };
+  if (s.verzia === 1) {
+    // všetko, čo kedy mal (v batohu + v dome), mínus štartovacie kocky, ktoré sa vedú spoločne
+    const zisk = { ...(s.kocky || {}) };
+    for (const m of Object.values(s.dom || {})) zisk[m] = (zisk[m] || 0) + 1;
+    for (const [m, n] of Object.entries(ZACIATOK)) zisk[m] = Math.max(0, (zisk[m] || 0) - n);
+    return { ...novyStav(), uroven: { ...novyStav().uroven, ...s.uroven }, kola: s.kola || {}, videl: s.videl || {},
+      dom: s.dom || {}, domZmena: Date.now(), zisk: { zaciatok: { ...ZACIATOK }, [zariadenie]: zisk } };
+  }
+  return novyStav();
+}
+
+export function batoh(s) {
+  const b = {};
+  for (const z of Object.values(s.zisk || {})) for (const [m, n] of Object.entries(z)) b[m] = (b[m] || 0) + n;
+  for (const m of Object.values(s.dom || {})) b[m] = (b[m] || 0) - 1;
+  for (const m of Object.keys(b)) if (b[m] < 0) b[m] = 0;
+  return b;
+}
+export function nastavUroven(s, id, u) { s.uroven[id] = u; (s.urovenCas ||= {})[id] = Date.now(); }
+export function pridaj(s, m, n = 1) {
+  const z = (s.zisk[zariadenie] ||= {});
+  z[m] = (z[m] || 0) + n;
+}
+
+const zorad = (o) => Object.fromEntries(Object.keys(o).sort().map((k) => [k, o[k]]));
+const maxMapa = (a = {}, b = {}) => zorad(Object.fromEntries([...new Set([...Object.keys(a), ...Object.keys(b)])].map((k) => [k, Math.max(Number(a[k]) || 0, Number(b[k]) || 0)])));
+
+export function sluc(a, b) {
+  a = migruj(a); b = migruj(b);
+  const novsiDom = (b.domZmena || 0) > (a.domZmena || 0) ? b : a;
+  const uroven = {}, urovenCas = {};
+  for (const id of [...new Set([...Object.keys(a.uroven), ...Object.keys(b.uroven)])].sort()) {
+    const ta = a.urovenCas?.[id] || 0, tb = b.urovenCas?.[id] || 0;
+    uroven[id] = ta === tb ? Math.max(a.uroven[id] || 1, b.uroven[id] || 1) : (tb > ta ? b.uroven[id] : a.uroven[id]) || 1;
+    if (Math.max(ta, tb)) urovenCas[id] = Math.max(ta, tb);
+  }
+  const zisk = {};
+  for (const d of [...new Set([...Object.keys(a.zisk), ...Object.keys(b.zisk)])].sort()) zisk[d] = maxMapa(a.zisk[d], b.zisk[d]);
+  return {
+    verzia: 2,
+    uroven, urovenCas,
+    kola: maxMapa(a.kola, b.kola), videl: maxMapa(a.videl, b.videl),
+    dom: zorad({ ...novsiDom.dom }), domZmena: novsiDom.domZmena || 0,
+    zisk,
+  };
+}

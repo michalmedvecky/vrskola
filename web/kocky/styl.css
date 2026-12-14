@@ -248,3 +248,10 @@ img { -webkit-user-drag: none; }
   .postup i { width: 36px; height: 36px; }
   .veza-obal { min-height: 40vh; }
 }
+.rodic-panel .sync { border-top: 1px solid #eee; margin-top: 10px; padding-top: 6px; }
+.rodic-panel h3 { margin: 8px 0 4px; font-size: 18px; }
+.sync-kod { font-family: ui-monospace, monospace; font-size: 24px; letter-spacing: 2px; background: #f3f3f3; padding: 2px 10px; border-radius: 8px; user-select: all; -webkit-user-select: all; }
+.sync-info { font-size: 14px; }
+.sync-riadok { display: flex; gap: 10px; }
+.sync-vstup { flex: 1; font-family: ui-monospace, monospace; font-size: 22px; letter-spacing: 2px; padding: 8px 12px; border-radius: 10px; border: 1px solid #ccc; text-transform: uppercase; user-select: text; -webkit-user-select: text; }
+.sync-chyba { display: block; margin-top: 6px; font-size: 14px; color: #555; }

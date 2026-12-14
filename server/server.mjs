@@ -63,6 +63,9 @@ const dostihyApi = dostihy({ dataDir: DATA_DIR, send: (...a) => send(...a) });
 // Příprava na talentovky (muzikál): synchronizace postupu mezi zařízeními pod kódem
 const { muzikal } = await import(pathToFileURL(resolve(HERE, 'muzikal.mjs')).href);
 const muzikalApi = muzikal({ dataDir: DATA_DIR, send: (...a) => send(...a) });
+// Kockový ostrov: ten istý ostrov na viacerých tabletoch (kód)
+const { kocky } = await import(pathToFileURL(resolve(HERE, 'kocky.mjs')).href);
+const kockyApi = kocky({ dataDir: DATA_DIR, send: (...a) => send(...a) });
 const SCORES_FILE = join(DATA_DIR, 'vysledky.json'), KEY_FILE = join(DATA_DIR, 'klic');
 const SECRET = (() => {
   if (existsSync(KEY_FILE)) return readFileSync(KEY_FILE, 'utf8').trim();
@@ -242,6 +245,7 @@ const server = http.createServer(async (req, res) => {
 
     if (await dostihyApi.obsluz(req, res, url, path)) return;
     if (await muzikalApi.obsluz(req, res, url, path)) return;
+    if (await kockyApi.obsluz(req, res, url, path)) return;
     if (req.method === 'GET' && path === '/api/pohadky'){
       if (!POHADKY_SEZNAM) return send(res, 404, { chyba: 'pohádky nejsou nastavené' });
       try {

@@ -11,7 +11,10 @@ a vymyslenou postavičkou Kubkom. Všetko hovorí hlas, čítať netreba.
 - Kolo = 5 úloh, odmena = 6 kociek; z nich si dieťa stavia dom (vidno ho aj na ostrove).
 - Úroveň 1–5 pre každú stanicu stúpne po kole s najviac jednou chybou. Pre rodičov: podržať ⚙️ na ostrove.
 
-Postup je len v `localStorage` (`kocky-v1`). Obsah (slová, písmená, odmeny) je v `data.js`.
+Postup je v `localStorage` (`kocky-v1`) a synchronizuje sa cez server (`/api/kocky`, `server/kocky.mjs`)
+pod 8-znakovým kódom: panel pre rodičov ukáže kód, na druhom tablete sa zadá. Zlúčenie stavov je v `stav.js`
+(kocky v batohu = získané podľa zariadení − položené v dome; dom vyhráva novšia zmena, úroveň stanice tiež).
+Obsah (slová, písmená, odmeny) je v `data.js`.
 
 ## Hlas
 Texty sú v `hlasy.js`, nahrávky v `hlasy/` (ElevenLabs, hlas Simona). Po zmene textu:
