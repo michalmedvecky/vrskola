@@ -235,13 +235,14 @@ export class Sledovac {
 // ---------- ChordPro ----------
 // „[G]Skákal pes [C]přes o[G]ves“ → řádky s úseky { akord, text }. Řádky {title: …} a {c: …} umíme, zbytek přeskočíme.
 export function prectiPisen(text, zapis = 'cz') {
-  const pisen = { nazev: '', radky: [], akordy: [] };
+  const pisen = { nazev: '', capo: null, radky: [], akordy: [] };
   for (const surovy of String(text).replace(/\r/g, '').split('\n')) {
     const r = surovy.trimEnd();
     const dir = /^\{\s*(\w+)\s*(?::\s*(.*))?\}$/.exec(r.trim());
     if (dir) {
       const k = dir[1].toLowerCase();
       if (k === 'title' || k === 't') pisen.nazev = dir[2] || '';
+      else if (k === 'capo') pisen.capo = Math.max(0, Math.min(11, parseInt(dir[2], 10) || 0));
       else if (k === 'c' || k === 'comment') pisen.radky.push({ druh: 'pozn', text: dir[2] || '' });
       continue;
     }

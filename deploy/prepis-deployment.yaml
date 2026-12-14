@@ -1,0 +1,138 @@
+# Přepis písniček na text a akordy (/api/prepis): YouTube odkaz nebo nahraný soubor → Demucs (oddělí zpěv) →
+# faster-whisper (text se slovy v čase) + librosa (akordy po dobách) → ChordPro pro zpěvník /akordy/.
+# Žádný image se nestaví: kód je v ConfigMapě vrskola-prepis, knihovny si init kontejner jednou nainstaluje do PVC
+# (první start trvá několik minut, další už ne), modely se stáhnou při prvním přepisu. Potřebuje přístup na internet
+# (PyPI, download.pytorch.org, huggingface.co, dl.fbaipublicfiles.com, YouTube).
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: vrskola-prepis
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  revisionHistoryLimit: 3
+  selector:
+    matchLabels:
+      app.kubernetes.io/component: prepis
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/component: prepis
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      initContainers:
+        - name: knihovny
+          # python:3.12-slim-bookworm
+          image: python@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64
+          command:
+            - sh
+            - -c
+            - |
+              set -e
+              export HOME=/data/home PIP_CACHE_DIR=/data/pip-cache PIP_DISABLE_PIP_VERSION_CHECK=1
+              mkdir -p /data/home /data/py
+              ZNAK=$(cat /app/pozadavky.txt | sha256sum | cut -c1-16)
+              if [ "$(cat /data/py/.znacka 2>/dev/null)" != "$ZNAK" ]; then
+                echo "Instaluji knihovny (poprvé to trvá pár minut)…"
+                rm -rf /data/py && mkdir -p /data/py
+                pip install --no-warn-script-location --target /data/py --index-url https://download.pytorch.org/whl/cpu torch==2.15.0
+                pip install --no-warn-script-location --target /data/py -r /app/pozadavky.txt
+                echo "$ZNAK" > /data/py/.znacka
+              fi
+              # yt-dlp musí být co nejnovější (YouTube se často mění); deno = JS runtime, který yt-dlp pro YouTube potřebuje
+              pip install --no-warn-script-location --target /data/py-yt --upgrade "yt-dlp[default]" deno || echo "yt-dlp se nepodařilo aktualizovat"
+          volumeMounts:
+            - name: app
+              mountPath: /app
+              readOnly: true
+            - name: data
+              mountPath: /data
+            - name: tmp
+              mountPath: /tmp
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]
+      containers:
+        - name: prepis
+          image: python@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64
+          command: ["python", "/app/sluzba.py"]
+          workingDir: /app
+          env:
+            - name: PORT
+              value: "8082"
+            - name: DATA_DIR
+              value: /data/prepisy
+            - name: PYTHONPATH
+              value: /app:/data/py-yt:/data/py
+            - name: PATH
+              value: /data/py-yt/bin:/data/py/bin:/usr/local/bin:/usr/bin:/bin
+            - name: HOME
+              value: /data/home
+            - name: HF_HOME
+              value: /data/modely/hf
+            - name: TORCH_HOME
+              value: /data/modely/torch
+            - name: NUMBA_CACHE_DIR
+              value: /tmp/numba
+            - name: PREPIS_WHISPER        # tiny / base / small / medium / large-v3 — větší = přesnější text, ale pomalejší
+              value: medium
+            - name: PREPIS_DEMUCS         # 1 = před přepisem oddělit zpěv od doprovodu (lepší text i akordy, +1–3 min)
+              value: "1"
+            - name: PREPIS_HESLO          # nepovinné heslo (Secret); bez něj může přepis spustit kdokoli, kdo zná adresu
+              valueFrom:
+                secretKeyRef:
+                  name: vrskola-prepis
+                  key: heslo
+                  optional: true
+          ports:
+            - name: http
+              containerPort: 8082
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            periodSeconds: 30
+            timeoutSeconds: 10
+          resources:
+            requests:
+              cpu: 100m
+              memory: 512Mi
+            limits:
+              memory: 6Gi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]
+          volumeMounts:
+            - name: app
+              mountPath: /app
+              readOnly: true
+            - name: data
+              mountPath: /data
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: app
+          configMap:
+            name: vrskola-prepis
+        - name: data
+          persistentVolumeClaim:
+            claimName: vrskola-prepis-data
+        - name: tmp
+          emptyDir:
+            sizeLimit: 2Gi
