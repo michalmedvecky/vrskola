@@ -266,28 +266,26 @@ export function prectiPisen(text, zapis = 'cz') {
 
 // ---------- Text k akordům ----------
 // Kostra písně má místo textu tečky („[E]· · · · [A]· · [B]·“). Vložený text (řádky písně, jak je člověk zkopíruje)
-// se postupně rozdělí na řádky kostry; akord se dá před slovo, které je v řádku na podobném místě jako v kostře.
+// se postupně rozdělí na řádky kostry (řádky jako [Chorus] a prázdné se přeskočí); akord jde před odpovídající slovo.
 export function spojTextSAkordy(kostra, text) {
   const radkyTextu = String(text).replace(/\r/g, '').split('\n').map((r) => r.trim()).filter((r) => r && !/^[\[{]/.test(r));
   let t = 0;
   const ven = String(kostra).replace(/\r/g, '').split('\n').map((radek) => {
     if (!radek.includes('·') || t >= radkyTextu.length) return radek;
-    // pozice akordů jako podíl délky řádku (bez závorek)
+    // každá tečka v kostře = jedno slovo; akord se dá před slovo na stejném místě (poměrně k počtu slov řádku)
     const akordy = [];
-    let cisty = '';
-    radek.replace(/\[([^\]]*)\]|([^[]+)/g, (m, ak, tx) => { if (ak != null) akordy.push({ ak, f: cisty.length }); else cisty += tx; return m; });
-    const delka = Math.max(1, cisty.trimEnd().length);
+    let tecek = 0;
+    radek.replace(/\[([^\]]*)\]|·/g, (m, ak) => { if (ak != null) akordy.push({ ak, n: tecek }); else tecek++; return m; });
     const r = radkyTextu[t++];
-    const slova = [...r.matchAll(/\S+/g)].map((m) => ({ od: m.index, f: m.index / Math.max(1, r.length) }));
+    const slova = [...r.matchAll(/\S+/g)].map((m) => ({ od: m.index }));
     const vloz = new Map();
     let min = 0;
     for (const a of akordy) {
-      const f = a.f / delka;
-      let nej = min;
-      for (let i = min; i < slova.length; i++) if (Math.abs(slova[i].f - f) < Math.abs(slova[nej].f - f)) nej = i;
-      if (vloz.has(nej) && nej + 1 < slova.length) nej++;
-      vloz.set(nej, (vloz.get(nej) || '') + `[${a.ak}]`);
-      min = Math.min(nej + 1, slova.length - 1);
+      let i = Math.round((a.n / Math.max(1, tecek)) * slova.length);
+      i = Math.max(min, Math.min(slova.length - 1, i));
+      if (vloz.has(i) && i + 1 < slova.length) i++;
+      vloz.set(i, (vloz.get(i) || '') + `[${a.ak}]`);
+      min = i;
     }
     let vysl = '', posl = 0;
     slova.forEach((s, i) => { vysl += r.slice(posl, s.od) + (vloz.get(i) || ''); posl = s.od; });
