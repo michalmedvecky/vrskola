@@ -116,7 +116,7 @@ function ukazOdmenu(id, ziskane, novaUroven, figurka) {
 }
 
 // ---------- dom ----------
-let vybrana = null, kopanie = false;
+let vybrana = null, kopanie = false, chodenie = false;
 function kreslListu() {
   const l = $('lista-kocky'); l.replaceChildren();
   const vsetko = [...STAVEBNE, ...FIGURKY.map((f) => 'f:' + f)];
@@ -130,13 +130,15 @@ function kreslListu() {
       fig ? figurkaIkona(m.slice(2), 'slot-fig') : h('img', '', { src: kockaURL(m), alt: '' }), h('b', '', {}, String(n)));
     b.addEventListener('click', () => {
       if (!n) { zatras(b); povedz('domDosli'); return; }
-      vybrana = m; kopanie = false; zvuk.klik(); kreslListu(); kreslNastroj();
+      vybrana = m; kopanie = false; chodenie = false; zvuk.klik(); kreslListu(); kreslNastroj();
     });
     l.append(b);
   }
 }
 function kreslNastroj() {
-  $('rezim-klad').classList.toggle('aktivny', !kopanie); $('rezim-kop').classList.toggle('aktivny', kopanie);
+  $('rezim-klad').classList.toggle('aktivny', !kopanie && !chodenie); $('rezim-kop').classList.toggle('aktivny', kopanie && !chodenie);
+  $('rezim-chod').classList.toggle('aktivny', chodenie);
+  svet.sledujPostavu(chodenie);
   $('spat-krok').classList.toggle('prazdny', !historia.length);
 }
 // posledné položené kocky (na tlačidlo späť)
@@ -153,7 +155,7 @@ function zoberKocku(k, zvukom = true) {
 function ukazDom() {
   $('ostrov-ui').hidden = true; $('odmena').hidden = true; $('stanica').hidden = true; $('dom-ui').hidden = false;
   svet.rezim('dom'); svet.pozastav(false);
-  kopanie = false; historia.length = 0; kreslListu(); kreslNastroj();
+  kopanie = false; chodenie = false; historia.length = 0; kreslListu(); kreslNastroj();
   const oprava = [];
   if ((stav.videl.oprava || 0) < 3) { oprava.push('domOprava'); stav.videl.oprava = (stav.videl.oprava || 0) + 1; }
   if ((stav.videl.posun || 0) < 3) { oprava.push('domPosun'); stav.videl.posun = (stav.videl.posun || 0) + 1; }
@@ -169,6 +171,7 @@ async function chodDomov() {
 
 svet.naTuk((e) => {
   if ($('dom-ui').hidden) return;
+  if (chodenie) { const c = svet.domCiel(e); if (c) { svet.chod(c); zvuk.klik(); } return; }
   const z = svet.domZasah(e, kopanie);
   if (!z || z.mimo) { if (z?.mimo) zvuk.zle(); return; }
   if (z.zober) { zoberKocku(z.zober.join(',')); return; }
@@ -191,8 +194,10 @@ svet.naPohyb((e) => {
   svet.ukazRamik(z?.poloz || z?.zober || null);
 });
 
-$('rezim-klad').addEventListener('click', () => { kopanie = false; zvuk.klik(); kreslNastroj(); kreslListu(); povedz('domStavanie'); });
-$('rezim-kop').addEventListener('click', () => { kopanie = true; zvuk.klik(); kreslNastroj(); kreslListu(); povedz('domKopanie'); });
+$('rezim-chod').addEventListener('click', () => { chodenie = true; zvuk.klik(); kreslNastroj(); kreslListu(); povedz('domChod'); });
+svet.naKrok(() => zvuk.krok());
+$('rezim-klad').addEventListener('click', () => { kopanie = false; chodenie = false; zvuk.klik(); kreslNastroj(); kreslListu(); povedz('domStavanie'); });
+$('rezim-kop').addEventListener('click', () => { kopanie = true; chodenie = false; zvuk.klik(); kreslNastroj(); kreslListu(); povedz('domKopanie'); });
 $('spat-krok').addEventListener('click', () => {
   while (historia.length && !stav.dom[historia.at(-1)]) historia.pop();
   if (!historia.length) { zatras($('spat-krok')); return; }
