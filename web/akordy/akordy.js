@@ -1,5 +1,5 @@
 // Poznávač akordů (pokusná verze): mikrofon → jadro.js → velký název akordu, hmat, tóny; záložka Písnička sleduje text.
-import { Poznavac, Sledovac, nazevAkordu, nazevNoty, prectiPisen, DRUH, stejny, spojTextSAkordy } from './jadro.js';
+import { Poznavac, Sledovac, nazevAkordu, nazevNoty, prectiPisen, DRUH, stejny, spojTextSAkordy, prectiAkord } from './jadro.js';
 
 const KLIC = 'akordy-v1';
 const $ = (id) => document.getElementById(id);
@@ -391,6 +391,16 @@ $('vyberPisne').addEventListener('change', (e) => {
 // ukázku nejde přepsat: úprava ukázky uloží kopii mezi Moje písničky
 $('upravit').addEventListener('click', () => otevriEditor(vlastniPisen(stav.pisenId) ? stav.pisenId : null, textPisne(stav.pisenId)));
 $('vlastniZrusit').addEventListener('click', () => $('vlastni').close());
+// Vložení obyčejného textu (bez akordů) do písničky s tečkami místo textu: rovnou ho spojíme s akordy,
+// ať se akordy nepřepíšou, ať je kurzor kdekoli nebo je vybraný celý text.
+$('vlastniText').addEventListener('paste', (e) => {
+  const kostra = $('vlastniText').value;
+  const vkladany = (e.clipboardData || window.clipboardData)?.getData('text') || '';
+  const maAkordy = [...vkladany.matchAll(/\[([^\]]+)\]/g)].some((m) => prectiAkord(m[1], stav.zapis));
+  if (!kostra.includes('·') || maAkordy || !vkladany.trim()) return;
+  e.preventDefault();
+  $('vlastniText').value = spojTextSAkordy(kostra, vkladany);
+});
 $('vlozitText').addEventListener('click', () => { $('textPisneVstup').value = ''; $('spojit').showModal(); });
 $('spojitZrusit').addEventListener('click', () => $('spojit').close());
 $('spojitOk').addEventListener('click', () => {
