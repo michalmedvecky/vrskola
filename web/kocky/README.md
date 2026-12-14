@@ -8,7 +8,10 @@ a vymyslenou postavičkou Kubkom. Všetko hovorí hlas, čítať netreba.
 - **Baňa** – vykopanie pokladov a spočítanie, porovnanie viac/menej, sčítanie a odčítanie do 10 (rámik po 5).
 - **Písmenká** – prvé písmeno slova podľa obrázka, opačne obrázok k písmenu; správne písmená stavajú most cez lávu.
 - **Cestička** – šípky hore/dole/vľavo/vpravo: najprv krok po kroku, potom plánovanie celej cesty (prvé programovanie).
-- Kolo = 5 úloh, odmena = 6 kociek; z nich si dieťa stavia dom (vidno ho aj na ostrove).
+- Kolo = 5 úloh, odmena = 6 kociek a jedna figúrka (z Cestičky zvieratko, ku ktorému došlo naposledy).
+- Dedina: pozemok 96×96, výška 32 (`DEDINA` v svet.js). Na ostrove je zmenšený model (mierka 1:4).
+  Jeden prst otáča, dva prsty posúvajú a približujú. Figúrky (`f:<id>`) sa kladú ako kocky.
+- Postavička hráča sa vyberá na úvodnej obrazovke (`postavy.js`, vlastné návrhy – žiadne postavy z iných hier).
 - Úroveň 1–5 pre každú stanicu stúpne po kole s najviac jednou chybou. Pre rodičov: podržať ⚙️ na ostrove.
 
 Postup je v `localStorage` (`kocky-v1`) a synchronizuje sa cez server (`/api/kocky`, `server/kocky.mjs`)

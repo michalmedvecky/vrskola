@@ -198,7 +198,7 @@ img { -webkit-user-drag: none; }
 .pole .stromcek { font-size: calc(var(--b) * .7); line-height: 1; }
 .figurka { position: absolute; left: 0; top: 0; width: var(--b); height: var(--b); display: flex; align-items: center; justify-content: center; transition: transform .3s ease-out;
   transform: translate(calc(var(--x) * var(--b)), calc(var(--y) * var(--b))); padding: 8%; }
-.figurka .kubko2d { width: 62%; flex: 0 0 auto; filter: drop-shadow(0 4px 0 rgba(0,0,0,.25)); }
+.figurka .kubko2d { width: calc(var(--b) * .58); height: calc(var(--b) * .84); flex: 0 0 auto; filter: drop-shadow(0 4px 0 rgba(0,0,0,.25)); }
 .ovca2d { font-size: calc(var(--b) * .7); line-height: 1; }
 .figurka.skace { animation: hop .3s ease-in-out 4; }
 .cesta-ovladanie { display: flex; flex-direction: column; align-items: center; gap: 22px; }
@@ -255,3 +255,15 @@ img { -webkit-user-drag: none; }
 .sync-riadok { display: flex; gap: 10px; }
 .sync-vstup { flex: 1; font-family: ui-monospace, monospace; font-size: 22px; letter-spacing: 2px; padding: 8px 12px; border-radius: 10px; border: 1px solid #ccc; text-transform: uppercase; user-select: text; -webkit-user-select: text; }
 .sync-chyba { display: block; margin-top: 6px; font-size: 14px; color: #555; }
+
+/* výber postavičky a figúrky */
+.postavy { display: flex; gap: 14px; justify-content: center; margin: 0 0 26px; flex-wrap: wrap; }
+.volba-postavy { width: 92px; height: 108px; border: 0; border-radius: 18px; background: rgba(255,255,255,.55); padding: 10px 16px; box-shadow: 0 5px 0 rgba(0,0,0,.2); }
+.volba-postavy.vybrana { background: #fff; box-shadow: 0 0 0 6px #ffd23f, 0 5px 0 rgba(0,0,0,.2); transform: translateY(-6px); }
+.volba-svg { width: 100%; height: 100%; }
+.slot.fig { display: grid; place-items: center; background: #e9dcff; }
+.slot-fig { width: 80%; height: 80%; }
+.slot-fig.emoji, .odmena-fig.emoji { display: grid; place-items: center; font-size: 46px; line-height: 1; width: auto; height: auto; }
+.odmena-figurka { animation: vyskoc .6s 1.8s both; }
+.odmena-fig { width: 90px; height: 110px; }
+.odmena-fig.emoji { font-size: 90px; }

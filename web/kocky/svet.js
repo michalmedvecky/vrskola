@@ -1,6 +1,7 @@
 // 3D kockový svet: ostrov so stanicami a stavanie vlastného domu (three.js z koreňa webu).
 import * as THREE from '/three.module.min.js';
 import { MATERIALY, texturaCanvas } from './textury.js';
+import { postava3D, zviera3D, figurka3D } from './postavy.js';
 
 // ---------- materiály kociek ----------
 const texCache = new Map();
@@ -63,54 +64,16 @@ class Kocky {
   }
 }
 
-// ---------- postavičky (vlastný dizajn) ----------
-function tvarKubka() {
-  const c = document.createElement('canvas'); c.width = c.height = 16; const g = c.getContext('2d');
-  for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) { g.fillStyle = ['#ffb43a', '#f7a62a', '#ffc04f'][(x * 7 + y * 13) % 3]; g.fillRect(x, y, 1, 1); }
-  g.fillStyle = '#fff'; g.fillRect(3, 5, 4, 4); g.fillRect(9, 5, 4, 4);
-  g.fillStyle = '#26324a'; g.fillRect(5, 6, 2, 3); g.fillRect(11, 6, 2, 3);
-  g.fillStyle = '#ff7f6e'; g.fillRect(2, 10, 2, 1); g.fillRect(12, 10, 2, 1);
-  g.fillStyle = '#7a3b10'; g.fillRect(6, 11, 4, 1); g.fillRect(5, 10, 1, 1); g.fillRect(10, 10, 1, 1);
-  const t = new THREE.CanvasTexture(c); t.magFilter = THREE.NearestFilter; t.minFilter = THREE.NearestFilter; t.colorSpace = THREE.SRGBColorSpace;
-  return t;
-}
-export function vytvorKubka() {
-  const g = new THREE.Group();
-  const telo = new THREE.MeshLambertMaterial({ color: '#ffb43a' });
-  const tvar = new THREE.MeshLambertMaterial({ map: tvarKubka() });
-  const hlava = new THREE.Mesh(new THREE.BoxGeometry(0.8, 0.8, 0.8), [telo, telo, telo, telo, tvar, telo]);
-  hlava.position.y = 0.75; g.add(hlava);
-  const nohaMat = new THREE.MeshLambertMaterial({ color: '#3b6fd1' });
-  const nohy = [];
-  for (const x of [-0.2, 0.2]) { const n = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.35, 0.22), nohaMat); n.position.set(x, 0.18, 0); g.add(n); nohy.push(n); }
-  const list = new THREE.MeshLambertMaterial({ color: '#4fb83a' });
-  const stonka = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.22, 0.08), list); stonka.position.y = 1.25; g.add(stonka);
-  const l1 = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.08, 0.16), list); l1.position.set(-0.13, 1.36, 0); l1.rotation.z = 0.4; g.add(l1);
-  const l2 = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.08, 0.16), list); l2.position.set(0.13, 1.4, 0); l2.rotation.z = -0.4; g.add(l2);
-  g.userData.nohy = nohy;
-  return g;
-}
-function vytvorOvecku() {
-  const g = new THREE.Group();
-  const vlna = mat('vlnaBiela');
-  const telo = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.6, 0.6), vlna); telo.position.y = 0.6; g.add(telo);
-  const hlava = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.36, 0.36), new THREE.MeshLambertMaterial({ color: '#5b4636' }));
-  hlava.position.set(0.55, 0.78, 0); g.add(hlava);
-  const oko = new THREE.MeshLambertMaterial({ color: '#ffffff' });
-  for (const z of [-0.1, 0.1]) { const o = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.08, 0.08), oko); o.position.set(0.74, 0.84, z); g.add(o); }
-  const n = new THREE.MeshLambertMaterial({ color: '#5b4636' });
-  for (const [x, z] of [[-0.3, -0.18], [-0.3, 0.18], [0.3, -0.18], [0.3, 0.18]]) { const l = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.32, 0.14), n); l.position.set(x, 0.16, z); g.add(l); }
-  return g;
-}
-
 // ---------- ostrov ----------
-const N = 40, C = 20;
-export const POZEMOK = { x: C - 5, z: C - 5, y: 2, velkost: 10, vyska: 10 };
+const N = 72, C = 36;
+export const POZEMOK = { x: C - 12, z: C - 12, y: 2, velkost: 24 };   // miesto pre model dediny na ostrove
+export const DEDINA = { velkost: 96, vyska: 32 };                       // skutočný pozemok, kde sa stavia
+const MIERKA = POZEMOK.velkost / DEDINA.velkost;
 export const STANICE = {
-  stavba:   { x: C - 11, z: C - 11, ikona: '🧱' },
-  bana:     { x: C + 10, z: C - 11, ikona: '⛏️' },
-  pismenka: { x: C - 11, z: C + 10, ikona: '🔤' },
-  cesta:    { x: C + 10, z: C + 10, ikona: '🐑' },
+  stavba:   { x: C - 17, z: C - 17, ikona: '🧱' },
+  bana:     { x: C + 16, z: C - 17, ikona: '⛏️' },
+  pismenka: { x: C - 17, z: C + 16, ikona: '🔤' },
+  cesta:    { x: C + 16, z: C + 16, ikona: '🐑' },
   dom:      { x: C, z: C, ikona: '🏠' },
 };
 
@@ -122,7 +85,7 @@ function vyskaOstrova() {
   const v = [];
   for (let x = 0; x < N; x++) { v[x] = []; for (let z = 0; z < N; z++) {
     const dx = x + 0.5 - C, dz = z + 0.5 - C, uhol = Math.atan2(dz, dx);
-    const R = 17 + vlny.reduce((s, w) => s + Math.sin(uhol * w.f + w.a) * w.s, 0) * 0.6;
+    const R = 29 + vlny.reduce((s, w) => s + Math.sin(uhol * w.f + w.a) * w.s, 0) * 0.6;
     const d = Math.hypot(dx, dz) / R;
     let h = d > 1 ? 0 : d > 0.9 ? 1 : 2;
     // kopec nad baňou
@@ -139,7 +102,7 @@ function postavOstrov(kocky, ovecky) {
   const r = rnd(42);
   for (let x = 0; x < N; x++) for (let z = 0; z < N; z++) {
     const h = v[x][z];
-    if (h === 0) { if (Math.hypot(x - C, z - C) < 21) kocky.daj(x, -1, z, 'piesok'); continue; }
+    if (h === 0) { if (Math.hypot(x - C, z - C) < 36) kocky.daj(x, -1, z, 'piesok'); continue; }
     for (let y = 0; y < h; y++) {
       const top = y === h - 1;
       let id = top ? (h === 1 ? 'piesok' : 'trava') : (y < h - 2 ? 'kamen' : 'hlina');
@@ -152,7 +115,7 @@ function postavOstrov(kocky, ovecky) {
     const s = STANICE[k];
     for (let t = 0; t <= 1; t += 0.02) {
       const x = Math.round(C + (s.x - C) * t), z = Math.round(C + (s.z - C) * t);
-      if (v[x]?.[z] === 2 && (Math.abs(x - C) > 5 || Math.abs(z - C) > 5)) kocky.daj(x, 1, z, 'piesok');
+      if (v[x]?.[z] === 2 && (Math.abs(x - C) > 12 || Math.abs(z - C) > 12)) kocky.daj(x, 1, z, 'piesok');
     }
   }
   // stromy
@@ -162,11 +125,11 @@ function postavOstrov(kocky, ovecky) {
     for (let dx = -1; dx <= 1; dx++) for (let dz = -1; dz <= 1; dz++) for (let y = 4; y < 6; y++) if (!(Math.abs(dx) + Math.abs(dz) === 2 && y === 5)) if (!kocky.ma(x + dx, y, z + dz)) kocky.daj(x + dx, y, z + dz, 'listie');
     kocky.daj(x, 6, z, 'listie');
   };
-  for (const [x, z] of [[C - 15, C], [C + 15, C - 2], [C, C - 15], [C - 2, C + 15], [C - 7, C - 13], [C + 7, C + 14], [C - 14, C + 5], [C + 14, C + 4], [C + 4, C - 14], [C - 5, C + 9]]) strom(x, z);
+  for (const [x, z] of [[-24, 0], [24, -3], [0, -24], [-3, 24], [-11, -21], [11, 22], [-22, 8], [22, 6], [6, -22], [-15, 15], [-26, -8], [25, 12], [9, 25], [-8, -25], [17, -9], [-18, -3], [3, 17], [-21, 20]]) strom(C + x, C + z);
   // kvietky
-  for (let i = 0; i < 40; i++) {
+  for (let i = 0; i < 110; i++) {
     const x = Math.floor(r() * N), z = Math.floor(r() * N);
-    if (v[x][z] === 2 && !kocky.ma(x, 2, z) && (Math.abs(x - C) > 6 || Math.abs(z - C) > 6)) {
+    if (v[x][z] === 2 && !kocky.ma(x, 2, z) && (Math.abs(x - C) > 13 || Math.abs(z - C) > 13)) {
       const id = ['vlnaCervena', 'vlnaZlta', 'vlnaBiela'][i % 3]; ovecky.kvety.push([x, z, id]);
     }
   }
@@ -229,7 +192,7 @@ export function vytvorSvet(canvas) {
   // --- scéna ostrova ---
   const ostrov = new THREE.Scene();
   ostrov.background = new THREE.Color('#8fd3ff');
-  ostrov.fog = new THREE.Fog('#8fd3ff', 70, 140);
+  ostrov.fog = new THREE.Fog('#8fd3ff', 110, 230);
   svetla(ostrov);
   const more = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), new THREE.MeshLambertMaterial({ color: '#3f8fe8', transparent: true, opacity: 0.85 }));
   more.rotation.x = -Math.PI / 2; more.position.set(C, 0.75, C); ostrov.add(more);
@@ -253,8 +216,11 @@ export function vytvorSvet(canvas) {
     for (const z of [P.z, P.z + P.velkost]) { const m = new THREE.Mesh(geoH, okraj); m.position.set(P.x + P.velkost / 2, P.y + 0.06, z); ostrov.add(m); }
     for (const x of [P.x, P.x + P.velkost]) { const m = new THREE.Mesh(geoV, okraj); m.position.set(x, P.y + 0.06, P.z + P.velkost / 2); ostrov.add(m); }
   }
-  const ovca = vytvorOvecku(); ovca.position.set(extra.ohrada.x + 2.5, 2, extra.ohrada.z + 2.2); ovca.rotation.y = 0.6; ostrov.add(ovca);
-  const kubko = vytvorKubka(); kubko.position.set(C + 0.5, 2, C + 6.5); ostrov.add(kubko);
+  const vOhrade = [['ovca', 1.5, 1.6], ['krava', 3.4, 2.6], ['sliepka', 2.2, 3.8]].map(([id, dx, dz], i) => {
+    const z = zviera3D(id); z.position.set(extra.ohrada.x + dx, 2, extra.ohrada.z + dz); z.rotation.y = 0.6 + i * 2; ostrov.add(z); return z;
+  });
+  // hráčova postavička: obal sa hýbe, model vnútri sa dá vymeniť
+  const kubko = new THREE.Group(); kubko.position.set(C + 0.5, 2, C + 13.5); ostrov.add(kubko);
 
   // --- scéna domu ---
   const domScena = new THREE.Scene();
@@ -263,22 +229,25 @@ export function vytvorSvet(canvas) {
   const domSkupina = new THREE.Group(); domScena.add(domSkupina);
   const domMore = new THREE.Mesh(new THREE.PlaneGeometry(300, 300), new THREE.MeshLambertMaterial({ color: '#3f8fe8' }));
   domMore.rotation.x = -Math.PI / 2; domMore.position.y = -1.6; domScena.add(domMore);
-  const S = POZEMOK.velkost;
+  const S = DEDINA.velkost;
   const zakladDomu = new Kocky();
   for (let x = -2; x < S + 2; x++) for (let z = -2; z < S + 2; z++) {
     const vnutri = x >= 0 && z >= 0 && x < S && z < S;
     zakladDomu.daj(x, -1, z, vnutri ? 'trava' : 'piesok');
-    zakladDomu.daj(x, -2, z, vnutri ? 'hlina' : 'piesok');
   }
   zakladDomu.postav(domSkupina, [0, 0, 0], () => true);
-  const domKubko = vytvorKubka(); domKubko.position.set(-1.2, 0, S / 2); domKubko.rotation.y = Math.PI / 2; domScena.add(domKubko);
+  const domKubko = new THREE.Group(); domKubko.position.set(S / 2 - 7.5, 0, S / 2 + 6.5); domKubko.rotation.y = Math.PI / 2; domScena.add(domKubko);
+  function nastavPostavu(id) {
+    for (const obal of [kubko, domKubko]) { obal.clear(); const m = postava3D(id); obal.add(m); obal.userData = m.userData; }
+  }
+  nastavPostavu('kubko');
   // rámik, kam sa položí kocka
   const ramik = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(1.02, 1.02, 1.02)), new THREE.LineBasicMaterial({ color: '#ffffff' }));
   ramik.visible = false; domScena.add(ramik);
 
   // --- stav kamery ---
-  const kam = { rezim: 'ostrov', uhol: Math.PI / 4, sklon: 0.78, vzdial: 54, ciel: new THREE.Vector3(C, 1, C) };
-  const kamDom = { uhol: Math.PI / 4 + 0.3, sklon: 0.7, vzdial: 27, ciel: new THREE.Vector3(S / 2, 0.5, S / 2 ) };
+  const kam = { rezim: 'ostrov', uhol: Math.PI / 4, sklon: 0.78, vzdial: 88, ciel: new THREE.Vector3(C, 1, C) };
+  const kamDom = { uhol: Math.PI / 4 + 0.3, sklon: 0.7, vzdial: 46, ciel: new THREE.Vector3(S / 2, 0.5, S / 2 ) };
   function nastavKameru() {
     const k = kam.rezim === 'dom' ? kamDom : kam;
     const asp = canvas.clientWidth / Math.max(1, canvas.clientHeight);
@@ -294,7 +263,7 @@ export function vytvorSvet(canvas) {
   window.addEventListener('resize', velkost);
 
   // --- ovládanie dotykom: ťahanie otáča, dva prsty približujú ---
-  const dotyky = new Map(); let tah = null, pinch = null;
+  const dotyky = new Map(); let tah = null, pinch = null, stredPinch = null;
   let naTuk = null, naPohyb = null, naDrz = null, drzCasovac = null;
   canvas.addEventListener('pointerdown', (e) => {
     canvas.setPointerCapture(e.pointerId);
@@ -306,7 +275,7 @@ export function vytvorSvet(canvas) {
       const ev = { clientX: e.clientX, clientY: e.clientY };
       drzCasovac = setTimeout(() => { if (tah === t && !t.pohol && dotyky.size === 1) { t.pohol = true; naDrz?.(ev); } }, 550);
     }
-    if (dotyky.size === 2) { const [a, b] = [...dotyky.values()]; pinch = Math.hypot(a.x - b.x, a.y - b.y); tah = null; }
+    if (dotyky.size === 2) { const [a, b] = [...dotyky.values()]; pinch = Math.hypot(a.x - b.x, a.y - b.y); stredPinch = null; tah = null; }
   });
   canvas.addEventListener('pointermove', (e) => {
     if (!dotyky.has(e.pointerId)) { naPohyb?.(e); return; }
@@ -314,7 +283,18 @@ export function vytvorSvet(canvas) {
     const k = kam.rezim === 'dom' ? kamDom : kam;
     if (dotyky.size === 2 && pinch) {
       const [a, b] = [...dotyky.values()]; const d = Math.hypot(a.x - b.x, a.y - b.y);
-      k.vzdial = Math.min(kam.rezim === 'dom' ? 40 : 80, Math.max(kam.rezim === 'dom' ? 9 : 30, k.vzdial * pinch / d)); pinch = d;
+      k.vzdial = Math.min(kam.rezim === 'dom' ? 170 : 130, Math.max(kam.rezim === 'dom' ? 8 : 40, k.vzdial * pinch / d)); pinch = d;
+      // posun dvoma prstami (stred medzi prstami)
+      const sx = (a.x + b.x) / 2, sy = (a.y + b.y) / 2;
+      if (stredPinch && kam.rezim === 'dom') {
+        const dx = sx - stredPinch.x, dy = sy - stredPinch.y, f = k.vzdial * 0.0016;
+        const px = Math.sin(k.uhol), pz = -Math.cos(k.uhol);      // vpravo na obrazovke
+        const fx = -Math.cos(k.uhol), fz = -Math.sin(k.uhol);     // dopredu (od kamery)
+        // svet sa hýbe s prstami: ťah doprava posunie pohľad doľava, ťah dole posunie pohľad dopredu
+        k.ciel.x = Math.min(S, Math.max(0, k.ciel.x + (-dx * px + dy * fx) * f));
+        k.ciel.z = Math.min(S, Math.max(0, k.ciel.z + (-dx * pz + dy * fz) * f));
+      }
+      stredPinch = { x: sx, y: sy };
     } else if (tah) {
       const dx = e.clientX - tah.x, dy = e.clientY - tah.y;
       if (Math.hypot(e.clientX - tah.sx, e.clientY - tah.sy) > 12) tah.pohol = true;
@@ -332,15 +312,15 @@ export function vytvorSvet(canvas) {
   };
   canvas.addEventListener('pointerup', pusti);
   canvas.addEventListener('pointercancel', (e) => { dotyky.delete(e.pointerId); tah = null; pinch = null; });
-  canvas.addEventListener('wheel', (e) => { const k = kam.rezim === 'dom' ? kamDom : kam; k.vzdial = Math.min(80, Math.max(9, k.vzdial * (e.deltaY > 0 ? 1.1 : 0.9))); e.preventDefault(); }, { passive: false });
+  canvas.addEventListener('wheel', (e) => { const k = kam.rezim === 'dom' ? kamDom : kam; k.vzdial = Math.min(kam.rezim === 'dom' ? 170 : 130, Math.max(8, k.vzdial * (e.deltaY > 0 ? 1.1 : 0.9))); e.preventDefault(); }, { passive: false });
 
   // --- pomocné ---
   const ray = new THREE.Raycaster(), mys = new THREE.Vector2();
-  function zasah(e, objekty) {
+  function zasah(e, objekty, rekurzivne = false) {
     const r = canvas.getBoundingClientRect();
     mys.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
     ray.setFromCamera(mys, kamera);
-    return ray.intersectObjects(objekty, false)[0] || null;
+    return ray.intersectObjects(objekty, rekurzivne)[0] || null;
   }
   function premietni(x, y, z) {
     const v = new THREE.Vector3(x, y, z).project(kamera);
@@ -350,16 +330,35 @@ export function vytvorSvet(canvas) {
   // --- dom: kocky hráča ---
   let domKocky = {};
   let domMeshe = [], zakladMeshe = domSkupina.children.filter((o) => o.userData.kocky);
+  let figurky = [], figurkyDom = [];
+  function postavFigurky(kam2, zoznam, posun) {
+    const out = [];
+    for (const [x, y, z, id] of zoznam) {
+      const f = figurka3D(id.slice(2));
+      f.position.set(x + 0.5 + posun[0], y + posun[1], z + 0.5 + posun[2]);
+      const uhol = ((x * 7 + z * 3) % 4) * Math.PI / 2;
+      f.userData = { ...f.userData, coords: [x, y, z], figurka: true, uhol, faza: x + z };
+      f.rotation.y = uhol;
+      kam2.add(f); out.push(f);
+    }
+    return out;
+  }
   function prestavDom() {
-    const k = new Kocky();
-    for (const [kl, id] of Object.entries(domKocky)) { const [x, y, z] = kl.split(',').map(Number); k.daj(x, y, z, id); }
-    for (const o of domMeshe) { domSkupina.remove(o); o.dispose(); }
+    const k = new Kocky(), figy = [];
+    for (const [kl, id] of Object.entries(domKocky)) { const [x, y, z] = kl.split(',').map(Number); if (id.startsWith('f:')) figy.push([x, y, z, id]); else k.daj(x, y, z, id); }
+    for (const o of domMeshe) { domSkupina.remove(o); o.dispose?.(); }
+    for (const o of figurkyDom) domSkupina.remove(o);
     const pomocna = new THREE.Group();
     domMeshe = k.postav(pomocna);
     for (const o of domMeshe) domSkupina.add(o);
+    figurkyDom = postavFigurky(domSkupina, figy, [0, 0, 0]);
     // aj na ostrove
     for (const o of [...domNaOstrove.children]) { domNaOstrove.remove(o); o.dispose?.(); }
-    k.postav(domNaOstrove, [POZEMOK.x, POZEMOK.y, POZEMOK.z]);
+    // na ostrove ako zmenšený model celej dediny
+    domNaOstrove.position.set(POZEMOK.x, POZEMOK.y, POZEMOK.z); domNaOstrove.scale.setScalar(MIERKA);
+    k.postav(domNaOstrove);
+    const naOstrove = postavFigurky(domNaOstrove, figy, [0, 0, 0]);
+    figurky = [...figurkyDom, ...naOstrove];
   }
 
   // --- animácie ---
@@ -386,10 +385,11 @@ export function vytvorSvet(canvas) {
     }
     // jemné pohyby
     more.position.y = 0.75 + Math.sin(t / 1300) * 0.04;
-    ovca.rotation.y = 0.6 + Math.sin(t / 2000) * 0.5;
+    vOhrade.forEach((z, i) => { z.rotation.y = 0.6 + i * 2 + Math.sin(t / 2000 + i) * 0.5; });
+    for (const f of figurky) { f.rotation.y = f.userData.uhol + Math.sin(t / 1500 + f.userData.faza) * 0.4; }
     const hop = Math.abs(Math.sin(t / 380)) * 0.05;
-    if (!animacie.size) kubko.children[0].position.y = 0.75 + hop;
-    domKubko.children[0].position.y = 0.75 + hop;
+    if (!animacie.size && kubko.userData.hlava) kubko.userData.hlava.position.y = 0.75 + hop;
+    if (domKubko.userData.hlava) domKubko.userData.hlava.position.y = 0.75 + hop;
     nastavKameru();
     renderer.render(kam.rezim === 'dom' ? domScena : ostrov, kamera);
     poSnimke?.(dt);
@@ -406,23 +406,26 @@ export function vytvorSvet(canvas) {
     naTuk(fn) { naTuk = fn; },
     naDrz(fn) { naDrz = fn; },
     naPohyb(fn) { naPohyb = fn; },
-    kubko,
+    kubko, nastavPostavu,
     async kubkoKStanici(id) {
       const s = STANICE[id];
-      const ciel = id === 'dom' ? new THREE.Vector3(C + 0.5, 2, C + 6.5)
+      const ciel = id === 'dom' ? new THREE.Vector3(C + 0.5, 2, C + 13.5)
         : new THREE.Vector3(s.x + 0.5 + Math.sign(C - s.x) * 3, 2, s.z + 0.5 + Math.sign(C - s.z) * 3);
       await kracaj(kubko, ciel);
     },
     nastavDom(kocky) { domKocky = kocky; prestavDom(); },
     // ťuknutie pri stavaní: vráti {poloz:[x,y,z]} alebo {zober:[x,y,z]}
     domZasah(e, rezimKopania) {
-      const h = zasah(e, [...domMeshe, ...zakladMeshe]);
-      if (!h || h.instanceId == null) return null;
+      const h = zasah(e, [...domMeshe, ...zakladMeshe, ...figurkyDom], true);
+      if (!h) return null;
+      let fig = h.object; while (fig && !fig.userData?.figurka) fig = fig.parent;
+      if (fig) return rezimKopania ? { zober: fig.userData.coords } : null;
+      if (h.instanceId == null) return null;
       const [x, y, z] = h.object.userData.coords[h.instanceId];
       if (rezimKopania) return h.object.userData.pevne ? null : { zober: [x, y, z] };
       const n = h.face.normal;
       const p = [x + Math.round(n.x), y + Math.round(n.y), z + Math.round(n.z)];
-      if (p[0] < 0 || p[2] < 0 || p[0] >= S || p[2] >= S || p[1] < 0 || p[1] >= POZEMOK.vyska) return { mimo: true };
+      if (p[0] < 0 || p[2] < 0 || p[0] >= S || p[2] >= S || p[1] < 0 || p[1] >= DEDINA.vyska) return { mimo: true };
       return { poloz: p };
     },
     ukazRamik(p) { if (!p) { ramik.visible = false; return; } ramik.visible = true; ramik.position.set(p[0] + 0.5, p[1] + 0.5, p[2] + 0.5); },

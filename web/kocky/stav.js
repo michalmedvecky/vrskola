@@ -17,20 +17,26 @@ export const zariadenie = (() => {
 
 export function novyStav() {
   return { verzia: 2, uroven: Object.fromEntries(STANICE_ID.map((s) => [s, 1])), urovenCas: {}, kola: {}, videl: {},
-    dom: {}, domZmena: 0, zisk: { zaciatok: { ...ZACIATOK } } };
+    dom: {}, domZmena: 0, pozemok: POZEMOK, zisk: { zaciatok: { ...ZACIATOK } } };
 }
+// Veľkosť pozemku dediny (96×96). Starší ostrov mal 10×10: dom sa posunie do stredu nového pozemku.
+export const POZEMOK = 96;
+function posunDom(dom, o) {
+  return Object.fromEntries(Object.entries(dom || {}).map(([k, m]) => { const [x, y, z] = k.split(',').map(Number); return [`${x + o},${y},${z + o}`, m]; }));
+}
+const naPozemok = (s) => (s.pozemok === POZEMOK ? s : { ...s, dom: posunDom(s.dom, (POZEMOK - (s.pozemok || 10)) / 2), pozemok: POZEMOK });
 
 // Starý stav (verzia 1 mal priamo `kocky`) → verzia 2.
 export function migruj(s) {
   if (!s || typeof s !== 'object') return novyStav();
-  if (s.verzia === 2) return { ...novyStav(), ...s };
+  if (s.verzia === 2) return naPozemok({ ...novyStav(), pozemok: undefined, ...s });
   if (s.verzia === 1) {
     // všetko, čo kedy mal (v batohu + v dome), mínus štartovacie kocky, ktoré sa vedú spoločne
     const zisk = { ...(s.kocky || {}) };
     for (const m of Object.values(s.dom || {})) zisk[m] = (zisk[m] || 0) + 1;
     for (const [m, n] of Object.entries(ZACIATOK)) zisk[m] = Math.max(0, (zisk[m] || 0) - n);
-    return { ...novyStav(), uroven: { ...novyStav().uroven, ...s.uroven }, kola: s.kola || {}, videl: s.videl || {},
-      dom: s.dom || {}, domZmena: Date.now(), zisk: { zaciatok: { ...ZACIATOK }, [zariadenie]: zisk } };
+    return naPozemok({ ...novyStav(), uroven: { ...novyStav().uroven, ...s.uroven }, kola: s.kola || {}, videl: s.videl || {},
+      dom: s.dom || {}, pozemok: 10, domZmena: Date.now(), zisk: { zaciatok: { ...ZACIATOK }, [zariadenie]: zisk } });
   }
   return novyStav();
 }
@@ -66,7 +72,7 @@ export function sluc(a, b) {
     verzia: 2,
     uroven, urovenCas,
     kola: maxMapa(a.kola, b.kola), videl: maxMapa(a.videl, b.videl),
-    dom: zorad({ ...novsiDom.dom }), domZmena: novsiDom.domZmena || 0,
+    dom: zorad({ ...novsiDom.dom }), domZmena: novsiDom.domZmena || 0, pozemok: POZEMOK,
     zisk,
   };
 }
