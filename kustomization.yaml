@@ -368,7 +368,9 @@ configMapGenerator:
       - web/kocky/hlasy/domDosli.mp3
       - web/kocky/hlasy/domIntro.mp3
       - web/kocky/hlasy/domKopanie.mp3
+      - web/kocky/hlasy/domOprava.mp3
       - web/kocky/hlasy/domPoloz.mp3
+      - web/kocky/hlasy/domSpat.mp3
       - web/kocky/hlasy/domStavanie.mp3
       - web/kocky/hlasy/hore.mp3
       - web/kocky/hlasy/k_A.mp3
@@ -383,12 +385,12 @@ configMapGenerator:
       - web/kocky/hlasy/k_M.mp3
       - web/kocky/hlasy/k_N.mp3
       - web/kocky/hlasy/k_O.mp3
+  - name: vrskola-kocky-hlasy-3
+    files:
       - web/kocky/hlasy/k_P.mp3
       - web/kocky/hlasy/k_R.mp3
       - web/kocky/hlasy/k_S.mp3
       - web/kocky/hlasy/k_T.mp3
-  - name: vrskola-kocky-hlasy-3
-    files:
       - web/kocky/hlasy/k_U.mp3
       - web/kocky/hlasy/k_V.mp3
       - web/kocky/hlasy/k_Z.mp3
@@ -435,6 +437,8 @@ configMapGenerator:
       - web/kocky/hlasy/p_D.mp3
       - web/kocky/hlasy/p_G.mp3
       - web/kocky/hlasy/p_H.mp3
+  - name: vrskola-kocky-hlasy-4
+    files:
       - web/kocky/hlasy/p_J.mp3
       - web/kocky/hlasy/p_K.mp3
       - web/kocky/hlasy/p_L.mp3
@@ -444,8 +448,6 @@ configMapGenerator:
       - web/kocky/hlasy/p_P.mp3
       - web/kocky/hlasy/p_R.mp3
       - web/kocky/hlasy/p_S.mp3
-  - name: vrskola-kocky-hlasy-4
-    files:
       - web/kocky/hlasy/p_T.mp3
       - web/kocky/hlasy/p_U.mp3
       - web/kocky/hlasy/p_V.mp3
@@ -475,12 +477,12 @@ configMapGenerator:
       - web/kocky/hlasy/q_mys.mp3
       - web/kocky/hlasy/q_noha.mp3
       - web/kocky/hlasy/q_nos.mp3
+  - name: vrskola-kocky-hlasy-5
+    files:
       - web/kocky/hlasy/q_oko.mp3
       - web/kocky/hlasy/q_ovca.mp3
       - web/kocky/hlasy/q_pes.mp3
       - web/kocky/hlasy/q_prasa.mp3
-  - name: vrskola-kocky-hlasy-5
-    files:
       - web/kocky/hlasy/q_raketa.mp3
       - web/kocky/hlasy/q_ryba.mp3
       - web/kocky/hlasy/q_slnko.mp3
@@ -512,6 +514,8 @@ configMapGenerator:
       - web/kocky/hlasy/vlavo.mp3
       - web/kocky/hlasy/vpravo.mp3
       - web/kocky/hlasy/vykop.mp3
+  - name: vrskola-kocky-hlasy-6
+    files:
       - web/kocky/hlasy/vzorRad.mp3
       - web/kocky/hlasy/w_ananas.mp3
       - web/kocky/hlasy/w_auto.mp3
@@ -522,8 +526,6 @@ configMapGenerator:
       - web/kocky/hlasy/w_duha.mp3
       - web/kocky/hlasy/w_gitara.mp3
       - web/kocky/hlasy/w_had.mp3
-  - name: vrskola-kocky-hlasy-6
-    files:
       - web/kocky/hlasy/w_hruska.mp3
       - web/kocky/hlasy/w_jablko.mp3
       - web/kocky/hlasy/w_jahoda.mp3
