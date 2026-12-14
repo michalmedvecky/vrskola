@@ -1,5 +1,5 @@
 // Poznávač akordů (pokusná verze): mikrofon → jadro.js → velký název akordu, hmat, tóny; záložka Písnička sleduje text.
-import { Poznavac, Sledovac, nazevAkordu, nazevNoty, prectiPisen, DRUH, stejny } from './jadro.js';
+import { Poznavac, Sledovac, nazevAkordu, nazevNoty, prectiPisen, DRUH, stejny, spojTextSAkordy } from './jadro.js';
 
 const KLIC = 'akordy-v1';
 const $ = (id) => document.getElementById(id);
@@ -28,6 +28,58 @@ const PISNE = [
 
 [G]Pejsku náš, [C]co děláš, [G]žes tak vesel [D]stále?
 [G]Řek' bych vám, [C]nevím sám, [G]hop a skákal [D]dá[G]le.` },
+  { id: '500-miles', text: `{title: I'm Gonna Be (500 Miles) – The Proclaimers}
+{c: E dur, 4/4. Text tu kvůli autorským právům není: ✎ → Vložit text k akordům (nebo 🎧 Přepsat z YouTube).}
+{c: Sloka 1}
+[E]· · · · · · · · · · · · · · · · · ·
+[E]· · · · · · · · · · · · · · · · · ·
+[E]· · · · · · · · · · · · [A]· · · · · · · · [H]· ·
+[E]· · · · · · · · · · · · [A]· · · · · · · · [H]· ·
+{c: Refrén}
+[E]· · · · · · · · · [A]· · · · · · [H]· ·
+[E]· · · · · · · · · · · [A]· · · · · · · [H]· ·
+
+{c: Sloka 2}
+[E]· · · · · · · · · · · · · · · · · ·
+[E]· · · · · · · · · · · · · · · · · ·
+[E]· · · · · · · · · · · · [A]· · · · · · · · [H]· ·
+[E]· · · · · · · · · · · · [A]· · · · · · · · [H]· ·
+{c: Refrén}
+[E]· · · · · · · · · [A]· · · · · · [H]· ·
+[E]· · · · · · · · · · · [A]· · · · · · · [H]· ·
+
+{c: Da da da}
+[E]· · · · · · · ·
+[A]· · · · [H]· · · · [E]· · · ·
+[E]· · · · · · · ·
+[A]· · · · [H]· · · · [E]· · · ·
+
+{c: Sloka 3 (tišeji)}
+[E]· · · · · · · · · · · · · · · · · ·
+[E]· · · · · · · · · · · · · · · · · ·
+[E]· · · · · · · · · · · · [A]· · · · · · · · [H]· ·
+[E]· · · · · · · · · · · · [A]· · · · · · · · [H]· ·
+{c: Refrén}
+[E]· · · · · · · · · [A]· · · · · · [H]· ·
+[E]· · · · · · · · · · · [A]· · · · · · · [H]· ·
+
+{c: Da da da}
+[E]· · · · · · · ·
+[A]· · · · [H]· · · · [E]· · · ·
+[E]· · · · · · · ·
+[A]· · · · [H]· · · · [E]· · · ·
+
+{c: Sloka 4}
+[E]· · · · · · · · · · · · · · · · · ·
+[E]· · · · · · · · · · · · · · · · · ·
+[E]· · · · · · · · · · · · [A]· · · · · · · · [H]· ·
+[E]· · · · · · · · · · · · [A]· · · · · · · · [H]· ·
+{c: Refrén 2×}
+[E]· · · · · · · · · [A]· · · · · · [H]· ·
+[E]· · · · · · · · · · · [A]· · · · · · · [H]· ·
+[E]· · · · · · · · · [A]· · · · · · [H]· ·
+[E]· · · · · · · · · · · [A]· · · · · · · [H]· ·
+[E]` },
   { id: 'kolecko-g', text: `{title: Cvičení: kolečko G – Emi – C – D}
 {c: každý akord jeden takt, pak znovu}
 [G]Raz dva tři [Emi]čtyři, [C]raz dva tři [D]čtyři,
@@ -143,6 +195,7 @@ function zmensi(a, b) { for (let i = 0; i < b.length; i++) b[i] = (a[2 * i] + a[
 // ---------- Smyčka ----------
 let posledniRozbor = 0, posledniVysledek = null;
 function smycka(ted) {
+  if (stav.zalozka === 'pisen') posunKaraoke(ted);
   if (analyza && ted - posledniRozbor >= 45) {
     posledniRozbor = ted;
     if (analyza.simulace) analyza.simulace(surovy);
@@ -190,20 +243,28 @@ function nactiPisen() {
   sledovac = new Sledovac(pisen.akordy);
   const box = $('textPisne');
   let h = pisen.nazev ? `<h2>${esc(pisen.nazev)}</h2>` : '';
+  let vladne = -1;   // pořadí akordu, pod který text patří (platí i přes konec řádku, dokud nepřijde další akord)
   for (const r of pisen.radky) {
     if (r.druh === 'mezera') { h += '<div class="mezera"></div>'; continue; }
     if (r.druh === 'pozn') { h += `<p class="pozn">${esc(r.text)}</p>`; continue; }
     h += `<div class="radek-pisne" data-radek="${r.index}">`;
-    // úseky uvnitř jednoho slova („klobou[D]ku“) držíme pohromadě, ať se slovo nezalomí
+    // Text po slovech: akord stojí nad slovem, řádek se může zalomit mezi kterýmikoli slovy.
+    // Kousky jednoho slova („klobou[D]ku“) drží pohromadě ve společném obalu.
+    const kusy = [];
+    r.useky.forEach((u) => {
+      if (u.poradi != null) vladne = u.poradi;
+      const casti = (u.text || '').match(/\S+\s*|\s+/g) || [''];
+      casti.forEach((t, i) => kusy.push({ u: i === 0 ? u : null, t, k: vladne }));
+    });
     let otevreno = false;
-    r.useky.forEach((u, k) => {
-      const predchozi = r.useky[k - 1];
-      const spojit = predchozi && predchozi.text && !/\s$/.test(predchozi.text);
-      if (!spojit) { if (otevreno) h += '</span>'; h += '<span class="slovo">'; otevreno = true; }
-      const ak = !u.akord ? '<span class="ak prazdny"></span>'
+    kusy.forEach((c, i) => {
+      const pred = kusy[i - 1];
+      if (!(pred && pred.t && !/\s$/.test(pred.t))) { if (otevreno) h += '</span>'; h += '<span class="slovo">'; otevreno = true; }
+      const u = c.u;
+      const ak = !u || !u.akord ? '<span class="ak prazdny"></span>'
         : u.poradi == null ? `<span class="ak neznamy" title="Tenhle akord neumím poznat">${esc(u.akord.text)}</span>`
         : `<button type="button" class="ak" data-i="${u.poradi}">${esc(nazevAkordu(pisen.akordy[u.poradi], stav.zapis))}</button>`;
-      h += `<span class="usek">${ak}<span class="tx">${esc(u.text) || ' '}</span></span>`;
+      h += `<span class="usek">${ak}<span class="tx" data-k="${c.k}">${esc(c.t) || ' '}</span></span>`;
     });
     if (otevreno) h += '</span>';
     h += '</div>';
@@ -216,6 +277,30 @@ function nactiPisen() {
 }
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
+// Karaoke posuvník: text se „vybarvuje“ podle odhadu, kdy přijde další akord (průměr posledních délek akordů).
+const karaoke = { useky: [], zacatek: 0, delky: [], skupina: -1 };
+function posunKaraoke(ted) {
+  if (!sledovac) return;
+  if (sledovac.g !== karaoke.skupina) {
+    if (karaoke.skupina >= 0 && sledovac.g === karaoke.skupina + 1) {
+      const d = ted - karaoke.zacatek;
+      if (d > 400 && d < 15000) { karaoke.delky.push(d); if (karaoke.delky.length > 6) karaoke.delky.shift(); }
+    }
+    karaoke.skupina = sledovac.g; karaoke.zacatek = ted;
+  }
+  const u = karaoke.useky; if (!u.length) return;
+  const g = sledovac.skupiny[sledovac.g];
+  const prumer = karaoke.delky.length ? karaoke.delky.reduce((a, b) => a + b, 0) / karaoke.delky.length : 2500;
+  const p = Math.min(0.97, (ted - karaoke.zacatek) / (prumer * (g.do - g.od + 1)));
+  const delky = u.map((t) => t.textContent.length), celkem = delky.reduce((a, b) => a + b, 0);
+  let z = 0;
+  u.forEach((t, i) => {
+    const lok = Math.max(0, Math.min(1, (p * celkem - z) / delky[i]));
+    t.style.setProperty('--p', (lok * 100).toFixed(1) + '%');
+    z += delky[i];
+  });
+}
+
 function zvyrazniPisen(posunout) {
   if (!pisen || !sledovac) return;
   const sk = sledovac.skupiny, g = sledovac.g, akt = sk[g], dal = sk[g + 1];
@@ -226,6 +311,16 @@ function zvyrazniPisen(posunout) {
     b.classList.toggle('hrany', !!akt && i >= akt.od && i <= akt.do);
     b.classList.toggle('pristi', !!dal && i === dal.od);
     b.classList.toggle('odehrany', !!akt && i < akt.od);
+  });
+  // karaoke: zpívaný úsek textu (od aktuálního akordu po další), odzpívaný ztlumený
+  karaoke.useky = [];
+  document.querySelectorAll('#textPisne .tx').forEach((t) => {
+    const k = +t.dataset.k;
+    const ted = !!akt && k >= akt.od && k <= akt.do;
+    t.classList.toggle('zpiva', ted);
+    t.classList.toggle('odzpivano', !!akt && k >= 0 && k < akt.od);
+    t.style.removeProperty('--p');
+    if (ted && t.textContent.trim()) karaoke.useky.push(t);
   });
   const radek = akt ? pisen.akordy[akt.od].radek : -1;
   document.querySelectorAll('#textPisne .radek-pisne').forEach((r) => r.classList.toggle('aktivni', +r.dataset.radek === radek));
@@ -240,6 +335,9 @@ $('textPisne').addEventListener('click', (e) => {
   const b = e.target.closest('.ak[data-i]'); if (!b || !sledovac) return;
   sledovac.nastav(+b.dataset.i); zvyrazniPisen(true);
 });
+// karaoke na celou obrazovku
+$('karaoke').addEventListener('click', () => { document.body.classList.add('karaoke'); prepni('pisen'); zvyrazniPisen(true); document.documentElement.requestFullscreen?.().catch(() => {}); });
+$('karaokeKonec').addEventListener('click', () => { document.body.classList.remove('karaoke'); if (document.fullscreenElement) document.exitFullscreen?.(); zvyrazniPisen(true); });
 $('odZacatku').addEventListener('click', () => { if (sledovac) { sledovac.nastav(0); zvyrazniPisen(true); } });
 
 function naplnVyber() {
@@ -265,6 +363,12 @@ $('vyberPisne').addEventListener('change', (e) => {
 // ukázku nejde přepsat: úprava ukázky uloží kopii mezi Moje písničky
 $('upravit').addEventListener('click', () => otevriEditor(vlastniPisen(stav.pisenId) ? stav.pisenId : null, textPisne(stav.pisenId)));
 $('vlastniZrusit').addEventListener('click', () => $('vlastni').close());
+$('vlozitText').addEventListener('click', () => { $('textPisneVstup').value = ''; $('spojit').showModal(); });
+$('spojitZrusit').addEventListener('click', () => $('spojit').close());
+$('spojitOk').addEventListener('click', () => {
+  $('vlastniText').value = spojTextSAkordy($('vlastniText').value, $('textPisneVstup').value);
+  $('spojit').close();
+});
 $('vlastniSmazat').addEventListener('click', () => {
   stav.vlastniPisne = stav.vlastniPisne.filter((p) => p.id !== upravuji);
   stav.pisenId = PISNE[0].id; uloz(); $('vlastni').close(); naplnVyber(); nactiPisen();

@@ -47,9 +47,11 @@
     <div class="pisen-hlava">
       <select id="vyberPisne" aria-label="Písnička"></select>
       <button type="button" class="male" id="upravit" aria-label="Upravit písničku">✎</button>
+      <button type="button" class="male" id="karaoke" aria-label="Karaoke na celou obrazovku">⛶</button>
       <button type="button" class="male akcent" id="otevritPrepis">🎧 Přepsat</button>
     </div>
     <p class="capo-pisne" id="capoPisne" hidden></p>
+    <button type="button" class="karaoke-konec" id="karaokeKonec" aria-label="Zpět">✕</button>
     <div class="ted-dalsi">
       <div><small>teď</small><b id="tedAkord">–</b></div>
       <div class="sipka">→</div>
@@ -102,10 +104,23 @@
     <h2 id="vlastniNadpis">Vlastní písnička</h2>
     <p class="napoveda">Akordy piš do hranatých závorek přímo do textu (formát ChordPro), např. <code>[G]Skákal pes přes [C]oves</code>. První řádek může být <code>{title: Název}</code>.</p>
     <textarea id="vlastniText" rows="12" spellcheck="false"></textarea>
+    <button type="button" class="male" id="vlozitText">📋 Vložit text k akordům</button>
     <div class="radek">
       <button type="button" id="vlastniSmazat" class="smazat">Smazat</button>
       <button type="button" id="vlastniZrusit">Zrušit</button>
       <button type="button" class="hlavni" id="vlastniUlozit">Uložit a hrát</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog class="okno" id="spojit">
+  <form method="dialog">
+    <h2>Vložit text k akordům</h2>
+    <p class="napoveda">Vlož text písničky (třeba zkopírovaný z webu). Řádky se postupně doplní místo teček pod akordy. Výsledek pak zkontroluj a ulož.</p>
+    <textarea id="textPisneVstup" rows="12"></textarea>
+    <div class="radek">
+      <button type="button" id="spojitZrusit">Zrušit</button>
+      <button type="button" class="hlavni" id="spojitOk">Doplnit</button>
     </div>
   </form>
 </dialog>

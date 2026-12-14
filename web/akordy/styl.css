@@ -105,7 +105,7 @@ button { cursor: pointer; }
 .prepinac button { flex: 1; }
 .prepinac button[aria-pressed="true"] { background: var(--akcent); color: #08201b; font-weight: 700; }
 .hotovo, .hlavni { display: block; width: 100%; margin-top: 18px; background: var(--akcent); color: #08201b; border: 0; border-radius: 14px; padding: 12px; font-weight: 700; }
-.radek .hlavni { margin-top: 0; flex: 1; }
+.radek .hlavni { margin-top: 0; flex: 1; background: var(--akcent); }
 .okno textarea { width: 100%; background: var(--pozadi); border: 1px solid var(--panel2); border-radius: 12px; padding: 10px; font-family: ui-monospace, Menlo, monospace; font-size: 14px; margin-bottom: 12px; }
 .napoveda { color: #c3cad6; font-size: 14px; line-height: 1.4; }
 .napoveda code { background: var(--pozadi); padding: 1px 5px; border-radius: 5px; }
@@ -133,3 +133,21 @@ button { cursor: pointer; }
 .historie-prepisu button { background: var(--panel2); border: 0; border-radius: 8px; padding: 6px 10px; }
 .tlumene { color: var(--tlumene); }
 .smazat { color: #ff8f84; }
+
+/* Karaoke: zpívaný úsek se vybarvuje zleva podle odhadu, kdy přijde další akord */
+.tx { transition: color .3s; }
+.tx.zpiva {
+  color: transparent; -webkit-background-clip: text; background-clip: text;
+  background-image: linear-gradient(90deg, var(--akcent2) var(--p, 0%), #fff var(--p, 0%));
+}
+.tx.odzpivano { color: #6f7889; }
+.karaoke-konec { display: none; }
+body.karaoke .hlava, body.karaoke .zalozky, body.karaoke .pisen-hlava, body.karaoke .pisen-pata { display: none; }
+body.karaoke .appka { max-width: 900px; }
+body.karaoke .karaoke-konec { display: block; position: fixed; top: max(10px, env(safe-area-inset-top)); right: 12px; z-index: 3;
+  background: var(--panel); border: 0; border-radius: 50%; width: 44px; height: 44px; font-size: 18px; color: var(--tlumene); }
+body.karaoke .ted-dalsi { margin-right: 52px; }
+body.karaoke .radek-pisne { font-size: clamp(22px, 3.6vw, 38px); margin-bottom: .55em; }
+body.karaoke .usek .ak { font-size: .85em; }
+body.karaoke .text-pisne h2 { font-size: 1.6em; }
+#vlozitText { width: 100%; margin-bottom: 4px; }

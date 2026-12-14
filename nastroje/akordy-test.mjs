@@ -23,7 +23,7 @@ const HMATY = {
   E: 'E2 B2 E3 Gs3 B3 E4', A: 'A2 E3 A3 Cs4 E4', Dmi: 'D3 A3 D4 F4', F: 'F2 C3 F3 A3 C4 F4', G7: 'G2 B2 D3 G3 B3 F4',
   D7: 'D3 A3 C4 Fs4', A7: 'A2 E3 G3 Cs4 E4', E7: 'E2 B2 D3 Gs3 B3 E4', C7: 'C3 E3 As3 C4 E4', Hmi: 'B2 Fs3 B3 D4 Fs4',
   Ami7: 'A2 E3 G3 C4 E4', Cmaj7: 'C3 E3 G3 B3 E4', Dsus4: 'D3 A3 D4 G4', Asus2: 'A2 E3 A3 B3 E4', H7: 'B2 Ds3 A3 B3 Fs4',
-  'F#mi': 'Fs2 Cs3 Fs3 A3 Cs4 Fs4', B: 'As2 F3 As3 D4 F4', Gmi: 'G2 D3 G3 As3 D4 G4', Emi7: 'E2 B2 D3 G3 B3 E4',
+  'F#mi': 'Fs2 Cs3 Fs3 A3 Cs4 Fs4', H: 'B2 Fs3 B3 Ds4 Fs4', B: 'As2 F3 As3 D4 F4', Gmi: 'G2 D3 G3 As3 D4 G4', Emi7: 'E2 B2 D3 G3 B3 E4',
 };
 
 const cache = {};
@@ -132,7 +132,9 @@ function testSledovani(rada, takt, popis) {
 }
 
 if (wav) {
-  const x = mikrofon(skladba(['G', 'C', 'G', 'D', 'G', 'C', 'G', 'D', 'G', 'G', 'C', 'G', 'D', 'G', 'C', 'G', 'D', 'G'], 2));
+  // AKORDY="E E A H E" a TAKT=2 přepíšou výchozí sled
+  const rada = process.env.AKORDY ? process.env.AKORDY.split(/\s+/) : ['G', 'C', 'G', 'D', 'G', 'C', 'G', 'D', 'G', 'G', 'C', 'G', 'D', 'G', 'C', 'G', 'D', 'G'];
+  const x = mikrofon(skladba(rada, +(process.env.TAKT || 2)));
   const b = Buffer.alloc(44 + x.length * 2);
   b.write('RIFF', 0); b.writeUInt32LE(36 + x.length * 2, 4); b.write('WAVEfmt ', 8); b.writeUInt32LE(16, 16);
   b.writeUInt16LE(1, 20); b.writeUInt16LE(1, 22); b.writeUInt32LE(SR, 24); b.writeUInt32LE(SR * 2, 28); b.writeUInt16LE(2, 32); b.writeUInt16LE(16, 34);
