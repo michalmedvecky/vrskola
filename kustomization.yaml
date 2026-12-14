@@ -322,6 +322,7 @@ configMapGenerator:
   - name: vrskola-kocky-hlasy-1
     files:
       - web/kocky/hlasy/seznam.json
+      - web/kocky/hlasy/a.mp3
       - web/kocky/hlasy/a_ananas.mp3
       - web/kocky/hlasy/a_auto.mp3
       - web/kocky/hlasy/a_balon.mp3
@@ -367,6 +368,14 @@ configMapGenerator:
       - web/kocky/hlasy/a_zmrzlina.mp3
       - web/kocky/hlasy/ahoj.mp3
       - web/kocky/hlasy/banaIntro.mp3
+      - web/kocky/hlasy/bludiskoDiamanty.mp3
+      - web/kocky/hlasy/bludiskoIntro.mp3
+      - web/kocky/hlasy/bludiskoKluc.mp3
+      - web/kocky/hlasy/bludiskoPaka.mp3
+      - web/kocky/hlasy/bludiskoPresne.mp3
+      - web/kocky/hlasy/bludiskoPriklad.mp3
+      - web/kocky/hlasy/bludiskoTma.mp3
+      - web/kocky/hlasy/bludiskoVon.mp3
       - web/kocky/hlasy/cestaIntro.mp3
       - web/kocky/hlasy/cestaKrok.mp3
       - web/kocky/hlasy/cestaPlan.mp3
@@ -376,24 +385,35 @@ configMapGenerator:
       - web/kocky/hlasy/cesta_prasa.mp3
       - web/kocky/hlasy/cesta_sliepka.mp3
       - web/kocky/hlasy/cesta_zajac.mp3
+      - web/kocky/hlasy/chyba.mp3
+      - web/kocky/hlasy/do.mp3
+      - web/kocky/hlasy/doDesat.mp3
       - web/kocky/hlasy/dole.mp3
       - web/kocky/hlasy/domChod.mp3
       - web/kocky/hlasy/domDosli.mp3
       - web/kocky/hlasy/domIntro.mp3
       - web/kocky/hlasy/domKopanie.mp3
+  - name: vrskola-kocky-hlasy-3
+    files:
       - web/kocky/hlasy/domOprava.mp3
       - web/kocky/hlasy/domPoloz.mp3
       - web/kocky/hlasy/domPosun.mp3
       - web/kocky/hlasy/domSpat.mp3
       - web/kocky/hlasy/domStavanie.mp3
+      - web/kocky/hlasy/domVyber.mp3
       - web/kocky/hlasy/figurkaOdmena.mp3
+      - web/kocky/hlasy/hladame.mp3
+      - web/kocky/hlasy/horaIntro.mp3
+      - web/kocky/hlasy/horaKam.mp3
       - web/kocky/hlasy/hore.mp3
+      - web/kocky/hlasy/je.mp3
+      - web/kocky/hlasy/jeMenejAko.mp3
+      - web/kocky/hlasy/jeRovnako.mp3
+      - web/kocky/hlasy/jeViacAko.mp3
       - web/kocky/hlasy/k_A.mp3
       - web/kocky/hlasy/k_B.mp3
       - web/kocky/hlasy/k_C.mp3
       - web/kocky/hlasy/k_D.mp3
-  - name: vrskola-kocky-hlasy-3
-    files:
       - web/kocky/hlasy/k_G.mp3
       - web/kocky/hlasy/k_H.mp3
       - web/kocky/hlasy/k_J.mp3
@@ -407,14 +427,42 @@ configMapGenerator:
       - web/kocky/hlasy/k_S.mp3
       - web/kocky/hlasy/k_T.mp3
       - web/kocky/hlasy/k_U.mp3
+  - name: vrskola-kocky-hlasy-4
+    files:
       - web/kocky/hlasy/k_V.mp3
       - web/kocky/hlasy/k_Z.mp3
       - web/kocky/hlasy/kam.mp3
       - web/kocky/hlasy/kdeMenej.mp3
       - web/kocky/hlasy/kdeViac.mp3
+      - web/kocky/hlasy/kolko.mp3
+      - web/kocky/hlasy/kolkoChyba.mp3
+      - web/kocky/hlasy/kolkoDalej.mp3
       - web/kocky/hlasy/kolkoPokladov.mp3
       - web/kocky/hlasy/kolo.mp3
+      - web/kocky/hlasy/l_A.mp3
+      - web/kocky/hlasy/l_B.mp3
+      - web/kocky/hlasy/l_C.mp3
+      - web/kocky/hlasy/l_D.mp3
+      - web/kocky/hlasy/l_E.mp3
+      - web/kocky/hlasy/l_H.mp3
+      - web/kocky/hlasy/l_I.mp3
+      - web/kocky/hlasy/l_J.mp3
+      - web/kocky/hlasy/l_K.mp3
+      - web/kocky/hlasy/l_L.mp3
+      - web/kocky/hlasy/l_M.mp3
+      - web/kocky/hlasy/l_N.mp3
+      - web/kocky/hlasy/l_O.mp3
+      - web/kocky/hlasy/l_P.mp3
+      - web/kocky/hlasy/l_R.mp3
+      - web/kocky/hlasy/l_S.mp3
+      - web/kocky/hlasy/l_T.mp3
+      - web/kocky/hlasy/l_U.mp3
+      - web/kocky/hlasy/l_V.mp3
+      - web/kocky/hlasy/l_Y.mp3
+      - web/kocky/hlasy/l_Z.mp3
       - web/kocky/hlasy/levelUp.mp3
+      - web/kocky/hlasy/mame.mp3
+      - web/kocky/hlasy/minus.mp3
       - web/kocky/hlasy/n0.mp3
       - web/kocky/hlasy/n1.mp3
       - web/kocky/hlasy/n10.mp3
@@ -436,11 +484,14 @@ configMapGenerator:
       - web/kocky/hlasy/n7.mp3
       - web/kocky/hlasy/n8.mp3
       - web/kocky/hlasy/n9.mp3
+      - web/kocky/hlasy/najprvDoDesat.mp3
+      - web/kocky/hlasy/napisVysledok.mp3
       - web/kocky/hlasy/napoveda.mp3
       - web/kocky/hlasy/narazil.mp3
-  - name: vrskola-kocky-hlasy-4
-    files:
       - web/kocky/hlasy/nedosiel.mp3
+      - web/kocky/hlasy/nieJeDesat.mp3
+  - name: vrskola-kocky-hlasy-5
+    files:
       - web/kocky/hlasy/obrazok.mp3
       - web/kocky/hlasy/ok1.mp3
       - web/kocky/hlasy/ok2.mp3
@@ -448,6 +499,9 @@ configMapGenerator:
       - web/kocky/hlasy/ok4.mp3
       - web/kocky/hlasy/ok5.mp3
       - web/kocky/hlasy/ok6.mp3
+      - web/kocky/hlasy/opakujeSa.mp3
+      - web/kocky/hlasy/otacaSa.mp3
+      - web/kocky/hlasy/otocDalej.mp3
       - web/kocky/hlasy/p_A.mp3
       - web/kocky/hlasy/p_B.mp3
       - web/kocky/hlasy/p_C.mp3
@@ -468,6 +522,14 @@ configMapGenerator:
       - web/kocky/hlasy/p_V.mp3
       - web/kocky/hlasy/p_Z.mp3
       - web/kocky/hlasy/pismenkaIntro.mp3
+      - web/kocky/hlasy/plus.mp3
+      - web/kocky/hlasy/poctyIntro.mp3
+      - web/kocky/hlasy/porovnaj.mp3
+      - web/kocky/hlasy/potomEste.mp3
+      - web/kocky/hlasy/pozriPreco.mp3
+      - web/kocky/hlasy/pribudneJedna.mp3
+      - web/kocky/hlasy/pribudnuDve.mp3
+      - web/kocky/hlasy/pridame.mp3
       - web/kocky/hlasy/q_ananas.mp3
       - web/kocky/hlasy/q_auto.mp3
       - web/kocky/hlasy/q_balon.mp3
@@ -476,6 +538,8 @@ configMapGenerator:
       - web/kocky/hlasy/q_dom.mp3
       - web/kocky/hlasy/q_duha.mp3
       - web/kocky/hlasy/q_gitara.mp3
+  - name: vrskola-kocky-hlasy-6
+    files:
       - web/kocky/hlasy/q_had.mp3
       - web/kocky/hlasy/q_hruska.mp3
       - web/kocky/hlasy/q_jablko.mp3
@@ -483,8 +547,6 @@ configMapGenerator:
       - web/kocky/hlasy/q_kohut.mp3
       - web/kocky/hlasy/q_konik.mp3
       - web/kocky/hlasy/q_krava.mp3
-  - name: vrskola-kocky-hlasy-5
-    files:
       - web/kocky/hlasy/q_lev.mp3
       - web/kocky/hlasy/q_liska.mp3
       - web/kocky/hlasy/q_lopta.mp3
@@ -510,16 +572,44 @@ configMapGenerator:
       - web/kocky/hlasy/q_vcela.mp3
       - web/kocky/hlasy/q_vlak.mp3
       - web/kocky/hlasy/q_zajac.mp3
+  - name: vrskola-kocky-hlasy-7
+    files:
       - web/kocky/hlasy/q_zmrzlina.mp3
+      - web/kocky/hlasy/radyIntro.mp3
+      - web/kocky/hlasy/saPise.mp3
+      - web/kocky/hlasy/slovaIntro.mp3
+      - web/kocky/hlasy/slovaPocuj.mp3
+      - web/kocky/hlasy/slovaUkaz.mp3
+      - web/kocky/hlasy/slovaZapamataj.mp3
       - web/kocky/hlasy/spolu.mp3
+      - web/kocky/hlasy/spoluJe.mp3
       - web/kocky/hlasy/stavbaIntro.mp3
+      - web/kocky/hlasy/v_brnenie1.mp3
+      - web/kocky/hlasy/v_brnenie2.mp3
+      - web/kocky/hlasy/v_brnenie3.mp3
+      - web/kocky/hlasy/v_koruna1.mp3
+      - web/kocky/hlasy/v_koruna2.mp3
+      - web/kocky/hlasy/v_koruna3.mp3
+      - web/kocky/hlasy/v_kusa1.mp3
+      - web/kocky/hlasy/v_kusa2.mp3
+      - web/kocky/hlasy/v_kusa3.mp3
+      - web/kocky/hlasy/v_lampas1.mp3
+      - web/kocky/hlasy/v_lampas2.mp3
+      - web/kocky/hlasy/v_lampas3.mp3
+      - web/kocky/hlasy/v_mec1.mp3
+      - web/kocky/hlasy/v_mec2.mp3
+      - web/kocky/hlasy/v_mec3.mp3
+      - web/kocky/hlasy/v_prilba1.mp3
+      - web/kocky/hlasy/v_prilba2.mp3
+      - web/kocky/hlasy/v_prilba3.mp3
+      - web/kocky/hlasy/v_stit1.mp3
+      - web/kocky/hlasy/v_stit2.mp3
+      - web/kocky/hlasy/v_stit3.mp3
       - web/kocky/hlasy/veza1.mp3
       - web/kocky/hlasy/veza10.mp3
       - web/kocky/hlasy/veza2.mp3
       - web/kocky/hlasy/veza3.mp3
       - web/kocky/hlasy/veza4.mp3
-  - name: vrskola-kocky-hlasy-6
-    files:
       - web/kocky/hlasy/veza5.mp3
       - web/kocky/hlasy/veza6.mp3
       - web/kocky/hlasy/veza7.mp3
@@ -527,9 +617,15 @@ configMapGenerator:
       - web/kocky/hlasy/veza9.mp3
       - web/kocky/hlasy/vezaHotovo.mp3
       - web/kocky/hlasy/vezaKopia.mp3
+  - name: vrskola-kocky-hlasy-8
+    files:
       - web/kocky/hlasy/vezaPostav.mp3
       - web/kocky/hlasy/vlavo.mp3
       - web/kocky/hlasy/vpravo.mp3
+      - web/kocky/hlasy/vybavaLenPostavy.mp3
+      - web/kocky/hlasy/vybavaNova.mp3
+      - web/kocky/hlasy/vybavaPanel.mp3
+      - web/kocky/hlasy/vybavaZamknute.mp3
       - web/kocky/hlasy/vyberPostavu.mp3
       - web/kocky/hlasy/vykop.mp3
       - web/kocky/hlasy/vzorRad.mp3
@@ -537,6 +633,8 @@ configMapGenerator:
       - web/kocky/hlasy/w_auto.mp3
       - web/kocky/hlasy/w_balon.mp3
       - web/kocky/hlasy/w_banan.mp3
+      - web/kocky/hlasy/w_bubon.mp3
+      - web/kocky/hlasy/w_bus.mp3
       - web/kocky/hlasy/w_citron.mp3
       - web/kocky/hlasy/w_dom.mp3
       - web/kocky/hlasy/w_duha.mp3
@@ -546,38 +644,62 @@ configMapGenerator:
       - web/kocky/hlasy/w_jablko.mp3
       - web/kocky/hlasy/w_jahoda.mp3
       - web/kocky/hlasy/w_kohut.mp3
+      - web/kocky/hlasy/w_kolo.mp3
       - web/kocky/hlasy/w_konik.mp3
+      - web/kocky/hlasy/w_koza.mp3
       - web/kocky/hlasy/w_krava.mp3
+      - web/kocky/hlasy/w_les.mp3
       - web/kocky/hlasy/w_lev.mp3
       - web/kocky/hlasy/w_liska.mp3
+      - web/kocky/hlasy/w_list.mp3
       - web/kocky/hlasy/w_lopta.mp3
+      - web/kocky/hlasy/w_luk.mp3
       - web/kocky/hlasy/w_macka.mp3
+      - web/kocky/hlasy/w_mama.mp3
+      - web/kocky/hlasy/w_mapa.mp3
+      - web/kocky/hlasy/w_med.mp3
       - web/kocky/hlasy/w_mesiac.mp3
+      - web/kocky/hlasy/w_most.mp3
       - web/kocky/hlasy/w_mrkva.mp3
       - web/kocky/hlasy/w_mys.mp3
       - web/kocky/hlasy/w_noha.mp3
       - web/kocky/hlasy/w_nos.mp3
+      - web/kocky/hlasy/w_oblak.mp3
       - web/kocky/hlasy/w_oko.mp3
       - web/kocky/hlasy/w_ovca.mp3
       - web/kocky/hlasy/w_pes.mp3
       - web/kocky/hlasy/w_prasa.mp3
       - web/kocky/hlasy/w_raketa.mp3
+      - web/kocky/hlasy/w_robot.mp3
+      - web/kocky/hlasy/w_ruka.mp3
       - web/kocky/hlasy/w_ryba.mp3
       - web/kocky/hlasy/w_slnko.mp3
       - web/kocky/hlasy/w_slon.mp3
       - web/kocky/hlasy/w_sova.mp3
       - web/kocky/hlasy/w_syr.mp3
+      - web/kocky/hlasy/w_tato.mp3
       - web/kocky/hlasy/w_torta.mp3
       - web/kocky/hlasy/w_tulipan.mp3
       - web/kocky/hlasy/w_ucho.mp3
       - web/kocky/hlasy/w_vcela.mp3
       - web/kocky/hlasy/w_vlak.mp3
+      - web/kocky/hlasy/w_voda.mp3
       - web/kocky/hlasy/w_zajac.mp3
       - web/kocky/hlasy/w_zmrzlina.mp3
+  - name: vrskola-kocky-hlasy-9
+    files:
+      - web/kocky/hlasy/w_zub.mp3
+      - web/kocky/hlasy/zilaDesat.mp3
+      - web/kocky/hlasy/zilaHladame.mp3
+      - web/kocky/hlasy/zilaIntro.mp3
+      - web/kocky/hlasy/zilaPocet.mp3
       - web/kocky/hlasy/zle1.mp3
       - web/kocky/hlasy/zle2.mp3
       - web/kocky/hlasy/zle3.mp3
+      - web/kocky/hlasy/zoberieme.mp3
       - web/kocky/hlasy/zostalo.mp3
+      - web/kocky/hlasy/zostane.mp3
+      - web/kocky/hlasy/zostaneEste.mp3
   # <<< kocky-hlasy
   - name: vrskola-casy   # samostatná hra Hotel Kuriózum na /casy/ (anglické časy, PC/tablet i VR na Questu)
     files:

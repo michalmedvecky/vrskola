@@ -255,6 +255,12 @@ spec:
                   name: vrskola-kocky-hlasy-5
               - configMap:
                   name: vrskola-kocky-hlasy-6
+              - configMap:
+                  name: vrskola-kocky-hlasy-7
+              - configMap:
+                  name: vrskola-kocky-hlasy-8
+              - configMap:
+                  name: vrskola-kocky-hlasy-9
               # <<< kocky-hlasy
         - name: casy
           configMap:
