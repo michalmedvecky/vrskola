@@ -311,6 +311,9 @@ configMapGenerator:
       - web/kocky/stav.js
       - web/kocky/sync.js
       - web/kocky/postavy.js
+      - web/kocky/hora.js
+      - web/kocky/bludisko.js
+      - web/kocky/vybava.js
       - web/kocky/manifest.json
       - web/kocky/ikona.svg
   # Hlas Kockového ostrova (ElevenLabs, mp3) v niekoľkých ConfigMapách kvôli limitu 1 MiB, servíruje sa z /kocky/hlasy/.

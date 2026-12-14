@@ -19,23 +19,25 @@ export function h(tag, cls, attrs = {}, ...deti) {
   for (const d of deti.flat()) if (d != null) e.append(d.nodeType ? d : document.createTextNode(d));
   return e;
 }
-const nahodne = (pole) => pole[Math.floor(Math.random() * pole.length)];
-const cislo = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
-const zamiesaj = (pole) => { const p = [...pole]; for (let i = p.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [p[i], p[j]] = [p[j], p[i]]; } return p; };
-const cakaj = (ms) => new Promise((ok) => setTimeout(ok, ms));
-const tukni = (el, fn) => el.addEventListener('pointerdown', (e) => { e.preventDefault(); fn(e); });
+export const nahodne = (pole) => pole[Math.floor(Math.random() * pole.length)];
+export const cislo = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+export const zamiesaj = (pole) => { const p = [...pole]; for (let i = p.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [p[i], p[j]] = [p[j], p[i]]; } return p; };
+export const cakaj = (ms) => new Promise((ok) => setTimeout(ok, ms));
+export const tukni = (el, fn) => el.addEventListener('pointerdown', (e) => { e.preventDefault(); fn(e); });
 export function zatras(el) { el.classList.remove('tras'); void el.offsetWidth; el.classList.add('tras'); }
-function blikaj(el) { el.classList.add('blika'); }
+export function blikaj(el) { el.classList.add('blika'); }
 
 // 2D postavička hráča (vybraná na úvodnej obrazovke)
 let mojaPostava = 'kubko';
+let kreslenie = null;   // hra.js: postavička aj s výbavou
 export function nastavPostavu2D(id) { mojaPostava = id; }
-export function kubkoSVG(cls = 'kubko2d') { return postavaSVG(mojaPostava, cls); }
-function kocka(mat, cls = 'kocka') { return h('img', cls, { src: kockaURL(mat), alt: '', draggable: 'false' }); }
+export function nastavKreslenie(fn) { kreslenie = fn; }
+export function kubkoSVG(cls = 'kubko2d') { return kreslenie ? kreslenie(mojaPostava, cls) : postavaSVG(mojaPostava, cls); }
+export function kocka(mat, cls = 'kocka') { return h('img', cls, { src: kockaURL(mat), alt: '', draggable: 'false' }); }
 function stvorec(mat, cls = 'stvorec') { const e = h('div', cls); e.style.backgroundImage = `url(${texturaURL(mat)})`; e.dataset.mat = mat; return e; }
 
 // Spoločné správanie úlohy: hlas, chyby, nápoveda po 2 chybách.
-function uloha(api) {
+export function uloha(api) {
   let chyby = 0;
   return {
     get chyby() { return chyby; },
@@ -528,28 +530,35 @@ const STANICE_DEF = {
   cesta: { uroven: CESTA_UROVNE, intro: 'cestaIntro', ulohy: { krok: (el, api, ...a) => cestaUloha(el, api, 'krok', ...a), plan: (el, api, ...a) => cestaUloha(el, api, 'plan', ...a) } },
 };
 export const MAX_UROVEN = 5;
+// ďalšie miesta (poschodia hory) si sem zaregistrujú svoje úlohy: { uroven, intro, ulohy, pocet?, max? }
+export function registruj(id, def) { STANICE_DEF[id] = def; }
+export const maxUroven = (id) => STANICE_DEF[id]?.max || MAX_UROVEN;
 
 // Odohrá kolo v elemente `koren`. Vráti počet chýb, alebo null, keď dieťa odíde na ostrov.
-export function hrajKolo(id, uroven, koren, { naOdchod, prvyRaz, info = {} }) {
+export function hrajKolo(id, uroven, koren, { naOdchod, prvyRaz, info = {}, vykon, trieda = '' }) {
   const def = STANICE_DEF[id];
+  const POCET = def.pocet || ULOH_V_KOLE;
   return new Promise(async (koniec) => {
     let odisiel = false;
     const spat = h('button', 'tl-spat', { 'aria-label': 'Späť na ostrov' }, '🏝️');
     const opakujTl = h('button', 'tl-opakuj', { 'aria-label': 'Zopakuj' }, '🔊');
-    const postup = h('div', 'postup', {}, Array.from({ length: ULOH_V_KOLE }, () => h('i')));
+    const postup = h('div', 'postup', {}, Array.from({ length: POCET }, () => h('i')));
     const plocha = h('div', 'plocha');
     let most = null;
     if (id === 'pismenka') {
       most = h('div', 'most', {}, h('div', 'breh'), ...Array.from({ length: ULOH_V_KOLE }, () => h('div', 'medzera')), h('div', 'breh ciel', {}, h('span', 'truhla', {}, '🎁')));
       most.style.setProperty('--lava', `url(${texturaURL('lava')})`);
     }
-    koren.replaceChildren(h('div', 'stanica ' + id, {}, h('div', 'horna-lista', {}, spat, postup, opakujTl), plocha, most));
+    koren.replaceChildren(h('div', 'stanica ' + id + (trieda ? ' ' + trieda : ''), {}, h('div', 'horna-lista', {}, spat, postup, opakujTl), plocha, most));
     let opakovat = [];
     tukni(opakujTl, () => povedz(opakovat));
     tukni(spat, () => { odisiel = true; povedz([]); naOdchod?.(); koniec(null); });
     let chyby = 0, mostikIdx = 0;
     const api = {
       el: plocha,
+      uroven,
+      prvy: true,
+      vykon: (k, v = 1) => vykon?.(k, v),
       opakuj(kluce) { opakovat = kluce; prednacitaj(kluce); povedz(kluce); },
       async mostik(p) {
         const m = most?.querySelectorAll('.medzera')[mostikIdx++]; if (!m) return;
@@ -559,7 +568,7 @@ export function hrajKolo(id, uroven, koren, { naOdchod, prvyRaz, info = {} }) {
     };
     if (prvyRaz) await povedz(def.intro);
     const typy = def.uroven[uroven] || def.uroven[1];
-    for (let i = 0; i < ULOH_V_KOLE; i++) {
+    for (let i = 0; i < POCET; i++) {
       if (odisiel) return;
       plocha.replaceChildren();
       const [typ, ...arg] = i === 0 || typy.length === 1 ? typy[0] : nahodne(typy);

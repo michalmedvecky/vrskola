@@ -1,6 +1,6 @@
 // Všetko, čo hra hovorí nahlas. Kľúč = názov nahrávky hlasy/<kľúč>.mp3 (nastroje/kocky-hlasy.mjs ich namluví).
 // Dlhšie vety sa skladajú z krátkych nahrávok (napr. 'zaciatok' + 'w_macka'), aby ich nebolo treba namlúvať zvlášť.
-import { SLOVA, PISMENA, CISLA, VEZA } from './data.js';
+import { SLOVA, PISMENA, CISLA, VEZA, CITANIE, NAZVY_PISMEN } from './data.js';
 
 export const HLASY = {
   ahoj: 'Ahoj! Ja som Kubko. Vitaj na kockovom ostrove! Ťukni na miesto, kam chceš ísť.',
@@ -49,6 +49,54 @@ export const HLASY = {
   napoveda: 'Pomôžem ti. Pozri, čo bliká.',
   kolo: 'Hotovo! Za odmenu dostávaš nové kocky. Postav si z nich niečo doma!',
   levelUp: 'Ide ti to skvele! Nabudúce to bude trochu ťažšie.',
+
+  // ---------- Kocková hora ----------
+  horaIntro: 'Vitaj v kockovej hore! Na každom poschodí sú iné úlohy. Ťukni na poschodie.',
+  horaKam: 'Ktoré poschodie skúsime?',
+  domVyber: 'Ťukni na figúrku v dedine a môžeš chodiť aj s ňou.',
+  vybavaNova: 'Za skvelý výkon dostávaš novú výbavu!',
+  vybavaPanel: 'Toto je tvoja výbava. Ťukni na vec a postavička si ju oblečie.',
+  vybavaZamknute: 'Túto vec ešte nemáš. Získaš ju za super výkon v hore.',
+  vybavaLenPostavy: 'Výbavu si môžu obliecť iba postavičky.',
+
+  poctyIntro: 'Tu počítame sami. Najprv vypočítaj, potom ti ukážem prečo.',
+  napisVysledok: 'Vypočítaj a ťukni výsledok na tlačidlách.',
+  pozriPreco: 'Pozri sa, ako sa to počíta.',
+  plus: 'plus', minus: 'mínus', je: 'je', a: 'a', do: 'do', kolko: 'koľko',
+  mame: 'Máme', pridame: 'Pridáme', spoluJe: 'Spolu je to', zoberieme: 'Zoberieme', zostane: 'Zostane',
+  doDesat: 'Najprv doplníme do desiatich.', zostaneEste: 'Zostane ešte',
+  najprvDoDesat: 'Najprv zoberieme po desať.', potomEste: 'Potom zoberieme ešte',
+  kolkoChyba: 'Koľko chýba od', chyba: 'Chýba',
+  porovnaj: 'Ktoré znamienko patrí medzi čísla?',
+  jeViacAko: 'je viac ako', jeMenejAko: 'je menej ako', jeRovnako: 'je rovnako ako',
+
+  zilaIntro: 'Diamantová žila! Krumpáčom vykopeme správne hrudy.',
+  zilaPocet: 'Vykop všetky hrudy s takýmto počtom diamantov:',
+  zilaHladame: 'Hľadáme toľko:',
+  zilaDesat: 'Vykop vždy dve hrudy, ktoré majú spolu desať diamantov.',
+  nieJeDesat: 'To nie je desať.',
+
+  slovaIntro: 'Písmenková žila! Z písmeniek vykopeme slová.',
+  slovaUkaz: 'Vykop písmenká tak, ako idú v slove za sebou.',
+  slovaZapamataj: 'Pozri sa dobre na slovo. Potom ho vykop spamäti.',
+  slovaPocuj: 'Počúvaj slovo a vykop jeho písmenká.',
+  saPise: 'sa píše', hladame: 'Hľadáme',
+
+  radyIntro: 'Čo bude ďalej? Nájdi, čo sa opakuje.',
+  opakujeSa: 'Pozri, stále dookola sa opakuje to isté.',
+  kolkoDalej: 'Aká veža príde ďalej?',
+  pribudneJedna: 'Vždy pribudne jedna kocka.', pribudnuDve: 'Vždy pribudnú dve kocky.',
+  otocDalej: 'Kam bude ukazovať ďalšia šípka?',
+  otacaSa: 'Šípka sa zakaždým otočí rovnako.',
+
+  bludiskoIntro: 'Bludiská v bani! Ťahaj prstom po chodbe a nájdi cestu von.',
+  bludiskoVon: 'Nájdi cestu k zelenému východu.',
+  bludiskoKluc: 'Dvere sú zamknuté. Nájdi kľúč rovnakej farby.',
+  bludiskoPaka: 'Páka otvára a zatvára mreže.',
+  bludiskoDiamanty: 'Pozbieraj všetky diamanty, až potom sa otvorí východ.',
+  bludiskoPriklad: 'Tieto dvere otvorí iba správny výsledok.',
+  bludiskoTma: 'V bani je tma. Svieti iba tvoj lampáš.',
+  bludiskoPresne: 'Ani jeden zbytočný krok! Skvelé!',
 };
 
 CISLA.forEach((t, n) => { HLASY['n' + n] = t; });
@@ -63,3 +111,14 @@ for (const [p, t] of Object.entries(PISMENA)) {
   HLASY['p_' + p] = `Písmeno ${t}.`;
   HLASY['k_' + p] = `Ktorý obrázok začína na písmeno ${t}?`;
 }
+
+// hora: slová na čítanie, hláskovanie, výbava
+for (const w of CITANIE) if (!HLASY['w_' + w.id]) HLASY['w_' + w.id] = velke(w.slovo.toLowerCase()) + '.';
+for (const [p, t] of Object.entries(NAZVY_PISMEN)) HLASY['l_' + p] = t;
+const VECI = {
+  prilba: ['Železná prilba!', 'Zlatá prilba!', 'Diamantová prilba!'], mec: ['Železný meč!', 'Zlatý meč!', 'Diamantový meč!'],
+  kusa: ['Železná kuša!', 'Zlatá kuša!', 'Diamantová kuša!'], stit: ['Železný štít!', 'Zlatý štít!', 'Diamantový štít!'],
+  lampas: ['Železný lampáš!', 'Zlatý lampáš!', 'Diamantový lampáš!'], brnenie: ['Železné brnenie!', 'Zlaté brnenie!', 'Diamantové brnenie!'],
+  koruna: ['Strieborná koruna!', 'Zlatá koruna!', 'Diamantová koruna!'],
+};
+for (const [id, t] of Object.entries(VECI)) t.forEach((x, i) => { HLASY['v_' + id + (i + 1)] = x; });

@@ -13,6 +13,21 @@ a vymyslenou postavičkou Kubkom. Všetko hovorí hlas, čítať netreba.
   Jeden prst otáča, dva prsty posúvajú a približujú. Figúrky (`f:<id>`) sa kladú ako kocky.
 - Postavička hráča sa vyberá na úvodnej obrazovke (`postavy.js`, vlastné návrhy – žiadne postavy z iných hier).
 - Úroveň 1–5 pre každú stanicu stúpne po kole s najviac jednou chybou. Pre rodičov: podržať ⚙️ na ostrove.
+- V režime 🚶 sa dá ťuknúť na figúrku v dedine a chodiť s ňou (presun = zmena kľúča v `stav.dom`).
+
+## Kocková hora (učivo 1. triedy)
+Hora na severe ostrova (`hora.js`, `bludisko.js`), v nej poschodia; dieťa vždy najprv samo vyrieši, potom hra ukáže prečo.
+- **Počítaj sám** – výsledok sa naťuká na tlačidlách 0–9 (do 10, do 20 bez/s prechodom cez desiatku, chýbajúce číslo,
+  porovnávanie). Vysvetlenie na desiatkových rámčekoch: dopočítanie, „najprv do desiatich“, odoberanie.
+- **Diamantová žila** – vykopať hrudy s daným počtom diamantov (kocka, rozhádzané, číslica), dvojice do 10.
+- **Písmenková žila** – slová z 3–5 písmen (`CITANIE` v data.js): najprv vidí slovo, potom ho vidí len chvíľu,
+  potom ho iba počuje. Na záver hra slovo vyhláskuje.
+- **Čo bude ďalej** – opakujúce sa rady farieb, tvarov, oboch naraz, rastúce veže, otáčajúca sa šípka.
+- **Bludiská v bani** – úrovne 1–8 (aj pre staršie deti): kľúče a dvere, páka a mreže, diamanty, dvere s príkladom, tma.
+  Hra pozná najkratšiu cestu (`najkratsia`), za bludisko bez zbytočného kroku je výkon pre štít.
+- **Výbava** (`vybava.js`): prilba, meč, kuša, štít, lampáš, brnenie, koruna, každá v stupni železná/zlatá/diamantová.
+  Stupeň sa počíta z výkonov (`stav.vykon` po zariadeniach, `stav.dni`), kto čo nosí je `stav.oblek` (`hrac` alebo
+  súradnice figúrky). Šatník: tlačidlo v hore a 🛡️ v dedine (oblieka toho, kto práve chodí).
 
 Postup je v `localStorage` (`kocky-v1`) a synchronizuje sa cez server (`/api/kocky`, `server/kocky.mjs`)
 pod 8-znakovým kódom: panel pre rodičov ukáže kód, na druhom tablete sa zadá. Zlúčenie stavov je v `stav.js`
