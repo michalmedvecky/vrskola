@@ -105,4 +105,7 @@ Object.assign(ODMENY, {
   slova: ['dosky', 'drevo', 'listie', 'sklo'],
   rady: ['vlnaCervena', 'vlnaModra', 'vlnaZlta', 'vlnaZelena', 'vlnaBiela'],
   bludisko: ['kamen', 'zlato', 'diamant', 'sklo'],
+  hodiny: ['sklo', 'zlato', 'tehla', 'dosky'],
+  eura: ['zlato', 'zlato', 'piesok', 'kamen'],
+  tvary: ['vlnaModra', 'vlnaCervena', 'sklo', 'tehla'],
 });

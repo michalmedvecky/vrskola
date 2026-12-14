@@ -122,3 +122,32 @@ const VECI = {
   koruna: ['Strieborná koruna!', 'Zlatá koruna!', 'Diamantová koruna!'],
 };
 for (const [id, t] of Object.entries(VECI)) t.forEach((x, i) => { HLASY['v_' + id + (i + 1)] = x; });
+
+// hora: Hodiny, Eurá, Tvary
+const HLASY_BONUS = {
+  hodinyIntro: 'Hodinová komnata! Naučíme sa, koľko je hodín.',
+  hodinyKolko: 'Koľko je hodín?',
+  hodinyNastav: 'Nastav na hodinách tento čas:',
+  hodinyMala: 'Malá ručička ukazuje hodiny.',
+  hodinyVelka: 'Veľká ručička je hore na dvanástke, takže sú celé hodiny.',
+  hodinyPol: 'Veľká ručička je dole na šestke, takže je pol.',
+  euraIntro: 'Obchodík s eurami! Budeme počítať peniaze.',
+  euraKolko: 'Koľko eur je tu spolu?',
+  euraZaplat: 'Zaplať presne:',
+  euraViac: 'V ktorej peňaženke je viac peňazí?',
+  eur: 'eur', potrebujeme: 'Potrebujeme',
+  tvaryIntro: 'Komnata tvarov! Hľadáme kruhy, štvorce a trojuholníky.',
+  kolkoTvarov: 'Koľko je tu tohto tvaru?',
+  toJe: 'Toto je',
+  t_kruh: 'kruh', t_stvorec: 'štvorec', t_trojuholnik: 'trojuholník', t_obdlznik: 'obdĺžnik',
+  t_kocka: 'kocka', t_gula: 'guľa', t_valec: 'valec', t_kvader: 'kváder',
+  najdi_kruh: 'Ťukni na všetky kruhy.', najdi_stvorec: 'Ťukni na všetky štvorce.', najdi_trojuholnik: 'Ťukni na všetky trojuholníky.',
+  najdi_obdlznik: 'Ťukni na všetky obdĺžniky.', najdi_kocka: 'Ťukni na všetky kocky.', najdi_gula: 'Ťukni na všetky gule.',
+  najdi_valec: 'Ťukni na všetky valce.', najdi_kvader: 'Ťukni na všetky kvádre.',
+};
+const HOD = ['', 'Je jedna hodina.', 'Sú dve hodiny.', 'Sú tri hodiny.', 'Sú štyri hodiny.', 'Je päť hodín.', 'Je šesť hodín.', 'Je sedem hodín.',
+  'Je osem hodín.', 'Je deväť hodín.', 'Je desať hodín.', 'Je jedenásť hodín.', 'Je dvanásť hodín.'];
+const POL = ['', 'Je pol druhej.', 'Je pol tretej.', 'Je pol štvrtej.', 'Je pol piatej.', 'Je pol šiestej.', 'Je pol siedmej.', 'Je pol ôsmej.',
+  'Je pol deviatej.', 'Je pol desiatej.', 'Je pol jedenástej.', 'Je pol dvanástej.', 'Je pol jednej.'];
+for (let i = 1; i <= 12; i++) { HLASY_BONUS['hod_' + i] = HOD[i]; HLASY_BONUS['pol_' + i] = POL[i]; }
+Object.assign(HLASY, HLASY_BONUS);

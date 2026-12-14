@@ -370,7 +370,7 @@ function panelVybava() {
     h('p', '', {}, 'Každá vec má tri stupne. Dieťa ju dostane za mimoriadny výkon, nedá sa stratiť.'),
     ...VYBAVA.map((v) => {
       const t = urovne[v.id], dalsi = v.prahy[t];
-      const stav2 = v.kluc === 'vsetko' ? '' : ` – ${s[v.kluc] || 0}${dalsi ? ' / ' + dalsi : ''} ${v.ako}`;
+      const stav2 = v.kluc === 'vsetko' ? '' : ` – ${[v.kluc].flat().reduce((a, k) => a + (s[k] || 0), 0)}${dalsi ? ' / ' + dalsi : ''} ${v.ako}`;
       return h('div', 'riadok', {}, h('span', '', {}, `${t ? v.nazvy[t - 1] : v.nazvy[0].split(' ').pop() + ' (' + STUPNE[0] + ')'}${v.kluc === 'vsetko' ? ' – ' + v.ako : stav2}`));
     }));
 }

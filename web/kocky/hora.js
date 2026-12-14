@@ -6,12 +6,16 @@ import { texturaURL } from './textury.js';
 import { zvuk, povedz, pochvala, skusZnova } from './zvuk.js';
 import { CITANIE, FARBY, PODOBNE } from './data.js';
 import { bludiskoUloha, BLUDISKO_UROVNE } from './bludisko.js';
+import './bonus.js';
 
 export const HORA = [
   { id: 'pocty', ikona: '🔢', nazov: 'Počítaj sám', popis: 'sčítanie a odčítanie do 20, chýbajúce číslo, porovnávanie' },
   { id: 'zila', ikona: '💎', nazov: 'Diamantová žila', popis: 'počet predmetov, dvojice do 10' },
   { id: 'slova', ikona: '🔤', nazov: 'Písmenková žila', popis: 'skladanie krátkych slov z písmen' },
   { id: 'rady', ikona: '🔷', nazov: 'Čo bude ďalej', popis: 'opakujúce sa a rastúce rady' },
+  { id: 'hodiny', ikona: '⏰', nazov: 'Hodiny', popis: 'celé hodiny a pol, čítanie aj nastavenie ručičiek' },
+  { id: 'eura', ikona: '💶', nazov: 'Eurá', popis: 'mince a bankovky do 20 €, zaplatiť presne, kde je viac' },
+  { id: 'tvary', ikona: '🔺', nazov: 'Tvary', popis: 'kruh, štvorec, trojuholník, obdĺžnik, telesá, počet tvarov' },
   { id: 'bludisko', ikona: '🌀', nazov: 'Bludiská v bani', popis: 'kľúče, páky, diamanty, tma (úrovne 1–8)' },
 ];
 const n = (x) => 'n' + x;

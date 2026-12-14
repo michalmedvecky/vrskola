@@ -11,7 +11,7 @@ export const VYBAVA = [
   { id: 'mec', kluc: 'pocty_seria', prahy: [10, 25, 50], ako: 'príkladov po sebe bez chyby (Počítaj sám)', nazvy: ['železný meč', 'zlatý meč', 'diamantový meč'] },
   { id: 'kusa', kluc: 'slova_ok', prahy: [10, 30, 70], ako: 'slov poskladaných bez chyby (Písmenková žila)', nazvy: ['železná kuša', 'zlatá kuša', 'diamantová kuša'] },
   { id: 'stit', kluc: 'bludisko_presne', prahy: [5, 15, 30], ako: 'bludísk bez zbytočného kroku', nazvy: ['železný štít', 'zlatý štít', 'diamantový štít'] },
-  { id: 'lampas', kluc: 'rady_ok', prahy: [10, 30, 70], ako: 'radov doplnených bez chyby (Čo bude ďalej) – v tmavom bludisku svieti ďalej', nazvy: ['železný lampáš', 'zlatý lampáš', 'diamantový lampáš'] },
+  { id: 'lampas', kluc: ['rady_ok', 'hodiny_ok', 'eura_ok', 'tvary_ok'], prahy: [15, 40, 90], ako: 'úloh bez chyby v Čo bude ďalej, Hodinách, Eurách a Tvaroch – v tmavom bludisku svieti ďalej', nazvy: ['železný lampáš', 'zlatý lampáš', 'diamantový lampáš'] },
   { id: 'brnenie', kluc: 'dni', prahy: [3, 7, 15], ako: 'rôznych dní, keď hral v hore', nazvy: ['železné brnenie', 'zlaté brnenie', 'diamantové brnenie'] },
   { id: 'koruna', kluc: 'vsetko', prahy: [1, 2, 3], ako: 'všetky ostatné veci aspoň v tomto stupni', nazvy: ['strieborná koruna', 'zlatá koruna', 'diamantová koruna'] },
 ];
@@ -30,16 +30,17 @@ export function vykony(stav) {
   s.dni = Object.keys(stav.dni || {}).length;
   return s;
 }
+const hodnotaVeci = (s, v) => [v.kluc].flat().reduce((a, k) => a + (s[k] || 0), 0);
 export function urovneVybavy(stav) {
   const s = vykony(stav), u = {};
-  for (const v of VYBAVA) if (v.kluc !== 'vsetko') u[v.id] = v.prahy.filter((p) => (s[v.kluc] || 0) >= p).length;
+  for (const v of VYBAVA) if (v.kluc !== 'vsetko') u[v.id] = v.prahy.filter((p) => hodnotaVeci(s, v) >= p).length;
   u.koruna = Math.min(...VYBAVA.filter((v) => v.kluc !== 'vsetko').map((v) => u[v.id]));
   return u;
 }
 export function postupVeci(stav, v) {
   const s = vykony(stav), u = urovneVybavy(stav)[v.id];
   if (v.kluc === 'vsetko') return { teraz: u, ciel: Math.min(3, u + 1), hodnota: u, nasledujuci: u >= 3 ? null : u + 1 };
-  const hodnota = s[v.kluc] || 0;
+  const hodnota = hodnotaVeci(s, v);
   return { teraz: u, hodnota, nasledujuci: u >= 3 ? null : v.prahy[u] };
 }
 
