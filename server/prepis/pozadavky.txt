@@ -1,5 +1,5 @@
 # Knihovny pro přepis písniček (stejné verze, na kterých se to zkoušelo). Instaluje je init kontejner do PVC
-# (/data/py), image se nestaví. torch zvlášť z CPU indexu PyTorch (bez CUDA), yt-dlp se při každém startu aktualizuje.
+# (/data/venv), image se nestaví. torch zvlášť z CPU indexu PyTorch (bez CUDA), yt-dlp se při každém startu aktualizuje.
 demucs==4.1.0
 faster-whisper==1.2.1
 ctranslate2==4.9.3
