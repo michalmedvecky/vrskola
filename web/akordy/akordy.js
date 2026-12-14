@@ -305,28 +305,43 @@ function nactiPisen() {
 }
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
-// Karaoke posuvník: text se „vybarvuje“ podle odhadu, kdy přijde další akord (průměr posledních délek akordů).
-const karaoke = { useky: [], zacatek: 0, delky: [], skupina: -1 };
+// Karaoke posuvník: text pod aktuálním akordem se „vybarvuje“ rychlostí zpěvu (znaky za sekundu), kterou se učí
+// z předchozích akordů. Čas běží, jen když kytara zní. Aktivní řádek (a posun stránky) jde s vybarvováním,
+// takže i když jeden akord trvá několik řádků, karaoke jde řádek po řádku.
+const karaoke = { useky: [], ubehlo: 0, posledni: 0, rychlosti: [], skupina: -1, znaku: 0, radek: null };
 function posunKaraoke(ted) {
   if (!sledovac) return;
+  const dt = karaoke.posledni ? Math.min(200, ted - karaoke.posledni) : 0;
+  karaoke.posledni = ted;
   if (sledovac.g !== karaoke.skupina) {
-    if (karaoke.skupina >= 0 && sledovac.g === karaoke.skupina + 1) {
-      const d = ted - karaoke.zacatek;
-      if (d > 400 && d < 15000) { karaoke.delky.push(d); if (karaoke.delky.length > 6) karaoke.delky.shift(); }
+    if (karaoke.skupina >= 0 && sledovac.g === karaoke.skupina + 1 && karaoke.ubehlo > 400 && karaoke.znaku > 3) {
+      const v = karaoke.znaku / karaoke.ubehlo;
+      if (v > 0.003 && v < 0.05) { karaoke.rychlosti.push(v); if (karaoke.rychlosti.length > 6) karaoke.rychlosti.shift(); }
     }
-    karaoke.skupina = sledovac.g; karaoke.zacatek = ted;
+    karaoke.skupina = sledovac.g; karaoke.ubehlo = 0; karaoke.radek = null;
   }
-  const u = karaoke.useky; if (!u.length) return;
-  const g = sledovac.skupiny[sledovac.g];
-  const prumer = karaoke.delky.length ? karaoke.delky.reduce((a, b) => a + b, 0) / karaoke.delky.length : 2500;
-  const p = Math.min(0.97, (ted - karaoke.zacatek) / (prumer * (g.do - g.od + 1)));
+  if (posledniVysledek && posledniVysledek.zni) karaoke.ubehlo += dt;
+  const u = karaoke.useky;
   const delky = u.map((t) => t.textContent.length), celkem = delky.reduce((a, b) => a + b, 0);
-  let z = 0;
+  karaoke.znaku = celkem;
+  if (!u.length) return;
+  const v = karaoke.rychlosti.length ? karaoke.rychlosti.reduce((a, b) => a + b, 0) / karaoke.rychlosti.length : 0.011;
+  const hotovo = Math.min(celkem * 0.97, karaoke.ubehlo * v);
+  let z = 0, kde = u[0];
   u.forEach((t, i) => {
-    const lok = Math.max(0, Math.min(1, (p * celkem - z) / delky[i]));
+    const lok = Math.max(0, Math.min(1, (hotovo - z) / delky[i]));
     t.style.setProperty('--p', (lok * 100).toFixed(1) + '%');
+    if (hotovo >= z) kde = t;
     z += delky[i];
   });
+  const radek = kde.closest('.radek-pisne');
+  if (radek && radek !== karaoke.radek) {
+    karaoke.radek = radek;
+    document.querySelectorAll('#textPisne .radek-pisne.aktivni').forEach((r) => r.classList.remove('aktivni'));
+    radek.classList.add('aktivni');
+    const box = $('textPisne');
+    box.scrollTo({ top: radek.offsetTop - box.clientHeight * 0.3, behavior: 'smooth' });
+  }
 }
 
 function zvyrazniPisen(posunout) {
