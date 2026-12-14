@@ -113,6 +113,12 @@ spec:
             - name: akordy
               mountPath: /usr/share/nginx/akordy
               readOnly: true
+            - name: kocky
+              mountPath: /usr/share/nginx/kocky
+              readOnly: true
+            - name: kocky-hlasy
+              mountPath: /usr/share/nginx/kocky-hlasy
+              readOnly: true
             - name: casy
               mountPath: /usr/share/nginx/casy
               readOnly: true
@@ -230,6 +236,26 @@ spec:
         - name: akordy
           configMap:
             name: vrskola-akordy
+        - name: kocky
+          configMap:
+            name: vrskola-kocky
+        - name: kocky-hlasy   # všetky ConfigMapy s hlasom Kockového ostrova v jednej zložke
+          projected:
+            sources:
+              # >>> kocky-hlasy (prepisuje nastroje/kocky-hlasy.mjs)
+              - configMap:
+                  name: vrskola-kocky-hlasy-1
+              - configMap:
+                  name: vrskola-kocky-hlasy-2
+              - configMap:
+                  name: vrskola-kocky-hlasy-3
+              - configMap:
+                  name: vrskola-kocky-hlasy-4
+              - configMap:
+                  name: vrskola-kocky-hlasy-5
+              - configMap:
+                  name: vrskola-kocky-hlasy-6
+              # <<< kocky-hlasy
         - name: casy
           configMap:
             name: vrskola-casy
