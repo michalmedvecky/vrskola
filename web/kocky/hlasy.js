@@ -11,12 +11,17 @@ export const HLASY = {
   domKopanie: 'Teraz kocky berieš späť. Ťukni na kocku a zmizne.',
   domOprava: 'Keď sa pomýliš, ťukni na žltú šípku späť. Alebo na kocku polož prst a chvíľu ho podrž.',
   domSpat: 'Kocka je späť v batohu.',
+  domPosun: 'Pozemok je veľký! Dvoma prstami ho môžeš posúvať a približovať.',
   domStavanie: 'Teraz kocky kladieš.',
 
   stavbaIntro: 'Vitaj na stavenisku! Budeme stavať z kociek.',
   banaIntro: 'Vitaj v bani! Hľadáme poklady.',
   pismenkaIntro: 'Postavme most cez lávu. Pomôžu nám písmenká!',
-  cestaIntro: 'Ovečka sa stratila. Pomôž Kubkovi dostať sa k nej.',
+  cestaIntro: 'Zvieratká sa rozutekali po lúke. Poďme ich nájsť!',
+  cesta_ovca: 'Nájdi cestu k ovečke.', cesta_krava: 'Nájdi cestu ku kravičke.', cesta_prasa: 'Nájdi cestu k prasiatku.',
+  cesta_sliepka: 'Nájdi cestu k sliepočke.', cesta_zajac: 'Nájdi cestu k zajačikovi.', cesta_kon: 'Nájdi cestu ku koníkovi.',
+  vyberPostavu: 'Vyber si, za koho budeš hrať.',
+  figurkaOdmena: 'A ešte figúrka do tvojej dediny!',
 
   vezaPostav: 'Postav vežu',
   vezaHotovo: 'Keď je veža hotová, ťukni na zelenú fajku.',
@@ -35,7 +40,7 @@ export const HLASY = {
   cestaKrok: 'Ťukaj na šípky a Kubko pôjde.',
   cestaPlan: 'Najprv šípkami naplánuj celú cestu. Potom ťukni na zelené tlačidlo.',
   narazil: 'Bum! Tadiaľ to nejde.',
-  nedosiel: 'Kubko k ovečke nedošiel. Skús cestu opraviť.',
+  nedosiel: 'Ešte sme nedošli až k zvieratku. Skús cestu opraviť.',
   hore: 'hore', dole: 'dole', vlavo: 'vľavo', vpravo: 'vpravo',
 
   ok1: 'Výborne!', ok2: 'Super!', ok3: 'Správne!', ok4: 'Bravo!', ok5: 'Paráda!', ok6: 'Si šikovný!',

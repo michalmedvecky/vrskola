@@ -3,6 +3,7 @@
 import { kockaURL, texturaURL } from './textury.js';
 import { SLOVA, PODOBNE, FARBY } from './data.js';
 import { zvuk, povedz, pochvala, skusZnova, prednacitaj } from './zvuk.js';
+import { postavaSVG, ZVIERATA, ZVIERATA_ID } from './postavy.js';
 
 export const ULOH_V_KOLE = 5;
 
@@ -26,17 +27,10 @@ const tukni = (el, fn) => el.addEventListener('pointerdown', (e) => { e.preventD
 export function zatras(el) { el.classList.remove('tras'); void el.offsetWidth; el.classList.add('tras'); }
 function blikaj(el) { el.classList.add('blika'); }
 
-export function kubkoSVG(cls = 'kubko2d') {
-  const s = `<svg class="${cls}" viewBox="0 0 16 22" shape-rendering="crispEdges" aria-hidden="true">
-    <rect x="7.5" y="0" width="1" height="3" fill="#3f9a35"/><rect x="4" y="0.5" width="3.5" height="1.5" fill="#4fb83a"/><rect x="8.5" y="0" width="3.5" height="1.5" fill="#4fb83a"/>
-    <rect x="1" y="3" width="14" height="14" fill="#ffb43a"/><rect x="1" y="3" width="14" height="2" fill="#ffc04f"/><rect x="13" y="5" width="2" height="12" fill="#f29a1f"/>
-    <rect x="3" y="7" width="4" height="4" fill="#fff"/><rect x="9" y="7" width="4" height="4" fill="#fff"/>
-    <rect x="5" y="8" width="2" height="3" fill="#26324a"/><rect x="11" y="8" width="2" height="3" fill="#26324a"/>
-    <rect x="2" y="12" width="2" height="1" fill="#ff7f6e"/><rect x="12" y="12" width="2" height="1" fill="#ff7f6e"/>
-    <rect x="6" y="13" width="4" height="1" fill="#7a3b10"/><rect x="5" y="12" width="1" height="1" fill="#7a3b10"/><rect x="10" y="12" width="1" height="1" fill="#7a3b10"/>
-    <rect x="4" y="17" width="3" height="5" fill="#3b6fd1"/><rect x="9" y="17" width="3" height="5" fill="#3b6fd1"/></svg>`;
-  const t = document.createElement('template'); t.innerHTML = s; return t.content.firstChild;
-}
+// 2D postavička hráča (vybraná na úvodnej obrazovke)
+let mojaPostava = 'kubko';
+export function nastavPostavu2D(id) { mojaPostava = id; }
+export function kubkoSVG(cls = 'kubko2d') { return postavaSVG(mojaPostava, cls); }
 function kocka(mat, cls = 'kocka') { return h('img', cls, { src: kockaURL(mat), alt: '', draggable: 'false' }); }
 function stvorec(mat, cls = 'stvorec') { const e = h('div', cls); e.style.backgroundImage = `url(${texturaURL(mat)})`; e.dataset.mat = mat; return e; }
 
@@ -459,7 +453,9 @@ function cestaUloha(el, api, rezim, n, prekazok, minD, maxD) {
       if (m.prek.has(i)) { b.classList.add('prekazka', druhy[i % 3]); if (i % 3 === 0) b.append(h('span', 'stromcek', {}, '🌳')); if (i % 3 === 1) b.append(h('span', 'stromcek', {}, '🪨')); }
       plocha.append(b);
     }
-    const ovca = h('div', 'figurka ovca2d', {}, '🐑');
+    const zv = nahodne(ZVIERATA_ID.filter((z) => z !== api.posledneZviera));
+    api.posledneZviera = zv;
+    const ovca = h('div', 'figurka ovca2d', {}, ZVIERATA[zv].emoji);
     const kubo = h('div', 'figurka', {}, kubkoSVG());
     plocha.append(ovca, kubo);
     const umiest = (f, i) => { f.style.setProperty('--x', i % n); f.style.setProperty('--y', Math.floor(i / n)); };
@@ -518,7 +514,7 @@ function cestaUloha(el, api, rezim, n, prekazok, minD, maxD) {
     const ovladanie = h('div', 'cesta-ovladanie', {}, sipky);
     if (rezim === 'plan') { kreslPas(); ovladanie.append(h('div', 'plan-riadok', {}, pas, spusti)); }
     el.append(h('div', 'cesta-plocha' + (rezim === 'plan' ? ' plan' : ''), {}, plocha, ovladanie));
-    api.opakuj([rezim === 'krok' ? 'cestaKrok' : 'cestaPlan']);
+    api.opakuj(['cesta_' + zv, rezim === 'krok' ? 'cestaKrok' : 'cestaPlan']);
   });
 }
 
@@ -534,7 +530,7 @@ const STANICE_DEF = {
 export const MAX_UROVEN = 5;
 
 // Odohrá kolo v elemente `koren`. Vráti počet chýb, alebo null, keď dieťa odíde na ostrov.
-export function hrajKolo(id, uroven, koren, { naOdchod, prvyRaz }) {
+export function hrajKolo(id, uroven, koren, { naOdchod, prvyRaz, info = {} }) {
   const def = STANICE_DEF[id];
   return new Promise(async (koniec) => {
     let odisiel = false;
@@ -579,6 +575,7 @@ export function hrajKolo(id, uroven, koren, { naOdchod, prvyRaz }) {
       await cakaj(50); kb.classList.add('ide'); await cakaj(1800); zvuk.fanfara(); most.querySelector('.truhla').classList.add('otvorena');
       await cakaj(700);
     }
+    info.zviera = api.posledneZviera || null;
     koniec(chyby);
   });
 }
