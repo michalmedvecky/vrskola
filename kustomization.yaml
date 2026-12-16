@@ -315,6 +315,7 @@ configMapGenerator:
       - web/kocky/bludisko.js
       - web/kocky/vybava.js
       - web/kocky/bonus.js
+      - web/kocky/casovac.js
       - web/kocky/manifest.json
       - web/kocky/ikona.svg
   # Hlas Kockového ostrova (ElevenLabs, mp3) v niekoľkých ConfigMapách kvôli limitu 1 MiB, servíruje sa z /kocky/hlasy/.
@@ -377,6 +378,9 @@ configMapGenerator:
       - web/kocky/hlasy/bludiskoPriklad.mp3
       - web/kocky/hlasy/bludiskoTma.mp3
       - web/kocky/hlasy/bludiskoVon.mp3
+      - web/kocky/hlasy/casKoniec.mp3
+      - web/kocky/hlasy/casMinuta.mp3
+      - web/kocky/hlasy/casPat.mp3
       - web/kocky/hlasy/cestaIntro.mp3
       - web/kocky/hlasy/cestaKrok.mp3
       - web/kocky/hlasy/cestaPlan.mp3
@@ -392,10 +396,10 @@ configMapGenerator:
       - web/kocky/hlasy/dole.mp3
       - web/kocky/hlasy/domChod.mp3
       - web/kocky/hlasy/domDosli.mp3
-      - web/kocky/hlasy/domIntro.mp3
-      - web/kocky/hlasy/domKopanie.mp3
   - name: vrskola-kocky-hlasy-3
     files:
+      - web/kocky/hlasy/domIntro.mp3
+      - web/kocky/hlasy/domKopanie.mp3
       - web/kocky/hlasy/domOci.mp3
       - web/kocky/hlasy/domOciZ.mp3
       - web/kocky/hlasy/domOprava.mp3
@@ -428,10 +432,10 @@ configMapGenerator:
       - web/kocky/hlasy/hodinyMala.mp3
       - web/kocky/hlasy/hodinyNastav.mp3
       - web/kocky/hlasy/hodinyPol.mp3
-      - web/kocky/hlasy/hodinyVelka.mp3
-      - web/kocky/hlasy/horaIntro.mp3
   - name: vrskola-kocky-hlasy-4
     files:
+      - web/kocky/hlasy/hodinyVelka.mp3
+      - web/kocky/hlasy/horaIntro.mp3
       - web/kocky/hlasy/horaKam.mp3
       - web/kocky/hlasy/hore.mp3
       - web/kocky/hlasy/je.mp3
@@ -465,6 +469,8 @@ configMapGenerator:
       - web/kocky/hlasy/kolkoDalej.mp3
       - web/kocky/hlasy/kolkoPokladov.mp3
       - web/kocky/hlasy/kolkoTvarov.mp3
+  - name: vrskola-kocky-hlasy-5
+    files:
       - web/kocky/hlasy/kolo.mp3
       - web/kocky/hlasy/l_A.mp3
       - web/kocky/hlasy/l_B.mp3
@@ -476,8 +482,6 @@ configMapGenerator:
       - web/kocky/hlasy/l_J.mp3
       - web/kocky/hlasy/l_K.mp3
       - web/kocky/hlasy/l_L.mp3
-  - name: vrskola-kocky-hlasy-5
-    files:
       - web/kocky/hlasy/l_M.mp3
       - web/kocky/hlasy/l_N.mp3
       - web/kocky/hlasy/l_O.mp3
@@ -527,6 +531,8 @@ configMapGenerator:
       - web/kocky/hlasy/narazil.mp3
       - web/kocky/hlasy/nedosiel.mp3
       - web/kocky/hlasy/nieJeDesat.mp3
+  - name: vrskola-kocky-hlasy-6
+    files:
       - web/kocky/hlasy/obrazok.mp3
       - web/kocky/hlasy/ok1.mp3
       - web/kocky/hlasy/ok2.mp3
@@ -536,8 +542,6 @@ configMapGenerator:
       - web/kocky/hlasy/ok6.mp3
       - web/kocky/hlasy/opakujeSa.mp3
       - web/kocky/hlasy/otacaSa.mp3
-  - name: vrskola-kocky-hlasy-6
-    files:
       - web/kocky/hlasy/otocDalej.mp3
       - web/kocky/hlasy/p_A.mp3
       - web/kocky/hlasy/p_B.mp3
@@ -580,6 +584,8 @@ configMapGenerator:
       - web/kocky/hlasy/pribudneJedna.mp3
       - web/kocky/hlasy/pribudnuDve.mp3
       - web/kocky/hlasy/pridame.mp3
+  - name: vrskola-kocky-hlasy-7
+    files:
       - web/kocky/hlasy/q_ananas.mp3
       - web/kocky/hlasy/q_auto.mp3
       - web/kocky/hlasy/q_balon.mp3
@@ -587,8 +593,6 @@ configMapGenerator:
       - web/kocky/hlasy/q_citron.mp3
       - web/kocky/hlasy/q_dom.mp3
       - web/kocky/hlasy/q_duha.mp3
-  - name: vrskola-kocky-hlasy-7
-    files:
       - web/kocky/hlasy/q_gitara.mp3
       - web/kocky/hlasy/q_had.mp3
       - web/kocky/hlasy/q_hruska.mp3
@@ -614,6 +618,8 @@ configMapGenerator:
       - web/kocky/hlasy/q_ryba.mp3
       - web/kocky/hlasy/q_slnko.mp3
       - web/kocky/hlasy/q_slon.mp3
+  - name: vrskola-kocky-hlasy-8
+    files:
       - web/kocky/hlasy/q_sova.mp3
       - web/kocky/hlasy/q_syr.mp3
       - web/kocky/hlasy/q_torta.mp3
@@ -621,8 +627,6 @@ configMapGenerator:
       - web/kocky/hlasy/q_ucho.mp3
       - web/kocky/hlasy/q_vcela.mp3
       - web/kocky/hlasy/q_vlak.mp3
-  - name: vrskola-kocky-hlasy-8
-    files:
       - web/kocky/hlasy/q_zajac.mp3
       - web/kocky/hlasy/q_zmrzlina.mp3
       - web/kocky/hlasy/radyIntro.mp3
@@ -660,6 +664,8 @@ configMapGenerator:
       - web/kocky/hlasy/v_mec2.mp3
       - web/kocky/hlasy/v_mec3.mp3
       - web/kocky/hlasy/v_prilba1.mp3
+  - name: vrskola-kocky-hlasy-9
+    files:
       - web/kocky/hlasy/v_prilba2.mp3
       - web/kocky/hlasy/v_prilba3.mp3
       - web/kocky/hlasy/v_stit1.mp3
@@ -670,8 +676,6 @@ configMapGenerator:
       - web/kocky/hlasy/veza2.mp3
       - web/kocky/hlasy/veza3.mp3
       - web/kocky/hlasy/veza4.mp3
-  - name: vrskola-kocky-hlasy-9
-    files:
       - web/kocky/hlasy/veza5.mp3
       - web/kocky/hlasy/veza6.mp3
       - web/kocky/hlasy/veza7.mp3
@@ -713,6 +717,8 @@ configMapGenerator:
       - web/kocky/hlasy/w_liska.mp3
       - web/kocky/hlasy/w_list.mp3
       - web/kocky/hlasy/w_lopta.mp3
+  - name: vrskola-kocky-hlasy-10
+    files:
       - web/kocky/hlasy/w_luk.mp3
       - web/kocky/hlasy/w_macka.mp3
       - web/kocky/hlasy/w_mama.mp3
@@ -731,8 +737,6 @@ configMapGenerator:
       - web/kocky/hlasy/w_prasa.mp3
       - web/kocky/hlasy/w_raketa.mp3
       - web/kocky/hlasy/w_robot.mp3
-  - name: vrskola-kocky-hlasy-10
-    files:
       - web/kocky/hlasy/w_ruka.mp3
       - web/kocky/hlasy/w_ryba.mp3
       - web/kocky/hlasy/w_slnko.mp3

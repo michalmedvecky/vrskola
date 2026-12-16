@@ -18,7 +18,7 @@ export const zariadenie = (() => {
 export function novyStav() {
   return { verzia: 2, uroven: Object.fromEntries(STANICE_ID.map((s) => [s, 1])), urovenCas: {}, kola: {}, videl: {},
     dom: {}, domZmena: 0, pozemok: POZEMOK, zisk: { zaciatok: { ...ZACIATOK } },
-    vykon: {}, dni: {}, oblek: {}, oblekZmena: 0 };
+    vykon: {}, dni: {}, oblek: {}, oblekZmena: 0, cas: {}, limit: { minut: 0, pin: '', pridane: {}, zmena: 0 } };
 }
 // Veľkosť pozemku dediny (96×96). Starší ostrov mal 10×10: dom sa posunie do stredu nového pozemku.
 export const POZEMOK = 96;
@@ -71,6 +71,10 @@ export function sluc(a, b) {
   for (const d of [...new Set([...Object.keys(a.zisk), ...Object.keys(b.zisk)])].sort()) zisk[d] = maxMapa(a.zisk[d], b.zisk[d]);
   for (const d of [...new Set([...Object.keys(a.vykon || {}), ...Object.keys(b.vykon || {})])].sort()) vykon[d] = maxMapa(a.vykon?.[d], b.vykon?.[d]);
   const novsiOblek = (b.oblekZmena || 0) > (a.oblekZmena || 0) ? b : a;
+  // čas hrania: po zariadeniach a dňoch maximum; nastavenie limitu (aj PIN) vyhráva novšia zmena
+  const cas = {};
+  for (const d of [...new Set([...Object.keys(a.cas || {}), ...Object.keys(b.cas || {})])].sort()) cas[d] = maxMapa(a.cas?.[d], b.cas?.[d]);
+  const novsiLimit = (b.limit?.zmena || 0) > (a.limit?.zmena || 0) ? b : a;
   return {
     verzia: 2,
     uroven, urovenCas,
@@ -79,5 +83,6 @@ export function sluc(a, b) {
     zisk,
     vykon, dni: maxMapa(a.dni, b.dni),
     oblek: zorad({ ...(novsiOblek.oblek || {}) }), oblekZmena: novsiOblek.oblekZmena || 0,
+    cas, limit: { ...novyStav().limit, ...(novsiLimit.limit || {}), pridane: zorad({ ...(novsiLimit.limit?.pridane || {}) }) },
   };
 }
