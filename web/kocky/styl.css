@@ -513,3 +513,29 @@ img { -webkit-user-drag: none; }
 .fpv-skok:active { transform: translateY(4px); box-shadow: 0 2px 0 #0003; }
 .fpv-von { position: absolute; right: max(14px, env(safe-area-inset-right)); top: max(14px, env(safe-area-inset-top)); }
 @media (max-width: 600px) { .fpv-joy { width: 140px; height: 140px; } .fpv-skok { width: 92px; height: 92px; font-size: 44px; } }
+
+/* ---------- časový limit: zámok a PIN ---------- */
+.zamok { z-index: 40; display: grid; place-items: center; background: radial-gradient(circle at 50% 40%, #2c3a6e, #0f1330 75%); color: #fff; font-family: 'Fredoka', system-ui, sans-serif; text-align: center; }
+.zamok-obsah h2 { font-size: clamp(30px, 5vw, 52px); margin: 10px 0; }
+.zamok-obsah p { font-size: clamp(18px, 2.6vw, 26px); opacity: .85; margin: 6px 0; }
+.zamok-spi { font-size: clamp(90px, 18vh, 170px); animation: spi 3s ease-in-out infinite; }
+@keyframes spi { 50% { transform: translateY(-10px) rotate(-4deg); } }
+.zamok-cas { font-size: 18px !important; opacity: .55 !important; }
+.zamok-rodic { position: absolute; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); width: 58px; height: 58px; border-radius: 50%;
+  border: 2px solid #ffffff55; background: #ffffff18; font-size: 26px; opacity: .6; }
+.pin-prekryv { z-index: 50; display: grid; place-items: center; background: rgba(0,0,0,.6); }
+.pin-okno { background: #fff; border-radius: 18px; padding: 22px 26px; width: min(380px, 92vw); font-family: system-ui, sans-serif; text-align: center; display: flex; flex-direction: column; gap: 14px; align-items: center; }
+.pin-okno h3 { margin: 0; font-size: 20px; }
+.pin-okno p { margin: 0; color: #555; font-size: 15px; }
+.pin-bodky { display: flex; gap: 14px; }
+.pin-bodky i { width: 20px; height: 20px; border-radius: 50%; border: 3px solid #555; }
+.pin-bodky i.plna { background: #333; }
+.pin-klav { display: grid; grid-template-columns: repeat(3, 76px); gap: 10px; }
+.pin-tl { height: 64px; border-radius: 14px; border: 1px solid #ccc; background: #f4f4f4; font-size: 28px; font-weight: 700; }
+.pin-tl:active { background: #ddd; }
+.pin-spodok, .pin-volby { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+.tl-text.sede { color: #666; }
+.cas-chipy { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 12px; }
+.cas-chip { padding: 9px 14px; border-radius: 20px; border: 1px solid #ccc; background: #f6f6f6; font-size: 15px; }
+.cas-chip.vybrany { background: #5dbb3f; border-color: #3f9a25; color: #fff; font-weight: 700; }
+.cas-pozn { font-size: 14px !important; color: #888 !important; }

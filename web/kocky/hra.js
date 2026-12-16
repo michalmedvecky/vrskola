@@ -10,6 +10,7 @@ import { ODMENY } from './data.js';
 import { zvuk, povedz, odomkni, nastavTicho, ztlmene, umlkni, prednacitaj } from './zvuk.js';
 import { migruj, batoh, pridaj, nastavUroven, zariadenie } from './stav.js';
 import * as sync from './sync.js';
+import { spustCasovac, overRodica, zadajPin, odtlacokPinu, zmenLimit, pridajCas, odohraneDnes, zostava, limitZapnuty, maPin, dnes as dnesCas } from './casovac.js';
 
 const KLUC = 'kocky-v1';
 function nacitaj() {
@@ -386,7 +387,7 @@ kreslZvuk();
 
 // ---------- pre rodičov (podržať ⚙️) ----------
 let drz = null;
-$('tl-rodic').addEventListener('pointerdown', () => { $('tl-rodic').classList.add('drzi'); drz = setTimeout(ukazRodicom, 1500); });
+$('tl-rodic').addEventListener('pointerdown', () => { $('tl-rodic').classList.add('drzi'); drz = setTimeout(async () => { if (await overRodica($('pin'), stav)) ukazRodicom(); }, 1500); });
 for (const ev of ['pointerup', 'pointerleave', 'pointercancel']) $('tl-rodic').addEventListener(ev, () => { clearTimeout(drz); $('tl-rodic').classList.remove('drzi'); });
 const NAZVY = { stavba: '🧱 Stavenisko (počty, farby, vzory, obrázky)', bana: '⛏️ Baňa (počítanie, porovnávanie, + a −)', pismenka: '🔤 Písmenká (prvá hláska)', cesta: '🐑 Cestička (smery, plánovanie)',
   ...Object.fromEntries(HORA.map((p) => [p.id, `⛰️ ${p.ikona} ${p.nazov} (${p.popis})`])) };
@@ -408,6 +409,7 @@ function ukazRodicom() {
   zavri.onclick = () => { el.hidden = true; kreslHviezdy(); };
   el.replaceChildren(h('div', 'panel', {},
     h('h2', '', {}, 'Pre rodičov'),
+    panelCas(),
     h('p', '', {}, 'Úroveň (1–5) sa sama zvýši po kole s najviac jednou chybou. Tu ju môžete upraviť.'),
     ...riadky,
     h('p', '', {}, `Postavených kociek v dome: ${Object.keys(stav.dom).length}`),
@@ -415,6 +417,51 @@ function ukazRodicom() {
     panelSync(),
     h('div', 'tlacidla', {}, darcek, zmaz, zavri)));
   el.hidden = false;
+}
+
+// ---------- čas hrania (denný limit + PIN rodiča) ----------
+function panelCas() {
+  const obal = h('div', 'sync cas-panel');
+  const kresli = () => {
+    const s = stav, l = s.limit || {}, min = l.minut || 0, z = zostava(s), navyse = l.pridane?.[dnesCas()] || 0;
+    const odohrane = Math.round(odohraneDnes(s) / 60);
+    const chip = (txt, v) => {
+      const b = h('button', 'cas-chip' + (min === v ? ' vybrany' : ''), {}, txt);
+      b.onclick = async () => {
+        if (v && !maPin(stav)) {   // bez PIN-u by si to dieťa vedelo vypnúť
+          const p1 = await zadajPin($('pin'), 'Najprv si zvoľte PIN rodiča (4 číslice)'); if (!p1) return;
+          const p2 = await zadajPin($('pin'), 'Zopakujte PIN'); if (!p2) return;
+          if (p1 !== p2) { zatras(obal); return; }
+          zmenLimit(stav, (x) => { x.pin = odtlacokPinu(p1); });
+        }
+        zmenLimit(stav, (x) => { x.minut = v; }); uloz(); casovac.kontrola(); kresli();
+      };
+      return b;
+    };
+    const pinTl = h('button', 'tl-text', {}, maPin(s) ? 'Zmeniť PIN' : 'Nastaviť PIN');
+    pinTl.onclick = async () => {
+      const p1 = await zadajPin($('pin'), 'Nový PIN rodiča (4 číslice)'); if (!p1) return;
+      const p2 = await zadajPin($('pin'), 'Zopakujte PIN'); if (!p2) return;
+      if (p1 !== p2) { zatras(obal); return; }
+      zmenLimit(stav, (x) => { x.pin = odtlacokPinu(p1); }); uloz(); kresli();
+    };
+    const bezPinu = h('button', 'tl-text cervene', {}, 'Zrušiť PIN a limit');
+    bezPinu.onclick = () => { zmenLimit(stav, (x) => { x.pin = ''; x.minut = 0; }); uloz(); casovac.kontrola(); kresli(); };
+    const pridaj = (txt, v) => { const b = h('button', 'tl-text', {}, txt); b.onclick = () => { pridajCas(stav, v); uloz(); casovac.kontrola(); kresli(); }; return b; };
+    const vrat = h('button', 'tl-text', {}, 'Bez pridaného času');
+    vrat.onclick = () => { zmenLimit(stav, (x) => { delete x.pridane[dnesCas()]; }); uloz(); casovac.kontrola(); kresli(); };
+    obal.replaceChildren(
+      h('h3', '', {}, '⏱️ Čas hrania'),
+      h('p', '', {}, 'Koľko minút denne sa môže hrať (spolu na všetkých pripojených tabletoch). Počíta sa len čas, keď sa naozaj hrá. ' +
+        'Potom sa hra zamkne a odomknete ju PIN-om: na tablete cez 🔒 alebo na svojom telefóne (pripojte ho kódom ostrova nižšie a na zamknutej obrazovke pridajte čas).'),
+      h('p', '', {}, h('b', '', {}, `Dnes: ${odohrane} min`), min ? (navyse < 0 ? ' · dnes bez limitu' : ` · zostáva ${Math.max(0, Math.ceil(z / 60))} min (limit ${min}${navyse ? ' + ' + navyse : ''} min)`) : ' · bez limitu'),
+      h('div', 'cas-chipy', {}, chip('Bez limitu', 0), ...[15, 20, 30, 45, 60, 90, 120].map((v) => chip(v + ' min', v))),
+      ...(min ? [h('p', '', {}, 'Pridať čas len na dnes:'), h('div', 'tlacidla', {}, pridaj('+15 min', 15), pridaj('+30 min', 30), pridaj('+1 hod', 60), pridaj('Dnes bez limitu', -1), ...(navyse ? [vrat] : []))] : []),
+      h('div', 'tlacidla', {}, pinTl, ...(maPin(s) ? [bezPinu] : [])),
+      h('p', 'cas-pozn', {}, maPin(s) ? 'S PIN-om sa aj tento panel otvára len po zadaní PIN-u. Zabudnutý PIN: na zamknutej obrazovke ťuknite 🔒 → „Zabudnutý PIN“ a zadajte kód ostrova.' : 'PIN zatiaľ nie je nastavený.'));
+  };
+  kresli();
+  return obal;
 }
 
 function panelVybava() {
@@ -464,6 +511,17 @@ function prevezmi(novy) {
   if (!$('dom-ui').hidden) { kreslListu(); kreslNastroj(); }
 }
 sync.spust(() => stav, prevezmi, (st) => kresliSync(st));
+
+// časový limit: po vypršaní sa hra zamkne, kým rodič nepridá čas
+const casovac = spustCasovac({
+  ziskaj: () => stav, uloz: ulozLokalne,
+  odosli: (hned) => (hned ? sync.odesliHned() : sync.odesli()), stiahni: () => sync.stahni(),
+  hraSa: () => $('uvod').hidden,
+  el: $('zamok'), pinEl: $('pin'),
+  kodOstrova: () => sync.stav.kod,
+  zabudnuty: () => { zmenLimit(stav, (x) => { x.pin = ''; x.minut = 0; }); uloz(); },
+  naZamok: (v) => { svet.pozastav(v); },
+});
 
 // ---------- úvod ----------
 // výber postavičky (pamätá si každé zariadenie zvlášť)

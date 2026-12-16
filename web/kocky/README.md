@@ -46,3 +46,10 @@ Texty sú v `hlasy.js`, nahrávky v `hlasy/` (ElevenLabs, hlas Simona). Po zmene
 
 Skript namluví iba zmenené vety a prepíše bloky `kocky-hlasy` v `kustomization.yaml` a `deploy/deployment.yaml`.
 Ak nahrávka chýba, hra skúsi slovenský hlas prehliadača.
+
+## Čas hrania (casovac.js)
+Rodič v paneli (⚙️) nastaví denný limit (15–120 min) a 4-miestny PIN. Čas sa počíta len pri hre (úvod zatvorený, karta viditeľná,
+dotyk za posledné 2 min), každých 5 s, v `stav.cas[zariadenie][deň]` – spolu za všetky pripojené tablety. Po vypršaní zámok 😴;
+🔒 → PIN → +15/+30/+60 min alebo dnes bez limitu (`stav.limit.pridane[deň]`). S PIN-om sa aj panel otvára len po PIN-e.
+Odomknúť sa dá aj z rodičovho telefónu pripojeného kódom ostrova (zamknutý tablet si každých ~20 s stiahne stav).
+Zabudnutý PIN: 🔒 → „Zabudnutý PIN“ → kód ostrova zruší PIN aj limit. PIN sa ukladá len ako odtlačok (`odtlacokPinu`).
