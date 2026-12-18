@@ -1,0 +1,12 @@
+{
+  "name": "Berounsko – 25. hodina",
+  "short_name": "25. hodina",
+  "lang": "cs",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#1d2a3a",
+  "theme_color": "#1d2a3a",
+  "icons": [{ "src": "ikona.svg", "sizes": "any", "type": "image/svg+xml" }]
+}
