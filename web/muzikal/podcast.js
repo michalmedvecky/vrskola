@@ -4,6 +4,7 @@
 // (kvůli kompatibilitě se zálohami a slučování na serveru).
 import { KAMARADI, konfety, notifikace } from './feed.js';
 import * as Z from './zvuk.js';
+import { nactiVidea, maVideo, vytvorVideo } from './video.js';
 
 let X = null;                 // kontext z hra.js
 let EPIZODY = null;           // podcast/seznam.json
@@ -101,7 +102,7 @@ export function stavProBanner(st) {
 export async function podcasty(ctx, id = null) {
   X = ctx;
   if (!EPIZODY) { X.h('<div class="tv pod-app"><p class="tv-nacitam">Ladím mikrofony…</p></div>'); await nactiEpizody(); }
-  await zjistiStazene().catch(() => {});
+  await Promise.all([zjistiStazene().catch(() => {}), nactiVidea()]);
   if (id) return podcast(id);
   seznam();
 }
@@ -141,7 +142,7 @@ function seznam() {
   });
 }
 
-let audio = null, hraje = null, hlidac = null;
+let audio = null, hraje = null, hlidac = null, jenZvuk = false;
 export function zastavPodcast() { clearInterval(hlidac); if (audio) { audio.pause(); audio.removeAttribute('src'); audio.load(); } hraje = null; }
 function podcast(id) {
   const e = EPIZODY.find((x) => x.id === id); if (!e) return seznam();
@@ -151,7 +152,9 @@ function podcast(id) {
   X.h(`<div class="tv tv-stranka pod-app">
     ${lista('zpet')}
     <div class="tv-pod">
-      <div class="tv-pod-velky"><span class="tv-pod-cover velky"><b>ZA<br>OPONOU</b><i>🎙️</i></span><div class="tv-vlny" id="tv-vlny">${Array.from({ length: 28 }, (_, i) => `<i style="animation-delay:${(i * 37) % 900}ms"></i>`).join('')}</div></div>
+      ${maVideo(id) ? `<div class="vd-prepinac"><button data-v="1" class="${jenZvuk ? '' : 'ano'}">📺 Video</button><button data-v="0" class="${jenZvuk ? 'ano' : ''}">🎧 Jen zvuk</button></div>
+      <div class="vd-obal" id="vd-obal" ${jenZvuk ? 'hidden' : ''}></div>` : ''}
+      <div class="tv-pod-velky" ${maVideo(id) && !jenZvuk ? 'hidden' : ''}><span class="tv-pod-cover velky"><b>ZA<br>OPONOU</b><i>🎙️</i></span><div class="tv-vlny" id="tv-vlny">${Array.from({ length: 28 }, (_, i) => `<i style="animation-delay:${(i * 37) % 900}ms"></i>`).join('')}</div></div>
       <h1 class="tv-titulek">${X.esc(e.nazev)}</h1><p class="tv-pod-popis">${X.esc(e.popis)}</p>
       <div class="tv-pod-cas"><span id="tv-ted">0:00</span><div class="tv-pod-lista" id="tv-lista"><i id="tv-hotovo"></i></div><span>${mmss(celkem)}</span></div>
       <div class="tv-pod-ovl"><button data-p="-15">↺ 15</button><button class="hlavni" data-p="play" id="tv-pp">▶</button><button data-p="15">15 ↻</button><button data-p="rychlost" id="tv-rych">1×</button></div>
@@ -162,6 +165,13 @@ function podcast(id) {
   audio = audio || new Audio();
   audio.preload = 'auto';
   const pp = document.getElementById('tv-pp'), vlny = document.getElementById('tv-vlny');
+  const vid = maVideo(id) ? vytvorVideo(document.getElementById('vd-obal'), id, { naTap: () => pp.click() }) : null;
+  window.__muzikalVideo = vid; // háček pro testy
+  document.querySelectorAll('[data-v]').forEach((b) => b.addEventListener('click', () => {
+    jenZvuk = b.dataset.v === '0';
+    document.querySelectorAll('[data-v]').forEach((x) => x.classList.toggle('ano', x === b));
+    document.getElementById('vd-obal').hidden = jenZvuk; document.querySelector('.tv-pod-velky').hidden = !jenZvuk;
+  }));
   const nastavCast = (i, t = 0, hrat = false) => {
     cast = i; audio.src = 'podcast/' + e.casti[i]; audio.playbackRate = rychlost;
     audio.addEventListener('loadedmetadata', () => { audio.currentTime = Math.min(t, (audio.duration || 999) - 0.5); if (hrat) audio.play().catch(() => {}); }, { once: true });
@@ -172,17 +182,19 @@ function podcast(id) {
     const p = pozice(), pct = Math.min(100, Math.round(100 * p / celkem));
     const t = document.getElementById('tv-ted'); if (!t) return;
     t.textContent = mmss(p); document.getElementById('tv-hotovo').style.width = pct + '%';
+    vid?.cas(p, !audio.paused);
     if (pct > (sp.poslech || 0)) { sp.poslech = pct; if (pct % 5 === 0) X.uloz(); }
     if (sp.poslech >= 80) kahootTlacitko();
   };
   const skoc = (sek) => { sek = Math.max(0, Math.min(celkem - 1, sek)); let i = zac.length - 1; while (i > 0 && zac[i] > sek) i--; const hrat = !audio.paused; if (i !== cast) nastavCast(i, sek - zac[i], hrat); else audio.currentTime = sek - zac[i]; };
   audio.ontimeupdate = kresliCas;
-  audio.onplay = () => { pp.textContent = '❚❚'; vlny.classList.add('hraje'); hraje = id; };
-  audio.onpause = () => { pp.textContent = '▶'; vlny.classList.remove('hraje'); X.uloz(); };
+  audio.onplay = () => { pp.textContent = '❚❚'; vlny.classList.add('hraje'); hraje = id; vid?.cas(pozice(), true); };
+  audio.onpause = () => { pp.textContent = '▶'; vlny.classList.remove('hraje'); X.uloz(); vid?.cas(pozice(), false); };
   audio.onended = () => { if (cast + 1 < e.casti.length) nastavCast(cast + 1, 0, true); else { sp.poslech = 100; sp.dohrano = sp.dohrano || X.J.dnes(); X.uloz(); kresliCas(); kahootTlacitko(true); } };
   const zpet = sp.misto && sp.misto < celkem - 10 ? sp.misto : 0;
   let i0 = zac.length - 1; while (i0 > 0 && zac[i0] > zpet) i0--;
   nastavCast(i0, zpet - zac[i0]);
+  vid?.cas(zpet);
   hlidac = setInterval(() => { if (hraje === id) sp.misto = Math.floor(pozice()); }, 3000);
   X.na('[data-p]', (ev) => {
     const a = ev.currentTarget.dataset.p;

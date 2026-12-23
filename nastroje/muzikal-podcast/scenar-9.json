@@ -393,5 +393,245 @@
    ],
    "spravne": 0
   }
+ ],
+ "sceny": [
+  {
+   "typ": "fakt",
+   "emoji": "⏱️",
+   "text": "Pět minut, prosím!",
+   "pod": "za oponou je tma, sál se plní",
+   "r": 0
+  },
+  {
+   "typ": "titulek",
+   "nadpis": "Za oponou #9",
+   "pod": "Muzikál zevnitř",
+   "emoji": "🎬",
+   "r": 1
+  },
+  {
+   "typ": "osa",
+   "nadpis": "Od konkurzu k premiéře",
+   "body": [
+    [
+     "1",
+     "konkurz",
+     "🎤"
+    ],
+    [
+     "2",
+     "zkoušky",
+     "📖"
+    ],
+    [
+     "3",
+     "generálka",
+     "🔧"
+    ],
+    [
+     "4",
+     "premiéra",
+     "🎉"
+    ]
+   ],
+   "r": 3
+  },
+  {
+   "typ": "seznam",
+   "nadpis": "Triple threat",
+   "polozky": [
+    [
+     "🎤",
+     "zpívat"
+    ],
+    [
+     "💃",
+     "tančit"
+    ],
+    [
+     "🎭",
+     "hrát"
+    ]
+   ],
+   "r": 7
+  },
+  {
+   "typ": "seznam",
+   "nadpis": "Kdo dělá co",
+   "polozky": [
+    [
+     "🎹",
+     "korepetitor",
+     "nacvičuje zpěv"
+    ],
+    [
+     "🕺",
+     "choreograf",
+     "kroky a pohyb"
+    ],
+    [
+     "🎬",
+     "režisér",
+     "drží celé představení"
+    ],
+    [
+     "🎼",
+     "dirigent",
+     "orchestr v orchestřišti"
+    ]
+   ],
+   "r": 11
+  },
+  {
+   "typ": "fakt",
+   "emoji": "🛫",
+   "text": "Inspicient = řídící věž",
+   "pod": "pult v zákulisí · „pět minut, prosím“",
+   "r": 17
+  },
+  {
+   "typ": "seznam",
+   "nadpis": "A další",
+   "polozky": [
+    [
+     "🔊",
+     "zvukaři"
+    ],
+    [
+     "💡",
+     "osvětlovači"
+    ],
+    [
+     "👗",
+     "kostyméři"
+    ],
+    [
+     "💄",
+     "maskéři"
+    ],
+    [
+     "🔨",
+     "technici"
+    ]
+   ],
+   "r": 19
+  },
+  {
+   "typ": "seznam",
+   "nadpis": "Představení",
+   "polozky": [
+    [
+     "🔧",
+     "generálka",
+     "nanečisto"
+    ],
+    [
+     "🎉",
+     "premiéra",
+     "první"
+    ],
+    [
+     "🔁",
+     "repríza",
+     "každé další"
+    ],
+    [
+     "👋",
+     "derniéra",
+     "poslední"
+    ]
+   ],
+   "r": 21
+  },
+  {
+   "typ": "porovnani",
+   "nadpis": "Kdo hraje roli",
+   "a": [
+    "👥",
+    "alternace",
+    "role se střídá · 8× týdně"
+   ],
+   "b": [
+    "🚑",
+    "záskok",
+    "náhle za nemocného"
+   ],
+   "r": 27
+  },
+  {
+   "typ": "seznam",
+   "nadpis": "Broadway",
+   "polozky": [
+    [
+     "📚",
+     "understudy",
+     "umí hlavní roli"
+    ],
+    [
+     "🦸",
+     "swing",
+     "umí víc rolí ze sboru"
+    ],
+    [
+     "👯",
+     "ansámbl",
+     "sbor za hlavními postavami"
+    ]
+   ],
+   "r": 31
+  },
+  {
+   "typ": "fakt",
+   "emoji": "🎙️",
+   "text": "Mikroport",
+   "pod": "mikrofon ve vlasech nebo u ucha",
+   "r": 37
+  },
+  {
+   "typ": "seznam",
+   "nadpis": "Tipy na talentovky",
+   "polozky": [
+    [
+     "😴",
+     "spánek",
+     "večer už nic nového"
+    ],
+    [
+     "💧",
+     "hlas",
+     "voda, nekřičet, rozezpívat"
+    ],
+    [
+     "📝",
+     "test",
+     "nejdřív projdi vše, nezasekni se"
+    ],
+    [
+     "😊",
+     "komise",
+     "není nepřítel – usměj se"
+    ]
+   ],
+   "r": 39
+  },
+  {
+   "typ": "kviz",
+   "otazka": "Kdo řídí představení ze zákulisí?",
+   "odpoved": "inspicient",
+   "r": 53
+  },
+  {
+   "typ": "kviz",
+   "otazka": "Umí několik rolí ze sboru?",
+   "odpoved": "swing",
+   "r": 57
+  },
+  {
+   "typ": "titulek",
+   "nadpis": "⚡ Teď Kahoot!",
+   "pod": "zlom vaz!",
+   "emoji": "🏆",
+   "r": 63
+  }
  ]
 }

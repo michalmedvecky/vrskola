@@ -405,6 +405,8 @@ spec:
                   name: vrskola-muzikal-podcast-56
               - configMap:
                   name: vrskola-muzikal-podcast-57
+              - configMap:
+                  name: vrskola-muzikal-podcast-58
         - name: muzikal-ukazky   # hudební ukázky v jedné složce
           projected:
             sources:

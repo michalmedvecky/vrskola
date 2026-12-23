@@ -369,5 +369,199 @@
    ],
    "spravne": 0
   }
+ ],
+ "sceny": [
+  {
+   "typ": "fakt",
+   "emoji": "❄️",
+   "text": "Let it go…",
+   "pod": "Elsu nazpívala muzikálová hvězda z Broadwaye",
+   "r": 0
+  },
+  {
+   "typ": "titulek",
+   "nadpis": "Za oponou #10",
+   "pod": "Disney a film",
+   "emoji": "🎬",
+   "r": 2
+  },
+  {
+   "typ": "fakt",
+   "emoji": "🎥",
+   "text": "Filmový muzikál",
+   "pod": "postavy uprostřed scény začnou zpívat",
+   "r": 4
+  },
+  {
+   "typ": "osa",
+   "nadpis": "Klasika",
+   "body": [
+    [
+     "1939",
+     "Čaroděj ze země Oz – Over the Rainbow",
+     "🌈"
+    ],
+    [
+     "1965",
+     "Za zvuků hudby – film",
+     "⛰️"
+    ]
+   ],
+   "r": 6
+  },
+  {
+   "typ": "porovnani",
+   "nadpis": "Dva směry",
+   "a": [
+    "🎭→🎥",
+    "z divadla na film",
+    "West Side Story, Bídníci, Mamma Mia"
+   ],
+   "b": [
+    "🎥→🎭",
+    "z filmu do divadla",
+    "Disney: Kráska a zvíře, Lví král"
+   ],
+   "r": 10
+  },
+  {
+   "typ": "osa",
+   "nadpis": "Z divadla na film",
+   "body": [
+    [
+     "1961",
+     "West Side Story",
+     "🏙️"
+    ],
+    [
+     "2012",
+     "Bídníci – zpívali naživo",
+     "🇫🇷"
+    ],
+    [
+     "2021",
+     "West Side Story – Spielberg",
+     "🎬"
+    ]
+   ],
+   "r": 12
+  },
+  {
+   "typ": "fakt",
+   "emoji": "📺",
+   "text": "Hamilton na Disney+",
+   "pod": "natočený v divadle s původními herci",
+   "r": 18
+  },
+  {
+   "typ": "osa",
+   "nadpis": "Disney na jevišti",
+   "body": [
+    [
+     "1994",
+     "Kráska a zvíře – Broadway",
+     "🌹"
+    ],
+    [
+     "1997",
+     "Lví král",
+     "🦁"
+    ]
+   ],
+   "r": 20
+  },
+  {
+   "typ": "fakt",
+   "emoji": "🦁",
+   "text": "Lví král",
+   "pod": "písně Elton John + Tim Rice · masky a loutky Julie Taymor",
+   "r": 22
+  },
+  {
+   "typ": "seznam",
+   "nadpis": "Další Disney",
+   "polozky": [
+    [
+     "🧞",
+     "Aladin"
+    ],
+    [
+     "🧜‍♀️",
+     "Malá mořská víla"
+    ],
+    [
+     "☂️",
+     "Mary Poppins"
+    ],
+    [
+     "❄️",
+     "Ledové království"
+    ]
+   ],
+   "r": 28
+  },
+  {
+   "typ": "seznam",
+   "nadpis": "Muzikálové hvězdy v Disney",
+   "polozky": [
+    [
+     "❄️",
+     "Elsa",
+     "Idina Menzel – předtím Elphaba"
+    ],
+    [
+     "🧞‍♀️",
+     "Jasmína, Mulan",
+     "zpívá Lea Salonga – Kim v Miss Saigon"
+    ],
+    [
+     "🌊",
+     "Vaiana, Encanto",
+     "písně Lin-Manuel Miranda"
+    ]
+   ],
+   "r": 32
+  },
+  {
+   "typ": "fakt",
+   "emoji": "🔄",
+   "text": "Circle of Life",
+   "pod": "z divadla do Disney a zpátky",
+   "r": 38
+  },
+  {
+   "typ": "porovnani",
+   "nadpis": "Film vs. jeviště",
+   "a": [
+    "🎥",
+    "film",
+    "mikrofon blízko, kamera vidí detail"
+   ],
+   "b": [
+    "🎭",
+    "jeviště",
+    "hlas i tělo až do poslední řady"
+   ],
+   "r": 40
+  },
+  {
+   "typ": "kviz",
+   "otazka": "Kdo zpívá Elsu?",
+   "odpoved": "Idina Menzel",
+   "r": 44
+  },
+  {
+   "typ": "kviz",
+   "otazka": "První Disney muzikál na Broadwayi?",
+   "odpoved": "Kráska a zvíře, 1994",
+   "r": 50
+  },
+  {
+   "typ": "titulek",
+   "nadpis": "🎉 Konec 1. řady",
+   "pod": "10 dílů · zlom vaz u zkoušky!",
+   "emoji": "🏆",
+   "r": 56
+  }
  ]
 }

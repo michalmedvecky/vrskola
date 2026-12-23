@@ -393,5 +393,226 @@
    ],
    "spravne": 0
   }
+ ],
+ "sceny": [
+  {
+   "typ": "fakt",
+   "emoji": "🧛",
+   "text": "Transylvánie. Temný hrad.",
+   "pod": "Dracula – asi nejslavnější český muzikál",
+   "r": 0
+  },
+  {
+   "typ": "titulek",
+   "nadpis": "Za oponou #7",
+   "pod": "Česká muzikálová scéna",
+   "emoji": "🇨🇿",
+   "r": 1
+  },
+  {
+   "typ": "fakt",
+   "emoji": "🎩",
+   "text": "Osvobozené divadlo",
+   "pod": "20.–30. léta · Voskovec + Werich + skladatel Jaroslav Ježek",
+   "r": 3
+  },
+  {
+   "typ": "fakt",
+   "emoji": "🚦",
+   "text": "Semafor (1959)",
+   "pod": "Suchý + Šlitr · SEdm MAlých FORem",
+   "r": 9
+  },
+  {
+   "typ": "seznam",
+   "nadpis": "Semafor",
+   "polozky": [
+    [
+     "🎵",
+     "Pramínek vlasů"
+    ],
+    [
+     "🎵",
+     "Klokočí"
+    ],
+    [
+     "🎭",
+     "Jonáš a tingl-tangl"
+    ]
+   ],
+   "r": 12
+  },
+  {
+   "typ": "seznam",
+   "nadpis": "Filmové muzikály",
+   "polozky": [
+    [
+     "🌿",
+     "Starci na chmelu",
+     "1964"
+    ],
+    [
+     "🏰",
+     "Noc na Karlštejně",
+     "1973 · hudba Karel Svoboda"
+    ]
+   ],
+   "r": 15
+  },
+  {
+   "typ": "osa",
+   "nadpis": "Boom 90. let",
+   "body": [
+    [
+     "1994",
+     "Jesus Christ Superstar – Spirála",
+     "🎸"
+    ],
+    [
+     "1995",
+     "Dracula – Karel Svoboda",
+     "🧛"
+    ],
+    [
+     "1996",
+     "Krysař – Daniel Landa",
+     "🐀"
+    ]
+   ],
+   "r": 19
+  },
+  {
+   "typ": "fakt",
+   "emoji": "🧛",
+   "text": "Dracula (1995)",
+   "pod": "hudba Karel Svoboda · texty Zdeněk Borovec · Daniel Hůlka",
+   "r": 23
+  },
+  {
+   "typ": "fakt",
+   "emoji": "🐀",
+   "text": "Krysař (1996)",
+   "pod": "Daniel Landa podle Viktora Dyka · Divadlo Kalich",
+   "r": 29
+  },
+  {
+   "typ": "seznam",
+   "nadpis": "Představení",
+   "polozky": [
+    [
+     "🎉",
+     "premiéra",
+     "první"
+    ],
+    [
+     "🔁",
+     "repríza",
+     "každé další"
+    ],
+    [
+     "👋",
+     "derniéra",
+     "poslední"
+    ]
+   ],
+   "r": 33
+  },
+  {
+   "typ": "seznam",
+   "nadpis": "Kam na muzikál",
+   "polozky": [
+    [
+     "🎪",
+     "Hudební divadlo Karlín",
+     "původně varieté"
+    ],
+    [
+     "🍷",
+     "Kalich"
+    ],
+    [
+     "🏛️",
+     "Hybernia"
+    ],
+    [
+     "🎤",
+     "GoJa Music Hall"
+    ],
+    [
+     "🚦",
+     "Semafor"
+    ]
+   ],
+   "r": 35
+  },
+  {
+   "typ": "fakt",
+   "emoji": "🏙️",
+   "text": "Městské divadlo Brno",
+   "pod": "Hudební scéna · stálý muzikálový soubor",
+   "r": 41
+  },
+  {
+   "typ": "seznam",
+   "nadpis": "Ceny",
+   "polozky": [
+    [
+     "🗽",
+     "Tony",
+     "Broadway"
+    ],
+    [
+     "🎡",
+     "Olivier",
+     "West End"
+    ],
+    [
+     "🎭",
+     "Thálie",
+     "Česko – múza komedie"
+    ]
+   ],
+   "r": 44
+  },
+  {
+   "typ": "porovnani",
+   "nadpis": "Alternace",
+   "a": [
+    "👥",
+    "alternace",
+    "role se střídá – hlas odpočívá"
+   ],
+   "b": [
+    "🚑",
+    "záskok",
+    "náhle za nemocného"
+   ],
+   "r": 47
+  },
+  {
+   "typ": "kviz",
+   "otazka": "Kdo založil Semafor?",
+   "odpoved": "Suchý a Šlitr, 1959",
+   "r": 53
+  },
+  {
+   "typ": "kviz",
+   "otazka": "Kdo složil Draculu?",
+   "odpoved": "Karel Svoboda",
+   "r": 55
+  },
+  {
+   "typ": "kviz",
+   "otazka": "Největší pražská muzikálová scéna?",
+   "odpoved": "Hudební divadlo Karlín",
+   "r": 59
+  },
+  {
+   "typ": "titulek",
+   "nadpis": "⚡ Teď Kahoot!",
+   "pod": "a pak na muzikál naživo",
+   "emoji": "🏆",
+   "r": 63
+  }
  ]
 }

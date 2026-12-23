@@ -389,5 +389,220 @@
    ],
    "spravne": 0
   }
+ ],
+ "sceny": [
+  {
+   "typ": "fakt",
+   "emoji": "🍕",
+   "text": "Pizza se skladatelem",
+   "pod": "koho bys pozval?",
+   "r": 0
+  },
+  {
+   "typ": "titulek",
+   "nadpis": "Za oponou #8",
+   "pod": "Skladatelé",
+   "emoji": "🎼",
+   "r": 2
+  },
+  {
+   "typ": "osa",
+   "nadpis": "400 let hudby",
+   "body": [
+    [
+     "1600–1750",
+     "baroko",
+     "🎻"
+    ],
+    [
+     "1750–1820",
+     "klasicismus",
+     "🎩"
+    ],
+    [
+     "19. st.",
+     "romantismus",
+     "🌹"
+    ],
+    [
+     "20. st.",
+     "moderna a muzikál",
+     "🎤"
+    ]
+   ],
+   "r": 3
+  },
+  {
+   "typ": "fakt",
+   "emoji": "⛪",
+   "text": "Baroko",
+   "pod": "ozdoby · varhany · cembalo",
+   "r": 4
+  },
+  {
+   "typ": "fakt",
+   "emoji": "🎹",
+   "text": "J. S. Bach",
+   "pod": "Lipsko · mistr fugy · 20 dětí",
+   "r": 6
+  },
+  {
+   "typ": "seznam",
+   "nadpis": "Baroko",
+   "polozky": [
+    [
+     "🎹",
+     "Bach",
+     "fugy, varhany"
+    ],
+    [
+     "🙌",
+     "Händel",
+     "Mesiáš – Hallelujah, Londýn"
+    ],
+    [
+     "🍂",
+     "Vivaldi",
+     "Čtvero ročních období · rudý kněz"
+    ]
+   ],
+   "r": 10
+  },
+  {
+   "typ": "fakt",
+   "emoji": "🎩",
+   "text": "Klasicismus",
+   "pod": "jasná, vyvážená, elegantní hudba · do ~1820",
+   "r": 14
+  },
+  {
+   "typ": "fakt",
+   "emoji": "🎶",
+   "text": "W. A. Mozart",
+   "pod": "Salcburk · Figarova svatba, Don Giovanni, Kouzelná flétna · Requiem",
+   "r": 16
+  },
+  {
+   "typ": "fakt",
+   "emoji": "🏛️",
+   "text": "Don Giovanni – Praha 1787",
+   "pod": "Stavovské divadlo · „Moji Pražané mi rozumějí“",
+   "r": 18
+  },
+  {
+   "typ": "fakt",
+   "emoji": "👂",
+   "text": "L. van Beethoven",
+   "pod": "Bonn → Vídeň · 9. symfonie = Óda na radost · složil ji hluchý",
+   "r": 20
+  },
+  {
+   "typ": "fakt",
+   "emoji": "🌹",
+   "text": "Romantismus",
+   "pod": "city, příběhy, národní hrdost",
+   "r": 26
+  },
+  {
+   "typ": "fakt",
+   "emoji": "🇨🇿",
+   "text": "Bedřich Smetana",
+   "pod": "Prodaná nevěsta · Má vlast (Vltava) · Libuše",
+   "r": 28
+  },
+  {
+   "typ": "fakt",
+   "emoji": "🚂",
+   "text": "Antonín Dvořák",
+   "pod": "Z Nového světa · Rusalka – Měsíčku na nebi hlubokém",
+   "r": 30
+  },
+  {
+   "typ": "fakt",
+   "emoji": "🗣️",
+   "text": "Leoš Janáček",
+   "pod": "Hukvaldy, Brno · nápěvky mluvy · Její pastorkyňa",
+   "r": 32
+  },
+  {
+   "typ": "seznam",
+   "nadpis": "Itálie – opera",
+   "polozky": [
+    [
+     "🇮🇹",
+     "Verdi",
+     "Nabucco, Rigoletto, Aida"
+    ],
+    [
+     "🌙",
+     "Puccini",
+     "Bohéma, Tosca, Turandot – Nessun dorma"
+    ]
+   ],
+   "r": 36
+  },
+  {
+   "typ": "seznam",
+   "nadpis": "20. století",
+   "polozky": [
+    [
+     "🎷",
+     "Gershwin",
+     "Rhapsody in Blue, Porgy a Bess"
+    ],
+    [
+     "🏙️",
+     "Bernstein",
+     "West Side Story 1957"
+    ],
+    [
+     "🎭",
+     "Webber",
+     "JCS, Evita, Cats, Fantom opery"
+    ]
+   ],
+   "r": 40
+  },
+  {
+   "typ": "seznam",
+   "nadpis": "Česko 20. st.",
+   "polozky": [
+    [
+     "🎩",
+     "Jaroslav Ježek",
+     "Osvobozené divadlo"
+    ],
+    [
+     "🚦",
+     "Jiří Šlitr",
+     "Semafor"
+    ],
+    [
+     "🧛",
+     "Karel Svoboda",
+     "Dracula · Popelka"
+    ]
+   ],
+   "r": 46
+  },
+  {
+   "typ": "kviz",
+   "otazka": "Prodaná nevěsta? Rusalka?",
+   "odpoved": "Smetana · Dvořák",
+   "r": 48
+  },
+  {
+   "typ": "kviz",
+   "otazka": "Kouzelná flétna? Fantom opery?",
+   "odpoved": "Mozart · Webber",
+   "r": 52
+  },
+  {
+   "typ": "titulek",
+   "nadpis": "⚡ Teď Kahoot!",
+   "pod": "Mozarte, pizza platí",
+   "emoji": "🏆",
+   "r": 62
+  }
  ]
 }

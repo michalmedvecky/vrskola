@@ -199,7 +199,18 @@ for (const e of pod) {
   for (const f of e.casti) { ma(existsSync(new URL('../web/muzikal/podcast/' + f, import.meta.url)), 'chybí část podcastu', f); ma(kust.includes('web/muzikal/podcast/' + f), 'část podcastu není v kustomization', f); }
   ma(e.kahoot?.length >= 8 && e.kahoot.every((o) => o.moznosti.length === 4 && new Set(o.moznosti).size === 4 && o.spravne === 0), 'podcast bez Kahootu', e.id);
 }
-for (const f of ['web/muzikal/tv.js', 'web/muzikal/podcast.js', 'web/muzikal/sw.js', 'web/muzikal/data/tv.json']) ma(kust.includes(f), 'chybí v kustomization', f);
+for (const f of ['web/muzikal/tv.js', 'web/muzikal/podcast.js', 'web/muzikal/sw.js', 'web/muzikal/video.js', 'web/muzikal/podcast/videa.json', 'web/muzikal/data/tv.json']) ma(kust.includes(f), 'chybí v kustomization', f);
+// „videa“ k podcastům: scény ve správném pořadí, časy repliky rostou, každá scéna má známý typ
+const videa = JSON.parse(readFileSync(new URL('../web/muzikal/podcast/videa.json', import.meta.url), 'utf8'));
+const TYPY = ['titulek', 'fakt', 'seznam', 'osa', 'noty', 'klavir', 'schody', 'kruh', 'hlasy', 'lidi', 'porovnani', 'kviz'];
+for (const [id, v] of Object.entries(videa)) {
+  const e = pod.find((x) => x.id === id);
+  ma(e, 'video k neexistující epizodě', id); if (!e) continue;
+  ma(Math.abs(v.delka - e.delky.reduce((a, b) => a + b, 0)) < 2, 'délka videa nesedí na zvuk', id);
+  ma(v.repliky.every((r, i) => i === 0 || r[2] >= v.repliky[i - 1][2]), 'časy replik neklesají', id);
+  ma(v.sceny.length >= 10 && v.sceny.every((s, i) => TYPY.includes(s.typ) && s.r < v.repliky.length && (i === 0 || s.r > v.sceny[i - 1].r)), 'scény videa', id);
+}
+ma(Object.keys(videa).length >= 10, 'videa k 10 dílům');
 for (const t of k.temata.filter((x) => x.oddil === 'svet')) for (const d of t.dovednosti) ma(t.otazky.filter((o) => o.stitek === d.stitek).length >= 6, 'málo otázek k dovednosti', t.id + '/' + d.id);
 
 // ---------- server API ----------

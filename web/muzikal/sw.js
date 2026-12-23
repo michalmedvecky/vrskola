@@ -2,12 +2,12 @@
 // - appka (HTML, JS, CSS, data, obrázky): síť napřed, při výpadku z cache → online je vždy čerstvá verze
 // - podcast/*.mp3: jen z cache „muzikal-podcast“, kam je ukládá tlačítko Stáhnout (podcast.js); jinak ze sítě bez ukládání
 // - Range požadavky na stažené mp3 (posun v přehrávači, iOS Safari) se skládají z uloženého souboru jako 206
-const APP = 'muzikal-app-v1';
+const APP = 'muzikal-app-v2';
 const POD = 'muzikal-podcast';
 const ZAKLAD = ['./', 'index.html', 'styl.css', 'manifest.json', 'ikona.svg', 'noty.woff2',
   'hra.js', 'jadro.js', 'ulohy.js', 'osnova.js', 'hudba.js', 'zvuk.js', 'mikrofon.js', 'kresby.js', 'sync.js',
-  'feed.js', 'obrazky.js', 'ukazky.js', 'tv.js', 'podcast.js',
-  'data/kurz.json', 'data/nazvoslovi.json', 'data/dejiny.json', 'data/cil.json', 'data/tv.json', 'data/ukazky.json', 'podcast/seznam.json'];
+  'feed.js', 'obrazky.js', 'ukazky.js', 'tv.js', 'podcast.js', 'video.js',
+  'data/kurz.json', 'data/nazvoslovi.json', 'data/dejiny.json', 'data/cil.json', 'data/tv.json', 'data/ukazky.json', 'podcast/seznam.json', 'podcast/videa.json'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(APP).then((c) => Promise.all(ZAKLAD.map((u) => c.add(new Request(u, { cache: 'no-cache' })).catch(() => {})))).then(() => self.skipWaiting()));
