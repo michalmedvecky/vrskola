@@ -405,5 +405,305 @@
    ],
    "spravne": 0
   }
+ ],
+ "sceny": [
+  {
+   "typ": "fakt",
+   "emoji": "🦈",
+   "text": "Dum… dum…",
+   "pod": "Čelisti = malá sekunda",
+   "r": 0
+  },
+  {
+   "typ": "titulek",
+   "nadpis": "Za oponou #6",
+   "pod": "Intervaly v hitech",
+   "emoji": "🎧",
+   "r": 3
+  },
+  {
+   "typ": "fakt",
+   "emoji": "📏",
+   "text": "Interval = vzdálenost dvou tónů",
+   "pod": "počítáme oba krajní: c–d–e = 3 = tercie",
+   "r": 6
+  },
+  {
+   "typ": "seznam",
+   "nadpis": "Latinské číslovky",
+   "polozky": [
+    [
+     "1",
+     "prima"
+    ],
+    [
+     "2",
+     "sekunda"
+    ],
+    [
+     "3",
+     "tercie"
+    ],
+    [
+     "4",
+     "kvarta"
+    ],
+    [
+     "5",
+     "kvinta"
+    ],
+    [
+     "6",
+     "sexta"
+    ],
+    [
+     "7",
+     "septima"
+    ],
+    [
+     "8",
+     "oktáva 🐙"
+    ]
+   ],
+   "styl": "zebrik",
+   "r": 8
+  },
+  {
+   "typ": "porovnani",
+   "nadpis": "Druhy",
+   "a": [
+    "🏰",
+    "čisté",
+    "1, 4, 5, 8 – prázdně, otevřeně"
+   ],
+   "b": [
+    "⚖️",
+    "velké / malé",
+    "2, 3, 6, 7 – malý o půltón menší"
+   ],
+   "r": 12
+  },
+  {
+   "typ": "klavir",
+   "nadpis": "Velká tercie c–e",
+   "klavesy": [
+    "c1",
+    "e1"
+   ],
+   "pod": "4 půltóny · malá tercie c–es má jen 3",
+   "popisky": true,
+   "oktav": 1,
+   "r": 14
+  },
+  {
+   "typ": "fakt",
+   "emoji": "🪜",
+   "text": "Trik",
+   "pod": "tóny durové stupnice od spodního tónu = čisté a velké intervaly",
+   "r": 16
+  },
+  {
+   "typ": "seznam",
+   "nadpis": "Playlist intervalů",
+   "polozky": [
+    [
+     "🦈",
+     "m2",
+     "Čelisti"
+    ],
+    [
+     "🎂",
+     "v2",
+     "Happy Birthday"
+    ],
+    [
+     "🐦",
+     "m3",
+     "kukačka"
+    ],
+    [
+     "🎺",
+     "v3",
+     "When the Saints"
+    ],
+    [
+     "💒",
+     "č4",
+     "svatební pochod"
+    ],
+    [
+     "⭐",
+     "č5",
+     "Twinkle, Twinkle"
+    ],
+    [
+     "🌊",
+     "v6",
+     "My Bonnie"
+    ],
+    [
+     "🚀",
+     "m7",
+     "Star Trek"
+    ],
+    [
+     "🌈",
+     "č8",
+     "Over the Rainbow"
+    ]
+   ],
+   "styl": "zebrik",
+   "r": 19
+  },
+  {
+   "typ": "fakt",
+   "emoji": "🐦",
+   "text": "Ku-kuk = malá tercie",
+   "pod": "zní trochu smutně",
+   "r": 22
+  },
+  {
+   "typ": "fakt",
+   "emoji": "💒",
+   "text": "Here comes the bride",
+   "pod": "čistá kvarta",
+   "r": 26
+  },
+  {
+   "typ": "fakt",
+   "emoji": "⭐",
+   "text": "Twinkle, Twinkle",
+   "pod": "čistá kvinta – prázdně a čistě",
+   "r": 28
+  },
+  {
+   "typ": "fakt",
+   "emoji": "🌈",
+   "text": "Some-where…",
+   "pod": "oktáva – Čaroděj ze země Oz",
+   "r": 34
+  },
+  {
+   "typ": "seznam",
+   "nadpis": "Barva intervalů",
+   "polozky": [
+    [
+     "🏰",
+     "čisté",
+     "prázdně"
+    ],
+    [
+     "☀️",
+     "velké",
+     "jasně"
+    ],
+    [
+     "🌧️",
+     "malé",
+     "tmavě"
+    ],
+    [
+     "⚡",
+     "sekundy, septimy",
+     "napjatě"
+    ]
+   ],
+   "r": 36
+  },
+  {
+   "typ": "titulek",
+   "nadpis": "Kvintakordy",
+   "pod": "3 tóny po terciích",
+   "emoji": "🎹",
+   "r": 38
+  },
+  {
+   "typ": "klavir",
+   "nadpis": "Kvintakord C dur",
+   "klavesy": [
+    "c1",
+    "e1",
+    "g1"
+   ],
+   "pod": "krajní tóny = kvinta",
+   "popisky": true,
+   "oktav": 1,
+   "r": 40
+  },
+  {
+   "typ": "seznam",
+   "nadpis": "4 kvintakordy",
+   "polozky": [
+    [
+     "☀️",
+     "durový",
+     "velká + malá tercie · c e g"
+    ],
+    [
+     "🌧️",
+     "mollový",
+     "malá + velká · c es g"
+    ],
+    [
+     "✨",
+     "zvětšený",
+     "2 velké · c e gis – sen"
+    ],
+    [
+     "👻",
+     "zmenšený",
+     "2 malé · c es ges – horor"
+    ]
+   ],
+   "r": 44
+  },
+  {
+   "typ": "seznam",
+   "nadpis": "Obraty",
+   "polozky": [
+    [
+     "1",
+     "základní tvar",
+     "c e g"
+    ],
+    [
+     "2",
+     "sextakord",
+     "e g c – dole tercie"
+    ],
+    [
+     "3",
+     "kvartsextakord",
+     "g c e – dole kvinta"
+    ]
+   ],
+   "r": 48
+  },
+  {
+   "typ": "fakt",
+   "emoji": "🎹",
+   "text": "Proč herci?",
+   "pod": "korepetitor zahraje akord → najdi svůj tón",
+   "r": 52
+  },
+  {
+   "typ": "kviz",
+   "otazka": "Kukačka? Over the Rainbow?",
+   "odpoved": "malá tercie · oktáva",
+   "r": 54
+  },
+  {
+   "typ": "kviz",
+   "otazka": "Akord c, es, g?",
+   "odpoved": "mollový kvintakord",
+   "r": 60
+  },
+  {
+   "typ": "titulek",
+   "nadpis": "⚡ Teď Kahoot!",
+   "pod": "hádej intervaly v písničkách",
+   "emoji": "🏆",
+   "r": 66
+  }
  ]
 }

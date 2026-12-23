@@ -449,5 +449,219 @@
    ],
    "spravne": 0
   }
+ ],
+ "sceny": [
+  {
+   "typ": "fakt",
+   "emoji": "🤯",
+   "text": "Zlomky, dvojtečky, závorky…",
+   "pod": "hudba, nebo matika?",
+   "r": 0
+  },
+  {
+   "typ": "titulek",
+   "nadpis": "Za oponou #4",
+   "pod": "Jak číst noty a nezbláznit se",
+   "emoji": "🥢",
+   "po": "díl čtvrtý"
+  },
+  {
+   "typ": "noty",
+   "nadpis": "Takt = úsek silnice mezi patníky",
+   "zapis": "c1 d1 e1 f1 | g1/2 g1/2 | a1 a1 a1 a1 | g1/1 ||",
+   "pod": "taktová čára · na konci dvojitá",
+   "takt": "4/4",
+   "po": "takt je jako úsek silnice"
+  },
+  {
+   "typ": "porovnani",
+   "nadpis": "Označení taktu",
+   "a": [
+    "⬆️",
+    "horní číslo",
+    "kolik dob"
+   ],
+   "b": [
+    "⬇️",
+    "dolní číslo",
+    "jaká nota je doba"
+   ],
+   "po": "Vypadá to jako zlomek"
+  },
+  {
+   "typ": "noty",
+   "nadpis": "Hodnoty",
+   "zapis": "c2/1 | c2/2 c2/4 c2/8 c2/8 | c2/2. c2/4 ||",
+   "pod": "celá 4 · půlová 2 · čtvrťová 1 · osmina ½ · tečka +½",
+   "po": "Celá nota trvá čtyři doby"
+  },
+  {
+   "typ": "noty",
+   "nadpis": "2/4 – pochod",
+   "zapis": "g1 g1 | a1 g1 | e1/2 ||",
+   "pod": "TĚŽ-ká, leh-ká",
+   "takt": "2/4",
+   "po": "Dvě čtvrtě – to je pochod"
+  },
+  {
+   "typ": "noty",
+   "nadpis": "3/4 – valčík",
+   "zapis": "c1 e1 g1 | g1/2 e1 | c1/2. ||",
+   "pod": "RAZ-dva-tři",
+   "takt": "3/4",
+   "po": "Tři čtvrtě – valčík"
+  },
+  {
+   "typ": "noty",
+   "nadpis": "4/4 – pop",
+   "zapis": "c1 d1 e1 f1 | g1 a1 g1 f1 | e1/1 ||",
+   "pod": "raz-dva-tři-čtyři",
+   "takt": "4/4",
+   "po": "Čtyři čtvrtě – nejčastější"
+  },
+  {
+   "typ": "noty",
+   "nadpis": "6/8 – houpačka",
+   "zapis": "c1/8 d1/8 e1/8 f1/8 e1/8 d1/8 | c1/4. g1/4. ||",
+   "pod": "RAZ-dva-tři ČTY-ři-pět-šest",
+   "takt": "6/8",
+   "po": "Šest osmin je houpavý"
+  },
+  {
+   "typ": "porovnani",
+   "nadpis": "Záludnost",
+   "a": [
+    "💃",
+    "3/4",
+    "3 doby: RAZ-dva-tři"
+   ],
+   "b": [
+    "⛵",
+    "6/8",
+    "2 skupiny po třech osminách"
+   ],
+   "po": "tři čtvrtě má taky šest osmin"
+  },
+  {
+   "typ": "porovnani",
+   "nadpis": "Písmeno C",
+   "a": [
+    "C",
+    "C = 4/4",
+    "raz-dva-tři-čtyři"
+   ],
+   "b": [
+    "¢",
+    "přeškrtnuté C",
+    "2/2 alla breve – dvě půlové doby"
+   ],
+   "po": "C znamená čtyři čtvrtě"
+  },
+  {
+   "typ": "porovnani",
+   "nadpis": "Jednoduchý vs. složený",
+   "a": [
+    "1️⃣",
+    "jednoduchý",
+    "2/4, 3/4, 3/8 – jeden přízvuk"
+   ],
+   "b": [
+    "2️⃣",
+    "složený",
+    "4/4 = 2+2, 6/8 = 3+3"
+   ],
+   "po": "Jednoduchý takt má jen jednu"
+  },
+  {
+   "typ": "kviz",
+   "otazka": "Valčík? Pochod? Písmeno C?",
+   "odpoved": "3/4 · 2/4 · 4/4",
+   "po": "Rychlý kvíz. Valčík?"
+  },
+  {
+   "typ": "fakt",
+   "emoji": "🔁",
+   "text": "Repetice = repeat",
+   "pod": "‖: … :‖ zahraj dvakrát",
+   "po": "Repetice jsou znaménka"
+  },
+  {
+   "typ": "fakt",
+   "emoji": "⏮️",
+   "text": "Jen koncové :‖",
+   "pod": "opakuje se od začátku skladby",
+   "po": "A co když tam je jen ta koncová"
+  },
+  {
+   "typ": "seznam",
+   "nadpis": "Volty",
+   "polozky": [
+    [
+     "1️⃣",
+     "prima volta",
+     "jen poprvé"
+    ],
+    [
+     "2️⃣",
+     "seconda volta",
+     "jen při opakování"
+    ]
+   ],
+   "po": "To jsou volty"
+  },
+  {
+   "typ": "seznam",
+   "nadpis": "Skoky",
+   "polozky": [
+    [
+     "⏪",
+     "D.C.",
+     "da capo – od začátku"
+    ],
+    [
+     "🏁",
+     "D.C. al Fine",
+     "od začátku po Fine"
+    ],
+    [
+     "🚩",
+     "D.S.",
+     "dal segno – od znaménka (checkpoint!)"
+    ],
+    [
+     "🎯",
+     "Coda",
+     "skok na finále"
+    ]
+   ],
+   "po": "D.C. znamená da capo"
+  },
+  {
+   "typ": "fakt",
+   "emoji": "🎮",
+   "text": "Segno = checkpoint",
+   "pod": "neumřeš a nezačínáš od začátku",
+   "po": "Jako checkpoint"
+  },
+  {
+   "typ": "fakt",
+   "emoji": "📋",
+   "text": "Opakovací znak taktu",
+   "pod": "šikmá čárka se dvěma tečkami = copy-paste",
+   "po": "opakovací znak taktu"
+  },
+  {
+   "typ": "kviz",
+   "otazka": "Kroužek s křížem?",
+   "odpoved": "Coda – skok na finále",
+   "po": "Kroužek s křížem?"
+  },
+  {
+   "typ": "titulek",
+   "nadpis": "⚡ Teď Kahoot!",
+   "pod": "a dej to na repeat",
+   "emoji": "🏆",
+   "po": "hurá na Kahoot"
+  }
  ]
 }

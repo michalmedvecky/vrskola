@@ -461,5 +461,341 @@
    ],
    "spravne": 0
   }
+ ],
+ "sceny": [
+  {
+   "typ": "fakt",
+   "emoji": "🎭",
+   "text": "Kdo zpívá Fantoma?",
+   "pod": "záhadný muž v masce pod pařížskou operou",
+   "r": 0
+  },
+  {
+   "typ": "titulek",
+   "nadpis": "Za oponou #3",
+   "pod": "Hlasy a soubory",
+   "emoji": "🎤",
+   "po": "Kdo zpívá Fantoma?"
+  },
+  {
+   "typ": "hlasy",
+   "nadpis": "Šest hlasů",
+   "hlasy": [
+    [
+     "soprán",
+     "c1",
+     "c3"
+    ],
+    [
+     "mezzo",
+     "a0",
+     "a2"
+    ],
+    [
+     "alt",
+     "f0",
+     "f2"
+    ],
+    [
+     "tenor",
+     "c0",
+     "c2"
+    ],
+    [
+     "baryton",
+     "a-1",
+     "a1"
+    ],
+    [
+     "bas",
+     "e-1",
+     "e1"
+    ]
+   ],
+   "po": "Ženské od nejvyššího"
+  },
+  {
+   "typ": "porovnani",
+   "nadpis": "Prostřední hlasy",
+   "a": [
+    "👩",
+    "mezzosoprán",
+    "mezzo = středně"
+   ],
+   "b": [
+    "👨",
+    "baryton",
+    "mezi tenorem a basem"
+   ],
+   "po": "mezzosoprán, u mužů baryton"
+  },
+  {
+   "typ": "seznam",
+   "nadpis": "Hlas má povahu",
+   "polozky": [
+    [
+     "🦸",
+     "tenor",
+     "hrdina, milovník"
+    ],
+    [
+     "👸",
+     "soprán",
+     "hrdinka"
+    ],
+    [
+     "🦹",
+     "baryton",
+     "soupeř, otec, šibal"
+    ],
+    [
+     "👑",
+     "bas",
+     "král, kněz, komik"
+    ],
+    [
+     "🧙‍♀️",
+     "mezzo / alt",
+     "svůdnice, matka, čarodějnice"
+    ]
+   ],
+   "po": "Skladatelé vybírají hlas"
+  },
+  {
+   "typ": "porovnani",
+   "nadpis": "Bídníci",
+   "a": [
+    "🍞",
+    "Jean Valjean",
+    "tenor"
+   ],
+   "b": [
+    "👮",
+    "Javert",
+    "baryton"
+   ],
+   "po": "Jean Valjean tenor"
+  },
+  {
+   "typ": "porovnani",
+   "nadpis": "Wicked",
+   "a": [
+    "💚",
+    "Elphaba",
+    "mezzosoprán · belting"
+   ],
+   "b": [
+    "💗",
+    "Glinda",
+    "soprán"
+   ],
+   "po": "Elphaba, zelená čarodějka"
+  },
+  {
+   "typ": "porovnani",
+   "nadpis": "Prodaná nevěsta",
+   "a": [
+    "❤️",
+    "Jeník",
+    "tenor"
+   ],
+   "b": [
+    "💰",
+    "Kecal",
+    "bas"
+   ],
+   "po": "Prodaná nevěsta od Bedřicha Smetany"
+  },
+  {
+   "typ": "fakt",
+   "emoji": "🌙",
+   "text": "Koloratura",
+   "pod": "Královna noci – rychlé ozdobné běhy ve vysokém sopránu",
+   "po": "Královna noci"
+  },
+  {
+   "typ": "porovnani",
+   "nadpis": "Fantom opery",
+   "a": [
+    "🎭",
+    "Fantom",
+    "baryton (vysoký)"
+   ],
+   "b": [
+    "🌹",
+    "Christine",
+    "soprán"
+   ],
+   "po": "Christine, mladá zpěvačka"
+  },
+  {
+   "typ": "seznam",
+   "nadpis": "Zvláštnosti",
+   "polozky": [
+    [
+     "🎙️",
+     "kontratenor",
+     "muž falzetem v altu"
+    ],
+    [
+     "🧒",
+     "dětský hlas",
+     "soprán a alt"
+    ],
+    [
+     "👥",
+     "sbor S A T B",
+     "soprán, alt, tenor, bas"
+    ]
+   ],
+   "po": "Kontratenor je muž"
+  },
+  {
+   "typ": "kviz",
+   "otazka": "Nejnižší ženský hlas?",
+   "odpoved": "alt",
+   "po": "Nejnižší ženský hlas?"
+  },
+  {
+   "typ": "lidi",
+   "nadpis": "Kolik lidí hraje?",
+   "polozky": [
+    [
+     1,
+     "sólista"
+    ],
+    [
+     2,
+     "duo"
+    ],
+    [
+     3,
+     "trio"
+    ],
+    [
+     4,
+     "kvarteto"
+    ]
+   ],
+   "po": "Jeden je sólista"
+  },
+  {
+   "typ": "fakt",
+   "emoji": "🎻",
+   "text": "Smyčcové kvarteto",
+   "pod": "2× housle + viola + violoncello",
+   "po": "kdo hraje ve smyčcovém kvartetu"
+  },
+  {
+   "typ": "lidi",
+   "nadpis": "A dál…",
+   "polozky": [
+    [
+     5,
+     "kvinteto"
+    ],
+    [
+     6,
+     "sexteto"
+    ],
+    [
+     7,
+     "septeto"
+    ],
+    [
+     8,
+     "okteto"
+    ],
+    [
+     9,
+     "noneto"
+    ]
+   ],
+   "po": "Pět hudebníků je kvinteto"
+  },
+  {
+   "typ": "seznam",
+   "nadpis": "Latinské číslovky",
+   "polozky": [
+    [
+     "2",
+     "duo"
+    ],
+    [
+     "3",
+     "tres"
+    ],
+    [
+     "4",
+     "quattuor"
+    ],
+    [
+     "5",
+     "quinque"
+    ],
+    [
+     "6",
+     "sex"
+    ],
+    [
+     "7",
+     "septem"
+    ],
+    [
+     "8",
+     "octo 🐙"
+    ],
+    [
+     "9",
+     "novem"
+    ]
+   ],
+   "styl": "zebrik",
+   "po": "Ono to celé je z latinských"
+  },
+  {
+   "typ": "fakt",
+   "emoji": "🗓️",
+   "text": "Noneto = 9",
+   "pod": "November byl v římském kalendáři 9. měsíc",
+   "po": "Devět je noneto"
+  },
+  {
+   "typ": "fakt",
+   "emoji": "🇨🇿",
+   "text": "Český nonet",
+   "pod": "hraje od roku 1924",
+   "po": "Český nonet"
+  },
+  {
+   "typ": "seznam",
+   "nadpis": "Větší soubory",
+   "polozky": [
+    [
+     "🎻",
+     "komorní orchestr"
+    ],
+    [
+     "🎺",
+     "orchestr"
+    ],
+    [
+     "👥",
+     "sbor"
+    ],
+    [
+     "💃",
+     "ansámbl v muzikálu"
+    ]
+   ],
+   "po": "komorní soubory"
+  },
+  {
+   "typ": "titulek",
+   "nadpis": "⚡ Teď Kahoot!",
+   "pod": "zazpívej si svým hlasem",
+   "emoji": "🏆",
+   "po": "hurá na Kahoot"
+  }
  ]
 }

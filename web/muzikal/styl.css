@@ -702,3 +702,78 @@ a { color: var(--zlata); }
 .pod-stahni { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; margin: 12px 4px; }
 .pod-offline { color: #86efac; font-weight: 700; font-size: .92em; }
 .pod-prubeh { font-variant-numeric: tabular-nums; opacity: .8; font-size: .9em; }
+
+/* ---------- Video k podcastu (video.js) ---------- */
+.vd-obal { margin: 8px 0 4px; }
+.vd-platno { position: relative; aspect-ratio: 16 / 9; width: 100%; border-radius: 18px; overflow: hidden; color: #fff;
+  background: radial-gradient(120% 90% at 50% 0%, #4c1d95 0%, #1e1035 55%, #0b0614 100%); box-shadow: 0 12px 40px rgba(0,0,0,.45); font-size: clamp(9px, 2.1vw, 16px); }
+.vd-platno.kino { position: fixed; inset: 0; z-index: 90; border-radius: 0; aspect-ratio: auto; font-size: clamp(11px, 2.2vmin + .6vmax, 22px); }
+.vd-reflektor { position: absolute; inset: -20% 15% auto; height: 120%; background: radial-gradient(closest-side, rgba(255,214,150,.22), transparent); pointer-events: none; animation: vd-svetlo 9s ease-in-out infinite alternate; }
+@keyframes vd-svetlo { from { transform: translateX(-12%); } to { transform: translateX(12%); } }
+.vd-scena { position: absolute; inset: 0 0 22% 0; display: grid; place-items: center; padding: 3% 4% 0; }
+.vd-obsah { width: 100%; max-height: 100%; text-align: center; animation: vd-prichod .5s ease-out; }
+@keyframes vd-prichod { from { opacity: 0; transform: translateY(12px) scale(.98); } }
+.vd-obsah h2 { font-size: 2.4em; margin: .1em 0; line-height: 1.05; letter-spacing: -.02em; }
+.vd-obsah h3 { font-size: 1.35em; margin: 0 0 .5em; color: #ffcf4d; }
+.vd-obsah p { margin: .4em 0 0; }
+.vd-emoji { font-style: normal; font-size: 3.4em; display: inline-block; line-height: 1.1; }
+.vd-skok { animation: vd-skok 1.2s cubic-bezier(.3,1.6,.5,1) both; }
+@keyframes vd-skok { from { transform: scale(.2) rotate(-12deg); opacity: 0; } }
+.vd-velky { font-size: 1.7em; font-weight: 800; line-height: 1.15; max-width: 90%; margin: .2em auto 0 !important; }
+.vd-pod { opacity: .85; }
+[data-k] { transition: opacity .45s, transform .45s; }
+.vd-obsah [data-k]:not(.vidi) { opacity: 0; transform: translateY(10px); }
+.vd-klavesy [data-k]:not(.vidi) { opacity: 1; transform: none; }
+.vd-seznam ol { list-style: none; margin: 0 auto; padding: 0; display: grid; gap: .35em; max-width: 92%; }
+.vd-seznam li { display: flex; align-items: center; gap: .6em; text-align: left; background: rgba(255,255,255,.08); border-radius: .7em; padding: .35em .7em; }
+.vd-seznam li i { font-style: normal; font-size: 1.4em; } .vd-seznam li small { margin-left: auto; opacity: .75; }
+.vd-seznam.zebrik ol { grid-template-columns: repeat(var(--n, 6), 1fr); align-items: end; gap: .3em; }
+.vd-seznam.zebrik li { flex-direction: column; justify-content: flex-end; gap: .15em; padding: .4em .2em; text-align: center; height: calc(2.6em + var(--i) * 7em / var(--n));
+  background: linear-gradient(180deg, hsl(calc(200 - var(--i) * 18) 80% 55%), hsl(calc(200 - var(--i) * 18) 70% 35%)); font-size: .8em; }
+.vd-seznam.zebrik li small { margin: 0; }
+.vd-osa { position: relative; }
+.vd-osa ol { list-style: none; display: flex; justify-content: space-between; gap: .4em; margin: 0; padding: 0; position: relative; }
+.vd-osa-cara { position: absolute; left: 3%; right: 3%; top: calc(50% + .9em); height: 4px; background: linear-gradient(90deg, #ffcf4d, #ff4d7a); border-radius: 4px; }
+.vd-osa li { flex: 1; display: flex; flex-direction: column; align-items: center; gap: .2em; position: relative; }
+.vd-osa li span { font-size: 1.8em; } .vd-osa li b { background: #ffcf4d; color: #1e1035; border-radius: 999px; padding: .1em .6em; z-index: 1; }
+.vd-osa li small { font-size: .85em; line-height: 1.15; max-width: 9em; }
+.vd-papir { background: #fffaf2; border-radius: .8em; padding: .3em .8em; display: inline-block; max-width: 92%; }
+.vd-papir svg { width: min(100%, 34em); height: auto; max-height: 9em; display: block; }
+.vd-klavesy { width: min(92%, 36em); height: auto; max-height: 11em; }
+.vd-klavesy rect { fill: #fff; stroke: #1e1035; stroke-width: 1; } .vd-klavesy rect.c { fill: #111; }
+.vd-klavesy rect.zv.vidi { fill: #ffcf4d; } .vd-klavesy rect.c.zv.vidi { fill: #ff4d7a; }
+.vd-klavesy text { fill: #ffcf4d; font-size: 13px; font-weight: 800; text-anchor: middle; }
+.vd-klavesy text:not(.vidi) { opacity: 0; }
+.vd-schody-rada { display: flex; align-items: flex-end; justify-content: center; gap: .25em; }
+.vd-schod { width: 9%; height: calc(1.8em + var(--i) * .75em); background: linear-gradient(180deg, #a78bfa, #6d28d9); border-radius: .4em .4em 0 0; display: flex; flex-direction: column; justify-content: flex-start; align-items: center; padding-top: .2em; position: relative; }
+.vd-schod.pul { background: linear-gradient(180deg, #ff7fae, #be185d); }
+.vd-schod b { font-size: 1.2em; } .vd-schod small { opacity: .8; font-size: .75em; }
+.vd-schod em { position: absolute; right: -.75em; top: -1.4em; font-style: normal; font-size: .8em; font-weight: 800; color: #ffcf4d; z-index: 1; }
+.vd-kruh svg { width: auto; height: min(18em, 56vh); }
+.vd-platno.kino .vd-kruh svg { height: 60vh; }
+.vd-kruh circle { fill: #2e1065; stroke: #a78bfa; stroke-width: 1.5; } .vd-kruh circle.kr { fill: none; stroke: rgba(255,255,255,.15); stroke-dasharray: 3 4; }
+.vd-kruh .zv circle { fill: #ffcf4d; } .vd-kruh .zv text { fill: #1e1035; }
+.vd-kruh text { fill: #fff; font-size: 10px; font-weight: 800; text-anchor: middle; } .vd-kruh text.m { font-size: 8px; fill: #ffcf4d; font-weight: 600; } .vd-kruh .zv text.m { fill: #ffcf4d; }
+.vd-kruh text.st { font-size: 8px; fill: #d3b9c4; font-weight: 400; }
+.vd-hlasy svg { width: auto; height: min(13em, 50vh); } .vd-hlasy text { fill: #fff; font-size: 9px; font-weight: 700; text-anchor: middle; } .vd-hlasy text.m { font-size: 7px; fill: #ffcf4d; }
+.vd-lidi { display: grid; gap: .3em; justify-items: center; }
+.vd-lidi-radek { display: flex; align-items: center; gap: .6em; } .vd-lidi-radek span i { font-style: normal; font-size: 1.1em; }
+.vd-lidi-radek b { font-size: 1.3em; color: #ffcf4d; min-width: 1.2em; } .vd-lidi-radek em { font-style: normal; font-weight: 800; font-size: 1.15em; min-width: 6em; text-align: left; }
+.vd-porovnani > div { display: flex; align-items: center; justify-content: center; gap: 1em; }
+.vd-porovnani section { flex: 1; max-width: 40%; background: rgba(255,255,255,.08); border-radius: 1em; padding: .6em; display: flex; flex-direction: column; gap: .2em; }
+.vd-porovnani section b { font-size: 1.3em; } .vd-porovnani em { font-style: normal; font-weight: 900; color: #ff4d7a; font-size: 1.4em; }
+.vd-kviz-stitek { background: #46178f; border-radius: 999px; padding: .2em .8em; font-weight: 800; }
+.vd-odpoved { font-size: 1.5em; font-weight: 900; color: #5fe08a; }
+.vd-dole { position: absolute; left: 0; right: 0; bottom: 0; height: 22%; display: flex; align-items: flex-end; gap: 2%; padding: 0 2% 2%; background: linear-gradient(0deg, rgba(0,0,0,.7), transparent); }
+.vd-titulky { flex: 1; margin: 0 0 .2em; font-size: .95em; line-height: 1.25; text-align: center; text-shadow: 0 1px 3px #000; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.vd-mod { width: 9%; min-width: 34px; display: flex; flex-direction: column; align-items: center; opacity: .55; transition: opacity .3s, transform .3s; }
+.vd-mod svg { width: 100%; height: auto; } .vd-mod b { font-size: .7em; color: var(--b); }
+.vd-mod.mluvi { opacity: 1; transform: translateY(-4%) scale(1.08); }
+.vd-platno.hraje .vd-mod.mluvi .vd-pusa { animation: vd-mluv .22s ease-in-out infinite alternate; transform-origin: 30px 45px; }
+@keyframes vd-mluv { to { transform: scaleY(2.4); } }
+.vd-kino { position: absolute; top: 3%; right: 2%; border: none; background: rgba(0,0,0,.4); color: #fff; border-radius: .5em; font-size: 1.1em; padding: .2em .5em; cursor: pointer; z-index: 2; }
+.vd-prepinac { display: flex; justify-content: center; gap: 8px; margin: 10px 0 0; }
+.vd-prepinac button { border: 1px solid rgba(255,255,255,.25); border-radius: 999px; padding: 6px 14px; background: rgba(255,255,255,.06); color: inherit; font: inherit; cursor: pointer; }
+.vd-prepinac button.ano { background: #fff; color: #111; font-weight: 700; }
+.vd-platno.kino + .vd-kino-ovl { display: none; }
+.tv-pod-velky[hidden], .vd-obal[hidden] { display: none !important; }

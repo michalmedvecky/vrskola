@@ -497,5 +497,364 @@
    ],
    "spravne": 0
   }
+ ],
+ "sceny": [
+  {
+   "typ": "fakt",
+   "emoji": "🎼",
+   "text": "Presto! Piano! Legato!",
+   "pod": "dirigent nekouzlí – mluví italsky",
+   "r": 0
+  },
+  {
+   "typ": "titulek",
+   "nadpis": "Za oponou #2",
+   "pod": "Tempo, prosím!",
+   "emoji": "🇮🇹",
+   "po": "Tempo, prosím!"
+  },
+  {
+   "typ": "fakt",
+   "emoji": "🇮🇹",
+   "text": "Proč italsky?",
+   "pod": "kolem roku 1600 vznikla v Itálii opera – italština je mezinárodní jazyk hudby",
+   "po": "Kolem roku šestnáct set"
+  },
+  {
+   "typ": "seznam",
+   "nadpis": "Tempo = rychlost",
+   "polozky": [
+    [
+     "🪦",
+     "Grave",
+     "vážně, velmi pomalu"
+    ],
+    [
+     "🌊",
+     "Largo",
+     "široce"
+    ],
+    [
+     "🦥",
+     "Lento",
+     "pomalu"
+    ],
+    [
+     "🌅",
+     "Adagio",
+     "zvolna"
+    ],
+    [
+     "🚶",
+     "Andante",
+     "krokem"
+    ],
+    [
+     "⚖️",
+     "Moderato",
+     "mírně"
+    ],
+    [
+     "🙂",
+     "Allegretto",
+     "dosti rychle"
+    ],
+    [
+     "😄",
+     "Allegro",
+     "rychle, vesele"
+    ],
+    [
+     "⚡",
+     "Vivace",
+     "živě"
+    ],
+    [
+     "🚀",
+     "Presto",
+     "velmi rychle"
+    ]
+   ],
+   "styl": "zebrik",
+   "po": "nejpomaleji slovem grave"
+  },
+  {
+   "typ": "fakt",
+   "emoji": "🦥",
+   "text": "Lento = lenoch",
+   "pod": "pomalu",
+   "po": "Lento – pomalu"
+  },
+  {
+   "typ": "fakt",
+   "emoji": "🚶",
+   "text": "Andante = krokem",
+   "pod": "tempo procházky",
+   "po": "Andante znamená krokem"
+  },
+  {
+   "typ": "fakt",
+   "emoji": "😄",
+   "text": "Allegro = vesele",
+   "pod": "Allegretto = malé allegro (-etto = zdrobnělina)",
+   "po": "Allegretto – dosti rychle"
+  },
+  {
+   "typ": "fakt",
+   "emoji": "🚌",
+   "text": "Presto → Prestissimo",
+   "pod": "velmi rychle → co nejrychleji",
+   "po": "Presto – velmi rychle"
+  },
+  {
+   "typ": "kviz",
+   "otazka": "Seřaď: allegro, lento, presto, andante",
+   "odpoved": "lento → andante → allegro → presto",
+   "po": "Seřaď od nejpomalejšího"
+  },
+  {
+   "typ": "seznam",
+   "nadpis": "Změny tempa",
+   "polozky": [
+    [
+     "🏎️",
+     "accelerando",
+     "zrychlovat"
+    ],
+    [
+     "🐢",
+     "ritardando / rallentando",
+     "zpomalovat"
+    ],
+    [
+     "↩️",
+     "a tempo",
+     "zpět do tempa"
+    ],
+    [
+     "𝄐",
+     "fermata",
+     "podrž, jak dlouho chceš"
+    ]
+   ],
+   "po": "Na to jsou změny tempa"
+  },
+  {
+   "typ": "seznam",
+   "nadpis": "Dynamika = síla",
+   "polozky": [
+    [
+     "🤫",
+     "pp",
+     "pianissimo – velmi slabě"
+    ],
+    [
+     "🔈",
+     "p",
+     "piano – slabě"
+    ],
+    [
+     "🔉",
+     "mp",
+     "mezzopiano"
+    ],
+    [
+     "🔊",
+     "mf",
+     "mezzoforte"
+    ],
+    [
+     "📢",
+     "f",
+     "forte – silně"
+    ],
+    [
+     "💥",
+     "ff",
+     "fortissimo"
+    ]
+   ],
+   "styl": "zebrik",
+   "po": "Dynamika je síla"
+  },
+  {
+   "typ": "porovnani",
+   "nadpis": "Vidličky",
+   "a": [
+    "📈",
+    "crescendo  <",
+    "postupně zesilovat"
+   ],
+   "b": [
+    "📉",
+    "decrescendo  >",
+    "postupně zeslabovat"
+   ],
+   "po": "Když se rozevírá"
+  },
+  {
+   "typ": "fakt",
+   "emoji": "🚪",
+   "text": "sforzato (sfz)",
+   "pod": "náhlý silný důraz – bouchnutí dveřmi",
+   "po": "sforzato"
+  },
+  {
+   "typ": "seznam",
+   "nadpis": "Způsob hry",
+   "polozky": [
+    [
+     "🧱",
+     "legato",
+     "vázaně · oblouček"
+    ],
+    [
+     "🏀",
+     "staccato",
+     "krátce · tečka"
+    ],
+    [
+     "🔀",
+     "portamento",
+     "napůl · tečky pod obloučkem"
+    ],
+    [
+     "➖",
+     "tenuto",
+     "podržet · vodorovná čárka"
+    ]
+   ],
+   "po": "Jsou čtyři, které musíš znát"
+  },
+  {
+   "typ": "fakt",
+   "emoji": "🧱",
+   "text": "Legato = LEGO",
+   "pod": "tóny do sebe zapadají – oblouček",
+   "po": "Legato je vázaně"
+  },
+  {
+   "typ": "fakt",
+   "emoji": "🔀",
+   "text": "Portamento",
+   "pod": "mix: tečky jako staccato + oblouček jako legato",
+   "po": "Portamento je něco mezi"
+  },
+  {
+   "typ": "seznam",
+   "nadpis": "Od nejkratšího",
+   "polozky": [
+    [
+     "1",
+     "staccato",
+     "tečka"
+    ],
+    [
+     "2",
+     "portamento",
+     "tečky + oblouček"
+    ],
+    [
+     "3",
+     "tenuto",
+     "čárka"
+    ],
+    [
+     "4",
+     "legato",
+     "oblouček"
+    ]
+   ],
+   "po": "od nejkratšího staccato"
+  },
+  {
+   "typ": "seznam",
+   "nadpis": "Nálada",
+   "polozky": [
+    [
+     "🍬",
+     "dolce",
+     "sladce"
+    ],
+    [
+     "🎶",
+     "cantabile",
+     "zpěvně"
+    ],
+    [
+     "👑",
+     "maestoso",
+     "vznešeně"
+    ],
+    [
+     "🔥",
+     "con brio",
+     "s ohněm"
+    ],
+    [
+     "🗣️",
+     "a cappella",
+     "bez nástrojů"
+    ]
+   ],
+   "po": "Dolce – sladce"
+  },
+  {
+   "typ": "seznam",
+   "nadpis": "Malá slovíčka",
+   "polozky": [
+    [
+     "➕",
+     "molto",
+     "velmi"
+    ],
+    [
+     "🤏",
+     "poco",
+     "trochu"
+    ],
+    [
+     "⬆️",
+     "più",
+     "více"
+    ],
+    [
+     "⬇️",
+     "meno",
+     "méně"
+    ],
+    [
+     "👕",
+     "ma non troppo",
+     "ale ne příliš"
+    ]
+   ],
+   "po": "molto – velmi"
+  },
+  {
+   "typ": "kviz",
+   "otazka": "Ukolébavka pro miminko?",
+   "odpoved": "lento / adagio · dolce",
+   "po": "Ukolébavka"
+  },
+  {
+   "typ": "kviz",
+   "otazka": "Honička na jevišti?",
+   "odpoved": "presto · staccato",
+   "po": "Honička"
+  },
+  {
+   "typ": "kviz",
+   "otazka": "Tečky pod obloučkem?",
+   "odpoved": "portamento",
+   "po": "Tečky pod obloučkem?"
+  },
+  {
+   "typ": "titulek",
+   "nadpis": "⚡ Teď Kahoot!",
+   "pod": "Ciao!",
+   "emoji": "🏆",
+   "po": "hurá na Kahoot"
+  }
  ]
 }

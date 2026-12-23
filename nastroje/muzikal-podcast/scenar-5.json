@@ -393,5 +393,294 @@
    ],
    "spravne": 0
   }
+ ],
+ "sceny": [
+  {
+   "typ": "noty",
+   "nadpis": "Do-Re-Mi = stupnice",
+   "zapis": "c1 d1 e1 f1 | g1 a1 h1 c2 ||",
+   "pod": "jedna stupnice ze Za zvuků hudby",
+   "r": 0
+  },
+  {
+   "typ": "titulek",
+   "nadpis": "Za oponou #5",
+   "pod": "Schody ke hvězdám",
+   "emoji": "🪜",
+   "r": 2
+  },
+  {
+   "typ": "schody",
+   "nadpis": "Stupnice = 8 schodů",
+   "tony": [
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "A",
+    "H",
+    "C"
+   ],
+   "pod": "od tóniky k tónice o oktávu výš",
+   "r": 5
+  },
+  {
+   "typ": "fakt",
+   "emoji": "🏠",
+   "text": "Tónika = domov",
+   "pod": "1. stupeň · podle něj se stupnice jmenuje",
+   "r": 7
+  },
+  {
+   "typ": "schody",
+   "nadpis": "Dur: celý celý PŮL celý celý celý PŮL",
+   "tony": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8"
+   ],
+   "pod": "půltóny mezi 3–4 a 7–8",
+   "r": 9
+  },
+  {
+   "typ": "klavir",
+   "nadpis": "C dur – jen bílé",
+   "klavesy": [
+    "c1",
+    "d1",
+    "e1",
+    "f1",
+    "g1",
+    "a1",
+    "h1",
+    "c2"
+   ],
+   "pod": "e–f a h–c nemají černou mezi sebou",
+   "popisky": true,
+   "oktav": 1,
+   "r": 14
+  },
+  {
+   "typ": "schody",
+   "nadpis": "G dur",
+   "tony": [
+    "G",
+    "A",
+    "H",
+    "C",
+    "D",
+    "E",
+    "Fis",
+    "G"
+   ],
+   "pod": "f musí nahoru → fis",
+   "r": 16
+  },
+  {
+   "typ": "fakt",
+   "emoji": "♯",
+   "text": "Předznamenání",
+   "pod": "křížky a béčka hned za klíčem",
+   "r": 19
+  },
+  {
+   "typ": "seznam",
+   "nadpis": "Křížky po kvintách",
+   "polozky": [
+    [
+     "C",
+     "0"
+    ],
+    [
+     "G",
+     "1♯"
+    ],
+    [
+     "D",
+     "2♯"
+    ],
+    [
+     "A",
+     "3♯"
+    ],
+    [
+     "E",
+     "4♯"
+    ],
+    [
+     "H",
+     "5♯"
+    ],
+    [
+     "Fis",
+     "6♯"
+    ],
+    [
+     "Cis",
+     "7♯"
+    ]
+   ],
+   "styl": "zebrik",
+   "r": 21
+  },
+  {
+   "typ": "fakt",
+   "emoji": "🚗",
+   "text": "Gustav Dostal Auto, Eva Hned Fičela Cizinou",
+   "pod": "G · D · A · E · H · Fis · Cis",
+   "r": 23
+  },
+  {
+   "typ": "fakt",
+   "emoji": "🔑",
+   "text": "Trik pro křížky",
+   "pod": "poslední křížek + půltón = tónika  (fis cis GIS → A dur)",
+   "r": 27
+  },
+  {
+   "typ": "seznam",
+   "nadpis": "Béčka po kvartách",
+   "polozky": [
+    [
+     "C",
+     "0"
+    ],
+    [
+     "F",
+     "1♭"
+    ],
+    [
+     "B",
+     "2♭"
+    ],
+    [
+     "Es",
+     "3♭"
+    ],
+    [
+     "As",
+     "4♭"
+    ],
+    [
+     "Des",
+     "5♭"
+    ],
+    [
+     "Ges",
+     "6♭"
+    ],
+    [
+     "Ces",
+     "7♭"
+    ]
+   ],
+   "styl": "zebrik",
+   "r": 31
+  },
+  {
+   "typ": "fakt",
+   "emoji": "🔑",
+   "text": "Trik pro béčka",
+   "pod": "předposlední béčko = tónika  (b ES as → Es dur) · výjimka F dur",
+   "r": 33
+  },
+  {
+   "typ": "kruh",
+   "nadpis": "Kvintový kruh",
+   "postupne": true,
+   "r": 37
+  },
+  {
+   "typ": "fakt",
+   "emoji": "🔁",
+   "text": "Enharmonická záměna",
+   "pod": "zní stejně, jmenuje se jinak: Fis dur = Ges dur",
+   "r": 39
+  },
+  {
+   "typ": "porovnani",
+   "nadpis": "Paralelní tóniny",
+   "a": [
+    "😊",
+    "C dur",
+    "0 předznamenání"
+   ],
+   "b": [
+    "😢",
+    "a moll",
+    "0 předznamenání · o malou tercii níž"
+   ],
+   "r": 41
+  },
+  {
+   "typ": "porovnani",
+   "nadpis": "Jak to poznat sluchem",
+   "a": [
+    "☀️",
+    "dur",
+    "velká tercie – jasně"
+   ],
+   "b": [
+    "🌧️",
+    "moll",
+    "malá tercie – tmavě"
+   ],
+   "r": 45
+  },
+  {
+   "typ": "fakt",
+   "emoji": "🎭",
+   "text": "Tónina maluje náladu",
+   "pod": "moll → dur = postava najde naději · finále o tón výš = husí kůže",
+   "r": 47
+  },
+  {
+   "typ": "kviz",
+   "otazka": "Čtyři křížky, poslední dis?",
+   "odpoved": "E dur",
+   "r": 55
+  },
+  {
+   "typ": "kviz",
+   "otazka": "Dvě béčka?",
+   "odpoved": "B dur",
+   "r": 57
+  },
+  {
+   "typ": "seznam",
+   "nadpis": "Shrnutí",
+   "polozky": [
+    [
+     "1",
+     "8 stupňů, 1. = tónika"
+    ],
+    [
+     "2",
+     "dur: půltóny 3–4 a 7–8"
+    ],
+    [
+     "3",
+     "♯: poslední + půltón"
+    ],
+    [
+     "4",
+     "♭: předposlední · F dur = 1♭"
+    ]
+   ],
+   "r": 61
+  },
+  {
+   "typ": "titulek",
+   "nadpis": "⚡ Teď Kahoot!",
+   "pod": "a pak ke klavíru",
+   "emoji": "🏆",
+   "r": 63
+  }
  ]
 }

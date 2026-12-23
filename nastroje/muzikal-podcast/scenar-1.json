@@ -655,5 +655,402 @@
    ],
    "spravne": 0
   }
+ ],
+ "sceny": [
+  {
+   "typ": "fakt",
+   "emoji": "💡",
+   "text": "Padající lustr",
+   "pod": "Fantom opery – 35 let na Broadwayi",
+   "r": 0
+  },
+  {
+   "typ": "titulek",
+   "nadpis": "Za oponou #1",
+   "pod": "Jak muzikál dobyl svět",
+   "emoji": "🎙️",
+   "r": 3
+  },
+  {
+   "typ": "seznam",
+   "nadpis": "Muzikál = 3 věci",
+   "polozky": [
+    [
+     "🎤",
+     "zpěv"
+    ],
+    [
+     "🗣️",
+     "mluvené slovo"
+    ],
+    [
+     "💃",
+     "tanec"
+    ]
+   ],
+   "r": 6
+  },
+  {
+   "typ": "porovnani",
+   "nadpis": "Opera vs. muzikál",
+   "a": [
+    "🎻",
+    "Opera",
+    "skoro vše se zpívá, klasický orchestr"
+   ],
+   "b": [
+    "🎸",
+    "Muzikál",
+    "zpěv + mluvení + tanec, populární hudba"
+   ],
+   "r": 9
+  },
+  {
+   "typ": "osa",
+   "nadpis": "Začátky",
+   "body": [
+    [
+     "1927",
+     "Show Boat – písně vyprávějí vážný příběh",
+     "🚢"
+    ],
+    [
+     "1943",
+     "Oklahoma! – book musical",
+     "🤠"
+    ]
+   ],
+   "r": 11
+  },
+  {
+   "typ": "fakt",
+   "emoji": "📖",
+   "text": "Book musical",
+   "pod": "písně a tanec posouvají děj",
+   "r": 16
+  },
+  {
+   "typ": "fakt",
+   "emoji": "🏙️",
+   "text": "West Side Story (1957)",
+   "pod": "Romeo a Julie v New Yorku · Jets × Sharks",
+   "r": 19
+  },
+  {
+   "typ": "seznam",
+   "nadpis": "Dream team",
+   "polozky": [
+    [
+     "🎼",
+     "Leonard Bernstein",
+     "hudba"
+    ],
+    [
+     "✍️",
+     "Stephen Sondheim",
+     "texty"
+    ],
+    [
+     "🕺",
+     "Jerome Robbins",
+     "tanec"
+    ]
+   ],
+   "r": 23
+  },
+  {
+   "typ": "fakt",
+   "emoji": "⛰️",
+   "text": "Za zvuků hudby (1959)",
+   "pod": "rodina von Trappových · Salcburk",
+   "r": 27
+  },
+  {
+   "typ": "seznam",
+   "nadpis": "Do-Re-Mi = solmizace",
+   "polozky": [
+    [
+     "1",
+     "do",
+     "c"
+    ],
+    [
+     "2",
+     "re",
+     "d"
+    ],
+    [
+     "3",
+     "mi",
+     "e"
+    ],
+    [
+     "4",
+     "fa",
+     "f"
+    ],
+    [
+     "5",
+     "sol",
+     "g"
+    ],
+    [
+     "6",
+     "la",
+     "a"
+    ],
+    [
+     "7",
+     "ti",
+     "h"
+    ],
+    [
+     "8",
+     "do",
+     "c"
+    ]
+   ],
+   "styl": "zebrik",
+   "r": 29
+  },
+  {
+   "typ": "osa",
+   "nadpis": "Přichází rock",
+   "body": [
+    [
+     "1967",
+     "Vlasy (Hair)",
+     "🌼"
+    ],
+    [
+     "1971",
+     "Jesus Christ Superstar – rocková opera",
+     "🎸"
+    ],
+    [
+     "1994",
+     "JCS v pražské Spirále",
+     "🇨🇿"
+    ]
+   ],
+   "r": 34
+  },
+  {
+   "typ": "kviz",
+   "otazka": "Který muzikál přenesl Romea a Julii do New Yorku?",
+   "odpoved": "West Side Story",
+   "r": 44
+  },
+  {
+   "typ": "kviz",
+   "otazka": "Jak se jmenují slabiky do, re, mi…?",
+   "odpoved": "solmizace",
+   "r": 46
+  },
+  {
+   "typ": "kviz",
+   "otazka": "Jaký žánr je Jesus Christ Superstar?",
+   "odpoved": "rocková opera",
+   "r": 48
+  },
+  {
+   "typ": "titulek",
+   "nadpis": "Megamuzikály",
+   "pod": "Londýn, 80. léta",
+   "emoji": "🏰",
+   "r": 50
+  },
+  {
+   "typ": "fakt",
+   "emoji": "🐈",
+   "text": "Cats (1981)",
+   "pod": "podle básní T. S. Eliota · píseň Memory · 21 let v Londýně",
+   "r": 54
+  },
+  {
+   "typ": "fakt",
+   "emoji": "🇫🇷",
+   "text": "Bídníci (1985)",
+   "pod": "podle Victora Huga · Jean Valjean × Javert",
+   "r": 60
+  },
+  {
+   "typ": "fakt",
+   "emoji": "🎶",
+   "text": "Sung-through",
+   "pod": "skoro všechno se zpívá – Bídníci, Cats",
+   "r": 65
+  },
+  {
+   "typ": "fakt",
+   "emoji": "🎭",
+   "text": "Fantom opery (1986)",
+   "pod": "Webber · podle Gastona Lerouxe · 35 let na Broadwayi",
+   "r": 68
+  },
+  {
+   "typ": "fakt",
+   "emoji": "🚁",
+   "text": "Miss Saigon (1989)",
+   "pod": "helikoptéra na jevišti · Kim = Lea Salonga",
+   "r": 73
+  },
+  {
+   "typ": "kviz",
+   "otazka": "Podle čí knihy vznikli Bídníci?",
+   "odpoved": "Victor Hugo",
+   "r": 78
+  },
+  {
+   "typ": "kviz",
+   "otazka": "Kde žije Fantom?",
+   "odpoved": "pod pařížskou operou",
+   "r": 80
+  },
+  {
+   "typ": "fakt",
+   "emoji": "🦁",
+   "text": "Lví král (1997)",
+   "pod": "masky a loutky · režie Julie Taymor · písně Elton John a Tim Rice",
+   "r": 86
+  },
+  {
+   "typ": "fakt",
+   "emoji": "🪩",
+   "text": "Jukebox muzikál",
+   "pod": "Mamma Mia! = hity ABBY + nový příběh",
+   "r": 91
+  },
+  {
+   "typ": "fakt",
+   "emoji": "🧹",
+   "text": "Wicked (2003)",
+   "pod": "Elphaba a Glinda · Defying Gravity · belting",
+   "r": 95
+  },
+  {
+   "typ": "fakt",
+   "emoji": "🎤",
+   "text": "Hamilton (2015)",
+   "pod": "historie jako hip-hop · 11 cen Tony",
+   "r": 100
+  },
+  {
+   "typ": "seznam",
+   "nadpis": "Triple threat",
+   "polozky": [
+    [
+     "🎤",
+     "zpívat"
+    ],
+    [
+     "💃",
+     "tančit"
+    ],
+    [
+     "🎭",
+     "hrát"
+    ]
+   ],
+   "r": 105
+  },
+  {
+   "typ": "porovnani",
+   "nadpis": "Alternace a záskok",
+   "a": [
+    "👥",
+    "Alternace",
+    "jednu roli střídá víc herců"
+   ],
+   "b": [
+    "🚑",
+    "Záskok",
+    "náhle zaskočí za kolegu"
+   ],
+   "r": 109
+  },
+  {
+   "typ": "seznam",
+   "nadpis": "Kde a jaké ceny",
+   "polozky": [
+    [
+     "🗽",
+     "Broadway",
+     "New York · ceny Tony"
+    ],
+    [
+     "🎡",
+     "West End",
+     "Londýn · Olivier Awards"
+    ],
+    [
+     "🇨🇿",
+     "Česko",
+     "Karlín, Brno, Kalich · Ceny Thálie"
+    ]
+   ],
+   "r": 112
+  },
+  {
+   "typ": "osa",
+   "nadpis": "Česko",
+   "body": [
+    [
+     "1927+",
+     "Osvobozené divadlo – V+W, Ježek",
+     "🎩"
+    ],
+    [
+     "1959",
+     "Semafor – Suchý a Šlitr",
+     "🚦"
+    ],
+    [
+     "1995",
+     "Dracula",
+     "🧛"
+    ],
+    [
+     "1996",
+     "Krysař",
+     "🐀"
+    ]
+   ],
+   "r": 117
+  },
+  {
+   "typ": "seznam",
+   "nadpis": "5 věcí na zapamatování",
+   "polozky": [
+    [
+     "1",
+     "muzikál = zpěv + slovo + tanec"
+    ],
+    [
+     "2",
+     "West Side Story – Bernstein"
+    ],
+    [
+     "3",
+     "Webber: JCS, Cats, Fantom"
+    ],
+    [
+     "4",
+     "Bídníci – Hugo, sung-through"
+    ],
+    [
+     "5",
+     "jukebox = Mamma Mia, Hamilton = rap"
+    ]
+   ],
+   "r": 121
+  },
+  {
+   "typ": "titulek",
+   "nadpis": "⚡ Teď Kahoot!",
+   "pod": "zlom vaz",
+   "emoji": "🏆",
+   "r": 127
+  }
  ]
 }
