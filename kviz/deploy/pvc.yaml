@@ -1,0 +1,10 @@
+# Otázky, obrázky (zmenšené na ≤1600 px), heslo moderátora a stav rozehrané hry.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: vrskola-kviz-data
+spec:
+  accessModes: [ReadWriteOnce]
+  resources:
+    requests:
+      storage: 256Mi

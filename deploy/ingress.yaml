@@ -23,6 +23,13 @@ spec:
                 name: vrskola-prepis
                 port:
                   name: http
+          - path: /kviz             # rodinný kvíz (vlastní Node server, SSE)
+            pathType: Prefix
+            backend:
+              service:
+                name: vrskola-kviz
+                port:
+                  name: http
           - path: /api              # mini server pro online souboje
             pathType: Prefix
             backend:

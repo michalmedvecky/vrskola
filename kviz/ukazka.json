@@ -1,0 +1,13 @@
+{
+  "nazev": "Vánoční rodinný kvíz",
+  "otazky": [
+    { "text": "Kolik dní má adventní kalendář obvykle okýnek?", "moznosti": ["12", "24", "30", "31"], "spravne": 1 },
+    { "text": "Co podle tradice uvidí ten, kdo celý Štědrý den vydrží nejíst?", "moznosti": ["Zlaté prasátko", "Ježíška", "Sněhuláka", "Andělíčka"], "spravne": 0 },
+    { "text": "Které zvíře táhne sáně Santa Clause?", "moznosti": ["Kůň", "Los", "Sob", "Pes"], "spravne": 2 },
+    { "text": "Kolik lžic cukru dá babička do vánočky? (Na tohle není správná odpověď, platí všechny!)", "moznosti": ["Dvě", "Pět", "Hrnek", "Kolik se vejde"], "spravne": [0, 1, 2, 3], "cas": 15 },
+    { "text": "Rozkrojené jablko na Štědrý večer: co znamená hvězdička z jádřinců?", "moznosti": ["Zdraví a štěstí", "Nemoc", "Svatbu", "Cestu do daleka"], "spravne": 0 },
+    { "text": "Ze které země se rozšířil zvyk zdobit doma vánoční stromek?", "moznosti": ["Francie", "Německo", "Itálie", "Česko"], "spravne": 1, "cas": 25 },
+    { "text": "Pravda, nebo lež: V Česku nosí dárky Ježíšek.", "moznosti": ["Pravda", "Lež"], "spravne": 0, "cas": 10 },
+    { "text": "Kdo složil Českou mši vánoční „Hej, mistře“?", "moznosti": ["Antonín Dvořák", "Jakub Jan Ryba", "Bedřich Smetana", "Leoš Janáček"], "spravne": 1 }
+  ]
+}

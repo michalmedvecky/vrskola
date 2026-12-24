@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2a1a5e">
+<title>Rodinný kvíz – moderátor</title>
+<link rel="icon" href="ikona.svg">
+<link rel="stylesheet" href="styl.css">
+</head>
+<body>
+<div class="mod">
+  <header id="hlavicka" class="skryte">
+    <h1 id="nazev">Rodinný kvíz</h1>
+    <nav class="zalozky"><button data-z="hra" class="aktivni">Hra</button><button data-z="editor">Otázky</button></nav>
+    <button class="tlac maly" id="cela" title="Celá obrazovka">⛶</button>
+  </header>
+  <main id="obsah"></main>
+  <div class="roh skryte" id="roh"><div class="qr-mini" id="qr-mini"></div><div><b>Přidej se:</b><br><span id="adresa-mini"></span></div></div>
+</div>
+<script src="qrcode.js"></script>
+<script type="module" src="moderator.js"></script>
+</body>
+</html>

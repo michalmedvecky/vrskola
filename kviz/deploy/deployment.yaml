@@ -1,0 +1,90 @@
+# Stav hry je v paměti jednoho procesu (a záloha na PVC) → právě jedna replika.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: vrskola-kviz
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  revisionHistoryLimit: 3
+  selector:
+    matchLabels:
+      app.kubernetes.io/component: kviz
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/component: kviz
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000         # uživatel "node" v obrazu
+        runAsGroup: 1000
+        fsGroup: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: kviz
+          # node:22-alpine (stejný obraz jako vrskola-api)
+          image: node@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a
+          command: ["node", "/app/server.mjs"]
+          workingDir: /app
+          env:
+            - name: PORT
+              value: "8082"
+            - name: BASE                # cesta z Ingressu (Traefik prefix nestříhá)
+              value: /kviz
+            - name: DATA_DIR
+              value: /data
+            - name: WEB_DIR
+              value: /web
+            - name: UKAZKA
+              value: /app/ukazka.json
+            - name: HESLO               # heslo moderátora; Secret je nepovinný, bez něj si heslo nastaví první, kdo otevře /kviz/moderator
+              valueFrom:
+                secretKeyRef:
+                  name: vrskola-kviz
+                  key: heslo
+                  optional: true
+          ports:
+            - name: http
+              containerPort: 8082
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+          resources:
+            requests:
+              cpu: 10m
+              memory: 32Mi
+            limits:
+              memory: 128Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]
+          volumeMounts:
+            - name: app
+              mountPath: /app
+              readOnly: true
+            - name: web
+              mountPath: /web
+              readOnly: true
+            - name: data
+              mountPath: /data
+      volumes:
+        - name: app
+          configMap:
+            name: vrskola-kviz
+        - name: web
+          configMap:
+            name: vrskola-kviz-web
+        - name: data
+          persistentVolumeClaim:
+            claimName: vrskola-kviz-data
