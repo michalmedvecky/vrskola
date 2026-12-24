@@ -1,0 +1,26 @@
+# Rodinný kvíz na /kviz/ (jednorázová hra ve stylu Kahootu). Vlastní malý Node server bez závislostí:
+# kód a stránky jsou v ConfigMapách, spouští je neupravený node:22-alpine, otázky a obrázky leží na PVC.
+# Kořenový kustomization.yaml tuhle složku zahrnuje; Ingress cesta /kviz je v deploy/ingress.yaml.
+# Až hra nebude potřeba, stačí smazat řádek „- kviz“ z kořenového kustomization.yaml a cestu /kviz z Ingressu.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - deploy/pvc.yaml
+  - deploy/deployment.yaml
+  - deploy/service.yaml
+configMapGenerator:
+  - name: vrskola-kviz         # server a ukázkové otázky
+    files:
+      - server.mjs
+      - ukazka.json
+  - name: vrskola-kviz-web     # stránky hráče a moderátora
+    files:
+      - web/index.html
+      - web/moderator.html
+      - web/styl.css
+      - web/spolecne.js
+      - web/hrac.js
+      - web/moderator.js
+      - web/editor.js
+      - web/qrcode.js
+      - web/ikona.svg

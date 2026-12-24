@@ -22,6 +22,7 @@ resources:
   - deploy/prepis-pvc.yaml
   - deploy/prepis-deployment.yaml
   - deploy/prepis-service.yaml
+  - kviz                      # rodinný kvíz na /kviz/ (vlastní kustomization ve složce kviz/)
 configMapGenerator:
   - name: vrskola-web      # kořen webu: rozcestník všech her + sdílené soubory (three.js, sada.js)
     files:
