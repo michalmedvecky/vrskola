@@ -289,6 +289,32 @@ configMapGenerator:
       - server/prepis/prepis.py
       - server/prepis/akordy.py
       - server/prepis/pozadavky.txt
+  - name: vrskola-berounsko   # Berounsko – 25. hodina na /berounsko/ (3D kapitola Brána 05: vlak S75, sklárna, světelná hádanka; PC, tablet, Quest; three.js z /three.module.min.js)
+    files:
+      - web/berounsko/index.html
+      - web/berounsko/styl.css
+      - web/berounsko/main.js
+      - web/berounsko/hra.js
+      - web/berounsko/vstup.js
+      - web/berounsko/panel.js
+      - web/berounsko/zvuk.js
+      - web/berounsko/pomoc.js
+      - web/berounsko/materialy.js
+      - web/berounsko/beroun.js
+      - web/berounsko/vlak.js
+      - web/berounsko/vlak3d.js
+      - web/berounsko/nizbor.js
+      - web/berounsko/hut.js
+      - web/berounsko/sklo3d.js
+      - web/berounsko/sklo.js
+      - web/berounsko/jizdne.js
+      - web/berounsko/hadanka.js
+      - web/berounsko/pribeh.js
+      - web/berounsko/uloziste.js
+      - web/berounsko/simulace.js
+      - web/berounsko/jizdni-rad.json
+      - web/berounsko/manifest.json
+      - web/berounsko/ikona.svg
   - name: vrskola-akordy   # pokusný poznávač akordů na /akordy/ (mikrofon, chroma, sledování písničky; telefon, tablet, PC)
     files:
       - web/akordy/index.html

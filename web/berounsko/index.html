@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1d2a3a">
+<title>Berounsko – 25. hodina</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="ikona.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styl.css">
+</head>
+<body>
+<canvas id="svet" aria-label="3D scéna hry"></canvas>
+<div id="hud">
+  <div class="radek"><b id="cas">--:--</b><span id="penize">36 Kč</span><span id="hodiny">🕐 0 z 24</span></div>
+  <div id="ukol"></div>
+  <div class="jr">Výukový jízdní řád · čt 17. 12. 2026</div>
+</div>
+<div id="vpravo">
+  <button id="tl-zvuk" aria-label="Ztlumit zvuk">🔊</button>
+  <button id="tl-titulky" aria-label="Titulky">💬</button>
+  <button id="tl-vr" hidden>🥽 VR</button>
+  <button id="tl-menu" aria-label="Nastavení">⚙</button>
+</div>
+<canvas id="mapa" width="170" height="140" hidden aria-label="Malá mapa (schéma)"></canvas>
+<div id="titulky" hidden></div>
+<div id="hlaska" hidden role="status"></div>
+<div id="napoveda" hidden></div>
+<div id="panel" hidden></div>
+<div id="prechod"></div>
+<div id="nacitani">Berounsko – 25. hodina<small>načítám…</small></div>
+<pre id="perf" hidden></pre>
+<noscript>Hra potřebuje zapnutý JavaScript.</noscript>
+<script type="module" src="main.js"></script>
+</body>
+</html>

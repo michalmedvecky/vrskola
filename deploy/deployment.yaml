@@ -113,6 +113,9 @@ spec:
             - name: akordy
               mountPath: /usr/share/nginx/akordy
               readOnly: true
+            - name: berounsko
+              mountPath: /usr/share/nginx/berounsko
+              readOnly: true
             - name: kocky
               mountPath: /usr/share/nginx/kocky
               readOnly: true
@@ -236,6 +239,9 @@ spec:
         - name: akordy
           configMap:
             name: vrskola-akordy
+        - name: berounsko
+          configMap:
+            name: vrskola-berounsko
         - name: kocky
           configMap:
             name: vrskola-kocky
