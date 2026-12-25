@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Závršský mlýn · Historická rekonstrukce</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:#161510;color:#fff9eb;font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overscroll-behavior:none;overflow:hidden}
+:root{--accent:#f2d198;--panel:rgba(22,21,17,.83);--gap:clamp(20px,3.2vw,56px)}
+button{-webkit-tap-highlight-color:transparent;cursor:pointer;appearance:none;border:0;color:inherit;font:inherit;background:none;padding:0;touch-action:manipulation;transition:background .16s,transform .15s}
+button:hover{background:#ffffff20}button:active{transform:scale(.97)}button:focus-visible{outline:2px solid var(--accent);outline-offset:4px}svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+#scene,#overlay,#loading{position:absolute;inset:0;width:100%;height:100%}#scene{touch-action:none;outline:none;cursor:grab}#scene:active{cursor:grabbing}
+#overlay{pointer-events:none;background:linear-gradient(180deg,#12100ce6 0%,#17151062 10%,transparent 24%,transparent 68%,#0d0b0777 86%,#100e0bea 100%);transition:opacity .24s}
+#overlay button,#pad{pointer-events:auto}
+header,footer,.tools,.mark,.pill,.row,.arrows,.circle,#helpbar,.caption,.dialoghead,.close,#place{display:flex;align-items:center}
+header,footer{position:absolute;left:var(--gap);right:var(--gap);justify-content:space-between}
+header{top:max(env(safe-area-inset-top),27px)}
+.mark{gap:15px}.mark>svg{width:55px;height:48px;color:var(--accent);stroke-width:1.45}
+.brand{font:30px/1.1 Georgia,serif;letter-spacing:-.7px}.tag,.eyebrow{font-size:10px;font-weight:600;letter-spacing:2.4px;text-transform:uppercase;color:var(--accent)}
+.tag{margin-top:5px;color:#f5eaddc4;font-size:9px;letter-spacing:2.1px}
+.tools,.arrows{gap:9px}
+.circle,.pill,.close{justify-content:center;height:45px;padding:0 16px;gap:10px;font-size:14px;font-weight:510;border:1px solid #fff4d837;border-radius:28px;backdrop-filter:blur(14px);background:#15141270}
+.circle,.close{width:45px;padding:0}
+.primary{color:#261d10;background:#f3d9aa;border:1px solid #f7daa9;font-weight:620;padding:0 20px}
+.primary:hover{background:#ffe5ba}
+#photos small{color:#f5dbad;font-size:11px;border-left:1px solid #ffffff50;padding-left:9px}
+footer{bottom:max(env(safe-area-inset-bottom),34px);align-items:end}
+#place{gap:11px;min-height:22px;border-radius:5px}
+#place:before,.eyebrow:before{content:'';display:inline-block;width:25px;height:1px;vertical-align:middle;background:var(--accent)}
+#place svg{width:14px;height:14px}
+h1,h2,h3,p{margin:0}h1{font:normal clamp(37px,3.8vw,62px)/1.16 Georgia,serif;letter-spacing:-1.35px;margin:6px 0 17px;text-shadow:0 1px 5px #0005}
+.arrows .circle{width:39px;height:39px}
+#ordinal{margin-left:7px;letter-spacing:1px;font-size:12px;font-variant-numeric:tabular-nums}#ordinal span{opacity:.6}
+#plan{width:229px;height:149px;position:relative;text-align:left;background:#181814ab;backdrop-filter:blur(14px);border:1px solid #fff4d833;border-radius:15px;overflow:hidden}
+#plan:hover{background:#24221ddc}
+#plan canvas{width:100%;height:111px;display:block}
+#plan .row{padding:0 15px 11px;justify-content:space-between;font-size:13px;font-weight:500}#plan svg{height:16px;width:16px;color:var(--accent)}
+#helpbar{position:absolute;bottom:7px;left:50%;transform:translateX(-50%);gap:10px;font-size:12px;color:#eee8dbde;white-space:nowrap;transition:opacity .35s}
+kbd{font:11px system-ui;display:inline-block;background:#ffffff0b;border:1px solid #fffc;border-radius:4px;padding:3px 6px;min-width:21px;text-align:center;margin-right:2px}
+#helpbar svg{margin-left:15px}
+#ret{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:5px;height:5px;background:#fffae8d9;border-radius:50%;box-shadow:0 0 0 1px #0003,0 0 0 6px #0001}
+#loading{z-index:5;display:grid;place-content:center;text-align:center;background:#191712;transition:opacity .45s}
+#loading p{margin:17px auto 0;color:var(--accent);max-width:80vw}#loading .brand{font-size:41px}
+#loading.done{opacity:0;pointer-events:none}
+#pad{display:none;position:absolute;bottom:177px;left:var(--gap);width:89px;height:89px;border:1px solid #fffb;border-radius:50%;background:#16130e63;touch-action:none;place-items:center}
+#pad i{width:35px;height:35px;background:#fff9e6cc;border-radius:50%}
+dialog{background:var(--panel);backdrop-filter:blur(30px);color:inherit;border:1px solid #ffffff2e;border-radius:21px;padding:27px 30px 31px;width:min(92vw,535px);max-height:90dvh;overflow:auto;box-shadow:0 16px 70px #0007}
+dialog::backdrop{background:#100d0863;backdrop-filter:blur(5px)}
+.dialoghead{justify-content:space-between;gap:15px;margin-bottom:21px}
+h2{font:normal 30px Georgia,serif}h3{font-size:15px;color:var(--accent);margin-top:16px}
+dialog p{margin:6px 0 12px;color:#efe9dd;line-height:1.52;font-size:14px}dialog p:last-child{margin-bottom:0}
+#pace{display:flex;gap:4px;padding:4px;background:#110e0970;border-radius:12px;margin:10px 0}
+#pace button{flex:1;padding:11px 1px;border-radius:9px;font-size:14px}
+#pace button[aria-pressed=true]{color:#24190e;background:var(--accent)}
+#speed{font-size:13px;color:#e3cfb2}
+.sep{border-top:1px solid #fff3;padding-top:16px!important;margin-top:18px!important;color:#e0d7c6!important;font-size:13px!important}
+.close{height:37px;width:37px;flex-shrink:0}
+#routes button.route{display:grid;align-items:center;text-align:left;grid-template-columns:37px auto max-content;gap:6px;border-radius:8px;width:100%;padding:12px 10px}
+.route span,.caption small{color:#e6d3b1;font-size:12px;letter-spacing:1px}
+.route small{opacity:.74}.route.active{color:var(--accent);background:#efce9421}
+#gallery{width:min(94vw,920px);padding:21px}
+#refphoto{display:block;width:100%;height:min(58dvh,580px);object-fit:contain;background:#0f0d0a;border-radius:8px}
+.caption{margin-top:15px;justify-content:space-between;gap:10px}.caption div{text-align:center}.caption small{display:block;margin-bottom:6px}.caption button{flex-shrink:0}
+#thumbs{display:flex;gap:6px;overflow:auto;margin-top:18px;padding:4px 2px 6px}#thumbs img{width:59px;height:48px;display:block;object-fit:cover;border-radius:5px}#thumbs button{opacity:.62;border-radius:5px}#thumbs .active{outline:2px solid var(--accent);opacity:1}
+body.clean #overlay{opacity:0}body.clean #overlay *{pointer-events:none}
+@media(any-pointer:coarse){#pad{display:grid}#helpbar{display:none}}
+@media(max-width:980px){#helpbar{display:none}.tag{display:none}#plan{width:180px;height:124px}#plan canvas{height:88px}#plan .row{font-size:12px}.brand{font-size:25px}.mark{gap:9px}.mark>svg{width:39px}}
+@media(max-width:720px){header{top:max(env(safe-area-inset-top),15px)}.tools{gap:6px}.tools .pill,.tools .circle{height:38px;width:38px;padding:0}.tools span,#photos small,#full{display:none}.tools #vr{width:auto;padding:0 12px;gap:6px}.tools #vr:after{content:'VR';font-size:13px}.mark>svg{height:37px;width:34px}.brand{font-size:21px}.mark{gap:6px}footer{bottom:max(env(safe-area-inset-bottom),21px)}#plan{width:113px;height:86px;border-radius:11px}#plan canvas{height:57px}#plan .row{font-size:11px;padding:0 9px 7px}h1{font-size:31px;letter-spacing:-.8px;max-width:58vw;margin-bottom:10px}#place{font-size:9px;gap:8px}#pad{bottom:193px;width:74px;height:74px}dialog{padding:20px}#gallery{padding:14px}h2{font-size:24px}#routes button.route{grid-template-columns:23px auto max-content;font-size:14px;padding:11px 6px}}
+@media(max-height:520px){header{top:12px}footer{bottom:12px}h1{font-size:25px;margin:0 0 7px}#place{font-size:9px}#pad{bottom:114px;height:68px;width:68px}#plan{height:98px;width:146px}#plan canvas{height:66px}.tag,#helpbar{display:none}}
+#siteplan{width:min(96vw,115vh,1300px);padding:18px}#sitepic{width:100%;display:block;border-radius:10px}#siteplan p{font-size:12px;color:#ddd4c6}
+#sitemap{width:100%;padding:13px;border:1px solid #e6ca9266;border-radius:10px;color:var(--accent);margin-bottom:8px}#credit{position:absolute;bottom:9px;right:var(--gap);font-size:10px;opacity:.73}a{color:var(--accent)}#routes{scrollbar-color:#ad9071 transparent}
+@media(max-width:720px){#credit{bottom:4px;font-size:9px}.brand{font-size:18px}.tag{display:none}.mark>svg{width:29px}#sitepic{min-width:720px}#siteplan{overflow:auto}}
+@media(max-width:378px){.mark>svg{display:none}.brand{font-size:17px}}
+@media(max-height:520px){#credit{display:none}}
+#history{width:min(96vw,1140px);padding:24px 28px;background:#1e201ded}
+#history h2{margin-top:5px}
+#history .eyebrow{display:flex;align-items:center;gap:12px}
+.study{display:grid;grid-template-columns:1.75fr 1fr;gap:28px;align-items:start}
+#archive h3:first-child{margin-top:1px}
+#history p{font-size:13px;color:#e3ddcf}
+.tabs{display:flex;gap:4px;align-items:center;margin-bottom:12px}
+.tabs button,#evidence button{color:var(--accent);padding:10px 12px;border-radius:8px;font-size:14px}
+.tabs button[aria-pressed=true]{background:#e8c990;color:#221c13}
+#back3d{margin-left:auto;border:1px solid #f6db9d55}
+#painting{width:100%;height:min(53vh,506px);object-fit:contain;display:block;background:#12130e;border-radius:6px}
+#evidence div{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #eee2}
+#evidence button{padding-left:0;text-align:left;color:#fff4db}
+#evidence a{font-size:13px;white-space:nowrap;margin-right:5px}
+#history a{text-underline-offset:3px}
+#evidence a:hover{color:white}
+@media(max-width:940px){.study{grid-template-columns:1fr;gap:16px}#painting{height:auto;max-height:47vh}#history{padding:18px}.tabs button{padding:9px 7px;font-size:12px}.tools #compare span{display:none}.tools #compare{width:40px;padding:0}}
+@media(max-width:410px){.mark>svg{display:none}.brand{font-size:16px}#history .tabs{flex-wrap:wrap}#back3d{margin:0}}
+@media(max-width:350px){.brand{font-size:14px}.tools{gap:4px}.tools .pill,.tools .circle,.tools #compare{width:33px;height:33px}.tools #vr{padding:0 6px}}
+#millControls{display:flex;align-items:center;gap:4px;padding:5px;border:1px solid #fff4d845;border-radius:28px;background:#1a1713d9;backdrop-filter:blur(14px);position:absolute;bottom:max(80px,calc(env(safe-area-inset-bottom) + 77px));left:50%;transform:translateX(-50%)}
+#millControls button{height:39px;border-radius:23px;display:flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;padding:0 12px;font-size:13px;font-weight:540}
+#millControls svg{width:18px;height:18px}
+#sound[aria-pressed=false],#motor[aria-pressed=false]{background:#f5dcad;color:#291c0f}
+#millControls #toWheel{padding:0;width:40px;color:var(--accent)}
+#millControls #toWheel[hidden]{display:none}
+#volume{width:100%;margin:12px 0 3px;accent-color:var(--accent)}
+@media(max-width:1100px){#millControls button{font-size:12px;padding:0 10px}}
+@media(max-width:1034px){#millControls{bottom:auto;top:88px}#millControls button{height:35px}}
+@media(max-width:720px){#millControls{top:68px}#millControls button{height:34px}}
+@media(max-height:520px){#millControls{top:60px;left:auto;right:var(--gap);transform:none;padding:3px}#millControls button{height:33px;font-size:12px}}
+@media(max-width:355px){#millControls #motor span{display:none}}
+#millControls #gears{color:#f3d9aa;border:1px solid #ecce963e}
+#gears b{font-variant-numeric:tabular-nums;font-weight:600}
+#gears b:empty{display:none}
+#mechanism{width:min(92vw,650px);padding-top:0;background:#201c16f7}
+#mechanism .dialoghead{margin:0 0 8px;padding:24px 0 12px}
+#rates{display:flex;position:sticky;top:0;gap:6px;padding:9px 0;background:#201c16;z-index:1}
+#rates button{font-size:14px;padding:10px 8px;flex:1;background:#ffffff0b;border-radius:20px}
+#rates button[aria-pressed=true]{background:var(--accent);color:#281d13}
+#chain h3{margin:20px 0 10px;text-transform:uppercase;letter-spacing:1.9px;font-size:11px}
+#chain button{display:grid;grid-template-columns:30px auto min-content;border-top:1px solid #fff2;width:100%;text-align:left;padding:14px 5px;column-gap:5px;row-gap:5px}
+#chain small{font-size:12px;color:var(--accent);white-space:nowrap;font-variant-numeric:tabular-nums}
+#chain span{grid-column:2/-1;color:#e3ddcf;line-height:1.42;font-size:13px}
+#chain strong{font-weight:550}
+@media(max-width:550px){#millControls #gears span{display:none}#millControls #gears{padding:0 8px}#mechanism{padding:0 16px 16px}#chain button{grid-template-columns:22px auto min-content}#rates button{font-size:12px}#chain strong{font-size:14px}}
+@media(max-width:425px){#millControls #motor span{display:none}}
+#millControls #milling{background:#523d21;color:var(--accent);border:1px solid #ecce9670}
+#millControls #milling[aria-pressed=true],#millControls #milling:hover{background:var(--accent);color:#322412}
+#story{position:absolute;bottom:max(32px,env(safe-area-inset-bottom));left:var(--gap);width:min(354px,calc(100vw - 2*var(--gap)));border:1px solid #ebd6a440;color:#fff4db;box-shadow:0 6px 26px #170e0830;border-radius:17px;padding:14px 18px 17px;background:#1a1713ed;backdrop-filter:blur(16px);pointer-events:auto}
+#story .earline,#grainNav,#grainNav button,#grainSteps{display:flex;align-items:center}
+#story .eyebrow{letter-spacing:1.75px}
+#grainIndex{margin-left:14px;font-size:12px;color:var(--accent);font-variant-numeric:tabular-nums}
+#endStory{margin-left:auto;border-radius:50%;height:28px;width:28px;display:grid;place-items:center}
+#grainSteps{gap:4px;margin:2px 0 7px}
+#grainSteps button{height:17px;flex:1}
+#grainSteps button:before{content:'';display:block;height:3px;border-radius:6px;background:#faf0df35}
+#grainSteps .passed:before{background:#ba8b52}
+#grainSteps button:hover:before,#grainSteps [aria-current=step]:before{background:var(--accent);height:5px}
+#story h2{font:normal 28px/1.1 Georgia,serif;letter-spacing:-.4px}
+#story p{font-size:14px;line-height:1.43;color:#f2e7d4;margin:8px 0 14px;min-height:60px}
+#grainNav{gap:8px}
+#grainNav button{justify-content:center;gap:6px;font-size:13px;border-radius:30px;height:36px}
+#grainNav svg{width:17px;height:17px}
+#stepNext{background:var(--accent);color:#23180b;padding:0 14px;flex-direction:row-reverse;font-weight:600}
+#continueStory{margin-left:auto;padding:0 8px;color:var(--accent)}
+#continueStory svg{height:14px;width:14px}
+body.follow footer>div,body.follow #ret,body.follow #pad{display:none}
+body.follow footer{justify-content:flex-end}
+body.clean #story{pointer-events:none}
+@media(min-width:1035px) and (max-width:1310px){#millControls button{padding:0 9px}#millControls #motor span{display:none}body.follow #millControls{bottom:auto;top:88px}}
+@media(max-width:680px){#millControls #motor span{display:none}#millControls #sound span{display:none}body.follow #plan{display:none}
+ #story{padding:9px 14px 14px;left:50%;transform:translateX(-50%);bottom:max(15px,env(safe-area-inset-bottom));width:min(380px,94vw)}
+ #story p{font-size:13px;min-height:0;margin:5px 0 10px}#story h2{font-size:23px}#grainSteps{margin:0 0 3px}#grainNav button{font-size:12px}}
+@media(max-height:560px){body.follow #plan,body.follow #grainText,body.follow #grainSteps,body.follow .earline>span{display:none}#story{width:305px;bottom:9px;padding:9px 12px;left:12px;transform:none}#endStory{position:absolute;right:9px;top:9px}#story h2{font-size:20px;margin:3px 0 9px}}
+#millControls #listen{background:var(--accent);color:#281c13}
+#millControls #daylight{color:#f3d9aa}
+@media(max-width:1470px){#millControls #daylight span,#millControls #motor span{display:none}}
+@media(max-width:1240px){#millControls #sound span{display:none}}
+@media(max-width:660px){#millControls button{padding:0 8px}#millControls #gears span{display:none}}
+@media(max-width:395px){#millControls button{padding:0 7px}#millControls #milling span,#millControls #factor{display:none}#millControls #toWheel{width:30px}}
+#lesson{position:absolute;bottom:max(25px,calc(env(safe-area-inset-bottom) + 10px));left:50%;transform:translateX(-50%);width:min(670px,calc(100% - 32px));pointer-events:auto;background:linear-gradient(112deg,#261f17f5,#191713ed);border:1px solid #f7d49e45;box-shadow:0 12px 48px #0e09085c;backdrop-filter:blur(19px);border-radius:20px;padding:12px 21px 14px}
+.lesson #overlay footer,.lesson #overlay #millControls,.lesson #ret,.lesson #pad,.lesson #helpbar{display:none}
+.lesson #overlay{background:linear-gradient(#191209ad,transparent 17%,transparent 71%,#120c0880)}
+.lesson #overlay header .tools>:not(#vr):not(#full){display:none}
+#lesson .caprow{display:flex;align-items:center;gap:12px}
+#chapterSelect{font:normal 23px/1.26 Georgia,serif;min-width:0;max-width:65%;border:none;color:#fff4db;background:transparent;cursor:pointer}
+#chapterSelect option{font:16px sans-serif;background:#191714;color:#fff}
+#lesson .time,#chapterCount{font-size:12px;font-variant-numeric:tabular-nums;color:#e3c18e;white-space:nowrap;letter-spacing:1px}
+#lesson p{font-size:17px;line-height:1.36;min-height:2.6em;margin:8px 0 9px;color:#fffbf2}
+#lesson button{display:inline-flex;align-items:center;justify-content:center;height:34px;width:34px;border-radius:22px}
+#lesson button:disabled{opacity:.39;cursor:default}
+#lesson #chapterClose{margin-left:auto}
+#lesson button svg{height:17px;width:17px}
+#lesson #chapterPlay{background:var(--accent);color:#322211;flex-shrink:0}
+#chapterSeek{accent-color:var(--accent);flex:1;min-width:34px;width:40%;cursor:pointer}
+#question{margin:8px 0 10px;border-top:1px solid #ffffff21}
+#lesson #prompt{min-height:0}
+#lesson #answers button{font-weight:550;padding:0 18px;width:auto;background:#ffffff14;border:1px solid #fff3}
+#lesson #answers button:hover{background:#ffffff28}
+#lesson #answers .right{background:#356a47b0;border-color:#a9e3b4;opacity:1}
+#lesson #answers .wrong{background:#783928;border-color:#ffc5ac;opacity:1}
+#remaining{margin-left:auto;font-size:12px;color:#dcc69f}
+@media(max-width:620px){
+#lesson{bottom:max(17px,env(safe-area-inset-bottom));padding:10px 12px;width:calc(100% - 22px);border-radius:17px}
+#lesson .caprow{gap:4px}#lesson #chapterSelect{font-size:19px;max-width:68%}#lesson p{font-size:15px;min-height:3.85em}
+#lesson .time,#chapterCount{font-size:10px;letter-spacing:.3px}
+#answers{flex-wrap:wrap}#lesson #answers button{padding:0 11px}#remaining{font-size:10px}
+}
+@media(max-height:550px){
+.lesson #overlay header{display:none}#lesson{bottom:8px;padding:5px 13px;width:min(590px,94vw)}#lesson p{font-size:14px;min-height:0;margin:3px 0}
+#lesson #chapterSelect{font-size:17px}#lesson button{height:29px;width:29px}#question{margin:0}
+}
+</style>
+</head>
+<body>
+<div id="loading"><div class="brand">Závršský mlýn</div><p>Připravuji prohlídku…</p></div>
+<canvas id="scene" tabindex="0" aria-label="Prostorová prohlídka mlýna"></canvas>
+<div id="overlay">
+<header>
+<div class="mark"><svg viewBox="0 0 58 48" aria-hidden="true"><path d="M2 42h54M6 42V20L21 6l15 14v22M2 21 21 3l18 18m-18-18 25 6 10 14-20-3m17 3v19M17 42V31c0-6 8-6 8 0v11M12 24v-5h4v5zm14 0v-5h4v5zm15 4v-4h3v4zm6 1v-4h3v4zm-6 9v-5h3v5zm6 0v-5h3v5zM21 11v3"/></svg><div><div class="brand">Závršský mlýn</div><div class="tag">Čejov · historická rekonstrukce</div></div></div>
+<div class="tools">
+<button id="compare" class="pill" data-icon="compare" title="Obraz a prameny" aria-label="Obraz a prameny"><span>Obraz a prameny</span></button>
+<button id="photos" class="pill" aria-label="Fotografie" title="Původní fotografie" data-icon="photos"><span>Fotografie</span><small>19</small></button>
+<button id="help" class="circle" aria-label="Ovládání a informace" title="Ovládání a informace" data-icon="info"></button>
+<button id="full" class="circle" aria-label="Celá obrazovka" title="Celá obrazovka" data-icon="full"></button>
+<button id="vr" class="pill primary" aria-label="Vstoupit do VR" data-icon="vr"><span>Vstoupit do VR</span></button>
+</div></header>
+<div id="millControls" role="group" aria-label="Provoz mlýna">
+<button id="listen" data-icon="guide" title="Český výklad (V)" aria-label="Český výklad"><span>Výklad</span></button>
+<button id="daylight" aria-label="Denní doba"></button>
+<button id="sound" aria-label="Zapnout zvuk"></button>
+<button id="motor" aria-label="Zastavit mlýn"></button>
+<button id="milling" aria-label="Od zrna k mouce" title="Od zrna k mouce (F)" aria-pressed="false" data-icon="ear"><span>Mletí</span></button>
+<button id="gears" data-icon="gears" aria-label="Jak funguje pohon" title="Jak funguje pohon (G)"><span>Pohon</span><b id="factor"></b></button>
+<button id="toWheel" data-icon="millwheel" title="K vodnímu kolu (K)" aria-label="K vodnímu kolu"></button>
+</div>
+<section id="lesson" hidden aria-label="Komentovaná prohlídka mlýna">
+ <div class="caprow"><span id="chapterCount"></span><select id="chapterSelect" aria-label="Vybrat kapitolu výkladu"></select><button id="chapterClose" data-icon="close" title="Ukončit výklad (Esc)" aria-label="Ukončit výklad"></button></div>
+ <small id="voiceNotice" hidden>Hlas se nepodařilo přehrát. Pokračujeme s titulky.</small>
+ <p id="subtitle" aria-live="polite"></p>
+ <div id="question" hidden><p id="prompt" aria-live="polite"></p><div class="caprow"><div id="answers" class="caprow"></div><span id="remaining"></span></div></div>
+ <div class="caprow"><button id="chapterBack" title="Předchozí zastavení" aria-label="Předchozí zastavení" data-icon="prev"></button>
+ <button id="chapterPlay" aria-label="Pozastavit výklad"></button><button id="chapterNext" aria-label="Další zastavení" data-icon="next"></button>
+ <input id="chapterSeek" type="range" min="0" max="190" step="0.05" value="0" aria-label="Pozice výkladu">
+ <span id="chapterTime" class="time"></span><button id="chapterVoice" aria-label="Hlas průvodce"></button></div>
+</section>
+<section id="story" hidden aria-label="Od zrna k mouce">
+<div class="earline"><span class="eyebrow">Od zrna k mouce</span><span id="grainIndex"></span><button aria-label="Ukončit sledování (F)" id="endStory" data-icon="close"></button></div>
+<div id="grainSteps"></div>
+<div aria-live="polite"><h2 id="grainTitle"></h2><p id="grainText"></p></div>
+<div id="grainNav"><button id="stepBack" class="circle" aria-label="Předchozí krok" data-icon="prev"></button>
+<button id="stepNext" data-icon="next"><span>Další krok</span></button>
+<button id="continueStory" aria-pressed="false"></button></div>
+</section>
+<div id="credit">ČÚZK, 2026</div><div id="ret"></div>
+<div id="pad" aria-label="Pohyb"><i></i></div>
+<footer>
+<div><button id="place" class="eyebrow" title="Vybrat místo"></button>
+<h1 id="where">Mlýnice</h1>
+<div class="arrows"><button class="circle" id="prev" title="Předchozí místo" aria-label="Předchozí místo" data-icon="prev"></button>
+<button class="circle" id="next" title="Další místo" aria-label="Další místo" data-icon="next"></button><div id="ordinal"></div></div></div>
+<div id="helpbar"><div><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></div>Pohyb<kbd>Shift</kbd>Zrychlení<svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 6v4"/></svg>Tažením se rozhlédnete</div>
+<button id="plan" title="Vybrat místo" aria-label="Plánek a výběr místa"><canvas width="500" height="244" id="map"></canvas><div class="row">Vybrat místo<span data-icon="expand"></span></div></button>
+</footer></div>
+<dialog id="mechanism">
+ <div class="dialoghead"><div><div class="eyebrow">Průvodce stroji</div><h2>Jak funguje pohon</h2></div><button class="close" aria-label="Zavřít" data-icon="close"></button></div>
+ <div id="rates" role="group" aria-label="Rychlost ukázky"><button aria-pressed="true">Běžný chod</button><button aria-pressed="false">¼ rychlosti</button><button aria-pressed="false">⅛ rychlosti</button></div>
+ <p>Vyberte součást a prohlédněte si ji zblízka. Klávesou Z změníte rychlost ukázky, klávesou G se sem vrátíte. Údaje vpravo platí pro běžný chod modelu.</p>
+ <div id="chain"></div>
+ <p class="sep">Rozměry obou kol vycházejí ze zápisu z roku 1891. Válcové stolice odpovídají pozdějšímu vybavení. Uspořádání převodů, počty zubů a otáčky jsou návrhem pro tuto prohlídku.</p>
+</dialog>
+<dialog id="routes"><div class="dialoghead"><h2>Kam se podívat</h2><button class="close" aria-label="Zavřít" data-icon="close"></button></div><div id="switcher"><button id="sitemap">Plán areálu a rozměry ↗</button></div></dialog><dialog id="siteplan"><div class="dialoghead"><h2>Plán areálu</h2><button class="close" aria-label="Zavřít" data-icon="close"></button></div><img id="sitepic" alt="Půdorys hlavní a okolních staveb, svah a rybník podle ČÚZK"><p>Dnešní obrysy podle RÚIAN a ZABAGED. Pilnice a přístřešek jsou odhadnuté podle mapy z roku 1838, snímků z roku 1960 a malby. Mapové podklady ČÚZK, 2026 · <a href="https://creativecommons.org/licenses/by/4.0/deed.cs" target="_blank" rel="noopener">CC BY 4.0</a>.</p></dialog>
+<dialog id="history">
+ <div class="dialoghead"><div><div class="eyebrow">Čejov č. p. 81</div><h2>Obraz a prameny</h2></div><button class="close" aria-label="Zavřít" data-icon="close"></button></div>
+ <div class="study">
+ <div>
+ <div class="tabs"><button id="paintingTab" aria-pressed="true">Malba</button><button id="photoTab" aria-pressed="false">Dnešní stav</button><button id="back3d">Stejný pohled ve 3D ↗</button></div>
+ <img id="painting" alt="Malba mlýna ze strany od rybníka">
+ <p id="detail">Nedatovaná malba. Barvy, strom, dřevěný žlab a řemenice na trávě vycházejí z obrazu. Dvůr si můžete ve 3D projít od hráze až ke vstupu do mlýnice.</p>
+ </div>
+ <div id="archive">
+ <h3>Archiv NPÚ v Telči · 1960</h3>
+ <p>Číslo otevře místo ve 3D. Na stanovišti 15 se skryje strom, žlab a řemenice z malby, aby byl vidět dvůr jako na snímku. Odkazy vedou na web Vodní mlýny.</p>
+ <div id="evidence"></div>
+ <h3>Stabilní katastr · 1838</h3>
+ <p><a target="_blank" rel="noopener" href="https://www.vodnimlyny.cz/upload/media/5875/61294.JPG?v=2018-08-06-00-38">Císařský otisk ↗</a> zachycuje šikmé postavení stavby u hráze. <a target="_blank" rel="noopener" href="https://www.vodnimlyny.cz/upload/media/5875/61295.JPG?v=2018-08-06-00-39">Indikační skica ↗</a> ukazuje tok vody kolem mlýna.</p>
+ <h3>Co zůstává otevřené</h3>
+ <p>Model spojuje různá období. Rozměry pilnice, dispozice místností a poloha strojů jsou odhady. <a target="_blank" rel="noopener" href="https://www.vodnimlyny.cz/mlyny/objekty/detail/5922-mlyn-u-vlku-zavrssky#tab-technology">Popis mapky z roku 1907 ↗</a> zmiňuje i samostatnou lednici pro vodní kola. Samotný zákres se mi nepodařilo zobrazit.</p>
+ </div></div>
+</dialog>
+<dialog id="gallery"><div class="dialoghead"><h2>Původní fotografie</h2><button class="close" aria-label="Zavřít" data-icon="close"></button></div><img id="refphoto" alt=""><div class="caption"><button id="back" class="circle" data-icon="prev" aria-label="Předchozí fotografie"></button><div id="caption"></div><button id="forth" class="circle" data-icon="next" aria-label="Další fotografie"></button></div><div id="thumbs"></div></dialog>
+<dialog id="info"><div class="dialoghead"><h2>O prohlídce</h2><button class="close" aria-label="Zavřít" data-icon="close"></button></div>
+<h3 id="paceTitle">Rychlost chůze</h3><div id="pace" role="group" aria-labelledby="paceTitle"><button>Původní</button><button>Svižná</button><button>Rychlá</button></div><p id="speed" aria-live="polite"></p>
+<p>Historická rekonstrukce vychází z nedatovaného obrazu, fotografií NPÚ z roku 1960 a dnešního zaměření obvodu. Dispozice je přibližná. Kuchyň, ložnice, kancelář a detaily provozu jsou domyšlené podle funkce místností. V části Obraz a prameny můžete jednotlivé pohledy porovnat s předlohami.</p><h3>Chůze a rozhlížení</h3><p>Choďte klávesami W A S D nebo šipkami. Přidržením Shift zrychlíte. Táhněte myší či prstem pro rozhlížení. Na dotykové obrazovce využijte páčku vlevo. Dvojklik do scény zachytí myš, Esc ji uvolní.</p>
+<h3><label for="volume">Hlasitost mlýna</label></h3><input type="range" min="0" max="100" step="1" value="72" id="volume">
+<p>M zapíná a vypíná zvuk. P zastaví přívod vody a nechá doběhnout stroje. Dalším stisknutím mlýn spustíte. K vás přenese ke kolu. Jeho umístění i chod mechanismů jsou odhadem.</p>
+<h3>Od zrna k mouce</h3><p>Tlačítko Mletí nebo klávesa F vás přenese k násypce. Další fázi vyberete šipkami v průvodci nebo na klávesnici. Volba Přehrát přepíná pohledy automaticky. Klávesou L spustíte posledních pět kroků od plnění pytlů k ceníku. Práce mlynáře a tří pomocníků je názorná rekonstrukce. V brýlích trasu zapnete a vypnete současným stiskem A a B. Samotné A přejde vpřed, B zpět. Trasu ukončíte opět klávesou F nebo vykročením. Vedení dopravníků a svodů je navržené pro ukázku.</p>
+<h3>Pohon a zpomalení</h3><p>Klávesou G otevřete 13 pohledů na stroje a jejich převody. Klávesou Z přepnete běžnou, čtvrtinovou a osminovou rychlost ukázky. Rychlost chůze se tím nezmění.</p>
+<h3>Komentovaná prohlídka</h3><p>Výklad (V) provede sedmnácti zastaveními. Mezerník pozastaví vyprávění, šipky přepínají kapitoly. Klepněte na název pro výběr. Hlas můžete vypnout a číst titulky. Klávesa T mění denní dobu.</p><p><a id="sheet" href="Pracovni-list.html" target="_blank" rel="noopener" style="color:var(--accent)">Pracovní list pro školu · 5 úloh</a></p>
+<button id="staff" class="pill primary">Sledovat pytel až na váhu · L</button><h3>U váhy</h3><p>Částky na tabuli vycházejí ze zápisu cen ze dne 10. srpna 1932 v <a href="https://www.nova-ves.cz/www/files/texts/pametni-kniha-obce-veprku-od-karla-husnika.pdf#page=63" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">Pamětní knize obce Vepřku</a>. Zkratka q značí 100 kg. Původní ceník z Čejova se nepodařilo ověřit.</p><h3>22 míst</h3><p>Šipkami pod názvem přejdete na další místo. Plánek otevře seznam. Prvních deset míst má zkratky 1 až 9 a 0. V seznamu najdete také váhu, kancelář a transmisi. Klávesou H skryjete či zobrazíte ovládání.</p>
+<h3>Ve virtuální realitě</h3><p>Levá páčka slouží k chůzi, pravá k otočení o 30°. Miřte na zem a stiskněte spoušť pro přesun na vyznačený kruh. Tlačítky A a B přepínáte místa. Na levém ovladači X přepíná zvuk a Y ovládá chod mlýna. Pravým úchopem spustíte nebo pozastavíte výklad. V něm A a B vybírají kapitolu a společně výklad ukončí. Stiskem levé páčky měníte světlo, stiskem pravé zobrazíte či skryjete titulky.</p>
+<p class="sep">Půdorys vychází z RÚIAN. Z okolních staveb jsou dvě doplněné podle ZABAGED. Terén je převzatý z DMR 5G a u vstupů je upravený pro průchod. Výšky, vzhled vedlejších budov, stromy a vnitřní dispozice jsou odhadnuté. V modelu jsou použity podklady ČÚZK, 2026 pod licencí <a href="https://creativecommons.org/licenses/by/4.0/deed.cs" target="_blank" rel="noopener">CC BY 4.0</a>.</p></dialog>
+<dialog id="vrinfo"><div class="dialoghead"><h2>Prohlídka ve VR</h2><button class="close" aria-label="Zavřít" data-icon="close"></button></div>
+<p id="reason"></p><h3>Spuštění v headsetu</h3><p>V prohlížeči s podporou WebXR otevřete tuto prohlídku přes HTTPS a stiskněte „Vstoupit do VR“. Pro Quest přes USB spusťte na Macu přiložený soubor Quest-USB.command a v brýlích otevřete http://localhost:8794. Podrobnosti najdete v souboru Navod.txt.</p>
+<h3>Ovladače</h3><p>Levá páčka řídí chůzi, pravá otáčí. Spouští se přesunete na vyznačený kruh. A a B přepínají místa. X ovládá zvuk, Y chod mlýna. Stisk levé páčky mění světlo. Stisk pravé zapne nebo vypne titulky. Pravým úchopem zapnete nebo pozastavíte výklad. A otevře další kapitolu, B předchozí. A a B současně výklad ukončí.</p></dialog>
+<script id="data" type="application/json">__DATA__</script>
+<script>/*
+The MIT License
+
+Copyright © 2010-2024 three.js authors
+Copyright © 2020 Arjun Barrett (fflate)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+*/
+__CODE__</script>
+</body></html>

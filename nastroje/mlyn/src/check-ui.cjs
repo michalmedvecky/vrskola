@@ -1,0 +1,98 @@
+const {chromium}=require('playwright')
+const {pathToFileURL}=require('node:url')
+const assert=require('node:assert/strict')
+;(async()=>{
+let browser=await chromium.launch({executablePath:process.env.CHROME||(process.platform==='darwin'?'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome':undefined),headless:true,args:['--enable-unsafe-swiftshader']})
+let errs=[]
+try{
+for(const mobile of [false,true]){
+const p=await browser.newPage({viewport:mobile?{width:390,height:844}:{width:1440,height:910},hasTouch:mobile,isMobile:mobile})
+p.on('pageerror',e=>{console.error(e);errs.push(e.message)})
+p.on('request',r=>{if(/^https?:/.test(r.url()))errs.push('Unexpected request')})
+await p.goto(pathToFileURL('dist/index.html').href)
+await p.waitForSelector('#loading.done',{state:'attached',timeout:30000})
+await p.waitForTimeout(600)
+const shot=async n=>p.screenshot({path:'build/view'+n+'.jpg',type:'jpeg',quality:94})
+const click=sel=>mobile?p.tap(sel):p.click(sel)
+assert.equal(await p.textContent('#where'),'Vodní kolo')
+assert.equal(await p.locator('.route').count(),22)
+await shot(mobile?'WheelMobile':'WheelDesktop')
+await click('#sound');assert.equal(await p.getAttribute('#sound','aria-pressed'),'true')
+await click('#motor');assert.equal(await p.getAttribute('#motor','aria-pressed'),'false')
+await click('#sound');await click('#motor')
+if(!mobile){await p.keyboard.press('h');await p.waitForTimeout(500);await shot('Waterwheel');await p.keyboard.press('h')}
+await click('#gears')
+assert.equal(await p.locator('#chain button').count(),13)
+await shot(mobile?'PowerMobile':'PowerDesktop')
+await click('#rates button:nth-child(3)')
+assert.equal(await p.textContent('#factor'),'⅛')
+await click('#chain button:nth-of-type(3)')
+assert.equal(await p.textContent('#where'),'Transmise')
+await p.waitForTimeout(380)
+await shot(mobile?'TeethMobile':'Teeth')
+await p.keyboard.press('z')
+assert.equal(await p.textContent('#factor'),'')
+await p.keyboard.press('g')
+await click('#chain button:nth-of-type(1)')
+await click('#help')
+const pace=()=>p.locator('#pace [aria-pressed=true]').textContent()
+assert.equal(await pace(),'Svižná')
+await shot(mobile?'TempoTouch':'Tempo')
+for(const [i,n,vel] of [[1,'Původní','1,35'],[3,'Rychlá','2,38'],[2,'Svižná','1,82']]){
+ await click('#pace button:nth-child('+i+')')
+ assert.equal(await pace(),n)
+ assert((await p.textContent('#speed')).includes(vel))
+ assert.equal(await p.evaluate(()=>localStorage.getItem('zavrssky-historie-tempo')),String(i-1))
+}
+await click('#info .close')
+for(let [n,label] of [[19,'Vážení mouky'],[20,'Mlynářova kancelář'],[21,'Transmise']]){
+ await click('#plan');await click('.route:nth-of-type('+n+')')
+ assert.equal(await p.textContent('#where'),label)
+ if(!mobile){
+  await p.keyboard.press('h');await p.waitForTimeout(540);await shot('Interior'+n);await p.keyboard.press('h')
+ }
+}
+await click('#plan');await click('.route:nth-of-type(9)')
+await click('#compare');await p.waitForFunction(()=>document.querySelector('#painting').naturalWidth===4032)
+await shot(mobile?'ArchiveMobile':'Archive')
+await click('#photoTab');await p.waitForFunction(()=>document.querySelector('#painting').naturalWidth===480)
+assert.equal(await p.locator('#evidence a').count(),5)
+await click('#evidence div:nth-child(4) button')
+assert.equal(await p.textContent('#where'),'Pilnice')
+await click('#compare');await click('#back3d')
+assert.equal(await p.textContent('#where'),'Pohled z obrazu')
+if(!mobile){
+ await shot('Start');await click('#compare');await click('#evidence div:first-child button');await p.waitForTimeout(600);await shot('ArchiveView');await p.keyboard.press('9')
+ await click('#plan');await click('.route:nth-of-type(14)');await p.waitForTimeout(540);await shot('Bank')
+ await p.keyboard.press('1');await p.waitForTimeout(500);await p.keyboard.press('h');await p.waitForTimeout(400);await shot('Mill')
+ await p.keyboard.press('9');await p.waitForTimeout(500);await shot('House')
+ for(let n of [3,4,5,6,7,8]){
+  await p.keyboard.press(String(n))
+  await p.waitForTimeout(500);await shot('Interior'+n)
+ }
+ await p.keyboard.press('h');await p.keyboard.press('1');await p.waitForTimeout(420)
+ await p.keyboard.down('w')
+ await p.waitForFunction(()=>document.querySelector('#where').textContent==='Válcové stolice',null,{timeout:6000})
+ await p.keyboard.up('w')
+ await p.mouse.move(388,467);await p.mouse.down();await p.mouse.move(685,382,{steps:6});await p.mouse.up()
+}else{
+ await shot('Touch');await click('#plan');await click('.route:nth-of-type(1)')
+ const pad=await p.locator('#pad').boundingBox(),cdp=await p.context().newCDPSession(p)
+ const send=(type,touchPoints)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints})
+ await send('touchStart',[{x:pad.x+pad.width/2,y:pad.y+2,id:1}])
+ await p.waitForFunction(()=>document.querySelector('#where').textContent==='Válcové stolice',null,{timeout:6000})
+ await send('touchEnd',[])
+}
+await click('#next');assert.equal(await p.textContent('#where'),'Dřevěný sklad')
+await click('#plan');await click('#sitemap');await p.waitForFunction(()=>document.querySelector('#sitepic').naturalWidth===1240);await p.keyboard.press('Escape');await click('.route:nth-of-type(8)');assert.equal(await p.textContent('#where'),'Podkroví')
+await click('#photos');await p.waitForFunction(()=>document.querySelector('#refphoto').naturalWidth===2048)
+assert.equal(await p.locator('#thumbs img').count(),19)
+await click('#forth');await p.waitForFunction(()=>document.querySelector('#refphoto').naturalWidth===360)
+await click('#gallery .close')
+await click('#vr');await p.waitForSelector('#vrinfo[open]');await click('#vrinfo .close')
+console.log(mobile?'Touch controls OK':'Desktop controls OK','22 viewpoints, 3 walking speeds, photo gallery and VR fallback.')
+await p.close()
+}
+assert.deepEqual(errs,[])
+}finally{await browser.close()}
+})()

@@ -1,0 +1,53 @@
+ZÁVRŠSKÝ MLÝN  /  ČEJOV
+Původ dat a míra přesnosti
+
+Historická vrstva je popsána v souboru Prameny.txt. Geodetickým základem je současný stav. Půdorysy z roku 1838 nejsou přeneseny v měřítku na dnešní mapu.
+
+IDENTIFIKACE
+Katastrální území Čejov, kód 619043. Přiřazení vychází z polohy původních snímků, obrysu budovy a polohy vůči hrázi. Souřadnice jednotlivých záběrů mají rozptyl desítek metrů, proto jsem z nich neodvozoval polohu jednotlivých strojů ani příček.
+
+Hlavní budova č. p. 81 má kód RÚIAN 8740038. Její identifikační parcela st. 103 má ID 2660613304. Evidovaná zastavěná plocha činí 322 m², plocha vypočtená z obrysového polygonu je 321,5055 m². Výměra celé stavební parcely je 1 520 m².
+
+Vodorovné rozměry z obrysového polygonu
+• Jihozápadní průčelí měří přibližně 24,3 m.
+• Štítové stěny jsou dlouhé zhruba 12,1 a 11,6 m.
+• Výstupek na zadní straně měří přibližně 7,5 m na šířku, boční stěny měří 4,1 a 4,0 m.
+
+Přístavek je součástí polygonu hlavní budovy. Budova na st. 192 má kód RÚIAN 45251266. Další dva obrysy ve dvoře jsou z polohopisu ZABAGED, vrstvy 99. Tyto dva obrysy neoznačuji za samostatné stavby evidované v katastru. Pro kontrolu rozmístění jsem použil ortofoto. Případné změny stavu a poškození od posledního snímkování nelze vyloučit.
+
+CO JE PŘEVZATÉ A CO JE ODHAD
+• Obvodové zdi mlýna byly přizpůsobeny obrysu v RÚIAN. Omítka, římsy, přesahy střech a detaily se mohou od obrysu lišit. Půdorysy okolních budov jsou z map, fasády a střechy jsou ilustrační. Z vedlejších staveb je přístupná modelovaná pilnice. Její obrys a přístřešek na plánu jsou odhady, nikoli nově zjištěné obrysy RÚIAN.
+• Pro terén je využitý model DMR 5G převzorkovaný do výpočtové sítě s krokem 1 m. V okolí vstupů, na dvoře, u obou podlaží pily a u vody je výškový profil lokálně upravený, aby se dalo do budovy vstoupit. Vrstevnice v plánu vycházejí z neupraveného DMR. Údaj o kroku sítě nevyjadřuje přesnost podkladů.
+• Povrchový model DMP poskytl kontrolu výšky střechy a vodítko pro porost. Střešní hřeben vychází orientačně 9 až 10 m nad podlahou mlýnice. Výšky podlaží, průběh schodišť, vnitřní dispozice, stav techniky a jednotlivé stromy jsou odhadnuté. V poli počtu podlaží RÚIAN je u hlavní stavby hodnota 1. Pro interiér zůstalo zachováno více výškových úrovní doložených snímky. Přiřazení místností k úrovním je pracovní.
+• Břeh rybníka a osu odtoku určuje polohopis ZABAGED. Výšku hladiny, šířku odtoku a vzhled vzdálenějšího břehu jsem odhadl. Odtok není v použité vrstvě pojmenován. Není ztotožněn s historickou trasou náhonu. Průchod po hrázi je orientační. Podrobný terén je soustředěný na okolí mlýna, vzdálená vegetace je kulisa.
+
+SOUBORY PRO DALŠÍ PRÁCI
+Plan.png a Plan.svg obsahují situační plán s grafickým měřítkem. Areál-5514.geojson je pracovní vektorový výřez pro GIS, se souřadnicemi v metrech v S-JTSK / Krovak East North (EPSG 5514). Zachovává i vnitřní prstence parcel. Pro software, který u GeoJSON automaticky předpokládá zeměpisné souřadnice, nastavte při importu ručně EPSG 5514. DMR5G.tif a DMP.tif jsou výřezy z veřejných výškových služeb o rozměru 180 × 180 m. Při exportu byla použita bilineární interpolace s krokem 0,5 m.
+
+3D soubor Stary-mlyn.glb používá lokální soustavu v metrech s osou Y vzhůru. Matice pro převod do EPSG 5514 je uložena i v asset.extras souboru GLB.
+E = −683144,685514 + 0,68813268 × X − 0,72558488 × Z
+N = −1109110,833729 − 0,72558488 × X − 0,68813268 × Z
+Výšková nula modelu je zvolená u podlahy mlýnice přibližně na 482,7 m.
+
+ZDROJE A LICENCE
+Prostorová data ČÚZK, 2026. Úpravy zahrnují výběr prvků, převod souřadnic, interpolaci, vrstevnice a modelování 3D tvarů. Rok označuje použití veřejných služeb, nikoli datum původního leteckého snímkování. Licenční údaj se vztahuje na mapové podklady. Dodané fotografie nejsou součástí otevřených dat ČÚZK.
+
+CC BY 4.0
+https://creativecommons.org/licenses/by/4.0/deed.cs
+https://cuzk.gov.cz/Predpisy/Podminky-poskytovani-prostor-dat-a-sitovych-sluzeb/Podminky-poskytovani-prostorovych-dat-CUZK.aspx
+
+RÚIAN, vrstvy 3, 5 a 7
+https://ags.cuzk.gov.cz/arcgis/rest/services/RUIAN/MapServer
+https://vdp.cuzk.gov.cz/vdp/ruian/stavebniobjekty/8740038
+https://vdp.cuzk.gov.cz/vdp/ruian/parcely/2660613304
+https://vdp.cuzk.gov.cz/vdp/ruian/stavebniobjekty/45251266
+
+ZABAGED, vrstvy 99, 132 a 93
+https://ags.cuzk.gov.cz/arcgis/rest/services/ZABAGED_POLOHOPIS/MapServer
+
+Výškopis a kontrola ortofotem
+https://ags.cuzk.gov.cz/arcgis/rest/services/3D/dmr5g/ImageServer
+https://ags.cuzk.gov.cz/arcgis/rest/services/3D/dmp/ImageServer
+https://ags.cuzk.gov.cz/arcgis1/rest/services/ORTOFOTO/MapServer
+
+Model je určen pro virtuální prohlídku. Není podkladem pro vytyčování hranic, projekční práce ani posouzení stavu budov.

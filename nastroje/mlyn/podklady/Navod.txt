@@ -1,0 +1,75 @@
+ZÁVRŠSKÝ MLÝN V ČEJOVĚ
+Historická rekonstrukce podle přiložené malby, 19 fotografií, snímků NPÚ z roku 1960 a map.
+
+KOMENTOVANÁ PROHLÍDKA
+• Klepněte na Výklad nebo stiskněte V. Český komentář má 17 zastavení a trvá přibližně 3 minuty a 10 sekund bez přestávek. Nejdřív sledujte cestu energie z rybníka, pak cestu zrna z pytle až na váhu. Kde se obě cesty potkají?
+• Mezerník pozastaví hlas a přepínání záběrů. Šipky vlevo a vpravo mění kapitolu. Na displeji lze vybrat kapitolu přímo podle názvu, posunout čas, vypnout hlas a číst titulky. Tlačítko × nebo Esc výklad ukončí.
+• U převodů a u ceníku si zkuste vybrat odpověď. Po chvíli bude výklad pokračovat sám. Klávesou T nebo ikonou světla přepínáte ráno, odpoledne a soumrak.
+• V brýlích zmáčkněte boční úchop pravého ovladače. Tím výklad zapnete, pozastavíte nebo zopakujete. Po každé kapitole vypravěč počká na A (dál) nebo B (zpět). A a B dohromady výklad ukončí. Stisk pravé páčky skryje nebo ukáže titulky. U otázek odpovězte nahlas a stisknutím A si poslechněte řešení. Stisk levé páčky mění světlo.
+• Pracovni-list.html obsahuje pět úloh k prohlídce. Rozbalením řešení zobrazíte poznámky pro vyučující. Při tisku zůstávají řešení skrytá.
+• Vyklad.mp3 obsahuje samotný komentář a Vyklad.txt jeho přepis. Vše je už uvnitř index.html.
+
+NA POČÍTAČI
+Otevřete index.html v prohlížeči s podporou WebGL 2. Soubor obsahuje celý model, materiály, fotografie a ovládání. Prohlídka funguje bez internetu. Připojení je potřeba jen pro odkazy na internetové prameny.
+
+• Pod ikonou ⓘ vyberte rychlost chůze. Výchozí Svižná odpovídá 2,35 m/s na obrazovce a 1,82 m/s levou páčkou ve VR. Standardní pomalejší krok vrátíte volbou Původní. Volba Rychlá poslouží na delší přesuny po dvoře. Pokud prohlížeč umožní místní ukládání, volbu si zapamatuje.
+• W A S D nebo šipky ovládají chůzi. Přidržením Shift zrychlíte.
+• Rozhlédnete se tažením myši. Dvojklik zachytí kurzor, Esc ho uvolní.
+• Klávesy 1 až 9 a 0 otevřou prvních deset výchozích pohledů. Dalších dvanáct vyberete v seznamu míst. H skryje ovládání.
+• Na dotykovém displeji se pohybujte páčkou vlevo a tažením se rozhlížejte.
+• Kliknutím na plánek vyberete místo. Volba Plán areálu a rozměry ukáže vrstevnice a obrysy budov. Tlačítko Fotografie otevře galerii. Tlačítko Obraz a prameny otevře malbu, dnešní pohled a odkazy na pět snímků NPÚ i obě mapy z roku 1838. Na telefonu má ikonu obrazu na stojanu. Šipkami lze projít všech 19 fotografií.
+
+PROVOZ MLÝNA A ZVUK
+• Po načtení mlýn běží. Na obrazovce se zvuk zapíná tlačítkem Zapnout zvuk nebo klávesou M. Dalším stiskem ho ztlumíte. Hlasitost nastavíte pod ikonou ⓘ.
+• Tlačítko Zastavit mlýn nebo klávesa P uzavře přívod vody. Obě vodní kola a navazující převody postupně doběhnou. Stejným ovladačem mlýn znovu roztočíte.
+• Tlačítko Pohon s ozubenými koly nebo klávesa G otevře 13 detailních pohledů. Čísla 01–10 sledují pohon mlýna, 11–13 ukazují pilu. Tato čísla platí jen uvnitř nabídky Pohon. Vpravo jsou otáčky vybrané části při běžném chodu modelu.
+• Klávesa Z přepíná běžnou, čtvrtinovou a osminovou rychlost ukázky. Chůze zůstává stejně rychlá. Na dotykovém displeji vyberte rychlost v nabídce Pohon. Ve VR se uplatní nastavení zvolené před vstupem.
+• Zkuste osminovou rychlost a detaily 03 Hlavní soukolí, 06 Boční převod stolice a 12 Klika a ojnice. Další detail vyberete opět přes G. Pohon.txt popisuje všechny převody.
+• Klávesou 0 se přesunete k vantrokům, K k vodnímu kolu a 1 do mlýnice. Z nabídky Vybrat místo otevřete také 21 pro převody nebo 16 pro pilu. Na sluchátkách uslyšíte změnu směru zvuku při otočení hlavy.
+
+OD ZRNA K MOUCE
+• Tlačítko Mletí nebo klávesa F otevře průvodce s 15 zastaveními. Volba Přehrát čeká u násypky a u váhy na správný okamžik v pracovním cyklu. U strojů přepne pohled po šesti sekundách. Pozastavit ponechá aktuální pohled a stroje poběží dál.
+• Zastavení vyberete také šipkami vlevo a vpravo nebo kliknutím na příslušný úsek nad nadpisem. Vykročením, křížkem nebo klávesou F se vrátíte k volné chůzi. Mlýn pracuje i mimo průvodce.
+• U zastavení 04 uvidíte v řezu drcení zrna mezi válci. U 07 sledujte kapsy výtahu nad horním bubnem. Pro oba detaily doporučuji dvojím stiskem Z zpomalit čas na osminu. Třetím stiskem obnovíte běžnou rychlost.
+• Na zastavení 01 se dva pomocníci střídají u násypek. Počkejte chvíli, než přinesou pytle z lavic. Při naklánění pytlů uvidíte a uslyšíte sypání obilí.
+• Klávesou L nebo tlačítkem Sledovat pytel až na váhu pod ⓘ spustíte posledních pět zastavení. V kroku 11 se plnicí hrdla střídají po 14 sekundách. V kroku 12 sledujte pomocníka, jak odnáší plný pytel. Při automatickém přehrávání na obrazovce se za ním kamera otočí. Tažením ji můžete převzít.
+• V kroku 13 se ručička váhy ustálí na ukázkových 25 kg. V kroku 14 položí mlynář zváženou mouku na vozík. Pro zpomalení pohybu při zvedání zkuste klávesu Z. Klávesou M zapnete i zvuk kroků a dosednutí pytle. Krok 15 ukazuje tabuli podle pražských bursovních cen z 10. srpna 1932. Odkaz na dobový pramen najdete pod ⓘ a v Prameny.txt.
+• Film Mlynar-a-pomocnici.mp4 ukazuje zvedání pytlů, sypání obilí a cestu s moukou přes váhu až na vozík. Film Od-zrna-k-mouce.mp4 sleduje zpracování zrna. Oba mají zvuk a trvají 28 sekund.
+
+META QUEST PŘES USB Z MACU
+1. Rozbalte celý balíček. Nechte Quest-USB.command a index.html vedle sebe.
+2. Pro tuto možnost potřebujete Python 3, adb, Quest s povoleným vývojářským režimem a laděním USB a datový kabel. Připojte jeden Quest a v brýlích potvrďte ladění pro vlastní Mac.
+3. Na Macu spusťte Quest-USB.command. V Terminálu se zobrazí adresa. Skript spouští místní server pouze pro soubor index.html a přesměruje port 8794 přes USB do headsetu.
+4. V prohlížeči Questu otevřete http://localhost:8794 a zvolte Vstoupit do VR. Tato adresa funguje jen při spuštěném přenosu.
+5. Jakmile uvidíte model, můžete přenos ukončit pomocí Ctrl+C v Terminálu a kabel odpojit. Při novém načtení spusťte přenos znovu.
+
+JINÝ HEADSET NEBO BEZ KABELU
+Otevřete index.html přes vlastní důvěryhodný HTTPS server v prohlížeči s podporou WebXR a sledováním podlahy. Na počítači s připojeným headsetem lze také spustit v této složce příkaz python3 -m http.server 8794 --bind 127.0.0.1 a otevřít http://localhost:8794 na tomtéž počítači. Tlačítkem Vstoupit do VR zapnete stereoskopické zobrazení.
+
+Soubor HTML obsahuje všech 19 snímků i přiloženou malbu. Pokud je chcete zachovat v soukromí, použijte USB nebo vlastní server s omezeným přístupem.
+
+OVLÁDÁNÍ VE VR
+• Levá páčka ovládá chůzi podle směru pohledu. Tempo nastavte pod ⓘ před vstupem do VR. Vlastní kroky ve skutečném prostoru i přenos spouští zůstávají beze změny.
+• Pravá páčka otáčí po 30 stupních. Pro další otočení páčku uvolněte.
+• Miřte ovladačem na blízkou podlahu. Jakmile uvidíte kruh, stiskem spouště se na něj přesunete.
+• Při vstupu do VR se zvuk zapne, pokud jste jej předtím neztlumili. Na levém ovladači tlačítkem X přepínáte zvuk a tlačítkem Y zastavíte nebo spustíte mlýn.
+• Tlačítka A a B na pravém ovladači přepínají místa. Při současném stisku A a B zapnete nebo vypnete průvodce mletím. V něm přejdete tlačítkem A na další krok, tlačítkem B zpět. Do VR můžete vstoupit také z vybraného kroku na obrazovce. V brýlích se pohledy přepínají ručně. K návratu použijte systémové ukončení VR.
+
+TRASA
+Začínáte na stanovišti 22 u vodního kola. Klávesou 9 přejdete na stanoviště 09 před mlýnem s pohledem podle přiložené malby. Při výběru stanoviště 15 se skryjí prvky z malby, aby byl dvůr vidět podobně jako na snímku NPÚ z roku 1960. Při odchodu ze stanoviště se vrátí. Přes mapu vyberte 16 pro pilnici, 17 pro podkolí a 18 pro reformu. Do pilnice vstoupíte ze dvora otevřenými vraty. Podkolí má vlastní přístup z nižší strany svahu.
+
+Klávesou 1 se přenesete do mlýnice. Za levým strojem je průchod do dřevěného skladu. První schody najdete u přední stěny za výchozím pohledem. V patře projděte dvojicí dveří do obytných místností nebo vystoupejte po druhém schodišti do krovu. Do spodní síně se vstupuje zvenčí z nižší strany svahu cihlovým obloukem. Přes mapu můžete také přeskočit přímo na libovolné místo.
+
+INTERIÉRY
+• Klávesou 6 přejdete do bílého pokoje s kuchyní. Otočte se ke dveřím za sebou a projděte do modré ložnice se třemi okny. Přímo do ložnice přeskočíte klávesou 7.
+• V nabídce Vybrat místo otevře 19 váhu na mouku. U stolu jsou závaží a účetní kniha, za vámi vozík.
+• Stanoviště 20 je v mlynářově kanceláři. Na stěně vpravo je přiložená malba.
+• Stanoviště 21 ukazuje možnou podobu rozvodu pohonu od hřídele přes řemenice v suterénu. Klávesou 8 se přenesete k vrátku v podkroví.
+• Tyto vybavené interiéry jsou výtvarnou představou. Co dokládají předlohy, popisuje Prameny.txt.
+
+O MODELU
+Stary-mlyn.glb obsahuje 3D model s texturami, dodanou malbou a animací Chod mlýna. V 3D programu s podporou animací glTF lze přehrávat smyčku dlouhou 28 sekund. Vzhled záleží na nastavení světel. Pro proudící vodu, rozstřik, posun povrchu řemenů, sypání obilí a mouky, postavy, nošení a vážení pytlů, řezy stroji, prostorový zvuk, ovládání a virtuální realitu otevřete index.html. Soubor Mlyn-v-chodu.mp4 ukazuje v jednom 28sekundovém cyklu přívod vody a všech 13 detailů pohonu se zvukem.
+
+Obrys mlýna je přizpůsoben údajům RÚIAN. Svah vychází z výškopisu ČÚZK. Výšky, vnitřní dispozice a vzhled hospodářských budov jsou odhadnuté. Podrobnosti, omezení, zdroje a popis prostorových souborů najdete v Podklady.txt.
+
+Výpočetní kontrola ověřila průchodnost tras ke všem 22 místům a umístění 13 detailů pohonu i 15 pohledů na mletí na průchozí ploše. Stereoskopické vykreslování a ovladače byly testovány v simulaci WebXR. Fyzický headset ani skutečný přenos přes USB nebyly součástí testu.

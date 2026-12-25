@@ -44,6 +44,9 @@ spec:
             capabilities:
               drop: [ALL]
           volumeMounts:
+            - name: mlyn
+              mountPath: /usr/share/nginx/mlyn
+              readOnly: true
             - name: web
               mountPath: /usr/share/nginx/html
               readOnly: true
@@ -167,6 +170,115 @@ spec:
             - name: tmp
               mountPath: /tmp
       volumes:
+        - name: mlyn
+          projected:
+            sources:
+              # >>> mlyn
+              - configMap:
+                  name: vrskola-mlyn-0
+              - configMap:
+                  name: vrskola-mlyn-1
+              - configMap:
+                  name: vrskola-mlyn-2
+              - configMap:
+                  name: vrskola-mlyn-3
+              - configMap:
+                  name: vrskola-mlyn-4
+              - configMap:
+                  name: vrskola-mlyn-5
+              - configMap:
+                  name: vrskola-mlyn-6
+              - configMap:
+                  name: vrskola-mlyn-7
+              - configMap:
+                  name: vrskola-mlyn-8
+              - configMap:
+                  name: vrskola-mlyn-9
+              - configMap:
+                  name: vrskola-mlyn-10
+              - configMap:
+                  name: vrskola-mlyn-11
+              - configMap:
+                  name: vrskola-mlyn-12
+              - configMap:
+                  name: vrskola-mlyn-13
+              - configMap:
+                  name: vrskola-mlyn-14
+              - configMap:
+                  name: vrskola-mlyn-15
+              - configMap:
+                  name: vrskola-mlyn-16
+              - configMap:
+                  name: vrskola-mlyn-17
+              - configMap:
+                  name: vrskola-mlyn-18
+              - configMap:
+                  name: vrskola-mlyn-19
+              - configMap:
+                  name: vrskola-mlyn-20
+              - configMap:
+                  name: vrskola-mlyn-21
+              - configMap:
+                  name: vrskola-mlyn-22
+              - configMap:
+                  name: vrskola-mlyn-23
+              - configMap:
+                  name: vrskola-mlyn-24
+              - configMap:
+                  name: vrskola-mlyn-25
+              - configMap:
+                  name: vrskola-mlyn-26
+              - configMap:
+                  name: vrskola-mlyn-27
+              - configMap:
+                  name: vrskola-mlyn-28
+              - configMap:
+                  name: vrskola-mlyn-29
+              - configMap:
+                  name: vrskola-mlyn-30
+              - configMap:
+                  name: vrskola-mlyn-31
+              - configMap:
+                  name: vrskola-mlyn-32
+              - configMap:
+                  name: vrskola-mlyn-33
+              - configMap:
+                  name: vrskola-mlyn-34
+              - configMap:
+                  name: vrskola-mlyn-35
+              - configMap:
+                  name: vrskola-mlyn-36
+              - configMap:
+                  name: vrskola-mlyn-37
+              - configMap:
+                  name: vrskola-mlyn-38
+              - configMap:
+                  name: vrskola-mlyn-39
+              - configMap:
+                  name: vrskola-mlyn-40
+              - configMap:
+                  name: vrskola-mlyn-41
+              - configMap:
+                  name: vrskola-mlyn-42
+              - configMap:
+                  name: vrskola-mlyn-43
+              - configMap:
+                  name: vrskola-mlyn-44
+              - configMap:
+                  name: vrskola-mlyn-45
+              - configMap:
+                  name: vrskola-mlyn-46
+              - configMap:
+                  name: vrskola-mlyn-47
+              - configMap:
+                  name: vrskola-mlyn-48
+              - configMap:
+                  name: vrskola-mlyn-49
+              - configMap:
+                  name: vrskola-mlyn-50
+              - configMap:
+                  name: vrskola-mlyn-51
+              # <<< mlyn
         - name: web
           configMap:
             name: vrskola-web

@@ -1,0 +1,111 @@
+ZÁVRŠSKÝ MLÝN  /  U VLKŮ
+Čejov č. p. 81, Hadina, pod hrází Závršského rybníka
+
+JAK ČÍST REKONSTRUKCI
+
+Model spojuje pohledy z různých období. Datum přiložené malby neznám. Nevydávám ji za záznam z roku 1960. Její kompozice, výtvarná perspektiva a rozmístění detailů se s fotografií z archivu NPÚ částečně rozcházejí.
+
+Na stanovišti 09 je pohled od hráze komponovaný podle malby. Podle ní jsem doplnil světlé omítky, tmavé krytiny s červenohnědou obrubou, okna a otvory ve štítě, komín, tyč nad hřebenem, strom, volné řemenice, dřevěný žlab a nízký přístřešek. Velká dřevěná budova vpravo odpovídá svou polohou pilnici. Přesná kresba dřevěných konstrukcí i vzhled neviditelných stran zůstávají odhadem. Dveře jsou pootevřené pro průchod.
+
+Na stanovišti 15 lze porovnat prostor s pohledem z roku 1960. V tomto záběru jsem vynechal strom, volné řemenice a žlab z obrazu. Jejich tehdejší podobu a polohu z fotografie nelze bezpečně určit. Při přechodu na jiné stanoviště se vrátí. Samostatný GLB obsahuje všechny prvky z malby. Jejich skupiny lze v 3D editoru skrýt.
+
+OBYTNÉ A PRACOVNÍ PROSTORY
+
+Na uživatelských snímcích 07 až 09 je patrné propojení bílého a modrého pokoje, trojice oken, nábytek a zbytky lůžka. V modelu jsem bílý pokoj zařídil jako kuchyň a modrý jako ložnici. Kamna, nádobí, vzory textilií, malovaná postel a truhla jsou vlastní výtvarné návrhy. Na opačný konec patra jsem doplnil mlynářovu kancelář s účetní knihou. Zavěšení dodané malby v kanceláři je autorský detail. Umístění ani původní funkci těchto pokojů dostupné prameny nepotvrzují.
+
+Fotografie 01, 02, 05, 06, 10 a 14 až 19 pomohly s podobou trámů, dřevěných stěn, strojů, skladu a spodního vstupu. Hoblice, zásobníky, pytlování, váha, ruční vozík, vrátek, převody v suterénu a osvětlení jsou domyšlené pro představu o provozu. Nemají sloužit jako technická dokumentace. Údaje zobrazené v účetní knize a na cifernících jsou ilustrativní.
+
+VODA, POHON A ZVUK
+
+Stanoviště 22 ukazuje horní mlýnské kolo o průměru 3,84 m a šířce 0,65 m v kamenné komoře pod koncem žlabu. Pod pilnicí je samostatné vodní kolo o průměru 3,65 m a šířce 0,72 m. Obě kola přijímají vodu shora. Rozměry vycházejí z přepisu výměru z roku 1891. Polohu komor i přívod vody jsem odhadl. Mapku z roku 1907 se zákresem samostatné lednice jsem neměl k dispozici. Celá vodní cesta od rybníka po odpadní stoku v modelu chybí.
+
+Pohon kombinuje rozměry starších vodních kol s pozdějším vybavením. Fotografie jsem použil pro vzhled mlýnice, dvou stolic, reformy a pily. V soupisu techniky na kartě mlýna je uveden také kapsový výtah a hranolový vysévač. V prohlídce má výtah otevřená kontrolní pole a odkryté části stolic umožňují sledovat válce a převody. Trasování hřídelů, řemenů a výtahu, počty zubů, otáčky a konstrukční detaily jsou můj návrh. Vycházel jsem také z popisu činnosti válcových stolic na Vodnimlyny.cz.
+https://www.vodnimlyny.cz/valcove-mleci-stolice/
+
+Pohon mlýna a pohon pily mají samostatné mechanické větve. Tlačítko ovládá obě zároveň. Model ukazuje vazby a pohyb součástí. Neřeší výpočet průtoku, ztrát, zatížení strojů ani řezání dřeva. Podrobný popis převodů je v Pohon.txt.
+
+Zvuky vody, kola a strojů vznikly pro tuto prohlídku pomocí generátoru Sound. Dopady zrnek, jemný šum mouky, kroky po prknech a dosednutí pytle na váhu a vozík vytváří prohlížeč pomocí Web Audio. Zdroje jsem rozmístil v modelu a propojil s pohybem strojů. Při chůzi a otáčení se mění směr, hlasitost i zabarvení zvuku. Původní zvukový záznam z tohoto mlýna jsem neměl.
+
+OD ZRNA K MOUCE
+
+Pro průvodce jsem navrhl vedení svodů, dvojici šnekových dopravníků, rozdělení meliva a dvě plnicí místa. Polohu těchto částí ani přesný postup zpracování pšenice v tomto mlýně se z dostupných podkladů nepodařilo ověřit. Některé kryty se v průvodci dočasně skryjí.
+
+Ukázka začíná vyčištěným obilím a zobrazuje jeden průchod válcovou stolicí a vysévačem. Hrubší podíl zůstává v bedně k dalšímu zpracování. Další průchody stolicemi ani návaznost na reformu ukázka nezachycuje. V různých částech mlýna se současně zpracovávají různé dávky. Velikost částic je zvýrazněná pro lepší viditelnost. Doplňování obilí a výměna pytlů jsou časově zkrácené. Z doby plnění nelze odvodit výkon skutečného mlýna.
+
+OBSLUHA, VÁHA A CENÍK
+
+Mlynář a tři pomocníci jsou smyšlené postavy. Počet lidí, oděvy, rozdělení práce a ukázkovou hmotnost pytle 25 kg jsem zvolil pro srozumitelnost prohlídky. Plný pytel přechází z plnicího místa přes váhu až na vozík. Výměnu prázdných pytlů, doplňování zásob na lavice a vykládku vozíku zastupují časové střihy. Práce se opakuje ve zrychlené smyčce.
+
+Pohyb postav je autorská animace. Hmotnost pytle naznačují rozkročení, podřep, přenos váhy při chůzi a krátké zhoupnutí při zastavení. Plátno se pod rukama prohýbá a po dosednutí se rozšíří u dna. Tyto pohyby i chování látky jsem navrhl pro prohlídku. Nejsou založeny na měření sil ani na dochovaném filmu z mlýna.
+
+Původní ceník Závršského mlýna se mi nepodařilo ověřit. Částky na tabuli vycházejí z pražských bursovních cen pro 10. srpen 1932 v Pamětní knize obce Vepřku od Karla Husníka. Jednotka 1 q znamená 100 kg. Rozpětí cen platí pro zboží a nevyjadřuje poplatek za semletí vlastního obilí. Podoba tabule, písmena i číslice jsou navržené pro model.
+https://www.nova-ves.cz/www/files/texts/pametni-kniha-obce-veprku-od-karla-husnika.pdf#page=63
+
+Kresba dřeva, tkaniny, oxidace železa i opotřebení omítek jsou vytvořené pro tuto rekonstrukci. Přesnou barvu jednotlivých materiálů v době provozu neznáme.
+
+PĚT SNÍMKŮ Z ROKU 1960
+
+Archiv Národního památkového ústavu v Telči, zveřejněno na Vodnimlyny.cz. Přímé odkazy zpřístupňují zdrojové fotografie online. V balíčku jsou uloženy jen snímky a malba, které jste dodal.
+
+15  Pohled od meze
+Snímek potvrzuje tři horní a dvě dolní okna vedle vstupu vpravo, nízký střední úsek s malým okénkem, zalomení střechy, okenní šambrány, římsu, vystupující vstup a šikmou dřevěnou stavbu pod hrází.
+https://www.vodnimlyny.cz/upload/media/5875/215447.jpg?v=2026-09-15-23-03
+
+02  Válcová mlecí stolice
+K dodaným fotografiím 03 a 04 přibyl boční pohled. Z něj vycházejí kruhové kryty, menší řemenice, úprava čela a díže u stroje.
+https://www.vodnimlyny.cz/upload/media/5875/215451.jpg?v=2026-09-15-23-03
+
+18  Reforma
+Dřevěná čistička krupice s oblým krytem, dvířky a řemenovým pohonem. Z fotografie není možné určit přesné místo v budově. Umístění v patře je pracovní hypotéza.
+https://www.vodnimlyny.cz/upload/media/5875/215450.jpg?v=2026-09-15-23-03
+
+16  Pohled do pilnice
+Trámová konstrukce posuvu, podélné vedení a velké ozubené kolo. Tvar rámu, zdvih i návaznost na hřídel jsou odhadnuté. Pohyb rámu ilustruje chod pily.
+https://www.vodnimlyny.cz/upload/media/5875/215449.jpg?v=2026-09-15-23-04
+
+17  Podkolí pily
+Dolní úroveň s kamennou stěnou, stropnicemi, příčnou hřídelí, ozubením, dvojicí kol a šikmým bedněním. Uspořádání je zjednodušené. Přístup je z nižší strany svahu.
+https://www.vodnimlyny.cz/upload/media/5875/215448.jpg?v=2026-09-15-23-03
+
+MAPY A DALŠÍ FOTOGRAFIE
+
+1838  Císařský povinný otisk stabilního katastru, archivní mapy ČÚZK
+Na mapě je hlavní stavba s výstupkem směrem do dvora a samostatná podlouhlá stavba u hráze na opačné straně vody. Jejich osy nejsou rovnoběžné. Podle této situace, pozdější mapy a snímků jsem do prostoru dnešní st. 102 osadil pilnici. Rozměr asi 6,2 × 14 m je odhad modelu. Z mapy nelze vyvodit, že přetrvala stejná stavba v nezměněných rozměrech.
+https://www.vodnimlyny.cz/upload/media/5875/61294.JPG?v=2018-08-06-00-38
+
+1838  Indikační skica, Národní archiv, prostřednictvím Vodnimlyny.cz
+Pomohla ověřit vztah mlýna č. p. 81 ke hrázi a stopě toku. Zakreslení u č. 102 se v obou mapách liší. Vantroky na obraze proto nejsou v modelu protaženy až do rybníka. Přesné vedení náhonu, přívod k vodním kolům a odpadní stoka zůstávají neověřené.
+https://www.vodnimlyny.cz/upload/media/5875/61295.JPG?v=2018-08-06-00-39
+
+Překryv leteckého snímku s mapou pozemkového katastru, ČÚZK
+https://www.vodnimlyny.cz/upload/media/5875/84079.JPG?v=2018-08-06-00-40
+
+Pohled přes dvůr, 2007, autor neuveden
+https://www.vodnimlyny.cz/upload/media/5875/201473.jpg?v=2025-07-09-20-47
+
+Detail výplní vstupu a okna, Aleš Krejčí, prosinec 2013
+https://www.vodnimlyny.cz/upload/media/5875/199763.jpg?v=2025-06-22-00-18
+
+Pohled na štít a spodní stavbu, Aleš Krejčí, prosinec 2013
+https://www.vodnimlyny.cz/upload/media/5875/199746.jpg?v=2025-06-22-00-15
+
+Pilnice s prkenným štítem, RE/MAX, červenec 2023
+https://www.vodnimlyny.cz/upload/media/5875/173189.jpg?v=2023-07-31-21-32
+
+Letecký pohled k rybníku, RE/MAX, červenec 2023
+https://www.vodnimlyny.cz/upload/media/5875/173190.jpg?v=2023-07-31-21-16
+
+CO BY NEJVÍC ZPŘESNILO DALŠÍ VERZI
+
+V dostupných zdrojích jsem nenašel kótované půdorysy podlaží ani stavební řezy. Dochovala se však konkrétní stopa k situačnímu plánu. Karta Vodnimlyny.cz odkazuje na Státní okresní archiv Pelhřimov, fond Okresní úřad Humpolec, inv. č. 758, karton č. 199. Jde o mapku přiloženou k technické zprávě ze 4. července 1907. Podle popisu zachycuje mlýn, pilu a samostatnou lednici, tedy prostor pro vodní kola. Zákres byl v galerii nepřístupný. Pro geometrii jsem využil pouze veřejně čitelné mapy a snímky.
+
+Druhým vodítkem je Vodní kniha I z roku 1913, přír. č. 30/2018, s. 92, a v ní citovaný výměr z června 1891. Podle přepisu měla dvě mlýnská kola průměr 3,84 m a šířky 0,65 m a 0,58 m. Kolo o průměru 2,50 m a šířce 0,56 m pohánělo stoupy na kroupy. Pila měla vlastní kolo o průměru 3,65 m. Údaj pro rok 1930 uvádí už jen dvě kola. Pro názornou rekonstrukci jsem vybral horní mlýnské kolo a kolo pily. Která dvě kola v roce 1930 skutečně zůstala v provozu, z tohoto údaje určit nelze.
+
+Karta mlýna, ikonografie a archivní odkazy
+https://www.vodnimlyny.cz/mlyny/objekty/detail/5922-mlyn-u-vlku-zavrssky#tab-photogallery
+https://www.vodnimlyny.cz/mlyny/objekty/detail/5922-mlyn-u-vlku-zavrssky#tab-technology
+https://www.vodnimlyny.cz/mlyny/objekty/detail/5922-mlyn-u-vlku-zavrssky#tab-references
+https://www.pamatkovykatalog.cz/vlkuv-vodni-mlyn-2169258
+
+KOMENTOVANÁ PROHLÍDKA
+Vyprávění vzniklo pro tento model. Hlas je syntetický, vytvořený pomocí Runway. Nahrávka popisuje názornou rekonstrukci. Počty zubů, hmotnost pytle a pracovní postupy slouží k výuce. Nejsou ověřeným soupisem vybavení mlýna. Ranní a odpolední světlo, soumrak i odrazy na vodě jsou výtvarnou interpretací.

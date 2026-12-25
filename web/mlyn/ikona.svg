@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <title>Závršský mlýn</title>
+  <defs>
+    <linearGradient id="svit" x2="0" y2="1"><stop stop-color="#fcbd67"/><stop offset="1" stop-color="#fff3c9"/></linearGradient>
+    <path id="paprsek" d="M0 0V-29M-4-31H4V-26H-4Z" stroke="#573025" fill="#d88440" stroke-width="3"/>
+  </defs>
+  <rect width="100" height="100" fill="url(#svit)"/>
+  <circle cx="23" cy="21" r="13" fill="#fff6c4"/>
+  <path d="M0 40Q22 25 41 45T100 31V91H0Z" fill="#76835a"/>
+  <path d="M0 42L19 17L39 42H86V83H0Z" fill="#fff1cb"/>
+  <path d="M-5 44L19 14H69L91 43H39L19 23L1 47Z" fill="#92442d"/>
+  <path d="M68 22V10H77V32" fill="#84402b"/>
+  <path d="M7 83V67Q16 54 25 67V83M15 35H23V43H15ZM7 48H14V56H7ZM22 48H29V56H22Z" fill="#53382e"/>
+  <path d="M0 79Q20 73 46 79T100 76V100H0Z" fill="#206378"/>
+  <g transform="translate(63 57)">
+    <circle r="26" fill="#5b3325" fill-opacity=".29" stroke="#542f21" stroke-width="8"/>
+    <use href="#paprsek" transform="rotate(0)"/>
+    <use href="#paprsek" transform="rotate(30)"/>
+    <use href="#paprsek" transform="rotate(60)"/>
+    <use href="#paprsek" transform="rotate(90)"/>
+    <use href="#paprsek" transform="rotate(120)"/>
+    <use href="#paprsek" transform="rotate(150)"/>
+    <use href="#paprsek" transform="rotate(180)"/>
+    <use href="#paprsek" transform="rotate(210)"/>
+    <use href="#paprsek" transform="rotate(240)"/>
+    <use href="#paprsek" transform="rotate(270)"/>
+    <use href="#paprsek" transform="rotate(300)"/>
+    <use href="#paprsek" transform="rotate(330)"/>
+    <circle r="26" stroke="#e3974e" fill="none" stroke-width="3.5"/>
+    <circle r="7" stroke="#42261d" fill="#ecaa5b" stroke-width="4"/>
+  </g>
+  <path d="M2 85Q16 79 31 85T61 85T98 85M18 94Q29 90 40 94M66 94L83 92" fill="none" stroke="#a2e3dd" stroke-width="3" stroke-linecap="round"/>
+</svg>

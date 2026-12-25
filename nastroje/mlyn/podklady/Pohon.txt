@@ -1,0 +1,43 @@
+ZÁVRŠSKÝ MLÝN  /  JAK SE PŘENÁŠÍ POHYB
+
+V prohlídce stiskněte G nebo klikněte na Pohon. Detail si můžete otevřít i za běhu. Klávesou Z vyzkoušejte osminovou rychlost, P uzavírá a otevírá přívod vody a M zapíná zvuk. Čísla níže patří detailům nabídky Pohon.
+
+Uvedené otáčky jsou vypočítané pro běžný chod modelu. Jsou zaokrouhlené na desetiny. Samotná animace využívá přesné převodové poměry. Všechny hřídele sledují společný čas, takže si i při doběhu zachovají vzájemnou polohu.
+
+OD VODNÍHO KOLA K MOUCE
+
+01   Horní voda dopadá na kolo o průměru 3,84 m. Za 28 sekund se kolo třikrát otočí. To odpovídá 6,4 ot/min.
+02   Velká řemenice na jeho hřídeli má třikrát větší účinný průměr než hnaná řemenice. Předloha se proto otáčí rychlostí 19,3 ot/min. Dva další řemeny převádějí pohyb přes uličku beze změny otáček.
+03   Dřevěné kolo s 80 zuby zabírá do pastorku s 20 zuby. Pastorek se otočí čtyřikrát na jednu otáčku kola a obrací směr otáčení. Má 77,1 ot/min.
+04   Svislý řemen prochází otvorem v podlaze. Trojnásobným zrychlením se hlavní hřídel mlýnice dostane na 231,4 ot/min.
+05   Řemeny od hlavní hřídele pohánějí obě válcové stolice. Povrchy válců se uprostřed pohybují dolů a vtahují zrno do mezery. Rozdílná obvodová rychlost přidává ke stlačení i smyk.
+06   Na každé stolici přenáší menší kolo s 20 zuby pohyb na větší s 50 zuby. Rychlý válec má 321,4 ot/min, pomalý 128,6 ot/min. Od pomalého válce běží řemen k dávkovacímu válečku s 32,1 ot/min.
+07   V patře je reforma neboli čistička krupice. Šest lopatek ventilátoru se otáčí uvnitř pevného krytu. Hřídel má 347,1 ot/min. Řemen pohání výstředník s 231,4 ot/min. Čep ve svislé drážce pohybuje síty v rozsahu 38 mm.
+08   Dlouhý řemen spojuje hřídel ventilátoru s půdní předlohou. Ta má 115,7 ot/min a nahoře se pohon větví.
+09   Na jedné straně předlohy je horní buben kapsového výtahu. Každá z 32 kapes vystoupá vzhůru, obrátí se nad bubnem a vrátí se ke spodnímu bubnu. Cesta jedné kapsy trvá 7 sekund.
+10   Druhá větev vede na podélnou hřídel s 64,3 ot/min. Z ní dostává pohon hranolový vysévač s 25,7 ot/min. Pod třemi poli síta jsou tři výsypky.
+
+DOPRAVA MELIVA A MOUKY
+
+Klávesou F otevřete samostatnou trasu Od zrna k mouce. Obě stolice pracují vedle sebe. Šrot z nich padá po skluzech do společného žlabu. Spodní buben výtahu pohání řemenem šnek se dvěma opačnými závity. Při 115,7 ot/min přivádí obě části proudu k patě výtahu.
+
+V podkroví se kapsy obracejí a vysypávají šrot do žlabu nad hranolovým vysévačem. První dvě pole propouštějí jemnou mouku. Tu sbírá druhý šnek, zavěšený pod stropem patra. Řemen od vysévače ho pohání rychlostí 77,1 ot/min. Na konci žlabu se mouka rozděluje do dvou svodů. Pod třetím polem síta vede samostatný skluz pro hrubší podíl.
+
+V průvodci Mletí můžete klávesou L přejít k plnicím hrdlům. V jednom 28sekundovém cyklu pomocník zaváže dva plné pytle a po jednom je přenese na váhu. Po ustálení ručičky je mlynář odebírá. Ukázkových 25 kg určuje výchylku ručičky, hmotnost se nepočítá z objemu zobrazených částic. Zpomalení a zastavení pohonu se v prohlídce vztahuje i na práci obsluhy.
+
+Sledujte ruce a kolena při přebírání pytle z váhy. Mlynář se zapře, jednou rukou podebere náklad a druhou si ho přitáhne k tělu. Při chůzi se v rytmu kroků pohupuje i pytel. Při dosednutí na váhu uslyšíte krátké kovové doznívání, na vozíku tlumený úder do dřeva. Zvuk zapnete klávesou M.
+
+SAMOSTATNÁ PILNICE
+
+11   Kolo o průměru 3,65 m má vlastní přívod vody. Přes soukolí se 72 a 18 zuby roztáčí pastorek na 25,7 ot/min.
+12   Řemenice zvýší otáčky v poměru 5 ku 1. Dvě ojnice o délce 2,011 m přenášejí pohyb kliky na pilový rám. Poloměr kliky je 199 mm a celkový zdvih rámu je 398 mm. Za minutu proběhne přibližně 129 celých cyklů.
+13   Řemen sníží otáčky klikové hřídele na čtvrtinu. Dvojice kol s 18 a 90 zuby je dále sníží na pětinu a obrátí směr. Podávací válec se otočí jednou za 20 cyklů pily.
+
+PODKLADY A MEZE
+
+Rozměry obou vybraných vodních kol vycházejí z přepisu výměru z roku 1891. Vybavení odpovídá i mladším dokladům. Uspořádání a parametry všech převodů jsem navrhl pro názornou rekonstrukci. Na některých místech zůstávají mechanismy odkryté, aby bylo vidět dovnitř. Ruční ovladače u stolic, půdní vrátek a odložené řemenice na dvoře se při mletí samy neotáčejí.
+
+Model předpokládá přenos bez prokluzu. Předvádí pohyb součástí, směr vody a sypání meliva. Neurčuje výkon ani pevnost součástí, nesleduje jednotlivá zrna mezi stroji a nesimuluje řezání dřeva. Na pozdější přestavbu s turbínou se tato ukázka nevztahuje.
+
+Historické zdroje, fotografie a podrobnosti o jednotlivých odhadech jsou v souboru Prameny.txt.
+https://www.vodnimlyny.cz/mlyny/objekty/detail/5922-mlyn-u-vlku-zavrssky#tab-technology
