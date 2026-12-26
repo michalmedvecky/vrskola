@@ -6,7 +6,7 @@ let file=fs.readFileSync('dist/Stary-mlyn.glb'),index=fs.readFileSync('dist/inde
 const result=await validator.validateBytes(file)
 const d=JSON.parse(index.match(/<script id="data" type="application\/json">(.*?)<\/script>/s)[1])
 assert(file.equals(gunzipSync(Buffer.from(d.model,'base64'))))
-assert.equal(d.photos.length,30)
+assert.equal(d.photos.length,42)
 for(const [i,photo] of [...d.photos,d.painting].entries()){
  const bytes=Buffer.from(photo.split(',')[1],'base64')
  assert.equal(bytes.readUInt16BE(0),0xffd8)
@@ -16,5 +16,5 @@ for(const [i,photo] of [...d.photos,d.painting].entries()){
  assert(!/\xff[\xe0-\xef\xfe]/.test(bytes.toString('latin1')),'JPEG metadata in image '+(i+1))
  assert(!bytes.includes(Buffer.from('Exif\0\0'))&&!bytes.includes(Buffer.from('http://ns.adobe.com/xap/')))
 }
-console.log('30 photos and painting, identical embedded GLB. Errors / warnings:',result.issues.numErrors,result.issues.numWarnings)
+console.log('42 photos and painting, identical embedded GLB. Errors / warnings:',result.issues.numErrors,result.issues.numWarnings)
 assert.equal(result.issues.numErrors+result.issues.numWarnings,0)

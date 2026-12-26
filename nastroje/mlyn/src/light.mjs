@@ -82,7 +82,7 @@ const illumination=`
  float exterior=1.-indoors;
  float veil=1.-exp(-dist*.0103*exterior*(.62+morning*.96)*exp(-max(0.,millP.y)*.129));
  vec3 mistColor=mix(mix(vec3(.42,.52,.61),vec3(.754,.604,.426),morning),vec3(.086,.12,.199),dusk);
- outgoingLight=mix(outgoingLight,mistColor,veil*.296);
+ outgoingLight=mix(outgoingLight,mistColor,veil*mix(.296,.104,smoothstep(8.,37.,cameraPosition.y)));
  if(indoors>.01){
   vec3 equipment=millP-vec3(-1.96,-1.89,-3.56);
   float workLight=exp(-dot(equipment,equipment)*.266);
@@ -96,11 +96,52 @@ const grade=`
  outgoingLight=outgoingLight*(1.015+outgoingLight*.38)/(1.+outgoingLight*.64+outgoingLight*outgoingLight*.352);
  outgoingLight+=vec3(.002,.0028,.004)*(1.+.5*dusk);
 `
+// The mill's high-resolution shadow map covers just the yard. Project crowns
+// of the wider valley onto the ground for each sun direction, once on load.
+function canopyShadows(root){
+ const side=1024,mask=new Uint8Array(side*side*4)
+ root.traverse(o=>{
+  if(!o.isMesh||o.material.map?.name!=='crown')return
+  const p=o.geometry.attributes.position
+  for(let i=0;i+3<p.count;i+=4){
+   const x=(p.getX(i)+p.getX(i+1)+p.getX(i+2)+p.getX(i+3))*.25
+   const z=(p.getZ(i)+p.getZ(i+1)+p.getZ(i+2)+p.getZ(i+3))*.25
+   const r=Math.min(10,Math.hypot(p.getX(i)-p.getX(i+1),p.getZ(i)-p.getZ(i+1))*.77)
+   if(r<.4||Math.max(Math.abs(x),Math.abs(z))<22)continue
+   for(let j=0;j<2;j++){
+    const [sx,,sz]=sunlight[j],k=j===0?4.7:2.81
+    const a=1.5*(x+160-sx*r*k),b=1.5*(z+175-sz*r*k)
+    for(let v=Math.max(0,Math.floor(b-r));v<Math.min(side,b+r);v++)
+     for(let u=Math.max(0,Math.floor(a-r));u<Math.min(side,a+r);u++){
+      const d=((u-a)**2+(v-b)**2)/(r*r)
+      if(d<1){
+       const h=(u+v*side)*4+j
+       mask[h]=Math.min(255,mask[h]+155*(1-d))
+      }
+     }
+   }
+  }
+ })
+ const tex=new T.DataTexture(mask,side,side)
+ tex.magFilter=T.LinearFilter;tex.minFilter=T.LinearMipMapLinearFilter
+ tex.generateMipmaps=true;tex.needsUpdate=true
+ return tex
+}
 function alter(m,kind,shared,coarse){
  const original=m.onBeforeCompile,key=m.customProgramCacheKey()
  const leaf=['twig','crown','woods'].includes(kind)
  const extra=kind==='meadow'?`
    vec2 land=millP.xz;
+   vec2 uvShade=(land+vec2(160.,175.))*1.5/1024.;
+   vec2 shade=texture2D(grove,uvShade).rg;
+   float shadow=mix(shade.g,shade.r,morning)*(1.-dusk);
+   float valley=smoothstep(42.,100.,length(land));
+   vec2 crop=land*mat2(.909,-.416,.416,.909);
+   float rows=sin(crop.x*2.9+.3*sin(crop.y*.123));
+   float lane=abs(fract(crop.x/19.)-.5);
+   float vines=smoothstep(.03,.07,lane)-smoothstep(.087,.117,lane);
+   outgoingLight*=mix(vec3(1.),vec3(.923,1.08,.94)*(.983+.047*rows-.196*vines),valley);
+   outgoingLight*=1.-shadow*.64*smoothstep(.01,.08,min(min(uvShade.x,uvShade.y),min(1.-uvShade.x,1.-uvShade.y)));
    float trackEdge=3.;
    for(int ti=0;ti<7;ti++){
     vec4 route[7]=vec4[7](vec4(10.73,5.9,11.25,10.97),vec4(11.25,10.97,9.12,17.4),vec4(9.12,17.4,1.35,22.64),vec4(1.35,22.64,-2.14,32.),vec4(-4.42,5.94,-4.38,10.35),vec4(-4.38,10.35,1.35,22.64),vec4(-15.,8.15,-4.38,10.35));
@@ -123,6 +164,16 @@ function alter(m,kind,shared,coarse){
  m.customProgramCacheKey=()=>key+'-mill-light-'+kind
  m.onBeforeCompile=(s,r)=>{
   original.call(m,s,r)
+  if(kind==='meadow'){
+   s.fragmentShader='uniform sampler2D grove;\n'+s.fragmentShader.replace('vec4 swatch=texture2D(map,vMapUv);',`
+    vec2 uv=joinery.xz;
+    float blend=smoothstep(23.,77.,length(uv));
+    vec4 swatch=texture2D(map,vMapUv);
+    vec2 turn=mat2(.85,.527,-.527,.85)*uv;
+    vec4 field=texture2D(map,turn*.073)*.46+texture2D(map,uv*.159+sin(turn*.032))*.28+texture2D(map,turn*.0223)*.26;
+    swatch=mix(swatch,field,blend);
+   `)
+  }
   Object.assign(s.uniforms,shared)
   s.vertexShader='varying vec3 millP; uniform float airTime;\n'+s.vertexShader.replace('#include <project_vertex>',`
    ${leaf&&kind!=='woods'?`
@@ -141,7 +192,7 @@ export function illuminate(scene,root,hemi,sun,source,renderer,packed,hydro,halo
  tex.format=T.RGBAFormat;tex.type=T.UnsignedByteType
  tex.minFilter=tex.magFilter=T.LinearFilter;tex.needsUpdate=true
  const coarse=matchMedia('(pointer:coarse)').matches||!!navigator.xr&&/Quest/.test(navigator.userAgent)
- const shared={lightDir:{value:source},transfer:{value:tex},morning:{value:1},dusk:{value:0},waterTime:hydro.time,shaftTime:{value:0},airTime:{value:0}}
+ const shared={grove:{value:canopyShadows(root)},lightDir:{value:source},transfer:{value:tex},morning:{value:1},dusk:{value:0},waterTime:hydro.time,shaftTime:{value:0},airTime:{value:0}}
  const seen=new Set()
  scene.traverse(o=>{
   const m=o.material

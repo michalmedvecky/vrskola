@@ -294,6 +294,22 @@ spec:
                   name: vrskola-mlyn-58
               - configMap:
                   name: vrskola-mlyn-59
+              - configMap:
+                  name: vrskola-mlyn-60
+              - configMap:
+                  name: vrskola-mlyn-61
+              - configMap:
+                  name: vrskola-mlyn-62
+              - configMap:
+                  name: vrskola-mlyn-63
+              - configMap:
+                  name: vrskola-mlyn-64
+              - configMap:
+                  name: vrskola-mlyn-65
+              - configMap:
+                  name: vrskola-mlyn-66
+              - configMap:
+                  name: vrskola-mlyn-67
               # <<< mlyn
         - name: web
           configMap:

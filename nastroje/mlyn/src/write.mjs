@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import {valley} from './valley.mjs'
 import {motions,animateGLB} from './motion.mjs'
 import {lamps} from './interiors.mjs';
 import {execFileSync} from 'node:child_process';
@@ -26,6 +27,10 @@ export function write(groups){
   fs.writeFileSync('build/cache',hash)
  }
  const light=fs.readFileSync('build/light')
+ // Far terrain carries its own canopy shading. Keep it out of the mill's AO bake.
+ for(const g of valley()){
+  nv+=g.pos.length/3;nf+=g.idx.length/3;groups.push(g)
+ }
  let json={asset:{version:'2.0',generator:'Závršský mlýn · historická interpretace dle malby, NPÚ 1960 a map ČÚZK',copyright:'Geodata ČÚZK, 2026 · CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/ · upraveno pro 3D',extras:{crs:'EPSG:5514',localOrigin:[-683144.685514,-1109110.833729],localX:[0.68813268,-0.72558488],localZ:[-0.72558488,-0.68813268],groundLevel:482.7}},scene:0,scenes:[{name:'Starý mlýn',nodes:[]}],nodes:[],meshes:[],materials:[],images:[],textures:[],samplers:[{wrapS:10497,wrapT:10497,magFilter:9729,minFilter:9987}],accessors:[],bufferViews:[],buffers:[]}
  let binary=[],bytes=0
  function append(data,target){
@@ -51,7 +56,7 @@ export function write(groups){
   }
   let col=new Uint8Array(g.col.length/3*4)
   for(let i=0;i<g.col.length/3;i++,vi+=12){
-   let occ=light.readFloatLE(vi),sky=light.readFloatLE(vi+4),y=light.readFloatLE(vi+8)
+   let occ=g.outdoor?1:light.readFloatLE(vi),sky=g.outdoor?.24:light.readFloatLE(vi+4),y=g.outdoor?0:light.readFloatLE(vi+8)
    let lum=g.tex==='pane'||g.tex==='crown'?1:Math.pow(occ,1.43)*(.52+Math.min(.63,sky*1.93)+.062*y)
    // Static pools of lamplight, also visible in the standalone GLB.
    const k=i*3, X=g.pos[k],Y=g.pos[k+1],Z=g.pos[k+2]

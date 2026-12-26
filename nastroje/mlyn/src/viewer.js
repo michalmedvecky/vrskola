@@ -1,5 +1,6 @@
+import {aerial,flyer,clearance,circuit,duration} from './flight.mjs'
 import {barn,fromBarn} from './barn-site.mjs'
-import {site,metric,vertical,sawPlan,channel,shed} from './ground.mjs'
+import {site,metric,vertical,sawPlan,channel,shed,lake} from './ground.mjs'
 import {hydraulicScene} from './hydro.js'
 import {seasons} from './nature.mjs'
 import {illuminate} from './light.mjs'
@@ -18,6 +19,7 @@ import {period} from './motion.mjs'
 import {views,nav,identify,level,stairs} from './walk.mjs'
 const $=id=>document.getElementById(id);
 const icon={
+ flight:'<path d="M3 11 21 3l-7 18-3-7-8-3Zm8 3L21 3"/>',
  ear:'<path d="M4 21l13-14M7 17c-4-.4-5-3-4-7 3 1 5 3 4 7zm4-4c-4-.4-5-3-4-7 3 1 5 3 4 7zm4-4c-4-.4-5-3-4-7 3 1 5 3 4 7zm2-2c-.4-3 1-5 5-6-.2 4-2 6-5 6zM7 17c.7 4 3.3 5 7 4-1-3-3-5-7-4zm4-4c.7 4 3.3 5 7 4-1-3-3-5-7-4zm4-4c.7 4 3.3 5 7 4-1-3-3-5-7-4z"/>',
  gears:'<circle cx="12" cy="12" r="3.3"/><path d="M10 2h4l.5 2.5 2 .9 2.2-1.3 2.2 2.8-1.6 2 .6 2.1 2.1.9-.5 3.6-2.7.2-1.3 1.8.7 2.5-3.3 1.6-1.5-2-2.5.1-1.4 2-3.4-1.5.6-2.6-1.5-1.9-2.6-.1L2 12l2.2-1 .5-2.2-1.5-2 2.2-2.7 2.1 1.3 2.1-1z"/>',
  speaker:'<path d="M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8M19 5q7 7 0 14"/>',
@@ -44,7 +46,8 @@ const data=$('data').mill||JSON.parse($('data').textContent);$('data').remove()
 if(data.sheet)$('sheet').href=URL.createObjectURL(new Blob([data.sheet],{type:'text/html;charset=utf-8'}))
 const {walk,move}=nav(data.blocks,data.trees)
 const photoNames=['Krov a podlaha půdy','Otvor ve střeše','Válcová stolice','Násypky a pohony','Dřevěné příčky v patře','Chodba s modrou plachtou','Modrý pokoj','Bílý pokoj','Průchod do modrého pokoje','Sklad dřeva','Mlýn mezi stromy','Štít s odhalenými cihlami','Nároží a spodní vstup','Spodní síň','Cihlový oblouk','Trámový strop mlýnice','Pohled do mlýnice','Průčelí mlýna','Zařízení mlýnice',
- 'Střechy hospodářského dvora','Stodola mezi stromy','Letopočet 1926 v krytině','Pohled přes stromy ke mlýnu','Stodola ze dvora','Vrata a otvor do seníku','Cihlový pilíř a prkenná vrata','Hospodářský dvůr směrem ke stodole','Klenutý vstup pod mlýnicí','Příjezd mezi poli','Štít, seno a uložené dřevo']
+ 'Střechy hospodářského dvora','Stodola mezi stromy','Letopočet 1926 v krytině','Pohled přes stromy ke mlýnu','Stodola ze dvora','Vrata a otvor do seníku','Cihlový pilíř a prkenná vrata','Hospodářský dvůr směrem ke stodole','Klenutý vstup pod mlýnicí','Příjezd mezi poli','Štít, seno a uložené dřevo',
+ 'Závršský rybník z výšky','Hráz a břeh u mlýna','Jarní koruny stromů','Od hráze k přítoku','Lávka u hráze','Vítr na hladině','Louka u přítoku','Březový háj','Cesta mezi poli','Od mlýna přes rybník','Pod střechou přístavku','Střechy mlýna a dvora']
 let selected=0,photo=1,yaw=0,pitch=0,cam,rig,scene,renderer,session,shadowSun,last=0,ready=false,needsRender=true
 let pos={x:0,y:0,z:0},keys=new Set(),padX=0,padY=0
 const canvas=$('scene'),ctx=$('map').getContext('2d')
@@ -52,8 +55,90 @@ const num=n=>String(n).padStart(2,'0'),clamp=(n,x,y)=>Math.max(x,Math.min(y,n))
 const sound=acoustics(data.sounds,$('sound'),$('volume'),svg)
 const sceneParts={}
 let nature,lighting,hour=0,airTime=0
+let flight,home=null,airView=0,liftKey=0,tourTime=null
+const interior=[]
+function stopCircuit(){
+ if(tourTime===null)return
+ tourTime=null
+ $('orbit').setAttribute('aria-pressed','false')
+ $('orbit').innerHTML=svg('play')+'Přelet'
+ $('place').innerHTML='Volný let'+svg('down')
+}
+$('orbit').onclick=()=>{
+ if(!home||session)return
+ if(tourTime!==null){stopCircuit();return}
+ fly(0);tourTime=0
+ $('orbit').setAttribute('aria-pressed','true')
+ $('orbit').innerHTML=svg('pause')+'Zastavit'
+ $('place').innerHTML='Vyhlídkový let'+svg('down')
+}
+function atmosphere(){
+ if(!scene)return
+ const near=home?.29:.045
+ if(cam&&cam.near!==near){cam.near=near;cam.updateProjectionMatrix()}
+ scene.fog.density=home?[.00145,.00128,.00222][hour]:[.0088,.007,.013][hour]
+}
+function groundMode(){
+ if(!home)return
+ stopCircuit()
+ for(const o of interior)o.visible=true
+ const prev=home;home=null;flight.stop()
+ document.body.classList.remove('flying')
+ const button=$('flight')
+ button.setAttribute('aria-pressed','false')
+ button.querySelector('span').textContent='Vzlétnout'
+ button.setAttribute('aria-label','Volný let');button.title='Volný let (R)'
+ keys.clear();liftKey=padX=padY=0
+ ;({pos,yaw,pitch}=prev)
+ label(prev.selected);xrRecenter=needsRender=true
+ atmosphere()
+}
+function fly(n){
+ if(!ready)return
+ if(lesson.active)lesson.end()
+ endTour()
+ stopCircuit()
+ if(!home)home={pos:{...pos},yaw,pitch,selected}
+ for(const o of interior)o.visible=false
+ study(false)
+ airView=(n+aerial.length)%aerial.length
+ ;({pos,yaw,pitch}=flight.place(airView))
+ document.body.classList.add('flying')
+ const button=$('flight')
+ button.setAttribute('aria-pressed','true');button.querySelector('span').textContent='Zpět na zem'
+ button.title='Zpět na zem (R)';button.setAttribute('aria-label','Zpět na zem')
+ $('place').innerHTML='Volný let'+svg('down');$('where').textContent=aerial[airView][0]
+ $('ordinal').innerHTML=num(airView+1)+' <span> / '+num(aerial.length)+'</span>'
+ keys.clear();liftKey=padX=padY=0
+ atmosphere();xrRecenter=needsRender=true
+ if(session)xrTitles.enter()
+}
+const toggleFlight=()=>home?groundMode():fly(0)
+$('flight').onclick=toggleFlight
+aerial.forEach(([name],i)=>{
+ const b=document.createElement('button')
+ b.textContent=name;b.onclick=()=>{$('routes').close();fly(i)}
+ $('flightMenu').appendChild(b)
+})
+for(const [id,direction] of [['climb',1],['sink',-1]]){
+ const b=$(id)
+ b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);liftKey=direction}
+ b.onlostpointercapture=()=>{if(liftKey===direction)liftKey=0}
+}
+function cruise(dt,angle,side,forward,rise,fast){
+ if(side||forward||rise||session)stopCircuit()
+ if(tourTime!==null){
+  tourTime+=Math.min(.2,dt)
+  ;({pos,yaw,pitch}=circuit(tourTime))
+  pos.y=Math.max(pos.y,flight.floor(pos.x,pos.z))
+  if(tourTime>=duration)stopCircuit()
+ }else flight.step(pos,dt,angle,side,forward,rise,fast,!!session)
+ const text=Math.round(pos.y+1.62-lake)+' m'
+ if($('altitude').textContent!==text)$('altitude').textContent=text
+ needsRender=true
+}
 function setHour(i){
- hour=(i+3)%3;lighting?.set(hour)
+ hour=(i+3)%3;lighting?.set(hour);atmosphere()
  const b=$('daylight')
  b.innerHTML=svg(['dawn','sun','moon'][hour])+'<span>'+hours[hour]+'</span>'
  b.title=hours[hour]+' · Přepnout na '+hours[(hour+1)%3].toLowerCase()+' (T)'
@@ -66,6 +151,7 @@ let slow=0,stage=-1,auto=false,passed=0,trackBag=false
 let lessonFov=58,saved=null,lessonPhase
 const lesson=guide({$,svg,track:data.voice,vr:()=>!!session,duck:v=>sound.duck(v),
  start(){
+  groundMode()
   if(document.pointerLockElement)document.exitPointerLock()
   endTour();keys.clear();document.body.classList.remove('clean')
   saved={running,slow,hour};if(!running)toggleMotor()
@@ -131,7 +217,7 @@ for(let [i,{title}] of grainTour.entries()){
  b.onclick=()=>visitStage(i);$('grainSteps').append(b)
 }
 const toggleTour=()=>stage===-1?visitStage(0):endTour()
-const skip=d=>stage<0?goto(selected+d):visitStage(stage+d)
+const skip=d=>home?fly(airView+d):stage<0?goto(selected+d):visitStage(stage+d)
 $('milling').onclick=toggleTour
 function followBags(){if(!running)toggleMotor();visitStage(10,true)}
 $('staff').onclick=()=>{$('info').close();followBags()}
@@ -203,14 +289,17 @@ function study(archive){
  needsRender=true
 }
 function goto(i){
+ groundMode()
  if(lesson.active)lesson.end()
  endTour()
  i=(i+views.length)%views.length
  const [,,x,y,z,angle,tilt]=views[i];pos={x,y,z};yaw=angle;pitch=tilt;label(i);xrRecenter=true;needsRender=true
 }
 function map(){
- const w=500,h=244,out=selected>=8&&selected<17||selected>=22,l=level(pos.y),s=out?Math.min(4.33,176/Math.max(1,Math.abs(pos.z)),283/Math.max(1,Math.abs(pos.x))):14
- ctx.clearRect(0,0,w,h);ctx.save();ctx.translate(w/2-(out?pos.x*.46*s:0),h/2-(out?pos.z*.49*s:-22));ctx.scale(s,s)
+ const w=500,h=244,out=!!home||selected>=8&&selected<17||selected>=22,l=level(pos.y),s=home?Math.min(.91,220/(20+Math.abs(.565*(pos.x-106)+.825*(pos.z-135))),100/(15+Math.abs(.825*(pos.x-106)-.565*(pos.z-135)))):out?Math.min(4.33,176/Math.max(1,Math.abs(pos.z)),283/Math.max(1,Math.abs(pos.x))):14
+ ctx.clearRect(0,0,w,h);ctx.save()
+ if(home){ctx.translate(w*.5,h*.5);ctx.scale(s,s);ctx.rotate(-.97);ctx.translate(-106,-135)}
+ else{ctx.translate(w/2-(out?pos.x*.46*s:0),h/2-(out?pos.z*.49*s:-22));ctx.scale(s,s)}
  function draw(points,stroke,fill,width=1.6){
   ctx.beginPath();for(let [x,z] of points)ctx.lineTo(x,z)
   ctx.strokeStyle=stroke;ctx.lineWidth=width/s;if(fill){ctx.closePath();ctx.fillStyle=fill;ctx.fill()}ctx.stroke()
@@ -243,13 +332,13 @@ function map(){
 $('sitemap').onclick=()=>{$('sitepic').src=data.plan;show('siteplan')}
 const opened=()=>document.querySelector('dialog[open]')
 function show(id){
- if(document.pointerLockElement)document.exitPointerLock();keys.clear();padX=padY=0
+ if(document.pointerLockElement)document.exitPointerLock();keys.clear();padX=padY=liftKey=0;flight?.stop()
  $(id).showModal()
 }
 views.forEach(([place,l],i)=>{
  const b=document.createElement('button');b.className='route';b.innerHTML='<span>'+num(i+1)+'</span>'+place+'<small>'+l+'</small>';b.onclick=()=>{goto(i);$('routes').close()};$('routes').appendChild(b)
 })
-$('prev').onclick=()=>goto(selected-1);$('next').onclick=()=>goto(selected+1)
+$('prev').onclick=()=>skip(-1);$('next').onclick=()=>skip(1)
 $('help').onclick=()=>show('info');$('plan').onclick=$('place').onclick=()=>show('routes')
 $('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.()
 if(!document.fullscreenEnabled)$('full').style.display='none'
@@ -283,7 +372,21 @@ const matches={
  22:[2.63,24.92,22.45,-.127,-.691,-.04,36.87,552/311],
  24:[2.88,4.09,12.61,-.164,.209,-.064,79.7,4/3]
 }
+// Ground scenes use their station number (zero based). Air links include
+// a separate starting view, preserving the position for the return to ground.
 const pictureInfo={
+ 31:[13,'Všimněte si zúžení u přítoku a široké vodní plochy před hrází.',4],
+ 32:[13,'Stromořadí vyznačuje hráz. Mlýn leží pod ní, skrytý mezi korunami.',2],
+ 33:[10,'Z jarního porostu vystupují tmavší skupiny jehličnanů.',1],
+ 34:[13,'Zkuste nad vodou klesnout níž. Mezi břehy zůstává volný průlet.',3],
+ 35:[13,'U hráze vybíhá nad vodu krátká lávka. Její přesné rozměry a polohu jsme odhadli.',2],
+ 36:[13,'Vítr čeří hladinu a rozbíjí odraz protějších stromů.',3],
+ 37:[13,'U přítoku se souvislý porost rozestupuje a otevírá se louka.',5],
+ 38:[13,'Břízy na okraji luk mají světlé kmeny a řídké jarní koruny.',5],
+ 39:[14,'Polní cesta prochází krajinou mezi stromořadími. Vzdálená trasa je přibližná.',6],
+ 40:[13,'Mlýn je pod korunami před hrází. U vzdálenějšího břehu do rybníka přitéká voda.',0],
+ 41:[11,'Dřevěné trámy, latě pod krytinou a žlutá skříň. Umístění uvnitř hospodářského křídla je odhadnuté.'],
+ 42:[11,'Střechy kolem dvora pomáhají určit vzájemnou polohu budov.',1],
  20:[11,'Průběh střech ve dvoře je přibližný. Část napojení zakrývají stromy.'],
  21:[12,'Podlouhlá budova za dvorem leží na stavební parcele 192. Její obrys měří přibližně 15,5 × 8,9 metru.'],
  22:[12,'Posuňte předěl přes střechu. Červené šablony čteme jako 1926. Střed vzoru vlevo zakrývají větve. Rok stavby stodoly z tohoto nápisu určit nelze.'],
@@ -305,7 +408,7 @@ function matchPhoto(active){
  const [u,h,v,a,b,r,f,aspect]=matches[photo], [x,z]=fromBarn(u,v)
  frame.style.setProperty('--ratio',aspect)
  divider.value=50;frame.style.setProperty('--edge','50%')
- const camera=new T.PerspectiveCamera(f,aspect,.075,510)
+ const camera=new T.PerspectiveCamera(f,aspect,.075,1190)
  camera.position.set(x,h,z)
  camera.rotation.set(b,barn.angle-a,r,'YXZ')
  const sheet=$('reconstruction'),w=sheet.width=1248,hp=sheet.height=Math.round(w/aspect)
@@ -320,12 +423,17 @@ function matchPhoto(active){
  }finally{
   renderer.setRenderTarget(prior);target.dispose()
   if(hour!==1)lighting.set(hour)
+  atmosphere()
   needsRender=true
  }
 }
 $('divide').oninput=e=>$('frame').style.setProperty('--edge',e.target.value+'%')
 $('match').onclick=()=>matchPhoto(!$('frame').classList.contains('split'))
-$('visitPhoto').onclick=()=>{$('gallery').close();goto(pictureInfo[photo][0])}
+$('visitPhoto').onclick=()=>{
+ const [station,,air]=pictureInfo[photo]
+ $('gallery').close()
+ if(air===undefined)goto(station);else fly(air)
+}
 $('roofThumb').src=data.photos[21]
 $('barnCompare').onclick=()=>{$('routes').close();openPhotos(22,true)}
 function ref(i,compare=false){
@@ -336,7 +444,7 @@ function ref(i,compare=false){
  $('match').hidden=!matches[photo]
  if(detail){
   $('photoNote').textContent=detail[1]
-  $('visitPhoto').textContent=views[detail[0]][0]+' ve 3D →'
+  $('visitPhoto').textContent=detail[2]===undefined?views[detail[0]][0]+' ve 3D →':'Letět · '+aerial[detail[2]][0]+' →'
  }
  matchPhoto(compare&&!!matches[photo])
  Array.from($('thumbs').children).forEach((b,j)=>b.classList.toggle('active',j===photo-1))
@@ -348,10 +456,10 @@ function openPhotos(number,compare=false){
  })
  show('gallery');ref(number,compare)
 }
-$('photos').onclick=()=>openPhotos(views[selected][7][0])
+$('photos').onclick=()=>openPhotos(home?aerial[airView][7]:views[selected][7][0])
 $('back').onclick=()=>ref(photo-1);$('forth').onclick=()=>ref(photo+1)
 let drag=null,stick=null
-function look(dx,dy,scale){trackBag=false;lesson.release();yaw+=dx*scale;pitch=clamp(pitch-dy*scale,-1.47,1.47);needsRender=true}
+function look(dx,dy,scale){if(dx||dy)stopCircuit();trackBag=false;lesson.release();yaw+=dx*scale;pitch=clamp(pitch-dy*scale,-1.47,1.47);needsRender=true}
 canvas.onpointerdown=e=>{
  if(document.pointerLockElement||drag||session)return;
  drag=[e.pointerId,e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId)
@@ -371,7 +479,7 @@ function pad(e){
 $('pad').onpointerdown=e=>{stick=e.pointerId;$('pad').setPointerCapture(e.pointerId);pad(e)}
 $('pad').onpointermove=pad
 $('pad').onlostpointercapture=()=>{stick=null;padX=padY=0;$('pad').firstElementChild.style.transform=''}
-window.addEventListener('blur',()=>{keys.clear();drag=null;padX=padY=0})
+window.addEventListener('blur',()=>{keys.clear();drag=null;padX=padY=liftKey=0;flight?.stop()})
 document.addEventListener('keydown',e=>{
  if(e.ctrlKey||e.metaKey||e.altKey||session)return
  if(opened()){
@@ -386,6 +494,8 @@ document.addEventListener('keydown',e=>{
   if(e.code==='KeyH')return
   lesson.end()
  }
+ if(!e.repeat&&e.code==='KeyR'){toggleFlight();return}
+ if(home&&e.code==='Escape'){groundMode();document.body.classList.remove('clean');return}
  if(!e.repeat&&e.code==='KeyV'&&ready){lesson.go(0);return}
  if(stage>=0&&['ArrowRight','ArrowLeft'].includes(e.code)){
   e.preventDefault();if(!e.repeat)skip(e.code==='ArrowRight'?1:-1);return
@@ -447,16 +557,19 @@ async function setup(){
  renderer.xr.enabled=true;renderer.xr.setReferenceSpaceType('local-floor')
  renderer.xr.setFramebufferScaleFactor(.9)
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false
- rig=new T.Group();scene.add(rig);cam=new T.PerspectiveCamera(68,1,.045,510);rig.add(cam);resize();window.addEventListener('resize',resize)
+ rig=new T.Group();scene.add(rig);cam=new T.PerspectiveCamera(68,1,.045,1190);rig.add(cam);resize();window.addEventListener('resize',resize)
  const bytes=data.model instanceof Uint8Array?data.model:Uint8Array.from(atob(data.model),v=>v.charCodeAt(0));data.model=null
  const raw=gunzipSync(bytes)
  const gltf=await new GLTFLoader().parseAsync(raw.buffer,'')
  const root=gltf.scene
+ flight=flyer(clearance(root))
  mixer=new T.AnimationMixer(root)
  mixer.clipAction(gltf.animations[0]).play()
  hydro=hydraulicScene(scene,data.belts)
  sceneParts.root=root;sceneParts.mixer=mixer;sceneParts.hydro=hydro
  root.traverse(o=>{
+  // The cutaway and indoor machinery are occluded by the roof during flight.
+  if(/^(Trámové stropy|Místnosti|Světnice a kuchyň|Podkroví|Transmise|Váha a obilí|Reforma|Kapsový výtah|Stolice I|Mlynářova kancelář|Zařízení a sklad|Truhlářská dílna|Hlavní soukolí)/.test(o.userData.name||o.name))interior.push(o)
   if(o.userData.name==='Vantroky · hradítko')hydro.setGate(o)
   if(o.userData.name==='Vantroky · ruční kolo')hydro.setHandwheel(o)
   if(/^(Strom z obrazu|Vantroky|Řemenice a kameny)/.test(o.userData.name||o.name))paintedDetails.push(o)
@@ -507,7 +620,7 @@ async function setup(){
    const halo=new T.Sprite(glowMat);{let [a,b]=metric(x,z);halo.position.set(a,vertical(y),b)};halo.scale.set(3.21,3.7,1);windowFx.add(halo)
  }
  lighting=illuminate(scene,root,skyLight,shadowSun,source,renderer,data.radiance,hydro,haloMat,glowMat);data.radiance=null;setHour(hour)
- const sky=new T.Mesh(new T.SphereGeometry(461,40,18),new T.ShaderMaterial({
+ const sky=new T.Mesh(new T.SphereGeometry(1130,40,18),new T.ShaderMaterial({
   uniforms:{sun:{value:source},...lighting.shared},side:T.BackSide,depthWrite:false,
   vertexShader:'varying vec3 dir; void main(){dir=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
   fragmentShader:`varying vec3 dir; uniform vec3 sun;uniform float morning,dusk,airTime;
@@ -526,6 +639,7 @@ async function setup(){
   c+=mix(vec3(1.,.66,.25),vec3(.84,.9,1.),dusk)*(1.-smoothstep(.008,.009,length(v-sun)));
   vec2 cell=v.xz*430./(h+.82);float star=hash2(floor(cell));
   c+=vec3(.74,.867,1.)*dusk*smoothstep(.087,.38,h)*step(.996,star)*(1.-smoothstep(.0,.26,length(fract(cell)-.5)));
+  c=mix(c,mix(mix(vec3(.57,.674,.744),vec3(.861,.703,.537),morning),vec3(.068,.102,.193),dusk),1.-smoothstep(-.12,.071,v.y));
   gl_FragColor=vec4(c,1.);
   #include <colorspace_fragment>
   }`
@@ -533,7 +647,14 @@ async function setup(){
  sky.onBeforeRender=(renderer,scene,camera)=>{sky.position.setFromMatrixPosition(camera.matrixWorld);sky.updateMatrixWorld()};sky.frustumCulled=false;scene.add(sky)
  nature=seasons(scene,root,renderer,lighting.shared)
  setupXR()
- goto(21);ready=true;renderer.setAnimationLoop(frame)
+ goto(21);ready=true
+ const fromLink=()=>{
+  if(session||opened())return
+  if(location.hash==='#let')fly(0)
+  if(location.hash==='#rybnik')fly(3)
+ }
+ fromLink();window.addEventListener('hashchange',fromLink)
+ renderer.setAnimationLoop(frame)
 }
 function frame(t,xrFrame){
  const elapsed=last?(t-last)*.001:.016
@@ -556,7 +677,8 @@ function frame(t,xrFrame){
  if(session)return
  if(!opened()){
   const down=k=>keys.has(k)?1:0
-  stride(padX+down('KeyD')-down('KeyA')+down('ArrowRight')-down('ArrowLeft'),padY+down('KeyW')-down('KeyS')+down('ArrowUp')-down('ArrowDown'),yaw,dt*paces[pace][down('ShiftLeft')||down('ShiftRight')?1:0])
+  if(home)cruise(tourTime!==null?motorDt:dt,yaw,padX+down('KeyD')-down('KeyA')+down('ArrowRight')-down('ArrowLeft'),padY+down('KeyW')-down('KeyS')+down('ArrowUp')-down('ArrowDown'),liftKey+down('KeyE')-down('KeyQ'),down('ShiftLeft')||down('ShiftRight'))
+  else stride(padX+down('KeyD')-down('KeyA')+down('ArrowRight')-down('ArrowLeft'),padY+down('KeyW')-down('KeyS')+down('ArrowUp')-down('ArrowDown'),yaw,dt*paces[pace][down('ShiftLeft')||down('ShiftRight')?1:0])
  }
  // Follow each carrier on the automatic walk. A drag gives control back.
  if(trackBag&&stage===13){
@@ -570,14 +692,14 @@ function frame(t,xrFrame){
  sound.update(pos,yaw,pitch,1.62,speed,flow,clock)
  if(!needsRender)return
  grainFlow.update(clock,speed,pos)
- const wide=i=>clamp(1-Math.hypot(pos.x-views[i][2],pos.z-views[i][4])/10,0,1);const angle=lesson.active?lessonFov:stage>=0?(cam.aspect>=1?grainTour[stage].fov:Math.min(99,grainTour[stage].fov*(stage===10?1.83:stage===11?1.75:stage===12?1.86:stage===14?1.67:1.55))):cam.aspect<1?(selected===21?92:79):68-15*wide(12)-18*wide(8)-12*wide(14);if(cam.fov!==angle){cam.fov=angle;cam.updateProjectionMatrix()}
+ const wide=i=>clamp(1-Math.hypot(pos.x-views[i][2],pos.z-views[i][4])/10,0,1);const angle=home?(cam.aspect<1?86:66):lesson.active?lessonFov:stage>=0?(cam.aspect>=1?grainTour[stage].fov:Math.min(99,grainTour[stage].fov*(stage===10?1.83:stage===11?1.75:stage===12?1.86:stage===14?1.67:1.55))):cam.aspect<1?(selected===21?92:79):68-15*wide(12)-18*wide(8)-12*wide(14);if(cam.fov!==angle){cam.fov=angle;cam.updateProjectionMatrix()}
  rig.position.set(pos.x,pos.y,pos.z);rig.rotation.y=-yaw;cam.rotation.set(pitch,0,0);cam.position.set(0,1.62,0)
- windowFx.visible=Math.abs(pos.x)<12.1&&Math.abs(pos.z)<5.35
+ windowFx.visible=!home&&Math.abs(pos.x)<12.1&&Math.abs(pos.z)<5.35
  nature?.(cam);renderer.render(scene,cam);map();needsRender=false
  $('loading').classList.add('done')
 }
 let xrRecenter=true,lastHead=null,turnLatch=false,nextLatch=false,prevLatch=false
-let xHeld=false,yHeld=false,hourHeld=false,talkHeld=false
+let airHeld=false,xHeld=false,yHeld=false,hourHeld=false,talkHeld=false
 const rays=[],pending=new Set()
 let xrTitles
 function setupXR(){
@@ -594,14 +716,16 @@ function setupXR(){
 function vrFrame(frame,dt){
  const ref=renderer.xr.getReferenceSpace(),pose=frame.getViewerPose(ref);if(!pose)return
  const m=pose.transform.matrix,headYaw=Math.atan2(-m[8],m[10])
- let turn=0,forward=0,side=0,a=false,b=false,x=false,y=false,hourButton=false,talkButton=false,subButton=false
+ let airButton=false,rise=0,turbo=false,turn=0,forward=0,side=0,a=false,b=false,x=false,y=false,hourButton=false,talkButton=false,subButton=false
  const dead=x=>Math.abs(x||0)>.16?x:0
  for(let input of session.inputSources){
   const g=input.gamepad;if(!g)continue;
   const j=g.axes.length>=4?2:0
-  if(input.handedness==='left'){hourButton=!!g.buttons[3]?.pressed;side=dead(g.axes[j]);forward=-dead(g.axes[j+1]);x=!!g.buttons[4]?.pressed;y=!!g.buttons[5]?.pressed}
-  else {subButton=!!g.buttons[3]?.pressed;talkButton=!!g.buttons[1]?.pressed;turn=dead(g.axes[j]);a=!!g.buttons[4]?.pressed;b=!!g.buttons[5]?.pressed}
+  if(input.handedness==='left'){airButton=!!g.buttons[1]?.pressed;turbo=!!g.buttons[0]?.pressed;hourButton=!!g.buttons[3]?.pressed;side=dead(g.axes[j]);forward=-dead(g.axes[j+1]);x=!!g.buttons[4]?.pressed;y=!!g.buttons[5]?.pressed}
+  else {rise=-dead(g.axes[j+1]);subButton=!!g.buttons[3]?.pressed;talkButton=!!g.buttons[1]?.pressed;turn=dead(g.axes[j]);a=!!g.buttons[4]?.pressed;b=!!g.buttons[5]?.pressed}
  }
+ if(airButton&&!airHeld)toggleFlight()
+ airHeld=airButton
  if(hourButton&&!hourHeld)setHour(hour+1)
  hourHeld=hourButton
  if(x&&!xHeld)sound.toggle()
@@ -617,14 +741,15 @@ function vrFrame(frame,dt){
  else if(a&&!nextLatch)skip(1);else if(b&&!prevLatch)skip(-1)
  nextLatch=a;prevLatch=b
  if(xrRecenter){yaw-=headYaw;xrRecenter=false;lastHead=null}
- if(lastHead){
+ if(lastHead&&!home){
   let dx=m[12]-lastHead[0],dz=m[14]-lastHead[1]
   if(Math.hypot(dx,dz)<.5)move(pos,dx*Math.cos(yaw)-dz*Math.sin(yaw),dx*Math.sin(yaw)+dz*Math.cos(yaw))
  }
  lastHead=[m[12],m[14]]
  if(Math.abs(turn)>.7&&!turnLatch){yaw+=Math.sign(turn)*Math.PI/6;turnLatch=true}
  if(Math.abs(turn)<.33)turnLatch=false
- stride(side,forward,yaw+headYaw,dt*paces[pace][2])
+ if(home)cruise(dt,yaw+headYaw,side,forward,rise,turbo)
+ else stride(side,forward,yaw+headYaw,dt*paces[pace][2])
  function align(){
   rig.rotation.y=-yaw;
   rig.position.set(pos.x-m[12]*Math.cos(yaw)+m[14]*Math.sin(yaw),pos.y,pos.z-m[12]*Math.sin(yaw)-m[14]*Math.cos(yaw));rig.updateMatrixWorld(true)
@@ -632,7 +757,7 @@ function vrFrame(frame,dt){
  align()
  rays.forEach(({ctrl,line,circle},i)=>{
   line.visible=circle.visible=false
-  if(!ctrl.visible)return
+  if(home||!ctrl.visible)return
   let dir=new T.Vector3(0,0,-1).transformDirection(ctrl.matrixWorld),p=new T.Vector3().setFromMatrixPosition(ctrl.matrixWorld)
   if(dir.y>-.11)return
   let dest={...pos}
@@ -649,14 +774,15 @@ function vrFrame(frame,dt){
  })
  sound.update(pos,yaw+headYaw,Math.asin(clamp(-m[9],-1,1)),m[13],speed,flow,clock)
  grainFlow.update(clock,speed,pos)
- xrTitles.update(m,lesson,subButton)
- pending.clear();windowFx.visible=Math.abs(pos.x)<12.1&&Math.abs(pos.z)<5.35;nature?.(cam);renderer.render(scene,cam)
+ xrTitles.update(m,lesson,subButton,home?aerial[airView][0]:null)
+ pending.clear();windowFx.visible=!home&&Math.abs(pos.x)<12.1&&Math.abs(pos.z)<5.35;nature?.(cam);renderer.render(scene,cam)
 }
 function endVR(){
  xrTitles.hide()
  session=null;if(lesson.active)lesson.end();lastHead=null;xrRecenter=true;keys.clear();pending.clear()
  for(let {line,circle} of rays)line.visible=circle.visible=false
- cam.scale.set(1,1,1);cam.near=.045;cam.far=510;resize();shadowSun.shadow.needsUpdate=true;renderer.shadowMap.needsUpdate=true
+ airHeld=false;groundMode()
+ cam.scale.set(1,1,1);cam.near=.045;cam.far=1190;resize();shadowSun.shadow.needsUpdate=true;renderer.shadowMap.needsUpdate=true
  label(identify(pos.x,pos.y,pos.z));needsRender=true
 }
 $('vr').onclick=async()=>{
@@ -668,7 +794,7 @@ $('vr').onclick=async()=>{
   const requested=navigator.xr.requestSession('immersive-vr',{requiredFeatures:['local-floor']})
   sound.enter()
   s=await requested
-  playTour(false);session=s;
+  stopCircuit();playTour(false);session=s;
   if(lesson.active)lesson.go(lesson.index)
   s.addEventListener('end',()=>queueMicrotask(endVR),{once:true});keys.clear()
   cam.position.set(0,0,0);cam.rotation.set(0,0,0)
