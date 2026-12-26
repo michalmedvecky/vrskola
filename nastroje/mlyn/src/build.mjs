@@ -4,7 +4,39 @@ const read=f=>fs.readFileSync(f,'utf8')
 const esbuild=process.env.ESBUILD||fs.existsSync('node_modules/.bin/esbuild')&&'node_modules/.bin/esbuild'||'../node_modules/@esbuild/darwin-arm64/bin/esbuild'
 execFileSync(esbuild,['src/viewer.js','--bundle','--minify','--target=es2020','--legal-comments=inline','--outfile=build/viewer.js'])
 const base64=file=>fs.readFileSync(file).toString('base64')
-const jpeg=name=>'data:image/jpeg;base64,'+base64('reference/'+name+'.jpg')
+// Publish only coding tables and image scans. Drop APP/COM segments (including
+// GPS, thumbnails, vendor tags, profiles) and anything after the JPEG end marker.
+// Keep the original file and compressed pixels unchanged.
+function jpeg(name){
+ const bytes=fs.readFileSync('reference/'+name+'.jpg')
+ if(bytes.readUInt16BE(0)!==0xffd8)throw Error('Missing JPEG header: '+name)
+ const parts=[bytes.subarray(0,2)]
+ let p=2
+ while(p<bytes.length){
+  if(bytes[p]!==0xff)throw Error('Bad JPEG marker: '+name)
+  while(bytes[p+1]===0xff)p++
+  const marker=bytes[p+1]
+  if(marker===0xd9){
+   parts.push(bytes.subarray(p,p+2))
+   return 'data:image/jpeg;base64,'+Buffer.concat(parts).toString('base64')
+  }
+  const size=bytes.readUInt16BE(p+2)
+  if(size<2||p+2+size>bytes.length)throw Error('Bad JPEG segment: '+name)
+  let end=p+2+size
+  if(marker===0xda){
+   // Byte stuffing and restart markers belong to the compressed scan.
+   while((end=bytes.indexOf(0xff,end))>=0){
+    const tag=bytes[end+1]
+    if(tag!==0&&(tag<0xd0||tag>0xd7))break
+    end+=2
+   }
+   if(end<0)throw Error('Truncated image: '+name)
+  }
+  if(!(marker>=0xe0&&marker<=0xef||marker===0xfe))parts.push(bytes.subarray(p,end))
+  p=end
+ }
+ throw Error('Missing JPEG end: '+name)
+}
 const power=JSON.parse(read('build/power.json'))
 const data={
  sheet:read('dist/Pracovni-list.html'), voice:'data:audio/mpeg;base64,'+base64('reference/audio/vyklad.mp3'),
@@ -18,7 +50,7 @@ const data={
  trees:JSON.parse(read('build/trees.json')),
  blocks:JSON.parse(read('build/blocks.json')),
  model:base64('build/model.gz'),
- photos:Array.from({length:19},(_,i)=>jpeg(String(i+1).padStart(2,'0')))
+ photos:Array.from({length:30},(_,i)=>jpeg(String(i+1).padStart(2,'0')))
 }
 fs.writeFileSync('dist/index.html',read('src/page.html').replace('__DATA__',()=>JSON.stringify(data)).replace('__CODE__',()=>read('build/viewer.js').replaceAll('</script','<\\/script')))
 if(process.argv.includes('test')){

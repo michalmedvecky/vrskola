@@ -4,6 +4,8 @@ import {Vector3, Color} from 'three';
 import {register,motions} from './motion.mjs'
 import {install,sawmill} from './power.mjs'
 import {furnish,lamps} from './interiors.mjs'
+import {toBarn,fromBarn} from './barn-site.mjs'
+import {buildBarn} from './barn.mjs'
 import {stairs} from './walk.mjs'
 import {millToWorld,sawLocal,site,metric,original,vertical,extras,inside,distance,raw,lake,ground,path,riverY} from './ground.mjs'
 import {ShapeUtils,Vector2} from 'three'
@@ -147,7 +149,13 @@ function span(left,right,y,h,holes,outer=wall,inner=chalk,d=.42){
      let t=z+s*.009;
      const P=k=>[x-(w*.5+.29)*cos(k),y+hh+.79*sin(k),t];
      const arch=[[a,b,t],[c,e,t],P(r),P(l)]
-     face(s>0?arch:arch.reverse(),tint(mat('iron',0xf59166),range(.72,1.26)))
+     face(s>0?arch:arch.reverse(),tint(mat('iron',0xda8665),range(.72,1.26)))
+     if(j>0){
+      const offset=s*.003
+      const joint=[[a,b,t+offset],[...A(l+.012),t+offset],P(l+.012),P(l)]
+      for(let k=2;k<4;k++)joint[k][2]+=offset
+      face(s>0?joint:joint.reverse(),tint(chalk,.59))
+     }
     }
     face([[a,b,-d/2],[c,e,-d/2],[c,e,d/2],[a,b,d/2]],brick)
    }
@@ -295,6 +303,33 @@ for(const s of [-1,1])at(s*12,0,s*PI/2,()=>{
  }
  for(let sign of [-1,1])beam([0,10.05,.34],[sign*5.31,6.18,.34],.221,.184,verm)
  box(0,9.18,.33,2.39,.13,.11,wood);box(0,9.537,.342,.127,1.12,.122,wood)
+})
+// Rear opening and pale window bands visible on photo 28. Keep the centre
+// clear between the jambs and set the wooden tie above head height.
+front(-4.7,PI,()=>{
+ for(const s of [-1,1]){
+  const x=-9.67+s*1.003
+  box(x,B+1.008,.166,.144,2.035,.162,grey)
+  rod([x,B+1.953,.237],[x,B+1.953,.26],.021,iron,8)
+ }
+ box(-9.67,B+1.953,.165,1.863,.112,.12,old)
+ for(const x of [-10,-7.2]){
+  for(const s of [-1,1])box(x+s*.676,1.7,.219,.108,1.82,.044,ivory)
+  box(x,2.581,.218,1.46,.12,.046,ivory)
+ }
+})
+// Insulator bracket on the gable, photo 13. No conjectural overhead wires.
+at(12,0,PI/2,()=>{
+ for(const u of [3.11,4.12]){
+  box(u,5.08,.321,.054,.072,.296,iron)
+  beam([u,4.89,.209],[u,5.08,.445],.031,.034,iron)
+ }
+ box(3.615,5.119,.454,1.095,.055,.05,iron)
+ for(let i=0;i<4;i++){
+  const u=3.21+.27*i
+  rod([u,5.13,.454],[u,5.31,.454],.018,iron)
+  for(const y of [5.188,5.253])rod([u,y,.454],[u,y+.052,.454],.074,ivory,12,.044)
+ }
 })
 // Interior partitions
 zone='Místnosti'
@@ -725,6 +760,21 @@ function facadeEdge(p,q,base,top,m,mode,insidePoint){
     box(dx,top-1.6,.062,.229,3.22,.066,tint(pick([grey,old]),range(.47,.86)),1.6)
    }
    for(let h of [top-.51,top-2.27])box(0,h,.112,l,.098,.072,dark,1.3)
+   // Courtyard wing, photos 26–27. Stone socles, brickwork and a timber leaf.
+   if(l>11&&top===4.59){
+    for(const s of [-1,1]){
+     const x=s*(l/2-.3)
+     box(x,.004,.094,.657,3.54,.47,rock)
+     box(x,3.108,.099,.568,2.668,.393,brick)
+     box(x,4.462,.1,.646,.077,.457,rock)
+    }
+    const x=l/2-1.42
+    for(let i=0;i<8;i++)box(x+(i-3.5)*.177,2.22,.155,.171,2.86,.088,tint(grey,.68+.13*Math.cos(i*13.9)))
+    for(const h of [1.01,2.24,3.44]){
+     box(x+.05,h,.214,1.337,.047,.034,iron)
+     rod([x+.71,h-.09,.21],[x+.71,h+.09,.21],.036,iron,8)
+    }
+   }
   }
   if(mode==='gate'){
    const bot=top-3.23
@@ -775,17 +825,24 @@ function gable(p,h,r,m){
  face([P3(a,h),P3(d,h),ends[0]],old);face([P3(c,h),P3(b,h),ends[1]],old)
 }
 for(const [i,p] of site.others.entries()){
- const h=[4.31,4.59,3.47][i],center=[0,1].map(k=>p.reduce((v,t)=>v+t[k],0)/p.length)
+ if(i===0){
+   const saved=[seed,fine,zone]
+   fine=1.1;seed=1926
+   buildBarn({...machineKit,brick})
+   ;[seed,fine,zone]=saved
+   continue
+ }
+ const h=i===1?4.59:3.47,center=[0,1].map(k=>p.reduce((v,t)=>v+t[k],0)/p.length)
  for(let j=0;j<p.length;j++){
-  const modes=[['windows','boards','gate','windows'],['boards','', 'windows','windows','boards','','','windows','gate','boards'],['','boards','windows','']][i]
-  facadeEdge(p[j],p[(j+1)%p.length],-2.4,h,i===2?old:i===0?tint(wall,.89):tint(wall,.75),modes[j],center)
+  const modes=[[],['boards','', 'windows','windows','boards','','','windows','gate','boards'],['','boards','windows','']][i]
+  facadeEdge(p[j],p[(j+1)%p.length],-2.4,h,i===2?old:tint(wall,.75),modes[j],center)
  }
  const pts=p.map(([x,z])=>new Vector2(x,z))
  for(let tri of ShapeUtils.triangulateShape(pts,[]))face(tri.map(j=>P3(p[j],h-.016)),dark)
  if(i===1){
   gable([p[4],p[5],p[8],p[9]],h,1.91,tint(iron,1.29))
   gable([p[0],p[1],p[3],p[4]],h,1.24,tint(iron,.87))
- }else gable(p,h,i===2?.99:2.33,i===2?tint(tile,.71):tint(iron,1.21))
+ }else gable(p,h,.99,tint(tile,.71))
 }
 // Old timber at the edge of the service yard.
 seed=232
@@ -802,6 +859,10 @@ const grid=(bounds)=>{
  return a.sort((a,b)=>a-b)
 }
 const X=grid([-12.03,12.03]),Z=grid([-4.72,4.72])
+// Extend the ground beneath the far tree line in aerial views. Only the inner
+// 130 m square is sampled terrain and accessible to the visitor.
+X.unshift(-105,-80)
+Z.unshift(-105,-80)
 const land=Z.map(z=>X.map(x=>{
  const [a,b]=metric(x,z)
  const [u,v]=sawLocal(a,b)
@@ -829,6 +890,11 @@ for(let j=1;j<Z.length;j++)for(let i=1;i<X.length;i++){
    const [u,,v]=f
    let green=Math.min(1,Math.max(0,(6-raw(u,v,site.canopy))/5,(v+5)/10))
    let dirt=Math.min(1,Math.max(0,1.6-distance(u,v,[[10.7,5.8],[11.3,11],[9,17],[2,22],...path.slice(1)],false),1.69-distance(u,v,[[-4.51,5.8],[-4.34,8],[.66,11],[2,16],[2,22]],false),1.38-distance(u,v,[[11,11],[16,12],[21,12]],false)))
+   if(v< -22&&u< -8){
+    const [dx,dz]=toBarn(u,v)
+    const lane=abs(dx+.51-.023*max(0,dz-4)**2)
+    if(dz<31&&dz> -6)dirt=max(dirt,min(1,2.72-lane,(31-dz)/3))
+   }
    if(!turf)dirt=0
    if(v>6&&u<17&&u> -17&&v<31){
     dirt=Math.max(dirt,Math.min(1,2.32-distance(u,v,[[-14,6],[-12,8.66],[-8.23,11.27],[-5.6,15.8],[-1.11,18.64],[3.3,19.5],[9.1,17.4],[14.14,16.3],[21.5,12]],false)))
@@ -865,6 +931,14 @@ for(let i=0;i<shore.length-1;i++){
 }
 zone='Porost'
 function tree(x,z,size,near){
+ if(z<-31&&x<-12){
+  let [u,v]=toBarn(x,z)
+  if(abs(u)<12.5&&abs(v)<10.3){
+   if(abs(u)>7.8&&abs(v)<6.31)u+=Math.sign(u)*3.94
+   else if(v<0)v-=4.36
+   ;[x,z]=fromBarn(u,v)
+  }
+ }
  let y=ground(x,z)-.35,rad=range(.133,.308),seg=near?8:5;if(x===-2.01)rad=.452
  const P=[x,y,z],D=[x+range(-.69,.69),y+size*.54,z+range(-.68,.64)];if(x===-2.01){D[0]=x+.25;D[2]=z-.47}
  const trunk=t=>P.map((p,i)=>p+t*(D[i]-p));

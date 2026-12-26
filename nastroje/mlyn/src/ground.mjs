@@ -1,3 +1,4 @@
+import {barn,toBarn,barnWall} from './barn-site.mjs'
 import site from './site.json' with {type:'json'}
 export {site}
 const {abs,min,max,hypot}=Math
@@ -57,6 +58,12 @@ export const lake=.34
 export function riverY(x,z){return min(lake,raw(x,z)/100-.146)}
 export function ground(x,z){
  let h=raw(x,z)/100
+ if(z<-31&&x<-12){
+  const [u,v]=toBarn(x,z)
+  // Grade only the threshold area, leaving the measured slope at the gables.
+  const k=smooth((3.42-Math.abs(u+.59))/.84)*smooth((6.9-Math.abs(v))/1.68)
+  h=mix(h,barn.floor-.058,k)
+ }
  if(z>0&&x>0){
   let shore=distance(x,z,site.pond)
   if(inside(x,z,site.pond))return lake-.024-min(.61,.35*shore)
@@ -100,7 +107,8 @@ export function forbidden(x,z,r){
  if(x< -12.22&&x> -21.2&&Math.abs(z-5.86)<.18+r)return true
  if(z>11.68&&z<14.11&&x>-2.23&&x<1.98)return true
  if(x>18&&distance(x,z,site.stream,false)<.84+r)return true
- for(const p of extras)if(inside(x,z,p)||distance(x,z,p)<r)return true
+ if(z< -33&&x< -15&&barnWall(x,z,r))return true
+ for(const p of extras)if(p!==site.others[0]&&(inside(x,z,p)||distance(x,z,p)<r))return true
  return false
 }
 

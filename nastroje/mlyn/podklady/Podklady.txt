@@ -13,7 +13,7 @@ Vodorovné rozměry z obrysového polygonu
 • Štítové stěny jsou dlouhé zhruba 12,1 a 11,6 m.
 • Výstupek na zadní straně měří přibližně 7,5 m na šířku, boční stěny měří 4,1 a 4,0 m.
 
-Přístavek je součástí polygonu hlavní budovy. Budova na st. 192 má kód RÚIAN 45251266. Další dva obrysy ve dvoře jsou z polohopisu ZABAGED, vrstvy 99. Tyto dva obrysy neoznačuji za samostatné stavby evidované v katastru. Pro kontrolu rozmístění jsem použil ortofoto. Případné změny stavu a poškození od posledního snímkování nelze vyloučit.
+Přístavek je součástí polygonu hlavní budovy. Budova na st. 192 má kód RÚIAN 45251266. Stodola je v modelu obdélník přibližně 15,5 × 8,9 m. Délku a šířku určují průměry délek protějších stran obrysu. Výšky mlatu, okapu a hřebene jsou odhadnuté z výškových dat a fotografií. U vrat je terén místně vyrovnaný, aby se dalo projít. Další dva obrysy ve dvoře jsou z polohopisu ZABAGED, vrstvy 99. Tyto dva obrysy neoznačuji za samostatné stavby evidované v katastru. Pro kontrolu rozmístění jsem použil ortofoto. Případné změny stavu a poškození od posledního snímkování nelze vyloučit.
 
 CO JE PŘEVZATÉ A CO JE ODHAD
 • Obvodové zdi mlýna byly přizpůsobeny obrysu v RÚIAN. Omítka, římsy, přesahy střech a detaily se mohou od obrysu lišit. Půdorysy okolních budov jsou z map, fasády a střechy jsou ilustrační. Z vedlejších staveb je přístupná modelovaná pilnice. Její obrys a přístřešek na plánu jsou odhady, nikoli nově zjištěné obrysy RÚIAN.

@@ -1,5 +1,5 @@
 ZÁVRŠSKÝ MLÝN V ČEJOVĚ
-Historická rekonstrukce podle přiložené malby, 19 fotografií, snímků NPÚ z roku 1960 a map.
+Historická rekonstrukce podle přiložené malby, 30 fotografií, snímků NPÚ z roku 1960 a map.
 
 KOMENTOVANÁ PROHLÍDKA
 • Klepněte na Výklad nebo stiskněte V. Český komentář má 17 zastavení a trvá přibližně 3 minuty a 10 sekund bez přestávek. Nejdřív sledujte cestu energie z rybníka, pak cestu zrna z pytle až na váhu. Kde se obě cesty potkají?
@@ -15,9 +15,10 @@ Otevřete index.html v prohlížeči s podporou WebGL 2. Soubor obsahuje celý m
 • Pod ikonou ⓘ vyberte rychlost chůze. Výchozí Svižná odpovídá 2,35 m/s na obrazovce a 1,82 m/s levou páčkou ve VR. Standardní pomalejší krok vrátíte volbou Původní. Volba Rychlá poslouží na delší přesuny po dvoře. Pokud prohlížeč umožní místní ukládání, volbu si zapamatuje.
 • W A S D nebo šipky ovládají chůzi. Přidržením Shift zrychlíte.
 • Rozhlédnete se tažením myši. Dvojklik zachytí kurzor, Esc ho uvolní.
-• Klávesy 1 až 9 a 0 otevřou prvních deset výchozích pohledů. Dalších dvanáct vyberete v seznamu míst. H skryje ovládání.
+• Klávesy 1 až 9 a 0 otevřou prvních deset výchozích pohledů. Dalších čtrnáct vyberete v seznamu míst. H skryje ovládání.
 • Na dotykovém displeji se pohybujte páčkou vlevo a tažením se rozhlížejte.
-• Kliknutím na plánek vyberete místo. Volba Plán areálu a rozměry ukáže vrstevnice a obrysy budov. Tlačítko Fotografie otevře galerii. Tlačítko Obraz a prameny otevře malbu, dnešní pohled a odkazy na pět snímků NPÚ i obě mapy z roku 1838. Na telefonu má ikonu obrazu na stojanu. Šipkami lze projít všech 19 fotografií.
+• Kliknutím na plánek vyberete místo. Volba Plán areálu a rozměry ukáže vrstevnice a obrysy budov. Tlačítko Fotografie otevře galerii. Tlačítko Obraz a prameny otevře malbu, dnešní pohled a odkazy na pět snímků NPÚ i obě mapy z roku 1838. Na telefonu má ikonu obrazu na stojanu. Šipkami lze projít všech 30 fotografií.
+• Stiskněte na klávesnici B nebo otevřete Vybrat místo → Stodola · 1926. Posunutím předělu přes střechu srovnáte snímek 22 s modelem. U fotografie 24 zvolte Porovnat s modelem a prohlédněte si vrata. Tlačítko Mlat a seník ve 3D vás přenese dovnitř. Ze snímku 28 přejdete k cihlovému oblouku.
 
 PROVOZ MLÝNA A ZVUK
 • Po načtení mlýn běží. Na obrazovce se zvuk zapíná tlačítkem Zapnout zvuk nebo klávesou M. Dalším stiskem ho ztlumíte. Hlasitost nastavíte pod ikonou ⓘ.
@@ -46,7 +47,7 @@ META QUEST PŘES USB Z MACU
 JINÝ HEADSET NEBO BEZ KABELU
 Otevřete index.html přes vlastní důvěryhodný HTTPS server v prohlížeči s podporou WebXR a sledováním podlahy. Na počítači s připojeným headsetem lze také spustit v této složce příkaz python3 -m http.server 8794 --bind 127.0.0.1 a otevřít http://localhost:8794 na tomtéž počítači. Tlačítkem Vstoupit do VR zapnete stereoskopické zobrazení.
 
-Soubor HTML obsahuje všech 19 snímků i přiloženou malbu. Pokud je chcete zachovat v soukromí, použijte USB nebo vlastní server s omezeným přístupem.
+Veřejná i offline prohlídka obsahuje 30 fotografií a malbu. Ze všech snímků v prohlídce jsme odstranili metadata včetně polohy a údajů o fotoaparátu.
 
 OVLÁDÁNÍ VE VR
 • Levá páčka ovládá chůzi podle směru pohledu. Tempo nastavte pod ⓘ před vstupem do VR. Vlastní kroky ve skutečném prostoru i přenos spouští zůstávají beze změny.
@@ -72,4 +73,4 @@ Stary-mlyn.glb obsahuje 3D model s texturami, dodanou malbou a animací Chod ml�
 
 Obrys mlýna je přizpůsoben údajům RÚIAN. Svah vychází z výškopisu ČÚZK. Výšky, vnitřní dispozice a vzhled hospodářských budov jsou odhadnuté. Podrobnosti, omezení, zdroje a popis prostorových souborů najdete v Podklady.txt.
 
-Výpočetní kontrola ověřila průchodnost tras ke všem 22 místům a umístění 13 detailů pohonu i 15 pohledů na mletí na průchozí ploše. Stereoskopické vykreslování a ovladače byly testovány v simulaci WebXR. Fyzický headset ani skutečný přenos přes USB nebyly součástí testu.
+Výpočetní kontrola ověřila průchodnost tras ke všem 24 místům a umístění 13 detailů pohonu i 15 pohledů na mletí na průchozí ploše. Stereoskopické vykreslování a ovladače byly testovány v simulaci WebXR. Fyzický headset ani skutečný přenos přes USB nebyly součástí testu.

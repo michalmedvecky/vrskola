@@ -183,6 +183,26 @@ body.clean #story{pointer-events:none}
 .lesson #overlay header{display:none}#lesson{bottom:8px;padding:5px 13px;width:min(590px,94vw)}#lesson p{font-size:14px;min-height:0;margin:3px 0}
 #lesson #chapterSelect{font-size:17px}#lesson button{height:29px;width:29px}#question{margin:0}
 }
+#barnCompare{display:flex;width:100%;text-align:left;align-items:center;gap:14px;border:1px solid #e8c89c44;background:#77634a38;border-radius:11px;padding:8px;margin-bottom:12px}
+#barnCompare img{width:98px;height:60px;border-radius:6px;object-fit:cover}
+#barnCompare b{display:block;color:#ffdfaf;font:600 19px Georgia,serif;margin-bottom:4px}#barnCompare span{font-size:13px}
+#frame{position:relative;overflow:hidden;border-radius:8px;background:#100e0b;margin:auto}
+#frame.split{width:min(100%,calc(var(--ratio) * 51dvh));aspect-ratio:var(--ratio);--edge:50%}
+.split #refphoto{height:100%;width:100%;border-radius:0}
+#reconstruction{display:none}
+.split #reconstruction{display:block;position:absolute;inset:0;width:100%;height:100%;transform:scaleY(-1);clip-path:inset(0 0 0 var(--edge))}
+#curtain{position:absolute;top:0;bottom:0;left:var(--edge);background:#fff5da;width:2px;box-shadow:0 0 8px #0007;pointer-events:none}
+#curtain::after{content:"‹  ›";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font:700 22px Georgia;color:#251e16;background:#fff2d6;width:36px;height:36px;text-align:center;line-height:33px;border-radius:50%;box-shadow:0 1px 5px #0006}
+#divide{display:block;position:absolute;inset:0;margin:0;width:100%;height:100%;cursor:ew-resize;opacity:0;touch-action:pan-y}
+#frame:focus-within{outline:2px solid #f3d9aa}
+#frame:not(.split) .onlySplit{display:none}
+.compareLabel{position:absolute;top:10px;padding:6px 10px;font-weight:600;background:#211d19dd;color:#fff4da;border-radius:5px;font-size:12px;pointer-events:none}
+#photoTools{display:flex;align-items:center;gap:7px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+#photoTools button{font-size:13px;min-height:36px;padding:8px 13px;border-radius:20px;border:1px solid #f3d9aa5e;color:#ffe1b5}
+#photoTools button[aria-pressed=true]{background:var(--accent);color:#281c13}
+#photoTools button[hidden],#photoTools:has(>button[hidden]+button[hidden]){display:none}
+#gallery #photoNote{font-size:13px;line-height:1.42;text-align:center;margin:10px auto 0;max-width:680px;color:#dfcdb2}
+@media(max-width:600px){#gallery{padding:14px}#gallery .dialoghead h2{font-size:21px}#photoTools button{padding:7px 10px}#frame.split{width:min(100%,calc(var(--ratio) * 44dvh))}#refphoto{height:min(53dvh,88vw)}}
 </style>
 </head>
 <body>
@@ -193,7 +213,7 @@ body.clean #story{pointer-events:none}
 <div class="mark"><svg viewBox="0 0 58 48" aria-hidden="true"><path d="M2 42h54M6 42V20L21 6l15 14v22M2 21 21 3l18 18m-18-18 25 6 10 14-20-3m17 3v19M17 42V31c0-6 8-6 8 0v11M12 24v-5h4v5zm14 0v-5h4v5zm15 4v-4h3v4zm6 1v-4h3v4zm-6 9v-5h3v5zm6 0v-5h3v5zM21 11v3"/></svg><div><div class="brand">Závršský mlýn</div><div class="tag">Čejov · historická rekonstrukce</div></div></div>
 <div class="tools">
 <button id="compare" class="pill" data-icon="compare" title="Obraz a prameny" aria-label="Obraz a prameny"><span>Obraz a prameny</span></button>
-<button id="photos" class="pill" aria-label="Fotografie" title="Původní fotografie" data-icon="photos"><span>Fotografie</span><small>19</small></button>
+<button id="photos" class="pill" aria-label="Fotografie" title="Původní fotografie" data-icon="photos"><span>Fotografie</span><small>30</small></button>
 <button id="help" class="circle" aria-label="Ovládání a informace" title="Ovládání a informace" data-icon="info"></button>
 <button id="full" class="circle" aria-label="Celá obrazovka" title="Celá obrazovka" data-icon="full"></button>
 <button id="vr" class="pill primary" aria-label="Vstoupit do VR" data-icon="vr"><span>Vstoupit do VR</span></button>
@@ -242,7 +262,7 @@ body.clean #story{pointer-events:none}
  <div id="chain"></div>
  <p class="sep">Rozměry obou kol vycházejí ze zápisu z roku 1891. Válcové stolice odpovídají pozdějšímu vybavení. Uspořádání převodů, počty zubů a otáčky jsou návrhem pro tuto prohlídku.</p>
 </dialog>
-<dialog id="routes"><div class="dialoghead"><h2>Kam se podívat</h2><button class="close" aria-label="Zavřít" data-icon="close"></button></div><div id="switcher"><button id="sitemap">Plán areálu a rozměry ↗</button></div></dialog><dialog id="siteplan"><div class="dialoghead"><h2>Plán areálu</h2><button class="close" aria-label="Zavřít" data-icon="close"></button></div><img id="sitepic" alt="Půdorys hlavní a okolních staveb, svah a rybník podle ČÚZK"><p>Dnešní obrysy podle RÚIAN a ZABAGED. Pilnice a přístřešek jsou odhadnuté podle mapy z roku 1838, snímků z roku 1960 a malby. Mapové podklady ČÚZK, 2026 · <a href="https://creativecommons.org/licenses/by/4.0/deed.cs" target="_blank" rel="noopener">CC BY 4.0</a>.</p></dialog>
+<dialog id="routes"><div class="dialoghead"><h2>Kam se podívat</h2><button class="close" aria-label="Zavřít" data-icon="close"></button></div><div><button id="barnCompare"><img id="roofThumb" alt=""><span><b>Stodola · 1926</b>Porovnat střechu s fotografií →</span></button></div><div id="switcher"><button id="sitemap">Plán areálu a rozměry ↗</button></div></dialog><dialog id="siteplan"><div class="dialoghead"><h2>Plán areálu</h2><button class="close" aria-label="Zavřít" data-icon="close"></button></div><img id="sitepic" alt="Půdorys hlavní a okolních staveb, svah a rybník podle ČÚZK"><p>Dnešní obrysy podle RÚIAN a ZABAGED. Pilnice a přístřešek jsou odhadnuté podle mapy z roku 1838, snímků z roku 1960 a malby. Mapové podklady ČÚZK, 2026 · <a href="https://creativecommons.org/licenses/by/4.0/deed.cs" target="_blank" rel="noopener">CC BY 4.0</a>.</p></dialog>
 <dialog id="history">
  <div class="dialoghead"><div><div class="eyebrow">Čejov č. p. 81</div><h2>Obraz a prameny</h2></div><button class="close" aria-label="Zavřít" data-icon="close"></button></div>
  <div class="study">
@@ -261,7 +281,9 @@ body.clean #story{pointer-events:none}
  <p>Model spojuje různá období. Rozměry pilnice, dispozice místností a poloha strojů jsou odhady. <a target="_blank" rel="noopener" href="https://www.vodnimlyny.cz/mlyny/objekty/detail/5922-mlyn-u-vlku-zavrssky#tab-technology">Popis mapky z roku 1907 ↗</a> zmiňuje i samostatnou lednici pro vodní kola. Samotný zákres se mi nepodařilo zobrazit.</p>
  </div></div>
 </dialog>
-<dialog id="gallery"><div class="dialoghead"><h2>Původní fotografie</h2><button class="close" aria-label="Zavřít" data-icon="close"></button></div><img id="refphoto" alt=""><div class="caption"><button id="back" class="circle" data-icon="prev" aria-label="Předchozí fotografie"></button><div id="caption"></div><button id="forth" class="circle" data-icon="next" aria-label="Další fotografie"></button></div><div id="thumbs"></div></dialog>
+<dialog id="gallery"><div class="dialoghead"><h2>Původní fotografie</h2><button class="close" aria-label="Zavřít" data-icon="close"></button></div><div id="frame"><img id="refphoto" alt=""><canvas id="reconstruction" aria-hidden="true"></canvas>
+<span class="onlySplit compareLabel" style="left:9px">Fotografie</span><span class="onlySplit compareLabel" style="right:9px">Model</span>
+<div class="onlySplit" id="curtain"></div><input class="onlySplit" type="range" min="0" max="100" step="1" value="50" id="divide" aria-label="Podíl původní fotografie"></div><div class="caption"><button id="back" class="circle" data-icon="prev" aria-label="Předchozí fotografie"></button><div id="caption"></div><button id="forth" class="circle" data-icon="next" aria-label="Další fotografie"></button></div><div id="photoTools"><button id="match" aria-pressed="false" hidden>Porovnat s modelem</button><button id="visitPhoto" hidden></button></div><p id="photoNote" hidden></p><div id="thumbs"></div></dialog>
 <dialog id="info"><div class="dialoghead"><h2>O prohlídce</h2><button class="close" aria-label="Zavřít" data-icon="close"></button></div>
 <h3 id="paceTitle">Rychlost chůze</h3><div id="pace" role="group" aria-labelledby="paceTitle"><button>Původní</button><button>Svižná</button><button>Rychlá</button></div><p id="speed" aria-live="polite"></p>
 <p>Historická rekonstrukce vychází z nedatovaného obrazu, fotografií NPÚ z roku 1960 a dnešního zaměření obvodu. Dispozice je přibližná. Kuchyň, ložnice, kancelář a detaily provozu jsou domyšlené podle funkce místností. V části Obraz a prameny můžete jednotlivé pohledy porovnat s předlohami.</p><h3>Chůze a rozhlížení</h3><p>Choďte klávesami W A S D nebo šipkami. Přidržením Shift zrychlíte. Táhněte myší či prstem pro rozhlížení. Na dotykové obrazovce využijte páčku vlevo. Dvojklik do scény zachytí myš, Esc ji uvolní.</p>
@@ -269,8 +291,9 @@ body.clean #story{pointer-events:none}
 <p>M zapíná a vypíná zvuk. P zastaví přívod vody a nechá doběhnout stroje. Dalším stisknutím mlýn spustíte. K vás přenese ke kolu. Jeho umístění i chod mechanismů jsou odhadem.</p>
 <h3>Od zrna k mouce</h3><p>Tlačítko Mletí nebo klávesa F vás přenese k násypce. Další fázi vyberete šipkami v průvodci nebo na klávesnici. Volba Přehrát přepíná pohledy automaticky. Klávesou L spustíte posledních pět kroků od plnění pytlů k ceníku. Práce mlynáře a tří pomocníků je názorná rekonstrukce. V brýlích trasu zapnete a vypnete současným stiskem A a B. Samotné A přejde vpřed, B zpět. Trasu ukončíte opět klávesou F nebo vykročením. Vedení dopravníků a svodů je navržené pro ukázku.</p>
 <h3>Pohon a zpomalení</h3><p>Klávesou G otevřete 13 pohledů na stroje a jejich převody. Klávesou Z přepnete běžnou, čtvrtinovou a osminovou rychlost ukázky. Rychlost chůze se tím nezmění.</p>
+<h3>Stodola zblízka</h3><p>Klávesou B nebo přes Vybrat místo → Stodola · 1926 otevřete srovnání střechy. Posuňte předěl prstem nebo myší. U fotografie 24 lze porovnat i vrata. Ze snímku přejdete rovnou do modelu.</p>
 <h3>Komentovaná prohlídka</h3><p>Výklad (V) provede sedmnácti zastaveními. Mezerník pozastaví vyprávění, šipky přepínají kapitoly. Klepněte na název pro výběr. Hlas můžete vypnout a číst titulky. Klávesa T mění denní dobu.</p><p><a id="sheet" href="Pracovni-list.html" target="_blank" rel="noopener" style="color:var(--accent)">Pracovní list pro školu · 5 úloh</a></p>
-<button id="staff" class="pill primary">Sledovat pytel až na váhu · L</button><h3>U váhy</h3><p>Částky na tabuli vycházejí ze zápisu cen ze dne 10. srpna 1932 v <a href="https://www.nova-ves.cz/www/files/texts/pametni-kniha-obce-veprku-od-karla-husnika.pdf#page=63" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">Pamětní knize obce Vepřku</a>. Zkratka q značí 100 kg. Původní ceník z Čejova se nepodařilo ověřit.</p><h3>22 míst</h3><p>Šipkami pod názvem přejdete na další místo. Plánek otevře seznam. Prvních deset míst má zkratky 1 až 9 a 0. V seznamu najdete také váhu, kancelář a transmisi. Klávesou H skryjete či zobrazíte ovládání.</p>
+<button id="staff" class="pill primary">Sledovat pytel až na váhu · L</button><h3>U váhy</h3><p>Částky na tabuli vycházejí ze zápisu cen ze dne 10. srpna 1932 v <a href="https://www.nova-ves.cz/www/files/texts/pametni-kniha-obce-veprku-od-karla-husnika.pdf#page=63" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">Pamětní knize obce Vepřku</a>. Zkratka q značí 100 kg. Původní ceník z Čejova se nepodařilo ověřit.</p><h3>24 míst</h3><p>Šipkami pod názvem přejdete na další místo. Plánek otevře seznam. Prvních deset míst má zkratky 1 až 9 a 0. V seznamu najdete také váhu, kancelář a transmisi. Klávesou H skryjete či zobrazíte ovládání.</p>
 <h3>Ve virtuální realitě</h3><p>Levá páčka slouží k chůzi, pravá k otočení o 30°. Miřte na zem a stiskněte spoušť pro přesun na vyznačený kruh. Tlačítky A a B přepínáte místa. Na levém ovladači X přepíná zvuk a Y ovládá chod mlýna. Pravým úchopem spustíte nebo pozastavíte výklad. V něm A a B vybírají kapitolu a společně výklad ukončí. Stiskem levé páčky měníte světlo, stiskem pravé zobrazíte či skryjete titulky.</p>
 <p class="sep">Půdorys vychází z RÚIAN. Z okolních staveb jsou dvě doplněné podle ZABAGED. Terén je převzatý z DMR 5G a u vstupů je upravený pro průchod. Výšky, vzhled vedlejších budov, stromy a vnitřní dispozice jsou odhadnuté. V modelu jsou použity podklady ČÚZK, 2026 pod licencí <a href="https://creativecommons.org/licenses/by/4.0/deed.cs" target="_blank" rel="noopener">CC BY 4.0</a>.</p></dialog>
 <dialog id="vrinfo"><div class="dialoghead"><h2>Prohlídka ve VR</h2><button class="close" aria-label="Zavřít" data-icon="close"></button></div>
