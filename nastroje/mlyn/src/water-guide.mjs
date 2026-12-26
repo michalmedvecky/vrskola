@@ -156,7 +156,9 @@ export function waterGuide({$,svg,track,duck,close}){
    paint()
   }
   const time=elapsed
-  if(time>=duration&&!paused)close()
+  // currentTime can round up to the duration before the last audio
+  // buffer has played. Let the browser finish that buffer on its own.
+  if(!paused&&!held&&(fallback?time>=duration:audio.ended))close()
   return time
  }
  return {start,stop,update,suspend,toggle,mute,get active(){return active}}

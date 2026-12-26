@@ -1358,7 +1358,7 @@ configMapGenerator:
       - web/mlyn/Pracovni-list.html
   - name: vrskola-mlyn-1
     files:
-      - web/mlyn/viewer-09b3cd9693c526df.js
+      - web/mlyn/viewer-26e8264b184f3c2e.js
   - name: vrskola-mlyn-2
     files:
       - web/mlyn/data-8afa0a98e169598b.bin
