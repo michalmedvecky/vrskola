@@ -7,7 +7,7 @@ KOMENTOVANÁ PROHLÍDKA
 • U převodů a u ceníku si zkuste vybrat odpověď. Po chvíli bude výklad pokračovat sám. Klávesou T nebo ikonou světla přepínáte ráno, odpoledne a soumrak.
 • V brýlích zmáčkněte boční úchop pravého ovladače. Tím výklad zapnete, pozastavíte nebo zopakujete. Po každé kapitole vypravěč počká na A (dál) nebo B (zpět). A a B dohromady výklad ukončí. Stisk pravé páčky skryje nebo ukáže titulky. U otázek odpovězte nahlas a stisknutím A si poslechněte řešení. Stisk levé páčky mění světlo.
 • Pracovni-list.html obsahuje pět úloh k prohlídce. Rozbalením řešení zobrazíte poznámky pro vyučující. Při tisku zůstávají řešení skrytá.
-• Vyklad.mp3 obsahuje samotný komentář a Vyklad.txt jeho přepis. Vše je už uvnitř index.html.
+• Vyklad.mp3 obsahuje samotný komentář a Vyklad.txt jeho přepis. Prelet.mp3 a Prelet.txt obsahují vyprávění mlynáře k letu nad rybníkem. Vše je už uvnitř index.html.
 
 NA POČÍTAČI
 Otevřete index.html v prohlížeči s podporou WebGL 2. Soubor obsahuje celý model, materiály, fotografie a ovládání. Prohlídka funguje bez internetu. Připojení je potřeba jen pro odkazy na internetové prameny.
@@ -32,7 +32,8 @@ VOLNÝ LET NAD MLÝNEM A RYBNÍKEM
 • Na obrazovce klikněte na Vzlétnout nebo stiskněte R. Nabídka Vybrat místo nabízí sedm leteckých pohledů. Šipky pod názvem přepínají mezi nimi. Na webu otevře /mlyn/#let celý areál od mlýna a /mlyn/#rybnik pohled nízko nad hladinou.
 • WASD či šipky řídí vodorovný let. Tažením se rozhlížejte. E stoupá, Q klesá a se Shiftem zrychlíte. Na mobilu slouží k letu páčka vlevo, pro výšku držte šipku vpravo. Plánek je při letu otočený podél rybníka.
 • Výška je vztažená k modelové hladině. Nejvýš vystoupáte 165 metrů nad ni. Před překážkou vás kamera nadzvedne. Ovládání Zpět na zem, R nebo Esc vás vrátí tam, odkud jste vzlétli. Výběrem pěšího stanoviště lze přistát přímo na něm.
-• Přelet na obrazovce spustí přibližně 68sekundový okruh od mlýna k přítoku a zpět přes hráz. Rozhlédnutím, pohybem nebo stiskem Zastavit převezmete řízení. Ve VR má návštěvník pohyb plně pod kontrolou.
+• Na obrazovce zvolte Přelet. Mlynář vás za 71 sekund provede od rybníka přes stavidlo a vantroky ke kolu a odpadní strouze. Ve schématu sledujte plnění a vyprazdňování korečků. Přesná trasa přívodu a odtoku je odhadnutá.
+• Mezerník pozastaví let i hlas, M ovládá hlas mlynáře. V nabídce nad titulky vyberte část cesty nebo použijte časový posuvník. Tlačítko Ke kolu vás přenese do mlýna a spustí pohon. Rozhlédnutím, pohybem nebo křížkem převezmete řízení. Ve VR má návštěvník pohyb plně pod kontrolou.
 • U snímků 31 až 40 a 42 v galerii otevřete odpovídající letecké pohledy. Jsou přibližné. Na hrázi zkuste přepnout klávesou T denní dobu a pozorovat odlesky a stíny.
 
 OD ZRNA K MOUCE

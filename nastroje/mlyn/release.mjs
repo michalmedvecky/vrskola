@@ -25,7 +25,7 @@ function take(key, index) {
   else data[key][index] = null
 }
 // Large, stable objects first so editing the narration leaves the model chunks intact.
-for (const key of ['model','radiance','painting','plan','photos','sounds','voice']) {
+for (const key of ['model','radiance','painting','plan','photos','sounds','voice','flightVoice']) {
   if (Array.isArray(data[key])) data[key].forEach((_,i)=>take(key,i))
   else take(key)
 }

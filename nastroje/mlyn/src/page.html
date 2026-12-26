@@ -212,7 +212,7 @@ body.clean #story{pointer-events:none}
 #flight[aria-pressed=true]:hover{background:#ffe5ba}
 @media(min-width:1035px) and (max-width:1399px){.flying #millControls{bottom:auto;top:88px}}
 .flying #flightHelp{display:flex;align-items:center;white-space:nowrap;gap:8px;color:#fff4db;font-size:13px;padding:0 12px}
-.flying #millControls button:not(#sound,#daylight,#orbit),.flying #helpbar{display:none}
+.flying #millControls>button:not(#sound,#daylight,#orbit),.flying #helpbar{display:none}
 .flying #lift{display:flex;flex-direction:column;position:absolute;right:var(--gap);bottom:max(191px,calc(env(safe-area-inset-bottom) + 188px));align-items:center;gap:7px;pointer-events:auto}
 #lift button{height:45px;width:45px;touch-action:none;font-size:22px}
 #lift button:active{color:#211906;background:#f4d6a5}
@@ -242,6 +242,66 @@ body.clean #story{pointer-events:none}
  .flying #flightHelp{display:none}
 }
 @media(max-width:360px) and (max-height:540px){.mark>svg{display:none}}
+/* The flight player replaces the walking controls, leaving the view free. */
+.narrated :is(footer,#ret,#pad,#lift,#flightHelp,#millControls>button:not(#orbit)){display:none!important}
+body.narrated #millControls{top:auto;bottom:max(24px,env(safe-area-inset-bottom));right:auto;left:50%;transform:translateX(-50%);width:min(920px,94vw);padding:14px 21px 12px;border-radius:20px;background:#161714e8;box-shadow:0 6px 26px #0e110e3d;pointer-events:auto}
+body.narrated #millControls #orbit{position:absolute;right:13px;top:10px;width:34px;height:34px;padding:0;background:#ffffff0e;color:#ffe4b4!important}
+body.narrated #millControls #orbit:hover{background:#ffffff25}
+#waterGuide:not([hidden]){display:grid;grid-template-columns:35% minmax(0,1fr);align-items:center;width:100%;column-gap:20px}
+#waterFigure{border-right:1px solid #fff2;padding-right:18px}
+#waterSection{width:100%;height:auto;display:block}
+#waterRow,#waterHead{display:flex;align-items:center;gap:7px}
+#waterHead{margin-right:32px}
+#waterHead .eyebrow{white-space:nowrap;letter-spacing:1.55px}
+#waterHead .eyebrow:before{display:none}
+#waterChapter{font:500 14px system-ui;color:#fce5b9;background:transparent;overflow:hidden;text-overflow:ellipsis;border:none;border-bottom:1px solid #ffe4bb45;padding:3px 4px;max-width:100%;cursor:pointer}
+#waterChapter option{color:#222;background:#f7ecd5}
+#waterCaption{font:normal clamp(17px,1.66vw,22px)/1.28 Georgia,serif;text-wrap:pretty;min-height:2.6em;margin:8px 0 4px}
+#millControls #waterGuide button{display:flex;width:34px;height:34px;padding:0;flex-shrink:0;color:#ffdfaa}
+#millControls #waterGuide #waterPlay{background:var(--accent);color:#281c13}
+#millControls #waterGuide #waterWheel{width:auto;padding:0 9px;border:1px solid #fff2;gap:6px}
+#waterSeek{flex:1;min-width:30px;width:60px;height:28px;accent-color:var(--accent);cursor:pointer}
+#waterTime{white-space:nowrap;font-size:12px;font-variant-numeric:tabular-nums;color:#f8edd9}
+#waterWarning{color:#f2d198;font-size:11px}
+#waterRow button:hover{background:#ffffff22}
+@media(max-width:850px){
+ #waterGuide:not([hidden]){grid-template-columns:34% minmax(0,1fr);column-gap:12px}
+ #waterFigure{padding-right:10px}
+ #waterHead .eyebrow{display:none}
+ #waterRow{gap:4px}
+}
+@media(max-width:589px){
+ #waterGuide:not([hidden]){display:block}
+ body.narrated #millControls{padding:10px 14px 12px;bottom:max(15px,env(safe-area-inset-bottom))}
+ #waterFigure{padding:0 0 6px;border:0;border-bottom:1px solid #fff2;margin-bottom:4px}
+ #waterSection{max-width:min(290px,calc(100% - 44px));margin:auto}
+ #waterCaption{font-size:17px;margin:6px 0}
+ #waterWheel span{display:none}
+ #millControls #waterGuide #waterWheel{border:0;width:30px;padding:0}
+ #waterTime{font-size:11px}
+}
+@media(max-height:550px){
+ body.narrated #millControls{padding:8px 14px;bottom:max(8px,env(safe-area-inset-bottom))}
+ #waterCaption{font-size:16px;margin:3px 0}
+ #waterSection{max-width:265px}
+ #waterHead .eyebrow,#waterWheel span{display:none}
+}
+@media(max-height:650px) and (max-width:589px){
+ #waterSection{width:min(235px,calc(100% - 44px))}
+ #waterCaption{font-size:16px}
+}
+@media(max-height:489px) and (max-width:589px){#waterFigure{display:none}}
+@media(min-width:590px) and (max-width:680px){
+ #waterGuide:not([hidden]){grid-template-columns:37% minmax(0,1fr)}
+ #millControls #waterGuide #waterWheel{padding:0;width:30px}
+ #waterWheel span{display:none}
+ #waterCaption{font-size:16px}
+}
+@media(max-width:720px) and (min-height:541px){
+ .narrated .tools #flight{position:static;width:37px;padding:0}
+ .narrated #flight span{display:none}
+}
+body.clean #millControls,body.clean #millControls *{pointer-events:none!important}
 </style>
 </head>
 <body>
@@ -259,7 +319,23 @@ body.clean #story{pointer-events:none}
 <button id="vr" class="pill primary" aria-label="Vstoupit do VR" data-icon="vr"><span>Vstoupit do VR</span></button>
 </div></header>
 <div id="millControls" role="group" aria-label="Provoz mlýna">
-<button id="orbit" aria-label="Přelet nad mlýnem a rybníkem" aria-pressed="false" title="Vyhlídkový přelet · 68 sekund" data-icon="play">Přelet</button>
+<button id="orbit" aria-label="Přelet s výkladem mlynáře" aria-pressed="false" title="Přelet s výkladem mlynáře · 1:11" data-icon="guide">Přelet</button>
+<section id="waterGuide" hidden aria-label="Po stopách kapky vody">
+ <audio id="waterTrack" preload="metadata"></audio>
+ <div id="waterFigure"><canvas id="waterSection" width="960" height="372" role="img" aria-label="Schéma cesty vody z rybníka přes stavidlo a žlab na kolo a spodem zpátky do potoka. Přesná trasa přívodu a odtoku není známá."></canvas></div>
+ <div>
+  <div id="waterHead"><span class="eyebrow">Mlynář vypráví</span><select id="waterChapter" aria-label="Část přeletu"></select></div>
+  <small id="waterWarning" hidden>Hlas není dostupný. Přelet pokračuje s titulky.</small>
+  <p id="waterCaption" aria-live="polite"></p>
+  <div id="waterRow">
+   <button id="waterPlay" aria-label="Pozastavit přelet"></button>
+   <input id="waterSeek" type="range" min="0" step="0.05" value="0" aria-label="Pozice v přeletu">
+   <span id="waterTime"></span>
+   <button id="waterMute" aria-label="Hlas mlynáře"></button>
+   <button id="waterWheel" data-icon="millwheel" title="Ukončit přelet a prohlédnout si kolo v chodu" aria-label="Přejít k vodnímu kolu"><span>Ke kolu</span></button>
+  </div>
+ </div>
+</section>
 <div id="flightHelp"><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span> Let <span><kbd>Q</kbd><kbd>E</kbd></span> Výška <kbd>Shift</kbd> Zrychlení</div>
 <button id="listen" data-icon="guide" title="Český výklad (V)" aria-label="Český výklad"><span>Výklad</span></button>
 <button id="daylight" aria-label="Denní doba"></button>
@@ -334,7 +410,7 @@ body.clean #story{pointer-events:none}
 <p>M zapíná a vypíná zvuk. P zastaví přívod vody a nechá doběhnout stroje. Dalším stisknutím mlýn spustíte. K vás přenese ke kolu. Jeho umístění i chod mechanismů jsou odhadem.</p>
 <h3>Od zrna k mouce</h3><p>Tlačítko Mletí nebo klávesa F vás přenese k násypce. Další fázi vyberete šipkami v průvodci nebo na klávesnici. Volba Přehrát přepíná pohledy automaticky. Klávesou L spustíte posledních pět kroků od plnění pytlů k ceníku. Práce mlynáře a tří pomocníků je názorná rekonstrukce. V brýlích trasu zapnete a vypnete současným stiskem A a B. Samotné A přejde vpřed, B zpět. Trasu ukončíte opět klávesou F nebo vykročením. Vedení dopravníků a svodů je navržené pro ukázku.</p>
 <h3>Pohon a zpomalení</h3><p>Klávesou G otevřete 13 pohledů na stroje a jejich převody. Klávesou Z přepnete běžnou, čtvrtinovou a osminovou rychlost ukázky. Rychlost chůze se tím nezmění.</p>
-<h3>Volný let</h3><p>Vzlétnout nebo R přepne do letu. Tlačítko Přelet na obrazovce spustí 68sekundový okruh. Pohybem či rozhlédnutím převezmete řízení. WASD nebo šipky řídí směr, E stoupá a Q klesá. Shift zrychlí let. Na dotykové obrazovce použijte páčku a dvě šipky vpravo. Výška se měří od hladiny. Nad překážkou se pohled automaticky zvedne. Šipky pod názvem přepínají letecké pohledy. Zpět na zem nebo R vás vrátí na původní místo.</p><p>Ve VR stiskněte levý boční úchop. Leťte levou páčkou, pravou měňte výšku a otáčejte se. A a B přepínají pohledy. Dalším stiskem levého úchopu se vrátíte.</p>
+<h3>Volný let</h3><p>Vzlétnout nebo R přepne do letu. Tlačítko Přelet na obrazovce spustí okruh s hlasem mlynáře, titulky a schématem. Mezerník přelet pozastaví, M vypne nebo zapne hlas. Vyberte si část vyprávění nebo přejděte tlačítkem Ke kolu přímo do mlýna. Pohybem či rozhlédnutím převezmete řízení. WASD nebo šipky řídí směr, E stoupá a Q klesá. Shift zrychlí let. Na dotykové obrazovce použijte páčku a dvě šipky vpravo. Výška se měří od hladiny. Nad překážkou se pohled automaticky zvedne. Šipky pod názvem přepínají letecké pohledy. Zpět na zem nebo R vás vrátí na původní místo.</p><p>Ve VR stiskněte levý boční úchop. Leťte levou páčkou, pravou měňte výšku a otáčejte se. A a B přepínají pohledy. Dalším stiskem levého úchopu se vrátíte.</p>
 <h3>Stodola zblízka</h3><p>Klávesou B nebo přes Vybrat místo → Stodola · 1926 otevřete srovnání střechy. Posuňte předěl prstem nebo myší. U fotografie 24 lze porovnat i vrata. Ze snímku přejdete rovnou do modelu.</p>
 <h3>Komentovaná prohlídka</h3><p>Výklad (V) provede sedmnácti zastaveními. Mezerník pozastaví vyprávění, šipky přepínají kapitoly. Klepněte na název pro výběr. Hlas můžete vypnout a číst titulky. Klávesa T mění denní dobu.</p><p><a id="sheet" href="Pracovni-list.html" target="_blank" rel="noopener" style="color:var(--accent)">Pracovní list pro školu · 5 úloh</a></p>
 <button id="staff" class="pill primary">Sledovat pytel až na váhu · L</button><h3>U váhy</h3><p>Částky na tabuli vycházejí ze zápisu cen ze dne 10. srpna 1932 v <a href="https://www.nova-ves.cz/www/files/texts/pametni-kniha-obce-veprku-od-karla-husnika.pdf#page=63" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">Pamětní knize obce Vepřku</a>. Zkratka q značí 100 kg. Původní ceník z Čejova se nepodařilo ověřit.</p><h3>24 míst</h3><p>Šipkami pod názvem přejdete na další místo. Plánek otevře seznam. Prvních deset míst má zkratky 1 až 9 a 0. V seznamu najdete také váhu, kancelář a transmisi. Klávesou H skryjete či zobrazíte ovládání.</p>

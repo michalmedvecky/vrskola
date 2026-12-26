@@ -40,6 +40,7 @@ function jpeg(name){
 const power=JSON.parse(read('build/power.json'))
 const data={
  sheet:read('dist/Pracovni-list.html'), voice:'data:audio/mpeg;base64,'+base64('reference/audio/vyklad.mp3'),
+ flightVoice:'data:audio/mpeg;base64,'+base64('reference/audio/prelet.mp3'),
  radiance:base64('build/radiance.gz'),
  rev:Object.fromEntries(power.nodes.map(o=>[o.name,o.turns])),
  belts:power.links.filter(l=>l.type==='belt').map(l=>l.length/l.speed),
