@@ -18,10 +18,14 @@ function pond(scene,root,renderer,shared){
     float ll=sin(dot(q,vec2(1.7,-2.36))+t*1.013)+.7*cos(dot(q,vec2(2.84,4.173))-1.134*t);
     float rip=sin(dot(q,vec2(-7.3,18.79))-t*3.6+ll)+.68*cos(dot(q,vec2(2.18,30.1))-2.3*t-ll);
     float wave=sin(dot(q,vec2(4.5,35.6))+2.6*t+.6*rip)+.48*cos(q.y*58.+ll+t*4.32);
+    // Fade short waves before their footprint becomes smaller than a pixel.
+    float closeup=1.-smoothstep(8.,75.,d);
+    rip*=closeup;wave*=closeup;
+    ll=mix(.35*sin(q.x*.62+q.y*1.04+t*.53),ll, .16+.84*closeup);
     vec3 n=normalize(vec3(.045*ll+.013*rip,1.,.026*rip+.018*wave));
     vec3 r=reflect(-v,n);
     float f=pow(1.-clamp(dot(n,v),.0,1.),3.);
-    vec3 base=mix(vec3(.017,.092,.084),vec3(.006,.021,.04),dusk)*(.85+.093*ll);
+    vec3 base=mix(vec3(.014,.028,.045),vec3(.006,.021,.04),dusk)*(.85+.093*ll);
     float spark=pow(max(0.,dot(r,lightDir)),217.);
     vec3 horizon=mix(vec3(.55,.66,.72),vec3(.8,.583,.346),morning);
     vec3 env=mix(mix(horizon,vec3(.085,.271,.484),max(0.,r.y)),vec3(.056,.097,.168)+vec3(.212,.04,.021)*pow(1.-abs(r.y),9.),dusk);
@@ -30,8 +34,12 @@ function pond(scene,root,renderer,shared){
     uv+=vec2(.004*ll+.002*rip,.009*rip+.002*wave)*smoothstep(0.,7.,d);
     float border=min(min(uv.x,uv.y),min(1.-uv.x,1.-uv.y));
     env=mix(env,texture2D(picture,clamp(uv,.002,.998)).rgb,smoothstep(.0,.046,border)*reflection);
-    vec3 c=mix(base,env,clamp(.17+f*.79+.04*rip,.105,.94));
+    float altitude=smoothstep(4.,38.,cameraPosition.y);
+    env=mix(env,env*vec3(.39,.455,.54),altitude);
+    vec3 c=mix(base,env,clamp(.13+f*.68+.04*rip+.082*smoothstep(3.,67.,d),.105,.88));
     c+=spark*vec3(1.,.724,.36)*(1.36-dusk)+.042*max(0.,wave)*(.9-.64*dusk);
+    float haze=1.-exp(-d*d*.00000185);
+    c=mix(c,mix(horizon,vec3(.081,.091,.171),dusk),haze);
     gl_FragColor=vec4(c,1.);
     #include <colorspace_fragment>
    }`})
@@ -40,9 +48,10 @@ function pond(scene,root,renderer,shared){
  return cam=>{
   cam.getWorldPosition(eye)
   const time=shared.airTime.value
-  if(renderer.xr.isPresenting||eye.z<14||eye.x<0||eye.y<=lake){reflection.value=0;return}
+  if(renderer.xr.isPresenting||(eye.z<14||eye.x<0)&&eye.y<9||eye.y<=lake){reflection.value=0;return}
   cam.getWorldDirection(look)
   const now=[...eye,...look,cam.fov,cam.aspect,shared.morning.value,shared.dusk.value]
+  if(reflection.value&&eye.y>9&&time-last>0&&time-last<.084)return
   if(reflection.value&&now.every((v,i)=>Math.abs(pose[i]-v)<.001)&&Math.abs(time-last)<.25)return
   last=time;pose=now
   mirror.position.copy(eye);mirror.position.y=2*lake-eye.y

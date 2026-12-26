@@ -835,6 +835,7 @@ for(const [i,p] of site.others.entries()){
  const h=i===1?4.59:3.47,center=[0,1].map(k=>p.reduce((v,t)=>v+t[k],0)/p.length)
  for(let j=0;j<p.length;j++){
   const modes=[[],['boards','', 'windows','windows','boards','','','windows','gate','boards'],['','boards','windows','']][i]
+  if(i===2&&j===2)continue
   facadeEdge(p[j],p[(j+1)%p.length],-2.4,h,i===2?old:tint(wall,.75),modes[j],center)
  }
  const pts=p.map(([x,z])=>new Vector2(x,z))
@@ -842,7 +843,37 @@ for(const [i,p] of site.others.entries()){
  if(i===1){
   gable([p[4],p[5],p[8],p[9]],h,1.91,tint(iron,1.29))
   gable([p[0],p[1],p[3],p[4]],h,1.24,tint(iron,.87))
- }else gable(p,h,.99,tint(tile,.71))
+ }else{
+  // Open bay of the small store. The loft, battens and yellow wooden case
+  // follow photo 41. The precise bay where they stood is uncertain.
+  gable(p,h,1.18,tint(tile,.92))
+  const [a,b,c,d]=p
+  const [x,z]=lerp(c,d,.5)
+  at(x,z,Math.atan2(d[1]-c[1],c[0]-d[0]),()=>{
+   box(0,-.12,-1.92,4.24,.34,3.8,soil)
+   box(0,.137,-.09,4.31,.29,.26,rock)
+   for(const u of [-2.025,-.67,1.99]){
+    box(u,1.805,-.1,.177,3.368,.192,old)
+    const s=u<0?1:-1
+    beam([u,2.603,-.1],[u+s*.74,3.337,-.1],.113,.119,wood)
+   }
+   box(0,3.33,-.105,4.39,.18,.198,old)
+   for(let j=0;j<4;j++)box(-1.35,2.13,-.32-j*1.04,1.38,.14,.164,wood)
+   for(let j=0;j<8;j++)box(-1.975+.171*j,2.242,-1.98,.16,.083,3.77,grey)
+   for(let j=0;j<6;j++)box(-1.31,2.36+.087*j,-1.6,.88+j*.045,.075,2.62-.13*j,wood)
+   for(let j=0;j<5;j++)box(.62,.251,-.86-j*.285,2.39,.13,.243,old)
+   const mustard=mat('oak',0xffda49,1.68)
+   box(.58,.803,-1.38,1.39,.99,.886,mustard)
+   for(let j=0;j<3;j++){
+    box(.58,.527+j*.311,-.923,1.29,.253,.044,grey)
+    box(.58,.527+j*.311,-.885,.164,.042,.044,iron)
+   }
+   for(let j=0;j<10;j++)for(let s of [-1,1]){
+    const v=-j*.383
+    beam([0,4.537,v],[s*2.08,3.34,v],.071,.079,wood)
+   }
+  })
+ }
 }
 // Old timber at the edge of the service yard.
 seed=232
@@ -859,12 +890,10 @@ const grid=(bounds)=>{
  return a.sort((a,b)=>a-b)
 }
 const X=grid([-12.03,12.03]),Z=grid([-4.72,4.72])
-// Extend the ground beneath the far tree line in aerial views. Only the inner
-// 130 m square is sampled terrain and accessible to the visitor.
-X.unshift(-105,-80)
-Z.unshift(-105,-80)
+// Return to an orthogonal boundary to join the larger valley mesh.
 const land=Z.map(z=>X.map(x=>{
- const [a,b]=metric(x,z)
+ const t=min(1,max(0,(57-max(abs(x),abs(z)))/20))
+ const [mx,mz]=metric(x,z),a=x+(mx-x)*t,b=z+(mz-z)*t
  const [u,v]=sawLocal(a,b)
  const bed=u>.41&&u<3.96&&v<.09&&v>-6.918?-4.69:ground(a,b)-.019
  return [a,bed,b]
@@ -917,18 +946,27 @@ for(let i=1;i<site.stream.length;i++){
  }
  for(let j=0;j<N;j++)face([edge(j/N,-1),edge((j+1)/N,-1),edge((j+1)/N,1),edge(j/N,1)],water)
 }
-// Distant banks outside the terrain cutout follow the shore in plan only.
-for(let i=0;i<shore.length-1;i++){
- let a=shore[i],b=shore[i+1]
- if(max(...a.map(abs),...b.map(abs))<61)continue
- let dx=b[0]-a[0],dz=b[1]-a[1],l=hypot(dx,dz)
- for(let j=0;j<l;j+=12){
-  let [x,z]=lerp(a,b,(j+min(6,(l-j)/2))/l)
-  at(x,z,-Math.atan2(dz,dx),()=>{
-    panel(0,4.65,0,17,10.6,.68,'woods',[0,0,1,1]);box(0,.15,0,18,1.1,1.5,grass,5)
-  })
+// Timber access to the small outlet structure seen along the dam in the drone views.
+// Exact width and position along the bank are estimates.
+zone='Rybník · lávka a výpust'
+at(48.2,6.03,-.444,()=>{
+ const rails=mat('iron',0x448892,1.22)
+ for(let i=0;i<32;i++)box(0,1.08,-1.23+i*.226,1.32,.095,.217,tint(grey,.83+.14*cos(i)),1)
+ for(const s of [-1,1]){
+  box(.54*s,.96,2.24,.115,.179,7.36,dark,1)
+  for(let i=0;i<6;i++){
+   const z=-1.24+i*1.41
+   if(i%2===0)box(s*.529,.177,z,.136,1.6,.141,old)
+   rod([s*.61,1.1,z],[s*.61,1.99,z],.024,rails,7)
+  }
+  for(const y of [1.56,1.987])rod([s*.61,y,-1.24],[s*.61,y,5.84],.026,rails,7)
  }
-}
+ box(0,.255,5.52,1.76,1.52,1.58,rock)
+ box(0,1.061,5.71,1.91,.132,1.35,grey)
+ box(0,.595,6.33,.81,.62,.094,dark)
+ for(let j=-3;j<=3;j++)box(j*.105,.613,6.39,.035,.64,.036,iron)
+ rod([-.615,1.989,5.81],[.615,1.989,5.81],.024,rails)
+})
 zone='Porost'
 function tree(x,z,size,near){
  if(z<-31&&x<-12){
@@ -995,11 +1033,6 @@ for(let j=0;j<660;j++){
  if((z>27&&z<39&&x>8&&x<23)||h<3.4||open(x,z)||(z>6&&z<24&&x>-8&&x<10)||trees.some(([u,v])=>hypot(u-x,v-z)<2.57))continue
  if(abs(x)<6&&z< -11&&z> -34)continue
  tree(x,z,min(21,max(6,h*1.12)),abs(x)<21&&abs(z)<24)
-}
-for(let j=0;j<2;j++)for(let i=0;i<23;i++){
- let a=T*(i+.33*j)/23,d=75+11*j+R()*3,x=cos(a)*d,z=sin(a)*d
- if(inside(x,z,shore)||x>49&&z> -1)continue
- at(x,z,-a-PI/2,()=>panel(0,ground(x,z)+6.8,0,30,22,.86,'woods',[0,0,1,1]))
 }
 for(let i=0;i<1550;i++){
  let x=range(-26,38),z=range(-35,45)

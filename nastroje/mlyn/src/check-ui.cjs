@@ -86,7 +86,7 @@ if(!mobile){
 await click('#next');assert.equal(await p.textContent('#where'),'Dřevěný sklad')
 await click('#plan');await click('#sitemap');await p.waitForFunction(()=>document.querySelector('#sitepic').naturalWidth===1240);await p.keyboard.press('Escape');await click('.route:nth-of-type(8)');assert.equal(await p.textContent('#where'),'Podkroví')
 await click('#photos');await p.waitForFunction(()=>document.querySelector('#refphoto').naturalWidth===2048)
-assert.equal(await p.locator('#thumbs img').count(),30)
+assert.equal(await p.locator('#thumbs img').count(),42)
 await click('#forth');await p.waitForFunction(()=>document.querySelector('#refphoto').naturalWidth===360)
 await click('#gallery .close')
 await click('#vr');await p.waitForSelector('#vrinfo[open]');await click('#vrinfo .close')

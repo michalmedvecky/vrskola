@@ -43,14 +43,15 @@ export function xrGuide(rig) {
   enter(){intro=performance.now()+5700;held=false},
   hide(){plane.visible=false;intro=0},
   get visible(){return plane.visible},
-  update(matrix,lesson,button){
+  update(matrix,lesson,button,flight){
    if(button&&!held&&lesson.active)on=!on
    held=button
    if(lesson.active)intro=0
    plane.visible=lesson.active?(on||!lesson.playing||lesson.textOnly):performance.now()<intro
    if(!plane.visible)return
    if(lesson.active)paint(...lesson.card())
-   else paint('Závršský mlýn','Výklad spustíte bočním úchopem pravého ovladače.','A  dále     ·     B  zpět     ·     stisk pravé páčky  titulky')
+   else if(flight)paint('Volný let · '+flight,'Levá páčka řídí let, pravá výšku a otáčení.','A a B   pohledy     ·     levý úchop   zpět na zem')
+   else paint('Závršský mlýn','Pravý úchop spustí výklad, levý volný let.','A  dále     ·     B  zpět     ·     stisk pravé páčky  titulky')
    plane.matrix.fromArray(matrix).multiply(offset);plane.matrixWorldNeedsUpdate=true
   }
  }

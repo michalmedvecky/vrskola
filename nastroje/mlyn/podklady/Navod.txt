@@ -1,5 +1,5 @@
 ZÁVRŠSKÝ MLÝN V ČEJOVĚ
-Historická rekonstrukce podle přiložené malby, 30 fotografií, snímků NPÚ z roku 1960 a map.
+Historická rekonstrukce podle přiložené malby, 42 fotografií, snímků NPÚ z roku 1960 a map.
 
 KOMENTOVANÁ PROHLÍDKA
 • Klepněte na Výklad nebo stiskněte V. Český komentář má 17 zastavení a trvá přibližně 3 minuty a 10 sekund bez přestávek. Nejdřív sledujte cestu energie z rybníka, pak cestu zrna z pytle až na váhu. Kde se obě cesty potkají?
@@ -17,7 +17,7 @@ Otevřete index.html v prohlížeči s podporou WebGL 2. Soubor obsahuje celý m
 • Rozhlédnete se tažením myši. Dvojklik zachytí kurzor, Esc ho uvolní.
 • Klávesy 1 až 9 a 0 otevřou prvních deset výchozích pohledů. Dalších čtrnáct vyberete v seznamu míst. H skryje ovládání.
 • Na dotykovém displeji se pohybujte páčkou vlevo a tažením se rozhlížejte.
-• Kliknutím na plánek vyberete místo. Volba Plán areálu a rozměry ukáže vrstevnice a obrysy budov. Tlačítko Fotografie otevře galerii. Tlačítko Obraz a prameny otevře malbu, dnešní pohled a odkazy na pět snímků NPÚ i obě mapy z roku 1838. Na telefonu má ikonu obrazu na stojanu. Šipkami lze projít všech 30 fotografií.
+• Kliknutím na plánek vyberete místo. Volba Plán areálu a rozměry ukáže vrstevnice a obrysy budov. Tlačítko Fotografie otevře galerii. Tlačítko Obraz a prameny otevře malbu, dnešní pohled a odkazy na pět snímků NPÚ i obě mapy z roku 1838. Na telefonu má ikonu obrazu na stojanu. Šipkami lze projít všech 42 fotografií.
 • Stiskněte na klávesnici B nebo otevřete Vybrat místo → Stodola · 1926. Posunutím předělu přes střechu srovnáte snímek 22 s modelem. U fotografie 24 zvolte Porovnat s modelem a prohlédněte si vrata. Tlačítko Mlat a seník ve 3D vás přenese dovnitř. Ze snímku 28 přejdete k cihlovému oblouku.
 
 PROVOZ MLÝNA A ZVUK
@@ -27,6 +27,13 @@ PROVOZ MLÝNA A ZVUK
 • Klávesa Z přepíná běžnou, čtvrtinovou a osminovou rychlost ukázky. Chůze zůstává stejně rychlá. Na dotykovém displeji vyberte rychlost v nabídce Pohon. Ve VR se uplatní nastavení zvolené před vstupem.
 • Zkuste osminovou rychlost a detaily 03 Hlavní soukolí, 06 Boční převod stolice a 12 Klika a ojnice. Další detail vyberete opět přes G. Pohon.txt popisuje všechny převody.
 • Klávesou 0 se přesunete k vantrokům, K k vodnímu kolu a 1 do mlýnice. Z nabídky Vybrat místo otevřete také 21 pro převody nebo 16 pro pilu. Na sluchátkách uslyšíte změnu směru zvuku při otočení hlavy.
+
+VOLNÝ LET NAD MLÝNEM A RYBNÍKEM
+• Na obrazovce klikněte na Vzlétnout nebo stiskněte R. Nabídka Vybrat místo nabízí sedm leteckých pohledů. Šipky pod názvem přepínají mezi nimi. Na webu otevře /mlyn/#let celý areál od mlýna a /mlyn/#rybnik pohled nízko nad hladinou.
+• WASD či šipky řídí vodorovný let. Tažením se rozhlížejte. E stoupá, Q klesá a se Shiftem zrychlíte. Na mobilu slouží k letu páčka vlevo, pro výšku držte šipku vpravo. Plánek je při letu otočený podél rybníka.
+• Výška je vztažená k modelové hladině. Nejvýš vystoupáte 165 metrů nad ni. Před překážkou vás kamera nadzvedne. Ovládání Zpět na zem, R nebo Esc vás vrátí tam, odkud jste vzlétli. Výběrem pěšího stanoviště lze přistát přímo na něm.
+• Přelet na obrazovce spustí přibližně 68sekundový okruh od mlýna k přítoku a zpět přes hráz. Rozhlédnutím, pohybem nebo stiskem Zastavit převezmete řízení. Ve VR má návštěvník pohyb plně pod kontrolou.
+• U snímků 31 až 40 a 42 v galerii otevřete odpovídající letecké pohledy. Jsou přibližné. Na hrázi zkuste přepnout klávesou T denní dobu a pozorovat odlesky a stíny.
 
 OD ZRNA K MOUCE
 • Tlačítko Mletí nebo klávesa F otevře průvodce s 15 zastaveními. Volba Přehrát čeká u násypky a u váhy na správný okamžik v pracovním cyklu. U strojů přepne pohled po šesti sekundách. Pozastavit ponechá aktuální pohled a stroje poběží dál.
@@ -47,9 +54,10 @@ META QUEST PŘES USB Z MACU
 JINÝ HEADSET NEBO BEZ KABELU
 Otevřete index.html přes vlastní důvěryhodný HTTPS server v prohlížeči s podporou WebXR a sledováním podlahy. Na počítači s připojeným headsetem lze také spustit v této složce příkaz python3 -m http.server 8794 --bind 127.0.0.1 a otevřít http://localhost:8794 na tomtéž počítači. Tlačítkem Vstoupit do VR zapnete stereoskopické zobrazení.
 
-Veřejná i offline prohlídka obsahuje 30 fotografií a malbu. Ze všech snímků v prohlídce jsme odstranili metadata včetně polohy a údajů o fotoaparátu.
+Veřejná i offline prohlídka obsahuje 42 fotografií a malbu. Ze všech snímků v prohlídce jsme odstranili metadata včetně polohy a údajů o fotoaparátu.
 
 OVLÁDÁNÍ VE VR
+• Levý boční úchop přepne do volného letu a zpátky. Levá páčka řídí směr, levá spoušť zrychluje, pravá páčka mění výšku a otáčí. Tlačítka A a B přepínají letecké pohledy. Teleportace na podlahu se obnoví po návratu z letu.
 • Levá páčka ovládá chůzi podle směru pohledu. Tempo nastavte pod ⓘ před vstupem do VR. Vlastní kroky ve skutečném prostoru i přenos spouští zůstávají beze změny.
 • Pravá páčka otáčí po 30 stupních. Pro další otočení páčku uvolněte.
 • Miřte ovladačem na blízkou podlahu. Jakmile uvidíte kruh, stiskem spouště se na něj přesunete.

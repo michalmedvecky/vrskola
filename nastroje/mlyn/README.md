@@ -9,10 +9,11 @@
 3. Po výkladu zkuste P nebo Y na levém ovladači. Proč kolo dobíhá, i když voda už neteče? V nabídce **Pohon** zpomalte převody. V nabídce **Mletí** prozkoumejte řez stolicí.
 4. [Pracovní list](../../web/mlyn/Pracovni-list.html) nabízí pět úloh. Ve webové prohlídce ho najdete v nápovědě. Otevřete v prohlížeči a zvolte tisk na A4. Řešení jsou rozbalovací a v tisku se skryjí. Vyplněné údaje se nikam neodesílají.
 5. Otevřete **Vybrat místo → Stodola · 1926** nebo stiskněte na klávesnici **B**. Posuňte předěl přes střechu. Co lze z fotografie vyčíst o stáří budovy? U snímku 24 porovnejte vrata a vstupte na mlat. Všech 24 stanovišť je přístupných i pěšky.
+6. V [leteckém pohledu](../../web/mlyn/#let) ukažte hráz a sledujte břeh až k [hladině](../../web/mlyn/#rybnik). Kde je přítok a na které straně hráze stojí mlýn? **Přelet** spustí okruh. Pro volný let použijte **R**, WASD, **E** nahoru, **Q** dolů, Shift pro zrychlení. Na mobilu držte výškové šipky. Ve VR let přepíná levý úchop, řídí ho levá páčka a výšku určuje pravá. A a B volí ze sedmi pohledů.
 
 [Ovládání](podklady/Navod.txt) · [Přepis výkladu](podklady/Vyklad.txt) · [Mechanika](podklady/Pohon.txt) · [Historie a odkazy](podklady/Prameny.txt) · [Geodata a přesnost](podklady/Podklady.txt)
 
-Jde o názornou rekonstrukci podle malby, 30 fotografií, historických pramenů a upravených dat ČÚZK (2026, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). Rozmístění části vybavení, práce lidí, světlo a konkrétní převodové poměry jsou interpretované. Ceník používá pražské burzovní ceny z roku 1932. Skutečné prodejní ceny tohoto mlýna nejsou doložené. Český hlas vznikl pomocí Runway. Nahrávka je součástí webu a přehrávání nevyžaduje účet ani externí službu.
+Jde o názornou rekonstrukci podle malby, 42 fotografií, historických pramenů a upravených dat ČÚZK (2026, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). Rozmístění části vybavení, práce lidí, světlo a konkrétní převodové poměry jsou interpretované. Ceník používá pražské burzovní ceny z roku 1932. Skutečné prodejní ceny tohoto mlýna nejsou doložené. Český hlas vznikl pomocí Runway. Nahrávka je součástí webu a přehrávání nevyžaduje účet ani externí službu.
 
 ## Spuštění a sestavení
 
@@ -30,7 +31,8 @@ npm test
 
 Po úpravě zdrojů použijte `npm run build`. Změny geometrie vyžadují nejprve `npm run geometry` s překladačem C++17. Pro úpravu vyprávění společně změňte `src/vyklad.json`, `src/lesson.mjs`, `reference/audio/vyklad.mp3` a přepis v `podklady/`. Před novým sestavením webu znovu nespouštějte obnovu pracovních kopií.
 
-- `npm run test:viewer` prověřuje výklad, mobilní ovládání, napodobený WebXR, chod strojů, zvuk a cestu zrna. Na macOS používá nainstalovaný Chrome, jinde Chromium z Playwrightu (`npx playwright install chromium`). Cestu lze určit proměnnou `CHROME`. Simulace neověřuje výkon skutečných brýlí.
+- Síť okolí pro let je v `src/valley.bin`. Pro běžné sestavení není potřeba vyžadovat data ze sítě. Volitelně ji lze obnovit pomocí `python3 src/prepare-valley.py` s NumPy a Pillow. Skript stáhne veřejné výškové rastry ČÚZK, převede je do místních souřadnic a uloží pro každý bod výšku nad základnou v centimetrech (int16, little endian) a výšku porostu v metrech (uint8). Soubory a licence jsou popsány v Podklady.txt.
+- `npm run test:viewer` prověřuje let, výklad, mobilní ovládání, napodobený WebXR, chod strojů, zvuk a cestu zrna. Na macOS používá nainstalovaný Chrome, jinde Chromium z Playwrightu (`npx playwright install chromium`). Cestu lze určit proměnnou `CHROME`. Simulace neověřuje výkon skutečných brýlí.
 - `node src/check-lesson.cjs http://127.0.0.1:8198/mlyn/` zkouší ostrý formát webu na místním serveru.
 - `node clips.mjs` vytvoří tři doplňkové 28sekundové filmy z prohlídky. Potřebuje Chrome nebo Chromium a FFmpeg s libx264. Filmy a náhledy v distribučním ZIPu nejsou potřeba pro chod webu.
 - `npm run web` sestaví a zapíše webové soubory i vyznačené bloky v `kustomization.yaml` a `deploy/deployment.yaml`. Data jsou uložená jednou v částech po nejvýše 760 KiB kvůli limitu ConfigMap. Nginx je čte přes projektovaný svazek. Před odesláním spusťte v kořeni repozitáře `kubectl kustomize . > /dev/null`.

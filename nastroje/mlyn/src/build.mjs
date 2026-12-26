@@ -50,7 +50,7 @@ const data={
  trees:JSON.parse(read('build/trees.json')),
  blocks:JSON.parse(read('build/blocks.json')),
  model:base64('build/model.gz'),
- photos:Array.from({length:30},(_,i)=>jpeg(String(i+1).padStart(2,'0')))
+ photos:Array.from({length:42},(_,i)=>jpeg(String(i+1).padStart(2,'0')))
 }
 fs.writeFileSync('dist/index.html',read('src/page.html').replace('__DATA__',()=>JSON.stringify(data)).replace('__CODE__',()=>read('build/viewer.js').replaceAll('</script','<\\/script')))
 if(process.argv.includes('test')){
@@ -99,7 +99,7 @@ if(process.argv.includes('test')){
  }
  window.overview=(x,y,z,look,tilt)=>{pos={x,y,z};yaw=look;pitch=tilt;scene.fog.density=.007;scene.traverse(o=>{if(o.isMesh&&['twig','woods'].includes(o.material.map?.name))o.visible=false});needsRender=true;document.body.classList.add('clean')}
  window.engine={sound,parts:sceneParts,stop:toggleMotor,go:goto,step:advance}
- window.readView=()=>({xrTitles:xrTitles.visible,hour,stage,auto,counts:grainFlow.counts(),pos,rpm:speed,flow,clock,running,sound:sound.active,yaw,selected,eyes:renderer.xr.getCamera().cameras.length,ring:rays[1].circle.visible});
+ window.readView=()=>({flying:!!home,airView,pitch,xrTitles:xrTitles.visible,hour,stage,auto,counts:grainFlow.counts(),pos,rpm:speed,flow,clock,running,sound:sound.active,yaw,selected,eyes:renderer.xr.getCamera().cameras.length,ring:rays[1].circle.visible});
  window.lightTest=v=>{source.fromArray(v).normalize();shadowSun.position.copy(source).multiplyScalar(44);renderer.shadowMap.needsUpdate=true;needsRender=true}`)
  execFileSync(esbuild,['build/test.js','--bundle','--minify','--target=es2020','--outfile=build/test.min.js'])
  fs.writeFileSync('build/test.html',read('src/page.html').replace('__DATA__',()=>JSON.stringify(data)).replace('__CODE__',()=>read('build/test.min.js').replaceAll('</script','<\\/script')))
