@@ -91,14 +91,25 @@ const route=[
  [70,43,79,12,2,6],[48,36,39,-4,3,-7],[30,35,20,-7,4,-10],
  [16,49,8,-10,2,-15]
 ]
-export const duration=68
+export const duration=71.2
 export function circuit(seconds){
- const t=clamp(seconds/duration,0,1)
+ // Turn back towards the dam on the spoken cue at 23 s, then linger
+ // above the mill while the narrator explains the wheel and tailrace.
+ const t=1-(1-clamp(seconds/duration,0,1))**1.76
  const s=(route.length-1)*(t-Math.sin(2*Math.PI*t)*.38/(2*Math.PI))
  const i=Math.min(Math.floor(s),route.length-2),u=s-i
  const [x,h,z,tx,ty,tz]=route[i].map((b,j)=>{
   const a=route[Math.max(i-1,0)][j],c=route[i+1][j],d=route[Math.min(i+2,route.length-1)][j]
   return b+.5*u*(c-a+u*(2*a-5*b+4*c-d+u*(3*(b-c)+d-a)))
  })
- return {pos:{x,y:h+lake-1.62,z},yaw:Math.atan2(tx-x,z-tz),pitch:Math.atan2(ty-h-lake,Math.hypot(tx-x,tz-z))}
+ // As the aircraft banks back, lead the eye down the whole pond to the
+ // dam, then keep the flume and mill in view above the subtitle panel.
+ const y=h+lake,heading=Math.atan2(tx-x,z-tz),pitch=Math.atan2(ty-y,Math.hypot(tx-x,tz-z))
+ const ease=v=>{const f=clamp(v,0,1);return f*f*(3-2*f)}
+ const aim=ease((seconds-22.8)/3.3),near=ease((seconds-32)/17)
+ const dz=z-(16-9*near),dx=7-x
+ const delta=Math.atan2(dx,dz)-heading
+ const yaw=heading+aim*Math.atan2(Math.sin(delta),Math.cos(delta))
+ const tilt=Math.atan2(-y,Math.hypot(dx,dz))+.1-.22*(1-near)
+ return {pos:{x,y:y-1.62,z},yaw,pitch:pitch+ease((seconds-21.4)/3.6)*(tilt-pitch)}
 }

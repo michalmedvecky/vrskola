@@ -18,7 +18,7 @@ for (const f of fs.readdirSync('podklady')) {
   fs.copyFileSync('podklady/'+f,(f==='power.json'?'build/':'dist/')+f)
 }
 for (const key of ['lamps','blocks','trees']) write('build/'+key+'.json',JSON.stringify(data[key]))
-const names = {model:'build/model.gz',radiance:'build/radiance.gz',voice:'reference/audio/vyklad.mp3',plan:'dist/Plan.png',painting:'reference/obraz.jpg'}
+const names = {model:'build/model.gz',radiance:'build/radiance.gz',voice:'reference/audio/vyklad.mp3',flightVoice:'reference/audio/prelet.mp3',plan:'dist/Plan.png',painting:'reference/obraz.jpg'}
 for (const {key,index,offset,size} of entries) {
   const name = key==='photos' ? 'reference/'+String(index+1).padStart(2,'0')+'.jpg'
     : key==='sounds' ? 'build/audio/'+['stream','wheel','rollers'][index]+'-loop.wav' : names[key]
@@ -26,6 +26,7 @@ for (const {key,index,offset,size} of entries) {
 }
 fs.copyFileSync(new URL('Pracovni-list.html',web),'dist/Pracovni-list.html')
 fs.copyFileSync('reference/audio/vyklad.mp3','dist/Vyklad.mp3')
+fs.copyFileSync(names.flightVoice,'dist/Prelet.mp3')
 const glb = gunzipSync(fs.readFileSync(names.model))
 write('dist/Stary-mlyn.glb',glb)
 // The GLB is also the texture library for the geometry generator.

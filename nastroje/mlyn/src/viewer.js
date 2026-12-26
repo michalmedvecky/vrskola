@@ -1,4 +1,5 @@
-import {aerial,flyer,clearance,circuit,duration} from './flight.mjs'
+import {waterGuide} from './water-guide.mjs'
+import {aerial,flyer,clearance,circuit} from './flight.mjs'
 import {barn,fromBarn} from './barn-site.mjs'
 import {site,metric,vertical,sawPlan,channel,shed,lake} from './ground.mjs'
 import {hydraulicScene} from './hydro.js'
@@ -55,22 +56,24 @@ const num=n=>String(n).padStart(2,'0'),clamp=(n,x,y)=>Math.max(x,Math.min(y,n))
 const sound=acoustics(data.sounds,$('sound'),$('volume'),svg)
 const sceneParts={}
 let nature,lighting,hour=0,airTime=0
-let flight,home=null,airView=0,liftKey=0,tourTime=null
+let flight,home=null,airView=0,liftKey=0
 const interior=[]
+const narration=waterGuide({$,svg,track:data.flightVoice,duck:v=>sound.duck(v),close:stopCircuit})
+data.flightVoice=null
 function stopCircuit(){
- if(tourTime===null)return
- tourTime=null
- $('orbit').setAttribute('aria-pressed','false')
- $('orbit').innerHTML=svg('play')+'Přelet'
+ if(!narration.active)return
+ narration.stop()
  $('place').innerHTML='Volný let'+svg('down')
 }
 $('orbit').onclick=()=>{
  if(!home||session)return
- if(tourTime!==null){stopCircuit();return}
- fly(0);tourTime=0
- $('orbit').setAttribute('aria-pressed','true')
- $('orbit').innerHTML=svg('pause')+'Zastavit'
+ if(narration.active){stopCircuit();return}
+ fly(0);narration.start()
  $('place').innerHTML='Vyhlídkový let'+svg('down')
+}
+$('waterWheel').onclick=()=>{
+ goto(21)
+ if(!running)toggleMotor()
 }
 function atmosphere(){
  if(!scene)return
@@ -127,11 +130,9 @@ for(const [id,direction] of [['climb',1],['sink',-1]]){
 }
 function cruise(dt,angle,side,forward,rise,fast){
  if(side||forward||rise||session)stopCircuit()
- if(tourTime!==null){
-  tourTime+=Math.min(.2,dt)
-  ;({pos,yaw,pitch}=circuit(tourTime))
+ if(narration.active){
+  ;({pos,yaw,pitch}=circuit(narration.update(dt)))
   pos.y=Math.max(pos.y,flight.floor(pos.x,pos.z))
-  if(tourTime>=duration)stopCircuit()
  }else flight.step(pos,dt,angle,side,forward,rise,fast,!!session)
  const text=Math.round(pos.y+1.62-lake)+' m'
  if($('altitude').textContent!==text)$('altitude').textContent=text
@@ -333,7 +334,7 @@ $('sitemap').onclick=()=>{$('sitepic').src=data.plan;show('siteplan')}
 const opened=()=>document.querySelector('dialog[open]')
 function show(id){
  if(document.pointerLockElement)document.exitPointerLock();keys.clear();padX=padY=liftKey=0;flight?.stop()
- $(id).showModal()
+ $(id).showModal();narration.suspend()
 }
 views.forEach(([place,l],i)=>{
  const b=document.createElement('button');b.className='route';b.innerHTML='<span>'+num(i+1)+'</span>'+place+'<small>'+l+'</small>';b.onclick=()=>{goto(i);$('routes').close()};$('routes').appendChild(b)
@@ -485,6 +486,15 @@ document.addEventListener('keydown',e=>{
  if(opened()){
   if($('gallery').open&&e.target!==$('divide')&&e.key.startsWith('Arrow'))ref(photo+(e.key==='ArrowLeft'?-1:1))
   return
+ }
+ if(narration.active){
+  if(e.target.matches('select,input')&&e.key.startsWith('Arrow'))return
+  if(e.code==='Space'&&e.target.matches('select,#waterWheel,#waterMute'))return
+  if(e.code==='Space'||e.code==='KeyM'){
+   e.preventDefault()
+   if(!e.repeat)(e.code==='Space'?narration.toggle:narration.mute)()
+   return
+  }
  }
  if(lesson.active){
   if(e.target.matches('select,input')&&e.code!=='Escape')return
@@ -677,7 +687,7 @@ function frame(t,xrFrame){
  if(session)return
  if(!opened()){
   const down=k=>keys.has(k)?1:0
-  if(home)cruise(tourTime!==null?motorDt:dt,yaw,padX+down('KeyD')-down('KeyA')+down('ArrowRight')-down('ArrowLeft'),padY+down('KeyW')-down('KeyS')+down('ArrowUp')-down('ArrowDown'),liftKey+down('KeyE')-down('KeyQ'),down('ShiftLeft')||down('ShiftRight'))
+  if(home)cruise(narration.active?motorDt:dt,yaw,padX+down('KeyD')-down('KeyA')+down('ArrowRight')-down('ArrowLeft'),padY+down('KeyW')-down('KeyS')+down('ArrowUp')-down('ArrowDown'),liftKey+down('KeyE')-down('KeyQ'),down('ShiftLeft')||down('ShiftRight'))
   else stride(padX+down('KeyD')-down('KeyA')+down('ArrowRight')-down('ArrowLeft'),padY+down('KeyW')-down('KeyS')+down('ArrowUp')-down('ArrowDown'),yaw,dt*paces[pace][down('ShiftLeft')||down('ShiftRight')?1:0])
  }
  // Follow each carrier on the automatic walk. A drag gives control back.
