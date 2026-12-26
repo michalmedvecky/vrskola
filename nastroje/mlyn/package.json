@@ -12,7 +12,7 @@
     "offline": "npm run restore && npm run build",
     "web": "npm run build && node release.mjs",
     "test": "node src/check-glb.mjs && node src/check-floors.cjs && node src/check-power.mjs && node src/check-walk.mjs",
-    "test:viewer": "node src/check-lesson.cjs full && node src/check-xr.cjs && node src/check-ui.cjs && node src/check-motion.cjs && node src/check-grain.cjs",
+    "test:viewer": "node src/check-lesson.cjs full && node src/check-xr.cjs && node src/check-ui.cjs && node src/check-barn.cjs && node src/check-motion.cjs && node src/check-grain.cjs",
     "geometry": "c++ -O3 -std=c++17 src/bake.cpp -o build/bake && c++ -O3 -std=c++17 src/radiance.cpp -o build/radiance && node src/model.mjs && node src/radiance.mjs"
   },
   "dependencies": {

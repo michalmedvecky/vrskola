@@ -1358,157 +1358,181 @@ configMapGenerator:
       - web/mlyn/Pracovni-list.html
   - name: vrskola-mlyn-1
     files:
-      - web/mlyn/viewer-d9022c642e4f879b.js
+      - web/mlyn/viewer-723902978668fcbc.js
   - name: vrskola-mlyn-2
     files:
-      - web/mlyn/data-341b5194228837c2.bin
+      - web/mlyn/data-04b20e46469e4835.bin
   - name: vrskola-mlyn-3
     files:
-      - web/mlyn/data-76088d8aaea772bd.bin
+      - web/mlyn/data-ffdc6873a52a5861.bin
   - name: vrskola-mlyn-4
     files:
-      - web/mlyn/data-3ea56df09e230650.bin
+      - web/mlyn/data-5db70bdc9a54ac94.bin
   - name: vrskola-mlyn-5
     files:
-      - web/mlyn/data-39df9d15958701b0.bin
+      - web/mlyn/data-0cfbfcc112f73627.bin
   - name: vrskola-mlyn-6
     files:
-      - web/mlyn/data-7f8c4f421069a489.bin
+      - web/mlyn/data-ff9122f3799c19c1.bin
   - name: vrskola-mlyn-7
     files:
-      - web/mlyn/data-e291bb6127420c0c.bin
+      - web/mlyn/data-2bba24136ac8f7a8.bin
   - name: vrskola-mlyn-8
     files:
-      - web/mlyn/data-f35fb787581dbf1c.bin
+      - web/mlyn/data-0c6601e4147e07d0.bin
   - name: vrskola-mlyn-9
     files:
-      - web/mlyn/data-b5b21c476010db0b.bin
+      - web/mlyn/data-648ee3aacc4d4576.bin
   - name: vrskola-mlyn-10
     files:
-      - web/mlyn/data-29fb009e5d09eb6c.bin
+      - web/mlyn/data-0f0f0653fc6c1b12.bin
   - name: vrskola-mlyn-11
     files:
-      - web/mlyn/data-63ff06245cc3f2ef.bin
+      - web/mlyn/data-d274ca0d55d0cfdb.bin
   - name: vrskola-mlyn-12
     files:
-      - web/mlyn/data-4577c1d7c9529af5.bin
+      - web/mlyn/data-d60b0734fe1a2a69.bin
   - name: vrskola-mlyn-13
     files:
-      - web/mlyn/data-09def5bbc759a3eb.bin
+      - web/mlyn/data-098adfa3e92c8506.bin
   - name: vrskola-mlyn-14
     files:
-      - web/mlyn/data-2426193c8cbee64f.bin
+      - web/mlyn/data-b4f22c63dc0d0784.bin
   - name: vrskola-mlyn-15
     files:
-      - web/mlyn/data-1a9d2250db7a9aab.bin
+      - web/mlyn/data-c1867140f23dac2a.bin
   - name: vrskola-mlyn-16
     files:
-      - web/mlyn/data-8aba0679a13f780c.bin
+      - web/mlyn/data-7f8af913e134c3b2.bin
   - name: vrskola-mlyn-17
     files:
-      - web/mlyn/data-955ae2147c135d60.bin
+      - web/mlyn/data-0648e5ae9ec0f5a6.bin
   - name: vrskola-mlyn-18
     files:
-      - web/mlyn/data-15917970dfad4b72.bin
+      - web/mlyn/data-7c167cf31c51605d.bin
   - name: vrskola-mlyn-19
     files:
-      - web/mlyn/data-954599cabace57d2.bin
+      - web/mlyn/data-a3047cd67c77479d.bin
   - name: vrskola-mlyn-20
     files:
-      - web/mlyn/data-055d864a8e790032.bin
+      - web/mlyn/data-e472495d3983153c.bin
   - name: vrskola-mlyn-21
     files:
-      - web/mlyn/data-eef862d4b770c366.bin
+      - web/mlyn/data-c51615242dd955ac.bin
   - name: vrskola-mlyn-22
     files:
-      - web/mlyn/data-90fdac73960829de.bin
+      - web/mlyn/data-a574325deb689b18.bin
   - name: vrskola-mlyn-23
     files:
-      - web/mlyn/data-57f61d13d8b7043b.bin
+      - web/mlyn/data-589624b384a48add.bin
   - name: vrskola-mlyn-24
     files:
-      - web/mlyn/data-3d1f80463b0327d0.bin
+      - web/mlyn/data-d0e13de9094cc292.bin
   - name: vrskola-mlyn-25
     files:
-      - web/mlyn/data-d9466369ee155d27.bin
+      - web/mlyn/data-0af1927f2f8e2007.bin
   - name: vrskola-mlyn-26
     files:
-      - web/mlyn/data-f51459ea2ebcb822.bin
+      - web/mlyn/data-67b5f26af1649277.bin
   - name: vrskola-mlyn-27
     files:
-      - web/mlyn/data-3c786d123bba8d75.bin
+      - web/mlyn/data-a00c154475899518.bin
   - name: vrskola-mlyn-28
     files:
-      - web/mlyn/data-75bb7d51c716ca92.bin
+      - web/mlyn/data-6cddcd5f0c2a188d.bin
   - name: vrskola-mlyn-29
     files:
-      - web/mlyn/data-d5fa45329a48071f.bin
+      - web/mlyn/data-f9a9448f7e395da2.bin
   - name: vrskola-mlyn-30
     files:
-      - web/mlyn/data-e751d0986a57f156.bin
+      - web/mlyn/data-d0aa9f9cf9c1ea25.bin
   - name: vrskola-mlyn-31
     files:
-      - web/mlyn/data-00d61e0694857bc4.bin
+      - web/mlyn/data-7ffc8a2587a9a5b0.bin
   - name: vrskola-mlyn-32
     files:
-      - web/mlyn/data-6339ce72f67403b5.bin
+      - web/mlyn/data-96b2f90ff358ee88.bin
   - name: vrskola-mlyn-33
     files:
-      - web/mlyn/data-c4cef73b6e13d2f8.bin
+      - web/mlyn/data-003ca64459d01802.bin
   - name: vrskola-mlyn-34
     files:
-      - web/mlyn/data-b431d0c21255a43d.bin
+      - web/mlyn/data-a64e7f99b96ab1fd.bin
   - name: vrskola-mlyn-35
     files:
-      - web/mlyn/data-24c2f651dad60f3e.bin
+      - web/mlyn/data-a141e0a8ae190b7b.bin
   - name: vrskola-mlyn-36
     files:
-      - web/mlyn/data-9f675622a5a7a5a6.bin
+      - web/mlyn/data-586f9004b75bc93e.bin
   - name: vrskola-mlyn-37
     files:
-      - web/mlyn/data-bf1d9b933b8d05bd.bin
+      - web/mlyn/data-144bfd3474677b58.bin
   - name: vrskola-mlyn-38
     files:
-      - web/mlyn/data-3189bb65a4fbef32.bin
+      - web/mlyn/data-f57dc7296a316427.bin
   - name: vrskola-mlyn-39
     files:
-      - web/mlyn/data-a143f98a20683340.bin
+      - web/mlyn/data-41a1e429f787d6b6.bin
   - name: vrskola-mlyn-40
     files:
-      - web/mlyn/data-bae225be6c4b3545.bin
+      - web/mlyn/data-b2685c744907da7a.bin
   - name: vrskola-mlyn-41
     files:
-      - web/mlyn/data-c256611bbf80736e.bin
+      - web/mlyn/data-dca8e6fb19b9ab62.bin
   - name: vrskola-mlyn-42
     files:
-      - web/mlyn/data-c812c8cc97846ecd.bin
+      - web/mlyn/data-cfca6b5b76fcf4c2.bin
   - name: vrskola-mlyn-43
     files:
-      - web/mlyn/data-2c517fa6b929f445.bin
+      - web/mlyn/data-341e66109faa039f.bin
   - name: vrskola-mlyn-44
     files:
-      - web/mlyn/data-b874f33e7872921a.bin
+      - web/mlyn/data-832d9563ffeb172a.bin
   - name: vrskola-mlyn-45
     files:
-      - web/mlyn/data-b4c24dd76f57a00c.bin
+      - web/mlyn/data-8b7a1350d151621a.bin
   - name: vrskola-mlyn-46
     files:
-      - web/mlyn/data-78beda56d0d7c864.bin
+      - web/mlyn/data-514ab5bc542f5e39.bin
   - name: vrskola-mlyn-47
     files:
-      - web/mlyn/data-1fa5439a709887f7.bin
+      - web/mlyn/data-5ef79ca641a6b43a.bin
   - name: vrskola-mlyn-48
     files:
-      - web/mlyn/data-f3f6f2f0a3826281.bin
+      - web/mlyn/data-aa392ab02ee413c7.bin
   - name: vrskola-mlyn-49
     files:
-      - web/mlyn/data-22b2f580ecdb6a37.bin
+      - web/mlyn/data-b2b765cb33381fdc.bin
   - name: vrskola-mlyn-50
     files:
-      - web/mlyn/data-675fa4f5f06991ee.bin
+      - web/mlyn/data-1751337b1b49507c.bin
   - name: vrskola-mlyn-51
     files:
-      - web/mlyn/data-ec52013342dfdbb0.bin
+      - web/mlyn/data-7f15f498871c7640.bin
+  - name: vrskola-mlyn-52
+    files:
+      - web/mlyn/data-680a93e8c179e639.bin
+  - name: vrskola-mlyn-53
+    files:
+      - web/mlyn/data-93dd230e3895910d.bin
+  - name: vrskola-mlyn-54
+    files:
+      - web/mlyn/data-fbe95c44d4691673.bin
+  - name: vrskola-mlyn-55
+    files:
+      - web/mlyn/data-e89b401d5cf2258e.bin
+  - name: vrskola-mlyn-56
+    files:
+      - web/mlyn/data-ab9fe07375caf82e.bin
+  - name: vrskola-mlyn-57
+    files:
+      - web/mlyn/data-26aeb61213edf06a.bin
+  - name: vrskola-mlyn-58
+    files:
+      - web/mlyn/data-28a00d86eac21291.bin
+  - name: vrskola-mlyn-59
+    files:
+      - web/mlyn/data-bfb45fc57f019d9d.bin
   # <<< mlyn
   - name: vrskola-nginx
     files:

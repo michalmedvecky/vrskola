@@ -1,3 +1,4 @@
+import {barn,fromBarn} from './barn-site.mjs'
 import {grainTour} from './grain-tour.mjs'
 import {nav,views,stairs,level} from './walk.mjs'
 import {millToWorld,site,metric,original,vertical,ground} from './ground.mjs'
@@ -15,6 +16,18 @@ for(let s of stairs){
 for(let [x,y,z,dx,dz] of [[-4.5,0,7,0,-3],[10.68,0,7,0,-3],[9.67,-2.95,-7,0,3],[8.28,3.32,-1,0,2],[4.5,3.32,-2.04,2,0],[4.5,3.32,1.17,2,0],[-5.65,0,.48,-1.7,0]]){
  let p={x,y:z===7?ground(x,z):vertical(y),z}
  if(!move(p,dx,dz,false)){console.log('passage',x,y,z,p);errors++}
+}
+// Walk through both doors in one pass. Neither raised storage bay is a shortcut.
+{
+ const [x,z]=fromBarn(-.59,barn.d+.67)
+ const [endX,endZ]=fromBarn(-.59,-barn.d-.67)
+ const p={x,y:ground(x,z),z}
+ assert(move(p,endX-x,endZ-z,false),'barn passage')
+ assert(Math.hypot(p.x-endX,p.z-endZ)<.001)
+ for(const u of [-4,3.8])for(const v of [0,barn.d,-barn.d]){
+  const [x,z]=fromBarn(u,v)
+  assert.equal(walk(x,barn.floor,z),null,'barn storage bay')
+ }
 }
 // The furnished spaces leave room for the direct approaches and block solid objects.
 for(const [x,y,z] of [[8.49,3.32,-2.88],[6.68,3.32,3.7],[-9.14,3.32,-2.43],[8.28,0,-1.69],[-1.425,-2.95,-1.89],[4.489,-2.95,3.105],[1.842,0,-4.31],[-10.79,0,-.12]]){

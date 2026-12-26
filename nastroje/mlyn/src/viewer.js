@@ -1,3 +1,4 @@
+import {barn,fromBarn} from './barn-site.mjs'
 import {site,metric,vertical,sawPlan,channel,shed} from './ground.mjs'
 import {hydraulicScene} from './hydro.js'
 import {seasons} from './nature.mjs'
@@ -42,7 +43,8 @@ document.querySelectorAll('[data-icon]').forEach(e=>e.insertAdjacentHTML('afterb
 const data=$('data').mill||JSON.parse($('data').textContent);$('data').remove()
 if(data.sheet)$('sheet').href=URL.createObjectURL(new Blob([data.sheet],{type:'text/html;charset=utf-8'}))
 const {walk,move}=nav(data.blocks,data.trees)
-const photoNames=['Krov a podlaha půdy','Otvor ve střeše','Válcová stolice','Násypky a pohony','Dřevěné příčky v patře','Chodba s modrou plachtou','Modrý pokoj','Bílý pokoj','Průchod do modrého pokoje','Sklad dřeva','Mlýn mezi stromy','Štít s odhalenými cihlami','Nároží a spodní vstup','Spodní síň','Cihlový oblouk','Trámový strop mlýnice','Pohled do mlýnice','Průčelí mlýna','Zařízení mlýnice']
+const photoNames=['Krov a podlaha půdy','Otvor ve střeše','Válcová stolice','Násypky a pohony','Dřevěné příčky v patře','Chodba s modrou plachtou','Modrý pokoj','Bílý pokoj','Průchod do modrého pokoje','Sklad dřeva','Mlýn mezi stromy','Štít s odhalenými cihlami','Nároží a spodní vstup','Spodní síň','Cihlový oblouk','Trámový strop mlýnice','Pohled do mlýnice','Průčelí mlýna','Zařízení mlýnice',
+ 'Střechy hospodářského dvora','Stodola mezi stromy','Letopočet 1926 v krytině','Pohled přes stromy ke mlýnu','Stodola ze dvora','Vrata a otvor do seníku','Cihlový pilíř a prkenná vrata','Hospodářský dvůr směrem ke stodole','Klenutý vstup pod mlýnicí','Příjezd mezi poli','Štít, seno a uložené dřevo']
 let selected=0,photo=1,yaw=0,pitch=0,cam,rig,scene,renderer,session,shadowSun,last=0,ready=false,needsRender=true
 let pos={x:0,y:0,z:0},keys=new Set(),padX=0,padY=0
 const canvas=$('scene'),ctx=$('map').getContext('2d')
@@ -207,7 +209,7 @@ function goto(i){
  const [,,x,y,z,angle,tilt]=views[i];pos={x,y,z};yaw=angle;pitch=tilt;label(i);xrRecenter=true;needsRender=true
 }
 function map(){
- const w=500,h=244,out=selected>=8&&selected<17,l=level(pos.y),s=out?Math.min(4.33,176/Math.max(1,Math.abs(pos.z)),283/Math.max(1,Math.abs(pos.x))):14
+ const w=500,h=244,out=selected>=8&&selected<17||selected>=22,l=level(pos.y),s=out?Math.min(4.33,176/Math.max(1,Math.abs(pos.z)),283/Math.max(1,Math.abs(pos.x))):14
  ctx.clearRect(0,0,w,h);ctx.save();ctx.translate(w/2-(out?pos.x*.46*s:0),h/2-(out?pos.z*.49*s:-22));ctx.scale(s,s)
  function draw(points,stroke,fill,width=1.6){
   ctx.beginPath();for(let [x,z] of points)ctx.lineTo(x,z)
@@ -275,18 +277,78 @@ for(const [title,id,p] of [['Průčelí od meze',215447,14],['Válcová stolice'
  $('evidence').appendChild(row)
 }
 
-function ref(i){
- photo=(i+18)%19+1;$('refphoto').src=data.photos[photo-1];$('refphoto').alt=photoNames[photo-1];
- $('caption').innerHTML='<small>'+num(photo)+' / 19</small>'+photoNames[photo-1]
+// Camera positions are estimates fitted to the ridge, eaves, doors and sill.
+// Render on demand so the overlay always shows the actual geometry of this release.
+const matches={
+ 22:[2.63,24.92,22.45,-.127,-.691,-.04,36.87,552/311],
+ 24:[2.88,4.09,12.61,-.164,.209,-.064,79.7,4/3]
+}
+const pictureInfo={
+ 20:[11,'Průběh střech ve dvoře je přibližný. Část napojení zakrývají stromy.'],
+ 21:[12,'Podlouhlá budova za dvorem leží na stavební parcele 192. Její obrys měří přibližně 15,5 × 8,9 metru.'],
+ 22:[12,'Posuňte předěl přes střechu. Červené šablony čteme jako 1926. Střed vzoru vlevo zakrývají větve. Rok stavby stodoly z tohoto nápisu určit nelze.'],
+ 23:[14,'Pohled přes porost ukazuje, které části budovy dodnes vystupují z terénu.'],
+ 24:[22,'Všimněte si vrat a zvýšeného otvoru vpravo. Polohu kamenů a podobu otevřených vrat jsme odhadli.'],
+ 25:[22,'Uprostřed se vjíždělo do stodoly. Kamenná podezdívka nese dřevěný plášť.'],
+ 26:[11,'Detail styku cihel, kamenného soklu a prken ve dvoře.'],
+ 27:[11,'Vzadu za hospodářskými budovami je vidět průjezd stodolou.'],
+ 28:[23,'Nad kamennými ostěními se klene mělký cihlový oblouk. Sledujte, kam přenáší tíhu zdiva nad otvorem.'],
+ 29:[14,'Příjezd k areálu mezi poli pokračuje za hranici modelu.'],
+ 30:[22,'Štěrbinami mezi prkny proniká světlo. Podobu vazeb a uložení sena napovídá snímek, rozložení nářadí je domyšlené.']
+}
+function matchPhoto(active){
+ const frame=$('frame'),divider=$('divide')
+ frame.classList.toggle('split',active)
+ $('match').setAttribute('aria-pressed',String(active))
+ $('match').textContent=active?'Jen fotografie':'Porovnat s modelem'
+ if(!active)return
+ const [u,h,v,a,b,r,f,aspect]=matches[photo], [x,z]=fromBarn(u,v)
+ frame.style.setProperty('--ratio',aspect)
+ divider.value=50;frame.style.setProperty('--edge','50%')
+ const camera=new T.PerspectiveCamera(f,aspect,.075,510)
+ camera.position.set(x,h,z)
+ camera.rotation.set(b,barn.angle-a,r,'YXZ')
+ const sheet=$('reconstruction'),w=sheet.width=1248,hp=sheet.height=Math.round(w/aspect)
+ const target=new T.WebGLRenderTarget(w,hp,{colorSpace:T.SRGBColorSpace})
+ const prior=renderer.getRenderTarget()
+ const pixels=new Uint8ClampedArray(w*hp*4)
+ try{
+  if(hour!==1)lighting.set(1)
+  renderer.setRenderTarget(target);renderer.render(scene,camera)
+  renderer.readRenderTargetPixels(target,0,0,w,hp,new Uint8Array(pixels.buffer))
+  sheet.getContext('2d').putImageData(new ImageData(pixels,w,hp),0,0)
+ }finally{
+  renderer.setRenderTarget(prior);target.dispose()
+  if(hour!==1)lighting.set(hour)
+  needsRender=true
+ }
+}
+$('divide').oninput=e=>$('frame').style.setProperty('--edge',e.target.value+'%')
+$('match').onclick=()=>matchPhoto(!$('frame').classList.contains('split'))
+$('visitPhoto').onclick=()=>{$('gallery').close();goto(pictureInfo[photo][0])}
+$('roofThumb').src=data.photos[21]
+$('barnCompare').onclick=()=>{$('routes').close();openPhotos(22,true)}
+function ref(i,compare=false){
+ photo=(i-1+data.photos.length)%data.photos.length+1;$('refphoto').src=data.photos[photo-1];$('refphoto').alt=photoNames[photo-1];
+ $('caption').innerHTML='<small>'+num(photo)+' / '+data.photos.length+'</small>'+photoNames[photo-1]
+ const detail=pictureInfo[photo]
+ $('photoNote').hidden=$('visitPhoto').hidden=!detail
+ $('match').hidden=!matches[photo]
+ if(detail){
+  $('photoNote').textContent=detail[1]
+  $('visitPhoto').textContent=views[detail[0]][0]+' ve 3D →'
+ }
+ matchPhoto(compare&&!!matches[photo])
  Array.from($('thumbs').children).forEach((b,j)=>b.classList.toggle('active',j===photo-1))
  $('thumbs').children[photo-1].scrollIntoView({block:'nearest',inline:'center'})
 }
-$('photos').onclick=()=>{
+function openPhotos(number,compare=false){
  if(!$('thumbs').children.length)data.photos.forEach((url,i)=>{
   let b=document.createElement('button');b.innerHTML='<img src="'+url+'" alt="'+photoNames[i]+'">';b.onclick=()=>ref(i+1);$('thumbs').appendChild(b)
  })
- show('gallery');ref(views[selected][7][0])
+ show('gallery');ref(number,compare)
 }
+$('photos').onclick=()=>openPhotos(views[selected][7][0])
 $('back').onclick=()=>ref(photo-1);$('forth').onclick=()=>ref(photo+1)
 let drag=null,stick=null
 function look(dx,dy,scale){trackBag=false;lesson.release();yaw+=dx*scale;pitch=clamp(pitch-dy*scale,-1.47,1.47);needsRender=true}
@@ -313,7 +375,7 @@ window.addEventListener('blur',()=>{keys.clear();drag=null;padX=padY=0})
 document.addEventListener('keydown',e=>{
  if(e.ctrlKey||e.metaKey||e.altKey||session)return
  if(opened()){
-  if($('gallery').open&&e.key.startsWith('Arrow'))ref(photo+(e.key==='ArrowLeft'?-1:1))
+  if($('gallery').open&&e.target!==$('divide')&&e.key.startsWith('Arrow'))ref(photo+(e.key==='ArrowLeft'?-1:1))
   return
  }
  if(lesson.active){
@@ -337,6 +399,7 @@ document.addEventListener('keydown',e=>{
  if(!e.repeat&&e.code==='KeyM')sound.toggle()
  if(!e.repeat&&e.code==='KeyP')toggleMotor()
  if(!e.repeat&&e.code==='KeyK')goto(21)
+ if(!e.repeat&&e.code==='KeyB'&&ready)openPhotos(22,true)
  if(e.code==='KeyH'&&!e.repeat)document.body.classList.toggle('clean')
  if(e.code==='Escape')document.body.classList.remove('clean')
  if(/^Digit\d$/.test(e.code))goto((+e.key+9)%10)
@@ -507,7 +570,7 @@ function frame(t,xrFrame){
  sound.update(pos,yaw,pitch,1.62,speed,flow,clock)
  if(!needsRender)return
  grainFlow.update(clock,speed,pos)
- const wide=i=>clamp(1-Math.hypot(pos.x-views[i][2],pos.z-views[i][4])/10,0,1);const angle=lesson.active?lessonFov:stage>=0?(cam.aspect>=1?grainTour[stage].fov:Math.min(99,grainTour[stage].fov*(stage===10?1.83:stage===11?1.75:stage===12?1.86:stage===14?1.67:1.55))):cam.aspect<1?(selected===21?92:79):68-18*wide(8)-12*wide(14);if(cam.fov!==angle){cam.fov=angle;cam.updateProjectionMatrix()}
+ const wide=i=>clamp(1-Math.hypot(pos.x-views[i][2],pos.z-views[i][4])/10,0,1);const angle=lesson.active?lessonFov:stage>=0?(cam.aspect>=1?grainTour[stage].fov:Math.min(99,grainTour[stage].fov*(stage===10?1.83:stage===11?1.75:stage===12?1.86:stage===14?1.67:1.55))):cam.aspect<1?(selected===21?92:79):68-15*wide(12)-18*wide(8)-12*wide(14);if(cam.fov!==angle){cam.fov=angle;cam.updateProjectionMatrix()}
  rig.position.set(pos.x,pos.y,pos.z);rig.rotation.y=-yaw;cam.rotation.set(pitch,0,0);cam.position.set(0,1.62,0)
  windowFx.visible=Math.abs(pos.x)<12.1&&Math.abs(pos.z)<5.35
  nature?.(cam);renderer.render(scene,cam);map();needsRender=false
