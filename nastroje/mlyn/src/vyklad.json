@@ -1,0 +1,357 @@
+[
+ {
+  "title": "Dvě cesty",
+  "at": 0,
+  "end": 10.48,
+  "cues": [
+   [
+    0.08,
+    "Vítejte v Čejově, u Závršského mlýna."
+   ],
+   [
+    3.36,
+    "Dnes budeme sledovat dvě cesty."
+   ],
+   [
+    5.94,
+    "Kudy jde síla a kudy jde zrno."
+   ],
+   [
+    8.7,
+    "Kde se asi potkají?"
+   ]
+  ]
+ },
+ {
+  "title": "Voda nad mlýnem",
+  "at": 10.48,
+  "end": 20.18,
+  "cues": [
+   [
+    0.6,
+    "Podívejte se na hladinu rybníka."
+   ],
+   [
+    2.86,
+    "Je výš než podlaha mlýna."
+   ],
+   [
+    5,
+    "Právě tenhle výškový rozdíl nám umožní uvést stroje do pohybu."
+   ]
+  ]
+ },
+ {
+  "title": "Vantroky",
+  "at": 20.18,
+  "end": 29.3,
+  "cues": [
+   [
+    0.58,
+    "Všimněte si dřevěného žlabu."
+   ],
+   [
+    2.74,
+    "Takovým žlabům se říká vantroky."
+   ],
+   [
+    5.4,
+    "Když mlynář zvedne hradítko, pustí vodu ke kolu."
+   ]
+  ]
+ },
+ {
+  "title": "Váha vody",
+  "at": 29.3,
+  "end": 40.04,
+  "cues": [
+   [
+    0.62,
+    "Tady vidíte kolo na vrchní vodu."
+   ],
+   [
+    3.08,
+    "Voda plní korečky po obvodu."
+   ],
+   [
+    5.46,
+    "Na jedné straně jsou těžší, a tak kolo roztáčejí."
+   ],
+   [
+    9.16,
+    "Dole se vyprázdní."
+   ]
+  ]
+ },
+ {
+  "title": "Jak zrychlit otáčení",
+  "at": 40.04,
+  "end": 51.83,
+  "cues": [
+   [
+    0.54,
+    "Najděte menší ozubené kolo."
+   ],
+   [
+    2.84,
+    "Má dvacet zubů, zatímco velké jich má osmdesát."
+   ],
+   [
+    7.06,
+    "Kolikrát se otočí malé kolo, než velké dokončí jednu otáčku?"
+   ]
+  ]
+ },
+ {
+  "title": "Rozvod síly",
+  "at": 51.83,
+  "end": 63.96,
+  "cues": [
+   [
+    0.61,
+    "Čtyřikrát."
+   ],
+   [
+    1.67,
+    "A navíc opačným směrem."
+   ],
+   [
+    4.39,
+    "Další převody a řemeny rozvádějí pohyb k jednotlivým strojům."
+   ],
+   [
+    8.83,
+    "Celá tahle soustava se nazývá transmise."
+   ]
+  ]
+ },
+ {
+  "title": "Od pytle k násypce",
+  "at": 63.96,
+  "end": 75.31,
+  "cues": [
+   [
+    0.5,
+    "Teď sledujte pomocníka."
+   ],
+   [
+    2.58,
+    "Obilí z pytle sype do široké násypky."
+   ],
+   [
+    5.76,
+    "O patro níž pustí dávkovací váleček mezi válce vždy jen tenkou vrstvu zrna."
+   ]
+  ]
+ },
+ {
+  "title": "Mezi válci",
+  "at": 75.31,
+  "end": 86.84,
+  "cues": [
+   [
+    0.53,
+    "Tady se obě cesty potkaly."
+   ],
+   [
+    2.85,
+    "Válce vtahují zrno do mezery."
+   ],
+   [
+    5.31,
+    "Jeden má na povrchu větší rychlost než druhý."
+   ],
+   [
+    8.29,
+    "Proto zrno zároveň stlačují a trhají."
+   ]
+  ]
+ },
+ {
+  "title": "Vzhůru do podkroví",
+  "at": 86.84,
+  "end": 96.92,
+  "cues": [
+   [
+    0.6,
+    "Šrot padá dolů."
+   ],
+   [
+    2.24,
+    "Jak se ale dostane až pod střechu?"
+   ],
+   [
+    4.84,
+    "Šnek ho přisune k výtahu."
+   ],
+   [
+    6.88,
+    "Na pohyblivém pásu ho naberou malé kapsy."
+   ]
+  ]
+ },
+ {
+  "title": "Přes horní buben",
+  "at": 96.92,
+  "end": 106.61,
+  "cues": [
+   [
+    0.58,
+    "Sledujte jednu kapsu."
+   ],
+   [
+    2.42,
+    "Nahoře se převrátí a vysype šrot do žlabu."
+   ],
+   [
+    6.1,
+    "Prázdná se po druhé straně vrací pro další dávku."
+   ]
+  ]
+ },
+ {
+  "title": "Co projde sítem",
+  "at": 106.61,
+  "end": 116.5,
+  "cues": [
+   [
+    0.55,
+    "Uvnitř vysévače se melivo převaluje."
+   ],
+   [
+    3.43,
+    "Jemná mouka propadne sítem."
+   ],
+   [
+    5.73,
+    "Hrubší částice pokračují dál a mohou se znovu mlít."
+   ]
+  ]
+ },
+ {
+  "title": "Plnění pytlů",
+  "at": 116.5,
+  "end": 127.02,
+  "cues": [
+   [
+    0.56,
+    "Mouka klesá svody do pytlů."
+   ],
+   [
+    2.9,
+    "Zatímco se jeden plní, pomocník druhý zaváže."
+   ],
+   [
+    6.68,
+    "Všimněte si, jak si ho před zvednutím přitáhne k tělu."
+   ]
+  ]
+ },
+ {
+  "title": "Na váze",
+  "at": 127.02,
+  "end": 137.6,
+  "cues": [
+   [
+    0.56,
+    "Počkejte, až se ručička ustálí."
+   ],
+   [
+    3.08,
+    "Náš pytel váží dvacet pět kilogramů."
+   ],
+   [
+    6.06,
+    "Na ceníku vedle váhy jsou ale ceny za celý metrický cent."
+   ]
+  ]
+ },
+ {
+  "title": "Cena mouky",
+  "at": 137.6,
+  "end": 149.68,
+  "cues": [
+   [
+    0.52,
+    "Jeden metrický cent je sto kilogramů."
+   ],
+   [
+    3.52,
+    "Ceny na tabuli vycházejí z pražských burzovních cen z roku devatenáct set třicet dva."
+   ],
+   [
+    9,
+    "Kolik našich pytlů dá dohromady jeden cent?"
+   ]
+  ]
+ },
+ {
+  "title": "U pily",
+  "at": 149.68,
+  "end": 162.07,
+  "cues": [
+   [
+    0.58,
+    "Čtyři pytle, tedy sto kilogramů."
+   ],
+   [
+    3.76,
+    "A co ještě uměla voda?"
+   ],
+   [
+    5.8,
+    "V pilnici pohybuje vlastní vodní kolo přes kliku a ojnice rámem pily nahoru a dolů."
+   ]
+  ]
+ },
+ {
+  "title": "Život ve mlýně",
+  "at": 162.07,
+  "end": 174.95,
+  "cues": [
+   [
+    0.51,
+    "K práci patřil i život pod jednou střechou."
+   ],
+   [
+    3.73,
+    "Všimněte si chleba na stole."
+   ],
+   [
+    5.81,
+    "Jeho cestu teď dokážete vyprávět pozpátku."
+   ],
+   [
+    9.17,
+    "Od bochníku přes mouku a obilí až na pole."
+   ]
+  ]
+ },
+ {
+  "title": "Stopy minulosti",
+  "at": 174.95,
+  "end": 189.52,
+  "cues": [
+   [
+    0.51,
+    "Vraťme se na dvůr."
+   ],
+   [
+    2.13,
+    "Podobu průčelí napověděla stará malba."
+   ],
+   [
+    5.27,
+    "Stroje známe i z fotografií."
+   ],
+   [
+    7.55,
+    "Pohyby lidí a část vybavení jsme si domysleli."
+   ],
+   [
+    11.07,
+    "Dokážete teď sami najít cestu od vody až k mouce?"
+   ]
+  ]
+ }
+]
