@@ -1,0 +1,76 @@
+{
+  "verze": 1,
+  "nazev": "Výukový jízdní řád",
+  "datum": "2026-12-17",
+  "den": "čtvrtek",
+  "casovePasmo": "Europe/Prague",
+  "poznamka": "Uzavřený výukový scénář pro hru. Časy jsou minuty od půlnoci. U dvojice [příjezd, odjezd]; samotné číslo platí pro příjezd i odjezd. Žádná živá data, žádný skutečný nákup.",
+  "stanice": {
+    "beroun":   { "nazev": "Beroun",          "pasmo": 4 },
+    "zavodi":   { "nazev": "Beroun-Závodí",   "pasmo": 4 },
+    "hyskov":   { "nazev": "Hýskov",          "pasmo": 4 },
+    "nizbor":   { "nazev": "Nižbor",          "pasmo": 4 },
+    "srbsko":   { "nazev": "Srbsko",          "pasmo": null },
+    "karlstejn":{ "nazev": "Karlštejn",       "pasmo": null },
+    "revnice":  { "nazev": "Řevnice",         "pasmo": null },
+    "praha":    { "nazev": "Praha hl. n.",    "pasmo": null }
+  },
+  "linky": {
+    "S75": { "trat": 174, "popis": "Beroun – Nižbor – Rakovník, proti proudu Berounky na západ", "barva": "#2a8a4a" },
+    "S7":  { "trat": 171, "popis": "Beroun – Karlštejn – Praha, po proudu Berounky na východ", "barva": "#c2482a" }
+  },
+  "spoje": [
+    { "cislo": "7709", "druh": "Os", "linka": "S75", "smer": "Rakovník", "zastaveni": [
+      { "stanice": "beroun", "cas": 541 },
+      { "stanice": "zavodi", "cas": [543, 544] },
+      { "stanice": "hyskov", "cas": [548, 549] },
+      { "stanice": "nizbor", "cas": 553 } ] },
+    { "cislo": "7708", "druh": "Os", "linka": "S75", "smer": "Beroun", "zastaveni": [
+      { "stanice": "nizbor", "cas": [642, 643] },
+      { "stanice": "hyskov", "cas": 647 },
+      { "stanice": "zavodi", "cas": 652 },
+      { "stanice": "beroun", "cas": 655 } ] },
+    { "cislo": "7710", "druh": "Os", "linka": "S75", "smer": "Beroun", "nahradni": true, "zastaveni": [
+      { "stanice": "nizbor", "cas": [748, 749] },
+      { "stanice": "hyskov", "cas": 753 },
+      { "stanice": "zavodi", "cas": 758 },
+      { "stanice": "beroun", "cas": 761 } ] },
+    { "cislo": "S7 ukázka", "druh": "Os", "linka": "S7", "smer": "Praha hl. n.", "ilustrativni": true, "jenSrovnani": true, "zastaveni": [
+      { "stanice": "beroun", "cas": 543 },
+      { "stanice": "srbsko", "cas": 548 },
+      { "stanice": "karlstejn", "cas": 552 },
+      { "stanice": "revnice", "cas": 559 },
+      { "stanice": "praha", "cas": 584 } ] }
+  ],
+  "jizdenky": [
+    { "id": "kratka", "nazev": "Zvýhodněná 2 pásma / 15 min", "pasem": 2, "minut": 15, "cena": 12 },
+    { "id": "dlouha", "nazev": "Zvýhodněná 3 pásma / 30 min", "pasem": 3, "minut": 30, "cena": 18 }
+  ],
+  "ochrannaMinuta": 1,
+  "postava": { "vek": 12, "rozpocet": 36 },
+  "scenar": {
+    "start": 530,
+    "prichodNadrazi": 533,
+    "prichodSklarna": 558,
+    "konecPrace": 630,
+    "zpetNadrazi": 635,
+    "cestaNaNadrazi": 5,
+    "druhyPokusPosun": 20,
+    "cestaKBrane": 5
+  },
+  "useky": {
+    "tam":  { "od": "beroun", "do": "nizbor", "spoje": ["7709"] },
+    "zpet": { "od": "nizbor", "do": "beroun", "spoje": ["7708", "7710"] }
+  },
+  "aktivace": {
+    "7709": [534, 538, 541],
+    "7708": [636, 640, 643],
+    "7710": [742, 746, 749]
+  },
+  "zdroje": [
+    "https://pid.cz/wp-content/uploads/ke-stazeni/tiskoviny/2026/A5_jr_vlaky_2027_komplet_PID.pdf#page=202",
+    "https://pid.cz/wp-content/uploads/ke-stazeni/tiskoviny/2026/A5_jr_vlaky_2027_komplet_PID.pdf#page=203",
+    "https://pid.cz/wp-content/uploads/system/tarif_spp_historie/Tarif_PID_2026-01-01_komplet_d1_d2_d3_d4_d5_d6_d7_d8_d9.pdf",
+    "https://pid.cz/jizdne-a-tarif/jak-poridit-jizdenku/"
+  ]
+}
