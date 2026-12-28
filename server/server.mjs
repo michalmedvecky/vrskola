@@ -17,6 +17,7 @@
 // adresy Nextcloudu), GET /api/pohadky/video/<n> přepošle n-tý díl (s podporou Range, takže jde přetáčet).
 // Prohlížeč tak nikdy neuvidí tajný kód ani odkaz na celou sdílenou složku, jen díly Boba a Bobka.
 import http from 'node:http';
+import { fermataCoach } from './fermata-coach.mjs';
 import { createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
 import { readFileSync, writeFileSync, renameSync, mkdirSync, existsSync, statSync } from 'node:fs';
 import { join, resolve, extname, normalize, dirname } from 'node:path';
@@ -229,6 +230,7 @@ function isAdmin(req){
   return got.length === want.length && timingSafeEqual(got, want);
 }
 
+const coach = fermataCoach({ send });
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, 'http://x'), path = url.pathname.replace(/\/+$/, '');
   const ip = String(req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').split(',')[0].trim();
@@ -244,6 +246,7 @@ const server = http.createServer(async (req, res) => {
     if (limited(ip)) return send(res, 429, { chyba: 'moc požadavků, zkus to za chvíli' });
 
     if (await dostihyApi.obsluz(req, res, url, path)) return;
+    if (path === '/api/fermata/kouc') return await coach(req, res);
     if (await muzikalApi.obsluz(req, res, url, path)) return;
     if (await kockyApi.obsluz(req, res, url, path)) return;
     if (req.method === 'GET' && path === '/api/pohadky'){

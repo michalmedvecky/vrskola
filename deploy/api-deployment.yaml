@@ -42,6 +42,30 @@ spec:
               value: /sady
             - name: SOUBOJ_CAS          # délka souboje v sekundách, stejná pro všechny děti
               value: "300"
+            - name: FERMATA_COACH_CODE
+              valueFrom:
+                secretKeyRef:
+                  name: fermata-coach
+                  key: code
+                  optional: true
+            - name: FERMATA_COACH_URL
+              valueFrom:
+                secretKeyRef:
+                  name: fermata-coach
+                  key: url
+                  optional: true
+            - name: FERMATA_COACH_MODEL
+              valueFrom:
+                secretKeyRef:
+                  name: fermata-coach
+                  key: model
+                  optional: true
+            - name: FERMATA_COACH_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: fermata-coach
+                  key: key
+                  optional: true
             - name: ADMIN_TOKEN         # heslo učitele pro mazání tabulky; Secret je nepovinný (bez něj mazání nejde)
               valueFrom:
                 secretKeyRef:

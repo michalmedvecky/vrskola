@@ -8,7 +8,7 @@ function device(api){
  const location={protocol:'https:',hash:'',pathname:'/fermata/',origin:'https://test.invalid'}
  const Audio=class {constructor(){this.paused=true;this.currentTime=0}async play(){this.paused=false}pause(){this.paused=true}removeAttribute(){}load(){}}
  return new Function('require','fetch','location','setInterval','Audio','navigator','qrcode',mocks.replace('if(t>0)','if(t>0)').replace('assert(t>0);f();','')+src+`
- return {newPair,race,putWork,mergeState,prizes,delivered,ticketFromLink,pairDialog,dialog:()=>modal.innerHTML,fieldInput,
+ return {newPair,race,mergeRehearsals,attemptsFor,putWork,mergeState,prizes,delivered,ticketFromLink,pairDialog,dialog:()=>modal.innerHTML,fieldInput,
   submitQuiz:(i,k)=>quizAir(i,k,0),sendAnswer:(m,k)=>{lessonStart(m,k);finishLesson({score:0,detail:'test'})},
   join:t=>syncNow(t,true),syncNow,ticket:()=>connection,snapshot,progress,click,slot,exam:s,drawCue,quiz:()=>nodes.quiz.innerHTML}
  `)(require,api,location,()=>{},Audio,{},qrcode)
@@ -74,6 +74,9 @@ async function exerciseRewards(call,putCount){
  assert.equal(mobile.ticketFromLink(link.replace('test.invalid','other.invalid')),'')
  await mobile.join(mobile.ticketFromLink(link))
  online=false
+ pc.putWork('tone.3',65)
+ pc.mergeRehearsals({0:[{id:'0000000000000001',at:10,mask:5,note:'pauza'}]})
+ mobile.mergeRehearsals({0:[{id:'0000000000000002',at:20,mask:7,note:'zlom'}]})
  for(const client of [pc,mobile])client.putWork('done.1.0',1)
  pc.putWork('done.1.1',1)
  mobile.putWork('done.1.2',1)
@@ -86,6 +89,9 @@ async function exerciseRewards(call,putCount){
  await mobile.syncNow();await pc.syncNow()
  assert.equal(pc.race().total,4)
  assert.equal(pc.exam.rep[2],3)
+ assert.equal(mobile.progress.work['tone.3'].val,65)
+ assert.deepEqual(pc.attemptsFor(0),mobile.attemptsFor(0))
+ assert.deepEqual(pc.attemptsFor(0).map(a=>a.note),['zlom','pauza'])
  assert.deepEqual(pc.race(),mobile.race())
  const n=putCount()
  await pc.syncNow();await mobile.syncNow()
@@ -120,6 +126,7 @@ async function exerciseRewards(call,putCount){
  assert.equal(pc.race().pct,100)
  const restored=device(call);restored.mergeState(JSON.parse(JSON.stringify(pc.snapshot())))
  assert.deepEqual(restored.race(),pc.race())
+ assert.deepEqual(restored.attemptsFor(0),pc.attemptsFor(0))
  assert.equal(restored.snapshot().handed,15)
  assert.equal(restored.race().remaining,0)
  console.log('Rewards: milestones 20/39/59/78, QR, offline merge, manual and automatic credit, handovers and restore verified.')
