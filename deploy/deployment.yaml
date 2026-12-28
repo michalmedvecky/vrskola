@@ -436,6 +436,7 @@ spec:
                     - {key: manifest.webmanifest, path: manifest.webmanifest}
                     - {key: sw.js, path: sw.js}
                     - {key: galen.mp3, path: clips/galen.mp3}
+                    - {key: qrcode.js, path: qrcode.js}
               - configMap:
                   name: vrskola-fermata-clips
                   items:

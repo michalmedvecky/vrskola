@@ -817,6 +817,7 @@ configMapGenerator:
       - web/fermata/icon-512.png
       - web/fermata/manifest.webmanifest
       - web/fermata/sw.js
+      - kviz/web/qrcode.js
       - web/fermata/clips/galen.mp3
   - name: vrskola-fermata-clips
     files:
