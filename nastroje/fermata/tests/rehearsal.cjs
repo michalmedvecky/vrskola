@@ -4,24 +4,24 @@ const mocks=fs.readFileSync(path.join(__dirname,'check.cjs'),'utf8').split('cons
 new Function('require','navigator',mocks+src+'\nreturn ('+test.toString()+')()')(require,{}).catch(e=>{console.error(e);process.exitCode=1})
 async function test(){
  click('rep')
- assert.equal(program.length,6)
+ assert.deepEqual(program.map(p=>p[0]),['Polednice'])
+ assert(!root.innerHTML.includes('data-slot="5"'))
+ assert(root.innerHTML.includes('data-slot="11"'))
+ click('piece:3')
+ assert.equal(page,'rep')
  for(let i=0;i<program.length;i++){
   assert(root.innerHTML.includes(program[i][0]))
   click('piece:'+i)
   assert(root.innerHTML.includes(program[i][4][1]))
-  assert(root.innerHTML.includes('targetTone')===(i>0))
+  assert(!root.innerHTML.includes('targetTone'))
   click('rep')
  }
  const samples=(sr,f=440)=>Float32Array.from({length:sr*2},(_,i)=>i>=.7*sr&&i<1.1*sr?0:.2*Math.sin(i*2*Math.PI*f/sr))
  for(const sr of [16000,44100,48000]){
-  assert.equal(takeAnalysis(new Float32Array(sr),sr,0),null)
-  assert.match(takeAnalysis(samples(sr),sr,0).tip,/0,(38|40) s/)
-  assert.match(takeAnalysis(samples(sr),sr,69).tip,/Blízko/)
-  assert.match(takeAnalysis(samples(sr),sr,68).tip,/níž/)
-  assert.match(takeAnalysis(samples(sr),sr,70).tip,/výš/)
+  assert.equal(takeAnalysis(new Float32Array(sr),sr),null)
+  assert.match(takeAnalysis(samples(sr),sr).tip,/0,(38|40) s/)
  }
- click('piece:3')
- $('pitchPractice').open=true;$('targetTone').value='69'
+ click('piece:0')
  let stopped=0,played=0
  const stub={connect(){},disconnect(){}}
  ctx={state:'running',sampleRate:16000,createScriptProcessor:()=>({...stub}),createMediaStreamSource:()=>stub,
@@ -35,7 +35,7 @@ async function test(){
   assert(stageStop)
   processor.onaudioprocess({inputBuffer:{getChannelData:()=>samples(16000)}})
   click('cancel')
-  assert.match(stageTakes[i].tip,/Blízko/)
+  assert.match(stageTakes[i].tip,/pauza/)
   assert(!busy)
   await stageSound('stagePlay',i)
   click('cancel')
@@ -48,18 +48,19 @@ async function test(){
  $('stageNote').value='<img src=x>'
  const before=race().total
  click('stageSave')
- assert.equal(stageScore(3),2)
+ assert.equal(stageScore(0),2)
  assert.equal(race().total,before)
  assert(!JSON.stringify(snapshot()).includes('"raw"'))
  assert.equal(JSON.stringify(snapshot()).includes('centů'),false)
- assert(stageHistory(3).includes('&lt;img'))
+ assert(stageHistory(0).includes('&lt;img'))
  click('stageList')
  assert(!a.some(Boolean))
  const list=Array.from({length:20},(_,i)=>({id:String(i).padStart(16,'0'),mask:15,at:1+i,note:'ok',raw:'omit'}))
  mergeRehearsals({1:[...list,{...list[0],at:99,mask:16}]})
  assert.equal(attemptsFor(1).length,12)
  assert.equal(attemptsFor(1)[0].at,20)
- assert.equal(stageTotal(),1)
+ assert.equal(stageTotal(),0) // Hidden old attempts do not count for the poem.
+ assert(!reportText().includes('Lemon Tree'))
  assert(!JSON.stringify(snapshot()).includes('omit'))
- console.log('Repertoire: six cards, A/B capture, playback, privacy, history, intonation and pauses OK')
+ console.log('Repertoire: poem only, A/B capture, playback, privacy, archived history and pauses OK')
 }
