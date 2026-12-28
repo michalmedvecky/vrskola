@@ -438,6 +438,13 @@ spec:
                     - {key: galen.mp3, path: clips/galen.mp3}
                     - {key: qrcode.js, path: qrcode.js}
               - configMap:
+                  name: vrskola-fermata-zakulisi
+                  items:
+                    - {key: zakulisi.html, path: zakulisi.html}
+                    - {key: zakulisi.css, path: zakulisi.css}
+                    - {key: zakulisi.js, path: zakulisi.js}
+                    - {key: karty.js, path: karty.js}
+              - configMap:
                   name: vrskola-fermata-clips
                   items:
                     - {key: 1.mp3, path: clips/1.mp3}

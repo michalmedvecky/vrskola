@@ -1,8 +1,16 @@
 # Fermata
 
-Aplikaci na `/fermata/` obsluhuje stejný nginx jako `/muzikal/`. Statický web v `web/fermata/` nepotřebuje build. Dvě ConfigMapy tvoří jediný svazek. Při aktualizaci souborů zvyš verzi cache v `sw.js` a uprav test offline režimu. Při změnách podcastů zkontroluj katalog, délky a kvízy. Obrazové scény a přibalené písmo s licencí obnoví `node nastroje/fermata/scenes.mjs` ze zdrojů v `web/muzikal/`.
+Aplikaci na `/fermata/` obsluhuje stejný nginx jako `/muzikal/`. Statický web v `web/fermata/` nepotřebuje build. Tři ConfigMapy tvoří jediný svazek. Při aktualizaci souborů zvyš verzi cache v `sw.js` a uprav test offline režimu. Při změnách podcastů zkontroluj katalog, délky a kvízy. Obrazové scény a přibalené písmo s licencí obnoví `node nastroje/fermata/scenes.mjs` ze zdrojů v `web/muzikal/`.
 
 Aplikace má plán od 27. prosince 2026 do 13. ledna 2027, dny jsou přístupné i mimo tento rozsah. Odpovědi se ukládají do prohlížeče. Při přechodu z místního HTML použij **Zařízení → Stáhnout zálohu** a na webu **Zařízení → Načíst zálohu**. Přenáší se také stav jednotlivých položek repertoáru. Podrobnosti odpovědí zůstávají na zařízení. Synchronizace je volitelná a používá vlastní šifrovaný záznam v API `/api/muzikal/`. Soukromý párovací odkaz nezveřejňuj.
+
+## Zákulisí
+
+Odkaz z titulky vede na `/fermata/zakulisi.html`. Přidáním `#kviz` otevřeš rovnou nastavení hry. Zeď si po vyčerpání sady zamíchá příspěvky znovu. Kvíz má deset otázek s volitelným limitem 20 sekund na otázku. Při přepnutí do jiné aplikace se čas zastaví. Body platí jen v daném kole. Stránka nesahá na postup, odměny ani synchronizaci. V prohlížeči si pamatuje jen srdíčka pod klíčem `fermata-zakulisi-srdce-v1`.
+
+Příspěvky a otázky jsou v `web/fermata/karty.js`. Správná je první položka ze čtyř, pořadí při hře se losuje. Po změně počtu karet uprav i test. Výběr pro časové osy je v `zakulisi.js`. Fotografie z původního Muzikálu mají odkaz na autora a licenci u příspěvku. Když se fotografie nenačte, zůstane ilustrace.
+
+Podklady k obsahu zahrnují [IBDB](https://www.ibdb.com/broadway-show/west-side-story-9232), [Andrew Lloyd Webber](https://www.andrewlloydwebber.com/show/jesus-christ-superstar), [MTI](https://www.mtishows.com/rent), [Národní divadlo](https://www.narodni-divadlo.cz/cs/aktuality/vyroci-prvniho-otevreni-narodniho-divadla), [Semafor](https://www.semafor.cz/minulost-semaforu), [Polednici](https://cs.wikisource.org/wiki/Kytice_z_pov%C4%9Bst%C3%AD_n%C3%A1rodn%C3%ADch/Polednice) a [Dědovu mísu](https://cs.wikisource.org/wiki/Knihy_ver%C5%A1%C5%AF/D%C4%9Bdova_m%C3%ADsa).
 
 ## Společný postup a čtyři balíčky
 

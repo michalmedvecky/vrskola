@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#13111d">
+  <title>Zákulisí · Fermata</title>
+  <link rel="icon" href="icon.svg">
+  <link rel="stylesheet" href="zakulisi.css">
+  <script defer src="karty.js"></script>
+  <script defer src="zakulisi.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div>
+      <a href="./index.html" class="back" aria-label="Zpět na plán Fermaty">← <span>Fermata</span></a>
+      <h1>Zákulisí<span>✦</span></h1>
+      <button class="lime" data-do="play">ϟ Kvíz</button>
+    </div>
+  </header>
+  <main>
+    <aside>
+      <section>
+        <h2>Příběhy v čase</h2>
+        <div class="stories" id="stories"></div>
+      </section>
+      <div class="promo">
+        <b>10 otázek<br>na jednu hru</b>
+        <p>Hraj na čas nebo v klidu. Body platí jen v téhle hře.</p>
+        <button data-do="play">Spustit kvíz ↗</button>
+      </div>
+      <div class="note">Zeď i kvíz jsou pro zábavu. Nemění výsledky, denní plán ani odměny.</div>
+    </aside>
+    <section class="stream" aria-label="Příspěvky">
+      <nav id="topics" aria-label="Filtr příspěvků"></nav>
+      <div id="posts"></div>
+      <button class="ghost" id="more" data-do="more">Další příspěvky ↓</button>
+    </section>
+  </main>
+  <dialog id="overlay" aria-labelledby="modalTitle"></dialog>
+  <div id="notice" role="status"></div>
+  <noscript>Pro zobrazení příspěvků zapni JavaScript.</noscript>
+</body>
+</html>
