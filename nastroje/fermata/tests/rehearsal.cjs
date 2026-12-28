@@ -4,12 +4,12 @@ const mocks=fs.readFileSync(path.join(__dirname,'check.cjs'),'utf8').split('cons
 new Function('require','navigator',mocks+src+'\nreturn ('+test.toString()+')()')(require,{}).catch(e=>{console.error(e);process.exitCode=1})
 async function test(){
  click('rep')
- assert.deepEqual(program.map(p=>p[0]),['Polednice'])
+ assert.deepEqual(poemIds.map(i=>program[i][0]),['Polednice','Dědova mísa'])
  assert(!root.innerHTML.includes('data-slot="5"'))
  assert(root.innerHTML.includes('data-slot="11"'))
  click('piece:3')
  assert.equal(page,'rep')
- for(let i=0;i<program.length;i++){
+ for(const i of poemIds){
   assert(root.innerHTML.includes(program[i][0]))
   click('piece:'+i)
   assert(root.innerHTML.includes(program[i][4][1]))
@@ -62,5 +62,23 @@ async function test(){
  assert.equal(stageTotal(),0) // Hidden old attempts do not count for the poem.
  assert(!reportText().includes('Lemon Tree'))
  assert(!JSON.stringify(snapshot()).includes('omit'))
- console.log('Repertoire: poem only, A/B capture, playback, privacy, archived history and pauses OK')
+ click('piece:6')
+ assert.match(root.innerHTML,/Jan Neruda/)
+ assert.doesNotMatch(root.innerHTML,/vymyšlený|máma lekne/)
+ assert.match($('takeList').innerHTML,/Táto, proč se kolo nehýbá/)
+ assert.equal(stageScore(6),0)
+ for(let j=0;j<4;j++)$('goal'+j).checked=true
+ $('stageNote').value='Zvědavá otázka'
+ click('stageSave')
+ const saved=JSON.parse(JSON.stringify(snapshot()))
+ progress.rehearsals={}
+ mergeState(saved)
+ assert.equal(stageScore(0),2)
+ assert.equal(stageScore(6),4)
+ assert.equal(stageTotal(),1)
+ assert.equal(attemptsFor(1).length,12)
+ assert.doesNotMatch(stageHistory(0),/Zvědavá otázka/)
+ assert.match(stageHistory(6),/Zvědavá otázka/)
+ assert.match(reportText(),/Dědova mísa – 4\/4/)
+ console.log('Repertoire: two poems, A/B capture, playback, privacy, archived history and pauses OK')
 }

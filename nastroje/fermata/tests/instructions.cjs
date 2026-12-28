@@ -54,7 +54,8 @@ function verify(){
   if(needsMic(i))assert(root.innerHTML.includes('zelenou výzvu'),x.q)
  })
  click('day:1')
- program.forEach((p,i)=>{
+ poemIds.forEach(i=>{
+  const p=program[i]
   stageView(i)
   const html=$('takeList').innerHTML
   assert(html.includes(p[5][1])&&html.includes(p[5][2]),p[0])
@@ -77,5 +78,8 @@ async function verifyCoach(){
  const {assess}=await import('../../../server/fermata-coach.mjs')
  const speech={seconds:4,bright:.36,phrases:[{from:0,len:3}],pauses:[],pitchSpread:8,loudSpread:3,noteShare:.98,notes:[{},{},{}]}
  assert.doesNotMatch(assess(speech).exercise,/zpív|zpěv|píseň/i)
+ assert.match(assess(speech,'0').exercise,/dveře/)
+ assert.match(assess(speech,'6').exercise,/Táto/)
+ assert.match(assess({...speech,pitchSpread:2,phrases:[...speech.phrases,...speech.phrases]},'6').exercise,/zvědavý kluk/)
 }
 verifyCoach().catch(e=>{console.error(e);process.exitCode=1})
