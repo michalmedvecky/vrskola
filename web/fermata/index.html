@@ -606,12 +606,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE. */
 .stageHero,.stageBooth{background:var(--cover,#f3efff);padding:clamp(16px,4vw,25px);border-radius:20px;margin:14px 0}
 .stageHero .label{color:#2c2445}
 .stageHero h1{margin-top:7px}
-.stageGoal,.stageTone{display:flex;align-items:center;gap:12px;margin:12px 0;background:#f6f4fb;padding:12px;border-radius:12px}
-.stageTone{flex-wrap:wrap;background:none;padding:0}
+.stageGoal{display:flex;align-items:center;gap:12px;margin:12px 0;background:#f6f4fb;padding:12px;border-radius:12px}
 .stageGoal input{width:22px;height:22px;accent-color:#593ac5;flex:none}
 .stageTake{margin:16px 0;border-top:1px solid #d5cdec}
 .stageTake svg:not(button svg){width:100%;max-height:52px}
-#stageNote,.stageTone select{display:block;width:100%;border-radius:12px;margin-top:6px;border:1px solid #c2b9db;font:inherit;background:white;color:var(--ink);padding:10px}
+#stageNote{display:block;width:100%;border-radius:12px;margin-top:6px;border:1px solid #c2b9db;font:inherit;background:white;color:var(--ink);padding:10px}
 .rehearsals #live{font-size:16px;font-weight:800;color:#5237a0;margin-top:12px}
 .rehearsals #live button{display:flex;margin:8px auto}
 #stageHistory{padding:12px 0}
@@ -759,7 +758,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE. */
 ['Čtení not','3 min','Říkej názvy nahlas, včetně oktávy.','Procvičuj náhodné noty v houslovém klíči od malého g po c³. Začni od známých linek a přidávej pomocné.'],
 ['Basový klíč a zápis','5 min','Připrav si notový papír.','Střídej houslový a basový klíč. Každý den zapiš šest not s názvem a oktávou, včetně křížků a béček.'],
 ['Teorie a rytmus','4 min','Vysvětluj, vytleskej a zapiš.','Rozliš délku, sílu a rychlost. Vytleskej dvoutaktí, pak do stejného rytmu doplň taktové čáry.'],
-['Sluch a zpěv','5 min','Poslouchej, zazpívej a porovnej.','Opakuj jednu výšku, pak krajní a vnitřní hlasy akordu. Po odpovědi porovnej svůj hlas s jednotlivými tóny.'],
+['Sluch a opakování tónů','5 min','Zopakuj tóny podle poslechu.','Opakuj jednu výšku, pak krajní a vnitřní hlasy akordu. Po odpovědi porovnej svůj hlas s jednotlivými tóny.'],
 ['Stupnice a intervaly','4 min','Poznej sluchem a zapiš.','Stav stupnice od daného tónu. U intervalů nejdřív spočítej stupně, potom půltóny. Zkontroluj sluchem.'],
 ['Akordy a obraty','5 min','Poslouchej celé akordy i bas.','Zpívej a zapisuj základní tvar a obraty. Nejdřív trojzvuky, potom dominantní septakord.'],
 ['Hudební diktát','5 min','Zapiš dvě krátké melodie.','Vytleskej rytmus a zapiš ho. Poté zjisti směr melodie a doplň výšky. Každý den zkus nové dva takty.'],
@@ -812,8 +811,7 @@ item(7,'Čeští skladatelé','Jmenuj po jednom díle Bedřicha Smetany a Anton�
 item(7,'Muzikály','Vyber dvě jména a ke každému uveď dílo. Leonard Bernstein, Andrew Lloyd Webber, Karel Svoboda.','Například Bernstein – West Side Story, Lloyd Webber – Fantom opery, Svoboda – Dracula. Stačí dvě správné dvojice.')
 const rep=[
  ['Báseň A','Obě školy'],['Báseň B','Pražská • odlišný charakter'],['Monolog A','Pro MKP v 1. části alespoň 1 A4'],['Monolog B','Odlišný od A'],['Monolog C','Odlišný od B • B a C pro MKP každý alespoň ½ A4'],
- ['Vyletěla holubička','MKP • všechny tři sloky v obou částech'],['Další česká lidová','Pro Pražskou doplň opačné tempo k Holubičce, pokud ji tam použiješ.'],
- ['Rychlá píseň A','MKP 1 • muzikálová nebo popová'],['Pomalá píseň B','MKP 1 • muzikálová nebo popová'],['Česká muzikálová C','MKP 2 • jiná než v 1. části'],['Rychlá popová D','MKP 2 • česky nebo anglicky, jiná než v 1. části'],
+ ...Array(6).fill(null), // Retired song slots. Do not shift the stored IDs of later items.
  ['Pohybová etuda','Pražská • asi 60 sekund'],['Taneční etuda','MKP • 2 minuty'],['Akrobatická sestava','Pražská • 4 zvládnuté prvky'],['Reflexe inscenace A','Pražská • vlastní názor a konkrétní scéna'],['Reflexe inscenace B','Pražská • vlastní názor a konkrétní scéna']]
 
 
@@ -1210,19 +1208,19 @@ function show(html,name,stay=false){
 }
 function pop(content){modal.innerHTML='<button data-action="close" class="close" aria-label="Zavřít">×</button>'+content;if(!modal.open)modal.showModal()}
 function message(title,text){pop('<h2>'+title+'</h2><p>'+text+'</p>'+row(btn('close','Rozumím')))}
-function help(){pop('<h2>Jak na to</h2><p><b>Odpovídej samostatně.</b> U not urči i oktávu. H znamená tón h, B je snížené H. Při zápisu zvol délku a případnou posuvku. Klikni do osnovy nebo táhni prstem a pusť ho ve správné výšce. Nota se přidá na konec. Po výběru osnovy klávesou Tab můžeš používat šipky a Enter. U otázek k pohovoru řekni odpověď nahlas a zadej fakta. Mluvený projev se neposuzuje.</p><p><b>Poslech a mikrofon.</b> Nejdřív si poslechni celý vzor. Pak spusť měření a až na zelenou začni zpívat nebo tleskat. Zpívej po jednom tónu, mezi tóny udělej krátkou mezeru. Zvol si pohodlnou oktávu pro celou odpověď. Použij sluchátka, pokud je máš.</p><p><b>Hodnocení.</b> Započítá se první odevzdaná odpověď. „Nevím“ znamená nula bodů, odloženou otázku můžeš dokončit později. Ticho ani technickou chybu nezapočítáváme. Vzor lze přehrát třikrát. Když už se nezdaří další pokus s mikrofonem, k úloze se vrať později. Po vyhodnocení můžeš trénovat bez změny výsledku.</p><p>Zpěv se porovnává v toleranci ±50 centů. U rytmu se hodnotí rozestupy nástupů s tolerancí 145 ms a celkové posunutí do 285 ms od vzoru. Jde o cvičné hranice. Ve zkoušce se zvuk zpracuje v zařízení a po rozboru se zahodí. V repertoáru můžeš samostatně poslat jednu ukázku domácímu AI kouči.</p>'+row(btn('close','Rozumím')))}
+function help(){pop('<h2>Jak na to</h2><p><b>Odpovídej samostatně.</b> U not urči i oktávu. H znamená tón h, B je snížené H. Při zápisu zvol délku a případnou posuvku. Klikni do osnovy nebo táhni prstem a pusť ho ve správné výšce. Nota se přidá na konec. Po výběru osnovy klávesou Tab můžeš používat šipky a Enter. U otázek k pohovoru řekni odpověď nahlas a zadej fakta. Mluvený projev se neposuzuje.</p><p><b>Poslech a mikrofon.</b> Nejdřív si poslechni celý vzor. Pak spusť měření a až na zelenou začni zpívat nebo tleskat. Zpívej po jednom tónu, mezi tóny udělej krátkou mezeru. Zvol si pohodlnou oktávu pro celou odpověď. Použij sluchátka, pokud je máš.</p><p><b>Hodnocení.</b> Započítá se první odevzdaná odpověď. „Nevím“ znamená nula bodů, odloženou otázku můžeš dokončit později. Ticho ani technickou chybu nezapočítáváme. Vzor lze přehrát třikrát. Když už se nezdaří další pokus s mikrofonem, k úloze se vrať později. Po vyhodnocení můžeš trénovat bez změny výsledku.</p><p>Výšku tónu porovnáváme v toleranci ±50 centů. U rytmu se hodnotí rozestupy nástupů s tolerancí 145 ms a celkové posunutí do 285 ms od vzoru. Jde o cvičné hranice. Ve zkoušce se zvuk zpracuje v zařízení a po rozboru se zahodí. V repertoáru můžeš samostatně poslat jednu ukázku domácímu AI kouči.</p>'+row(btn('close','Rozumím')))}
 function home(){
  let n=idx.filter(done).length
  show('<section class="hero"><div class="intro">'+label('Vstupní zkouška  /  Samostatně')+'<h1>Co už umíš<br>k přijímačkám?</h1><p>Poznej noty, zazpívej melodii a vytleskej rytmus. Fermata ti každou odpověď hned vyhodnotí.</p>'+row(btn(n===Q.length?'results':'continue',icon+(n===Q.length?'Moje výsledky':n?'Pokračovat':'Začít zkoušku')),btn('setup',mic+'Zkusit mikrofon','secondary'),btn('help','Nápověda','plain'))+'<div class="time">41 úloh • asi 35–45 minut • můžeš dělat pauzy</div></div><div class="art">'+$('hero').innerHTML+'</div></section>'+
- '<div class="subhead"><h2>Osm bloků</h2><b>'+n+' / '+Q.length+' hotovo</b></div><p class="minor">Můžeš začít kterýmkoli blokem. Mikrofon potřebuješ jen na zpěv a tleskání. Zvuk zůstává v počítači.</p><div class="cards tests">'+parts.map(([t,d,desc],p)=>{
+ '<div class="subhead"><h2>Osm bloků</h2><b>'+n+' / '+Q.length+' hotovo</b></div><p class="minor">Můžeš začít kterýmkoli blokem. Mikrofon potřebuješ jen na tleskání a opakování tónů nebo krátké melodie. Zvuk zůstává v počítači.</p><div class="cards tests">'+parts.map(([t,d,desc],p)=>{
  let a=ids(p),count=a.filter(done).length
  return btn('part'+p,'<span class="partline"><strong>'+d+'</strong><span>'+count+' / '+a.length+'</span></span><b>'+t+'</b><small>'+desc+'</small>'+bar(count*100/a.length),'tile m'+p%4)
- }).join('')+'</div>'+box('<h2>Co už máš na jeviště?</h2><p>Přidej si přehled básní, monologů, písní a etud. Je dobrovolný a nepočítá se do skóre.</p>'+row(btn('rep','Soupis repertoáru','secondary'),btn('results','Výsledky zkoušky','secondary')))+
+ }).join('')+'</div>'+box('<h2>Co už máš na jeviště?</h2><p>Přidej si přehled básní, monologů a etud. Je dobrovolný a nepočítá se do skóre.</p>'+row(btn('rep','Soupis repertoáru','secondary'),btn('results','Výsledky zkoušky','secondary')))+
  '<div class="wrap" style="justify-content:space-between"><span class="minor">Pro přenos mezi mobilem a počítačem otevři Trénink a pak Zařízení.</span>'+btn('reset','Smazat zkoušku a soupis','plain minor')+'</div>','home')
 }
 function setup(){
  show('<section class="panel center">'+label('Zvuk • zkouška nanečisto')+'<h1>Chvilka na rozkoukání</h1><p>Pro poslech stačí reproduktory nebo sluchátka. Vyzkoušej tři stoupající tóny a uprav si hlasitost.</p>'+row(btn('tune',icon+'Zahrát tři tóny','secondary'))+
- box('<b>Zpěv a rytmus</b><p>Při první zkoušce v Chromu povol přístup k mikrofonu. Buď chvíli potichu. Po zelené výzvě podrž dvě sekundy tón na „á“. Pak můžeš ještě samostatně vyzkoušet tři tlesknutí.</p><p class="minor">Zvuk se nikam neposílá. Mikrofon se po každém měření vypne.</p>'+row(btn('calibrate',mic+'Zkusit mikrofon','secondary'),btn('clapTest','Zkusit 3 tlesknutí','secondary')))+
+ box('<b>Opakování tónů a rytmus</b><p>Při první zkoušce v Chromu povol přístup k mikrofonu. Buď chvíli potichu. Po zelené výzvě podrž dvě sekundy tón na „á“. Pak můžeš ještě samostatně vyzkoušet tři tlesknutí.</p><p class="minor">Zvuk se nikam neposílá. Mikrofon se po každém měření vypne.</p>'+row(btn('calibrate',mic+'Zkusit mikrofon','secondary'),btn('clapTest','Zkusit 3 tlesknutí','secondary')))+
  '<div id="live">'+(calibration?box(calibration,'good'):'')+(clapReady?box(clapReady,'good'):'')+'</div>'+row(btn('begin',fromTest?'Pokračovat k úloze':'Začít zkoušku'),btn('home','Zpět','plain'))+'<p class="minor">Kalibraci můžeš přeskočit. Mikrofon pak zapneš až u první praktické úlohy.</p></section>','setup',page==='setup')
 }
 function renderFields(x){
@@ -1478,12 +1476,12 @@ function focus(){
  return a.slice(0,2).map((r,j)=>(j?'Dalších 10 min • ':'Prvních 15 min • ')+r.t+'. '+r.tip).join(' ')+' Na závěr dej 5 minut novému příkladu bez pomoci.'
 }
 function reportText(){
- return ['Fermata – samostatná vstupní zkouška, první pokusy. Hodnoceno '+idx.filter(done).length+' z 41.',...stats().map(r=>r.t+' '+(r.count?r.mean+' %':'bez měření')+' ('+r.count+'/'+r.list.length+'), odloženo '+r.skip),focus(),'Podrobnosti',...idx.filter(i=>s.scores[i]).map(i=>(i+1)+'. '+Q[i].name+(Q[i].step!=null?' – '+Q[i].a:'')+' • '+(done(i)?s.scores[i].score+' % • '+s.scores[i].detail+(Q[i].seq?' • poslechů '+s.scores[i].plays:''):'odloženo')),'Zpěv a rytmus jsou orientační. U pohovoru se ověřují zadaná fakta.','Dobrovolný soupis repertoáru',...rep.map(([t],i)=>t+' – '+states[s.rep[i]||0]),'Repertoár · poslední sebehodnocení',...program.map(([title],i)=>title+' – '+(attemptsFor(i).length?stageScore(i)+'/4':'zatím bez pokusu'))].join('\n')
+ return ['Fermata – samostatná vstupní zkouška, první pokusy. Hodnoceno '+idx.filter(done).length+' z 41.',...stats().map(r=>r.t+' '+(r.count?r.mean+' %':'bez měření')+' ('+r.count+'/'+r.list.length+'), odloženo '+r.skip),focus(),'Podrobnosti',...idx.filter(i=>s.scores[i]).map(i=>(i+1)+'. '+Q[i].name+(Q[i].step!=null?' – '+Q[i].a:'')+' • '+(done(i)?s.scores[i].score+' % • '+s.scores[i].detail+(Q[i].seq?' • poslechů '+s.scores[i].plays:''):'odloženo')),'Měření výšek tónů a rytmu je orientační. U pohovoru se ověřují zadaná fakta.','Dobrovolný soupis repertoáru',...stageSlots.map(i=>rep[i][0]+' – '+states[s.rep[i]||0]),'Repertoár · poslední sebehodnocení',...program.map(([title],i)=>title+' – '+(attemptsFor(i).length?stageScore(i)+'/4':'zatím bez pokusu'))].join('\n')
 }
 function results(){
  let rs=stats(),n=idx.filter(done).length,mean=n?Math.round(idx.filter(done).reduce((a,k)=>a+s.scores[k].score,0)/n):0
  show('<div class="report"><section class="panel">'+label(n===Q.length?'Dokončeno':'Průběžný výsledek')+'<h1>'+(n?mean+' % z hodnocených úloh':'Zatím bez výsledků')+'</h1><p><b>'+n+' / 41 vyhodnoceno</b> • '+idx.filter(i=>s.scores[i]?.skip).length+' odloženo</p><p>'+focus()+'</p>'+row(btn('course','Dnešní trénink'),n<Q.length?btn('continue','Pokračovat'):'',btn('copy','Kopírovat výsledky',n?'primary':'secondary'),btn('save','Stáhnout souhrn','secondary'),btn('rep','Repertoár','plain'))+'<p id="msg" role="status"></p></section>'+
- '<section class="panel"><h2>První pokus v každé úloze</h2><table><thead><tr><th>Oblast</th><th>Skóre</th><th>Splněno</th><th>Odloženo</th></tr></thead><tbody>'+rs.map(r=>'<tr><td>'+r.t+'</td><td>'+(r.count?r.mean+' %'+bar(r.mean):'—')+'</td><td>'+r.count+' / '+r.list.length+'</td><td>'+r.skip+'</td></tr>').join('')+'</tbody></table><p class="minor" style="margin-top:14px">Každá hodnocená úloha má stejnou váhu. Dílčí skóre zohledňuje jednotlivé části odpovědi. Odložené úlohy průměr nemění. Zpěv a rytmus jsou orientační. U pohovoru hodnotíme zadaná fakta, u not zápis v editoru. Výsledek neodhaduje šanci na přijetí.</p></section>'+
+ '<section class="panel"><h2>První pokus v každé úloze</h2><table><thead><tr><th>Oblast</th><th>Skóre</th><th>Splněno</th><th>Odloženo</th></tr></thead><tbody>'+rs.map(r=>'<tr><td>'+r.t+'</td><td>'+(r.count?r.mean+' %'+bar(r.mean):'—')+'</td><td>'+r.count+' / '+r.list.length+'</td><td>'+r.skip+'</td></tr>').join('')+'</tbody></table><p class="minor" style="margin-top:14px">Každá hodnocená úloha má stejnou váhu. Dílčí skóre zohledňuje jednotlivé části odpovědi. Odložené úlohy průměr nemění. Měření výšek tónů a rytmu je orientační. U pohovoru hodnotíme zadaná fakta, u not zápis v editoru. Výsledek neodhaduje šanci na přijetí.</p></section>'+
  '<div class="panel"><h2>Co se podařilo a co opravit</h2><p class="minor">Trénink po vyhodnocení už skóre nemění. U odložených úloh řešení zatím zůstává skryté.</p>'+rs.map(r=>'<details><summary>'+r.t+'</summary><div>'+r.list.map(i=>'<div class="review"><b>'+(i+1)+'. '+Q[i].name+' • '+(done(i)?s.scores[i].score+' %':s.scores[i]?'odloženo':'čeká')+'</b>'+(done(i)?'<p class="minor">'+esc(s.scores[i].detail)+'</p><p>'+Q[i].a+'</p>':'')+btn((done(i)?'retry:':'goto:')+i,done(i)?'Trénovat':'Vyřešit','plain minor')+'</div>').join('')+'</div></details>').join('')+'</div></div>','results')
 }
 async function copy(){
@@ -1498,29 +1496,8 @@ const program=[
   ['Kdy se máma lekne?','Podívej se na dítě a řekni obě části přísně. Jsi si jistý, že za dveřmi nikdo není.','Po první části se otoč ke dveřím, jako by někdo zaklepal. Na dvě doby ztichni. Druhou část řekni tišeji.','Zavři oči a pusť si obě verze. Ve které je slyšet, že se máma sama lekla?'],
   ['Teď vytáhni báseň','Najdi místo, kde matka volá Polednici. Přečti dva verše před jejím příchodem a dva po něm. V okamžiku, kdy se objeví, změň hlas stejně jako ve verzi B.'],
   ['Už dost!','Někdo je za dveřmi.','Otoč se a počkej.']],
- ['Náš auťák','Pomáda · muzikál','Komedie','#ff9b7a',
-  ['Prodej tátovi staré auto','Táta je zákazník. Když jsi sám, představ si ho za kamerou. Tvař se, že prodáváš nejlepší auto na světě. Zatím jen mluv.'],
-  ['Kdy je konec vtipnější?','Řekni celou větu svižně, bez zastavení. I poslední slova znějí jako skvělá zpráva.','Po slově „a“ se zákazníkovi podívej do očí. V duchu počítej „raz, dva“. Pak úplně vážně dořekni konec.','Co tě víc překvapilo, konec A, nebo B? Zeptej se táty nebo si pusť obě verze. Když rozdíl neslyšíš, zkus B ještě jednou s delší pauzou.'],
-  ['Teď to zkus v písni','V textu Náš auťák najdi první řádek, kde auto vychvaluješ. Zazpívej ho do hudby. Před poslední pochvalou se na zákazníka jen podívej. Zpívej dál v rytmu, dvě doby navíc už nečekej.'],
-  ['Má rádio, má střešní okno a','občas i nastartuje.','V duchu počítej raz, dva.']],
- ['Být stále mlád','Karel Gott','Vyprávění','#a7dafa',
-  ['Zkus první řádek refrénu','Refrén je část, která se v písni opakuje. Vezmi z něj jen první řádek. V obou pokusech zpívej stejná slova i melodii.'],
-  ['Jak zní přání a jak prosba?','Zazpívej řádek potichu pro sebe, jako když si něco přeješ u narozeninového dortu.','Představ si, že kamarád odchází. Zazpívej mu stejný řádek tak, aby se u dveří otočil. Zdůrazni jedno slovo.','Ve které verzi zníš, jako bys chtěl někoho zastavit? Na kterém slově to slyšíš?'],
-  ['Zkus delší tón','V tom řádku najdi nejdelší tón. Zazpívej ho nejdřív na „á“, potom se slovy. Poslechni si, jestli ho se slovy nezkracuješ.']],
- ['Lemon Tree','Fools Garden','Ironie','#d5fb63',
-  ['Ujel ti autobus','Vyber první řádek první sloky. Zazpíváš ho dvakrát anglicky. V obou verzích dodrž stejné tempo.'],
-  ['Myslíš to vážně?','Právě ti přijel autobus. Máš radost. Zazpívej řádek s úsměvem.','Autobus ti ujel už potřetí. Řekni si „No to je paráda“. Hned potom se stejným otráveným výrazem zazpívej tentýž řádek.','Pusť si nahrávky bez obrazu. Poznal bys po hlase, komu autobus ujel?'],
-  ['A teď slova s hudbou','Poklepávej prstem pravidelně do rytmu písně. První řádek jednou řekni a podruhé zazpívej. Končí poslední slovo na stejném klepnutí?']],
- ['Can You Feel the Love Tonight','Elton John','Lyrika','#fab3ce',
-  ['Řekni někomu tajemství','Najdi v textu první řádek refrénu, tedy části, která se opakuje. Zpívej jen tenhle řádek.'],
-  ['Kdo tě má slyšet?','Zazpívej řádek tiše jednomu člověku vedle sebe. Představ si, že ostatní to nesmějí slyšet.','Stejný člověk teď sedí v poslední řadě. Podívej se na něj a jedno důležité slovo vyslov zvlášť zřetelně. Nekřič.','Ve které verzi nejlíp poznáš, na kterém slově ti záleží?'],
-  ['Spoj tóny bez mezer','Zazpívej stejnou melodii na jedno dlouhé „ú“. Pak vrať slova. Zkus mezi nimi neudělat víc přestávek než na „ú“.']],
- ['Vyletěla holubička','Česká lidová · MKP','Bez doprovodu','#ffe497',
-  ['Zazpívej první řádek','V obou pokusech zpívej první řádek první sloky. Začni na stejném tónu a zpívej bez hudby.'],
-  ['Zpráva, nebo vzpomínka?','Právě vidíš holubičku vzlétnout. Ukaž na ni a zazpívej řádek kamarádovi, který ji ještě neviděl.','Holubička už je pryč. Stejná slova zazpívej, jako když na ni večer vzpomínáš. Tempo nech stejné.','Pusť si obě verze. Která zní, jako by se to dělo právě teď?'],
-  ['Ověř si všechny tři sloky','Zavři text. Vybav si první slova druhé, třetí a nakonec první sloky. Potom zazpívej všechny tři od začátku v pořadí 1, 2, 3.']]
 ]
-const stageGoals=i=>i===0?['Text zpaměti','Rozliším postavy','Je slyšet, kdy se máma lekne','Celá báseň bez zastavení']:['Text zpaměti','Začnu včas a zpívám správné tóny','Z hlasu je poznat, co cítím','Celá píseň bez zastavení']
+const stageGoals=()=>['Text zpaměti','Rozliším postavy','Je slyšet, kdy se máma lekne','Celá báseň bez zastavení']
 const stageCount=mask=>[1,2,4,8].filter(n=>mask&n).length
 const attemptsFor=i=>progress.rehearsals?.[i]||[]
 const stageScore=i=>stageCount(attemptsFor(i)[0]?.mask||0)
@@ -1528,8 +1505,9 @@ const stageTotal=()=>program.filter((_,i)=>stageScore(i)===4).length
 const stageDate=stamp=>new Date(stamp).toLocaleString('cs-CZ',{timeZone:'Europe/Prague',day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'})
 // Append-only attempts, bounded per work. Never serialize microphone samples.
 function mergeRehearsals(incoming){
- program.forEach((_,i)=>{
-  if(!Array.isArray(incoming?.[i]))return
+ // Merge legacy song history too, without showing it as a new activity.
+ for(let i=0;i<6;i++){
+  if(!Array.isArray(incoming?.[i]))continue
   const byId=new Map()
   for(const a of [...attemptsFor(i),...incoming[i]]){
    if(!a||!Number.isSafeInteger(a.at)||a.at<=0||a.at>=8640000000000000||!Number.isInteger(a.mask)||a.mask<0||a.mask>15||
@@ -1537,21 +1515,24 @@ function mergeRehearsals(incoming){
    byId.set(a.id,{id:a.id,at:a.at,mask:a.mask,note:a.note})
   }
   if(byId.size)(progress.rehearsals??={})[i]=[...byId.values()].sort((a,b)=>b.at-a.at||a.id.localeCompare(b.id)).slice(0,12)
- })
+ }
 }
 function stageCards(){
  return '<div class="stageCards">'+program.map(([title,by,tag,color],i)=>{
   const last=attemptsFor(i)[0],score=stageScore(i)
-  return '<button class="stageCard" style="--cover:'+color+'" data-action="piece:'+i+'"><span class="stageCover">'+poster([4,3,1,0,3,1][i])+'</span><span class="stageInfo"><small>'+tag+' · '+(last?score+'/4':'Začít')+'</small><strong>'+esc(title)+'</strong><small>'+esc(by)+'</small><span class="track"><i style="width:'+score*25+'%"></i></span></span></button>'
+  return '<button class="stageCard" style="--cover:'+color+'" data-action="piece:'+i+'"><span class="stageCover">'+poster(4)+'</span><span class="stageInfo"><small>'+tag+' · '+(last?score+'/4':'Začít')+'</small><strong>'+esc(title)+'</strong><small>'+esc(by)+'</small><span class="track"><i style="width:'+score*25+'%"></i></span></span></button>'
  }).join('')+'</div>'
 }
+// The old song checklist occupied slots 5–10. Keep later slots stable on both devices.
+const stageSlots=rep.map((_,i)=>i).filter(i=>rep[i])
+const checklistTitle=()=> 'Přednes, pohyb a pohovor · '+stageSlots.filter(i=>s.rep[i]===4).length+' / '+stageSlots.length+' samostatně'
 function inventory(stay=false){
  const open=stay&&$('schoolList')?.open
- show('<div class="report panel rehearsals">'+label('Všechna čtyři kritéria · '+stageTotal()+' / '+program.length+' vystoupení')+
- '<h1>Repertoár</h1><p>Vyber báseň nebo píseň. A a B jsou dvě verze stejné ukázky. Proužek pod názvem ukazuje, kolik ze čtyř věcí se ti povedlo při posledním celém vystoupení.</p>'+stageCards()+
- '<p class="minor">Po tréninku potvrď celý blok Jeviště nebo Zpěv v denním plánu. Za jednotlivé pokusy se body k balíčkům nepřičítají.</p>'+
- '<details id="schoolList"'+(open?' open':'')+'><summary>Požadavky obou škol · '+rep.filter((_,i)=>s.rep[i]===4).length+' / '+rep.length+' samostatně</summary><p>Výběr pro konkrétní kolo si zkontroluj zvlášť. Písně pro 1. a 2. část MKP se kromě Holubičky musí lišit.</p>'+
- rep.map(([t,h],i)=>'<label class="rep"><span><b>'+t+'</b><br><small>'+h+'</small></span><select data-slot="'+i+'">'+states.map((z,j)=>'<option value="'+j+'" '+((s.rep[i]||0)===j?'selected':'')+'>'+z+'</option>').join('')+'</select></label>').join('')+'</details>'+row(btn('course','Zpět na plán'),btn('results','Výsledky','secondary'))+'</div>','rep',stay)
+ show('<div class="report panel rehearsals">'+label('Jeviště · přednes')+
+ '<h1>Repertoár</h1><p>Otevři Polednici a zkus dvě verze stejné scény. Nahrávání je dobrovolné. Proužek ukazuje, kolik ze čtyř bodů jsi zvládl při posledním přednesu celé básně.</p>'+stageCards()+
+ '<p class="minor">Po tréninku potvrď celý blok Jeviště v denním plánu. Za jednotlivé pokusy se body k balíčkům nepřičítají.</p>'+
+ '<details id="schoolList"'+(open?' open':'')+'><summary>'+checklistTitle()+'</summary><p>U každé položky vyber, co už zvládneš. Přesné požadavky si ověř v pozvánce.</p>'+
+ stageSlots.map(i=>'<label class="rep"><span><b>'+rep[i][0]+'</b><br><small>'+rep[i][1]+'</small></span><select data-slot="'+i+'">'+states.map((z,j)=>'<option value="'+j+'" '+((s.rep[i]||0)===j?'selected':'')+'>'+z+'</option>').join('')+'</select></label>').join('')+'</details>'+row(btn('course','Zpět na plán'),btn('results','Výsledky','secondary'))+'</div>','rep',stay)
 }
 let stageIndex=0,stageTakes=[],stageStop=null
 function stageHistory(i){
@@ -1568,6 +1549,7 @@ function takeCue(i){
  return '<div class="takeCue"><b>'+(i?'B':'A')+'</b><div>'+esc(scene[i+1])+example+'</div></div>'
 }
 function stageView(i){
+ if(!program[i])return inventory()
  stageIndex=i
  const [title,by,tag,color,warm,scene,end,line]=program[i]
  show('<section class="center panel rehearsals">'+btn('rep','‹ Repertoár','plain')+
@@ -1575,13 +1557,11 @@ function stageView(i){
  '<h2>'+scene[0]+'</h2>'+
  (line?'<p>Tohle je vymyšlený příklad pro trénink. Řekni jen velká slova v uvozovkách. Pokyn mezi nimi splň potichu.</p>':'')+
  '<div class="stageBooth"><b>Nejdřív A, potom B</b><p class="minor">Můžeš cvičit i bez mikrofonu. Pokud nahráváš, po posledním slově klepni na „Dokončit nahrávku“. Máš až 25 sekund na každou verzi.</p>'+
- (i?'<details id="pitchPractice"><summary>Chci při zpěvu ověřit první tón</summary><p>Pokud jen mluvíš nebo první tón neznáš, nech tuto část zavřenou.</p><div class="stageTone"><label>První tón podle tvých not <select id="targetTone"><option value="">Bez měření výšky</option>'+Array.from({length:37},(_,j)=>'<option value="'+(j+43)+'">'+named(j+43)+'</option>').join('')+'</select></label>'+btn('stageTone',icon+' Tón','choice')+'</div><small>Pusť si tón. Pak při nahrávání začni na stejné výšce a podrž první tón aspoň půl sekundy. Měří se jen první tón.</small></details>':'')+
  '<div id="live" role="status"></div><div id="takeList"></div><h3>Poslechni si rozdíl</h3><p>'+scene[3]+'</p><p class="minor">Po odchodu z karty se nahrávky smažou. Na domácí server odejde jen ukázka, kterou sám potvrdíš pro AI kouče.</p></div>'+
- '<h3>'+end[0]+'</h3><p>'+end[1]+'</p><hr><h2>Jak šel celý výstup?</h2><p>Krátké cvičení máš za sebou. Tyhle čtyři body vyplň až po celé '+(i?'písni':'básni')+'. Zaškrtni jen to, co se ti povedlo.</p>'+
+ '<h3>'+end[0]+'</h3><p>'+end[1]+'</p><hr><h2>Jak šel celý výstup?</h2><p>Krátké cvičení máš za sebou. Tyhle čtyři body vyplň až po celé básni. Zaškrtni jen to, co se ti povedlo.</p>'+
  stageGoals(i).map((text,j)=>'<label class="stageGoal"><input id="goal'+j+'" type="checkbox">'+text+'</label>').join('')+
  '<label>Co zkusíš příště?<input id="stageNote" maxlength="160" placeholder="Třeba udělat před koncem delší pauzu"></label>'+
  row(btn('stageSave','Uložit pokus'),btn('rep','Zpět na repertoár','secondary'))+'<div id="stageHistory" aria-live="polite">'+stageHistory(i)+'</div></section>','stage')
- if(i)$('targetTone').value=String(readWork('tone.'+i)||'')
  drawTakes()
 }
 function saveStage(){
@@ -1591,7 +1571,7 @@ function saveStage(){
  $('stageHistory').innerHTML=stageHistory(stageIndex)
  pop('<h2>Pokus zapsán · '+stageCount(mask)+'/4</h2><p>'+program[stageIndex][0]+'</p>'+row(btn('stageAgain','Další pokus'),btn('stageList','Zpět na repertoár','secondary')))
 }
-function takeAnalysis(raw,sr,target){
+function takeAnalysis(raw,sr){
  const n=Math.round(sr*.025),levels=[]
  for(let p=0;p+n<=raw.length;p+=n)levels.push(rms(raw,p,n))
  const peak=Math.max(0,...levels),cut=Math.max(.006,peak*.08)
@@ -1607,15 +1587,6 @@ function takeAnalysis(raw,sr,target){
   return Math.round(32*Math.sqrt(Math.max(0,...levels.slice(Math.floor(i*width),Math.ceil((i+1)*width)))/peak))
  })
  let tip='Nejdelší pauza mezi slovy · '+(longest*.025).toFixed(2).replace('.',',')+' s'
- if(target){
-  const first=sung(raw.subarray(start*n,start*n+Math.round(sr*1.6)),sr,0).find(g=>g.end-g.start>=.24)
-  tip='Nástup nezachycen. Zkus podržet první samohlásku déle.'
-  if(first&&first.start<.45){
-   const cents=Math.round((first.m-target)*100)
-   tip='Cíl '+named(target)+' · slyším '+named(first.m)+' · '+(cents>0?'+':'')+cents+' centů. '+
-    (Math.abs(cents)<=35?'Blízko cíle.':cents>0?'Zkus začít níž.':'Zkus začít výš.')
-  }
- }
  return {tip,bars}
 }
 // The server accepts a single explicitly selected take, never the saved rehearsal notes.
@@ -1682,7 +1653,7 @@ async function coachAsk(i){
  coachDestination=info.provider
  pop('<h2>Poslat verzi '+(i?'B':'A')+' AI kouči?</h2><p>'+esc(program[stageIndex][0])+' · '+(t.raw.length/t.sr).toFixed(1)+' s</p>'+
   '<p>Pošleš jen tuto ukázku a označení díla a pokusu na domácí NVIDIA Spark. Hlas zpracuje AI. Fermata zvuk neukládá na disk.</p>'+
-  '<p>Se souhlasem rodiče posílej jen vlastní přednes nebo zpěv, bez jmen a hlasů jiných lidí. Radu si ověř poslechem.</p>'+
+  '<p>Se souhlasem rodiče posílej jen vlastní přednes, bez jmen a hlasů jiných lidí. Radu si ověř poslechem.</p>'+
   (coachCode?'':'<label class="coachKey">Rodinný kód ke kouči<input id="coachKey" type="password" maxlength="80" autocomplete="off"><small id="coachError" role="alert"></small></label>')+
   '<p class="minor">Kód si pamatuji jen do zavření nebo obnovení stránky. Nikdy sem nevkládej API klíč.</p>'+
   row(btn('coachSend:'+i,'Odeslat ukázku'),btn('close','Neodesílat','secondary')))
@@ -1749,11 +1720,6 @@ function stageEnd(msg){
 async function stageSound(action,i){
  if(busy)return
  stopCoachSpeech()
- const target=stageIndex&&$('pitchPractice').open?Number($('targetTone').value):0
- if(action==='stageTone'){
-  if(!target){$('live').textContent='Nejdřív vyber první tón.';return}
-  return play([[target,1.3]],1,0,stageReady)
- }
  halt();const token=job
  busyState(action!=='stageRecord'?'Poslouchej…':'Čekám na mikrofon…')
  try{
@@ -1780,7 +1746,7 @@ async function stageSound(action,i){
    if(token!==job)return
    const raw=buffer.slice(0,pos)
    halt()
-   const info=takeAnalysis(raw,sr,target)
+   const info=takeAnalysis(raw,sr)
    if(!info)return stageReady('Málo zvuku. Zkus delší úryvek blíž k mikrofonu.')
    stageTakes[i]?.raw.fill(0)
    stageTakes[i]={raw,sr,...info}
@@ -1809,10 +1775,9 @@ async function stageSound(action,i){
 }
 function fieldInput(e){
  let el=e.target
- if(el.id==='targetTone'&&page==='stage'&&+el.value!==readWork('tone.'+stageIndex))putWork('tone.'+stageIndex,+el.value)
  if(el.dataset.slot!=null&&s.rep[el.dataset.slot]!==+el.value){s.rep[el.dataset.slot]=+el.value;putWork('rep.'+el.dataset.slot,+el.value);save()
   const summary=$('schoolList')?.querySelector('summary')
-  if(summary)summary.textContent='Požadavky obou škol · '+rep.filter((_,i)=>s.rep[i]===4).length+' / '+rep.length+' samostatně'}
+  if(summary)summary.textContent=checklistTitle()}
  if(el.dataset.field!=null){
   draft.fields[+el.dataset.field]=el.tagName==='SELECT'?(el.value===''?null:+el.value):el.value
   if(page==='lesson')root.querySelector('[data-action=evaluate]').disabled=!canCheck(card())
@@ -1848,7 +1813,7 @@ document.addEventListener('click',e=>{
  if(a==='stageAgain'){modal.close();return stageView(stageIndex)}
  if(a==='stageList'){modal.close();return inventory()}
  if(a==='stageDelete'){stopCoachSpeech();stageTakes[j]?.raw.fill(0);stageTakes[j]=null;$('live').textContent='';return drawTakes()}
- if(['stageTone','stagePlay','stageRecord','stageMoment'].includes(a))return stageSound(a,+j)
+ if(['stagePlay','stageRecord','stageMoment'].includes(a))return stageSound(a,+j)
  if(a==='results')return results()
  if(a==='copy')return copy()
  if(a==='save'){
@@ -1874,8 +1839,8 @@ document.addEventListener('click',e=>{
   let i=current;return play(x.seq,x.beat,x.count,()=>{if(mode==='practice')practiceCount++;else{s.plays[i]=(s.plays[i]||0)+1;save()}question(true)})
  }
  if(a==='compare')return play(x.check||x.seq,x.check?1:x.beat,x.check?0:x.count)
- if(a==='record'&&complete(x))return record(current)
- if(a==='submit'&&complete(x))return commit(mark(current,draft))
+ if(a==='record'&&needsMic(current)&&complete(x))return record(current)
+ if(a==='submit'&&!needsMic(current)&&complete(x))return commit(mark(current,draft))
  if(a==='next')return next()
  if(a==='practice'||a==='retry')return start(a==='retry'?+j:current,true)
  if(a==='goto')return start(+j)
@@ -1914,7 +1879,7 @@ const modules=[
  ['Akordy a obraty','Stavba z tercií, bas a dominantní septakord',12,5],
  ['Hudební diktát','Nejdřív délky, potom výšky a celé dva takty',15,6],
  ['Stupnice a intervaly','Přirozená moll, tercie, kvinta a sexta',12,4],
- ['Rytmus a zpěv','Rytmická ozvěna, dvojzvuk a melodie',15,3],
+ ['Rytmus a sluch','Tleskání a opakování krátkých tónů a melodií',15,3],
  ['Ústní pohovor','Tempo, hlasy, divadlo, opera a muzikál',15,7]
 ]
 const tunes=[
@@ -2429,8 +2394,7 @@ const days=[
   ['Připrav si Polednici a druhou českou báseň. Pokud druhou ještě nemáš, vezmi zatím dvě sloky Polednice.',
    'U každé řekni, kdo mluví a ke komu. Třeba „Jsem máma a chci, aby dítě ztichlo.“ Podtrhni slovo, u kterého se něco změní.',
    'V Repertoáru zkus obě verze Polednice. Pak odlož text a přednes začátek každé básně. Kde ses musel podívat?'],
-  ['Zazpívej první sloku Vyletěla holubička bez hudby. Pak polož všechny tři sloky vedle sebe.',
-   'Zakroužkuj první rozdílné slovo v každé sloce. Zakryj text a začni druhou a třetí sloku bez pomoci.'],
+  'Vyletěla holubička',
   ['Etuda je krátký příběh zahraný tělem. Představ si, že jdeš do kina, ale u vchodu nemáš lístek.',
    'Beze slov ukaž příchod, hledání v kapsách a rozhodnutí, co uděláš dál. Zkus to celé asi za minutu.',
    'Přehraj si konec ještě jednou. Je poznat, jestli do kina půjdeš, nebo odejdeš?'],
@@ -2440,8 +2404,7 @@ const days=[
   ['Vezmi svůj první monolog (A). Tužkou označ, kde začíná, kde změníš způsob přesvědčování a jak skončíš.',
    'Postav před sebe židli. Představ si na ní člověka, kterého chceš zadržet. Zkus „Zůstaň tady“ jako prosbu a pak jako rozkaz.',
    'Zahraj vlastní text stejným způsobem. Potom začni rovnou od druhé značky bez návratu na začátek.'],
-  ['Vyber dvě české lidovky, jednu pomalou a jednu rychlou. Zazpívej z každé první sloku.',
-   'V notách udělej tužkou čárku tam, kde se nadechneš. Zazpívej sloky znovu podle značek. Připrav i noty k písni, u které znáš autora hudby.'],
+  'Pomalá a rychlá česká lidovka',
   ['U polky počítej „raz, dva“, u valčíku „raz, dva, tři“. Zopakuj známé kroky čtyřikrát. Když je ještě neznáš, jen vytleskej počítání.',
    'Zahraj znovu scénku s lístkem. Zastav se na konci na dvě sekundy. Je z posledního pohybu jasné, jak to dopadlo?'],
   ['Najdi v Kartotéce Tyla a Molièra. Ke každému si zapamatuj dva názvy her.',
@@ -2450,8 +2413,7 @@ const days=[
   ['Vezmi druhý monolog (B). Vyber první tři věty. Řekni je tak, aby posluchač neodhalil tvoje tajemství.',
    'Stejnými slovy ho teď přesvědč, že mluvíš pravdu. Vyber verzi, která lépe sedí k příběhu, a zahraj celý monolog.',
    'Bez nahlédnutí do textu přejdi rovnou k prvnímu verši Polednice.'],
-  ['Zazpívej první řádek Holubičky bez hudby. Pak si zvol o něco vyšší pohodlný tón a začni od něj stejný řádek.',
-   'Zazpívej řádek ještě jednou. Na začátku každé noty jednou tleskni. Dlouhý tón drž až do dalšího tlesknutí.'],
+  'Vyletěla holubička',
   ['Zopakuj poskočný krok, polku a valčík, pokud je znáš. Pak pusť hudbu k minutové scénce.',
    'Když zjistíš, že lístek chybí, na dvě doby znehybni. Pak se rozhodni a scénku dokonči. Zkontroluj čas.'],
   ['U Havla a Ibsena si vybav po dvou hrách. Názvy ověř v Kartotéce.',
@@ -2460,8 +2422,7 @@ const days=[
   ['Vezmi třetí monolog (C). Řekni, koho chceš přesvědčit a o čem. Jak se to liší od druhého monologu?',
    'Zahraj ho zpaměti. Když se zasekneš, řekni si smysl věty vlastními slovy a vrať se k přesnému textu.',
    'Nakonec řekni první větu každého ze tří monologů bez papíru.'],
-  ['Připrav si čtyři písně pro MKP. Pusť začátek každého doprovodu a zazpívej vždy jen první řádek.',
-   'U jedné písně si první řádek nahraj. Pusť si ho a ověř, jestli jsi začal současně s místem v hudbě, které sis vybral.'],
+  'Písně pro MKP',
   null,
   ['V Kartotéce vyhledej Goldoniho a Stroupežnického. Zavři jejich karty a řekni od každého dvě hry.',
    'Minutu mluv o druhém představení, které jsi viděl. Řekni název, proč jsi šel a jednu věc, kterou režisér udělal. Například nechal herce hrát mezi diváky.',
@@ -2470,18 +2431,16 @@ const days=[
   ['Napiš názvy dvou básní a prvních dvou monologů na čtyři lístky. Zamíchej je a postupně losuj.',
    'Před každým výstupem si řekni „Kde jsem? Kdo tu je se mnou? Co od něj chci?“ Pak začni bez textu.',
    'Vylosuj ještě jeden lístek. První dvě věty zopakuj tak, jako by tě posluchač odmítl.'],
-  ['Zazpívej jednu českou lidovku bez hudby. Pak s doprovodem zazpívej začátek jedné vybrané písně z muzikálu nebo popu.',
-   'Pusť začátek ještě jednou. Dokážeš začít na stejném místě bez počítání nahlas?'],
+  'Lidovka a píseň s doprovodem',
   ['Přejdi pokoj ke dveřím. Poprvé máš čas, podruhé ti ujíždí vlak. Pak jednou zahraj vlastní minutový příběh na hudbu.',
    'Na papír napiš čtyři akrobatické prvky, které už umíš. Jejich pořadí prober s trenérem.'],
   ['Najdi Vrchlického a Čechova. Napiš na čtyři lístky názvy jejich her, bez jmen autorů.',
    'Lístky zamíchej. U každého řekni autora a pak ho ověř v Kartotéce.']],
  ['První generálka','Zkus celé první kolo v jednom tahu, jako by před tebou seděla komise.',9,
   ['Připrav si židli jako místo pro komisi. Vejdi, pozdrav a představ se.',
-   'Přednes obě básně, zahraj první dva monology a zazpívej úryvek bez hudby. Po chybě pokračuj dál.',
+   'Přednes obě básně, zahraj první dva monology a připomeň si, která píseň přijde na řadu. Po chybě pokračuj dál.',
    'Dej si pauzu. Vyber dvě místa, kde ses zarazil, a zopakuj jen poslední větu před nimi a první po nich.'],
-  ['Zazpívej obě lidovky v opačném pořadí než minule. Pokud jsi začínal pomalou, začni teď rychlou.',
-   'Otevři noty k písni s doprovodem. Porovnej první tón s tím, co zpíváš. V Repertoáru můžeš použít „Chci při zpěvu ověřit první tón“.'],
+  'Obě české lidovky',
   ['Pusť hudbu a stopky. Zahraj svůj příběh beze slov asi za minutu.',
    'Zopakuj ho. Místo hledání lístku v kapsách se třeba podívej do prázdné dlaně. Změň jen tento okamžik.'],
   ['Na papír zapiš pět českých a pět světových dramatiků. Ke každému řekni dvě hry. Zkontroluj se v Kartotéce.',
@@ -2489,17 +2448,15 @@ const days=[
  ['Co ještě vypadává','Vrať se k jednomu místu, kde ses při generálce zarazil.',8,
   ['Začni nejtěžší větou třetího monologu. Když ji zvládneš, přidej jednu větu před ní a jednu po ní.',
    'V Polednici zkus stejnou sloku s krátkou a delší pauzou. Poslechni si obě verze a řekni, kdy nejlíp slyšíš změnu nálady.'],
-  ['Začni Holubičku od druhé a pak od třetí sloky. Zkontroluj první slova podle textu.',
-   'U rychlé i pomalé písně pro první část MKP vyber řádek uprostřed. Zkus začít přímo na něm bez zpívání od začátku.'],
+  'Písně pro první část MKP',
   ['Pusť obě hudební nahrávky z USB na jiném zařízení. Víš, která patří k minutové a která ke dvouminutové etudě?',
    'Zkus oba příběhy s hudbou. Pohlídej, že na poslední tón už stojíš v závěrečné pozici.'],
   ['U obou navštívených inscenací řekni, co se ti líbilo. Představ si, že se komise zeptá „Podle čeho to soudíš?“',
    'Odpověz konkrétně. Co přesně herec řekl nebo udělal? Jak to na tebe působilo?']],
  ['Druhá generálka','Zahraj připravený program a nachystej si vše na středu. Zítra máš volno.',7,
-  ['Zkus přijímačky nanečisto. Vejdi, pozdrav, přednes obě básně, zahraj dva monology a zazpívej krátký úryvek bez doprovodu.',
+  ['Zkus přijímačky nanečisto. Vejdi, pozdrav, přednes obě básně, zahraj dva monology a připomeň si název vybrané písně.',
    'Nezačínej znovu po každé chybě. Na konci vezmi jednu větu z monologu a řekni ji nejdřív jako prosbu, pak jako rozkaz.'],
-  ['Zazpívej první sloku obou lidových písní a začátek písně s doprovodem.',
-   'Seřaď si noty, nahoru napiš názvy a zkontroluj, že žádná stránka nechybí.'],
+  'Písně pro Pražskou konzervatoř',
   ['Zopakuj známé kroky. Pak si vyber místo, odkud začneš, a místo, kde skončíš. Pusť hudbu a zahraj minutovou etudu.',
    'Po skončení zůstaň dvě sekundy stát. Vyzkoušej, odkud půjdeš před komisi a kudy odejdeš.'],
   ['Vyber si tři dramatiky z Kartotéky. U každého zavři kartu, řekni dvě hry a vysvětli, co jedna postava chce.',
@@ -2509,8 +2466,7 @@ const days=[
  ['Přepínáme na MKP','Vyzkoušej písemku nanečisto. Po kontrole si označ dvě chyby na zítřek.',0,
   ['Přednes první báseň a hned poté zahraj první monolog. Zkontroluj, že máš aspoň jednu stranu A4 monologu.',
    'Řekni dvěma větami, proč tě láká právě tahle škola. Najdi stejný důvod v motivačním dopise. Připrav i krátký životopis.'],
-  ['Zazpívej všechny tři sloky Holubičky. Pak pusť vlastní doprovod k rychlé a pomalé písni pro první část MKP.',
-   'U každé začni bez nápovědy a zazpívej první sloku. Jestli ses opozdil, pusť znovu posledních pár sekund před zpěvem.'],
+  'Vyletěla holubička a písně pro první část MKP',
   ['Pusť svou taneční hudbu a stopky. Zatanči celou sestavu od první do poslední pozice.',
    'Zkontroluj, zda trvá asi dvě minuty. Poslechni si první a poslední tři sekundy nahrávky. Nechybí začátek nebo konec?'],
   ['Otevři v Kartotéce skladatele. Najdi Dvořáka, Smetanu a Janáčka. Zapamatuj si ke každému jedno dílo a co je to za skladbu.',
@@ -2518,8 +2474,7 @@ const days=[
  ['Který tón je dole?','U každého akordu zkus nejdřív zazpívat jeho nejnižší tón.',6,
   ['Zahraj druhý a třetí monolog. Ověř, že má každý aspoň půl strany A4.',
    'Vyber z každého tři věty. Poprvé je řekni kamarádovi a podruhé řediteli školy. Co se změnilo v tvém hlase?'],
-  ['Pro druhou část MKP si připrav jinou dvojici než minule. Zazpívej začátky české muzikálové a rychlé popové písně.',
-   'U Holubičky si vybav první řádek každé sloky zvlášť. Překontroluj slova podle textu.'],
+  'Písně pro druhou část MKP',
   ['Pusť hudbu asi od první minuty a zatanči druhou polovinu. Pak zkus celou sestavu bez zastavení.',
    'Připrav si boty, ve kterých budeš tančit. Ověř v pozvánce, jaká obuv je povolená.'],
   ['V Kartotéce najdi Bacha, Mozarta a Beethovena. Ke každému řekni jedno dílo.',
@@ -2527,8 +2482,7 @@ const days=[
  ['Přesný zápis','Nejdřív vytleskej rytmus, potom zapiš tóny.',5,
   ['Přednes první báseň a první monolog. Potom si představ, že se komise ptá, proč chceš na muzikál.',
    'Odpověz třemi větami. Co tě baví? Co už jsi zkusil? Co se chceš naučit?'],
-  ['Zazpívej jednu sloku bez doprovodu. Potom si pusť písničku s delším začátkem bez zpěvu. Napočítej, kdy máš začít.',
-   'Zopakuj začátek bez počítání nahlas. Zkontroluj, že se v obou částech MKP opakuje jen Holubička.'],
+  'Písně s doprovodem',
   ['Zkus první a poslední pohyb sestavy. Až hudba dohraje, vydrž dvě sekundy stát.',
    'Vypni hudbu a v duchu si projdi pořadí pohybů. Pak znovu pusť hudbu a vyzkoušej přechod, u kterého jsi váhal.'],
   ['Najdi v Kartotéce Verdiho, Gershwina a Bernsteina. Ke každému si vybav jedno dílo.',
@@ -2536,8 +2490,7 @@ const days=[
  ['Konkurz nanečisto','Zkus přijímačky v jednom tahu. Při chybě pokračuj dál.',10,
   ['Postav se za dveře. Vejdi, pozdrav, přednes báseň a zahraj první monolog. Řekni, proč chceš studovat muzikál.',
    'Potom začni třetím monologem a přejdi ke druhému. Ověř, že tě změna pořadí nezaskočí.'],
-  ['Zazpívej Holubičku a prvních pár řádků každé ze čtyř dalších písní.',
-   'Vyber řádek, kde jsi zaváhal. Třikrát ho řekni v rytmu a potom jednou zazpívej.'],
+  'Písně pro obě části MKP',
   ['Obleč se jako na pohybovou zkoušku. Pusť hudbu a změř celou taneční sestavu.',
    'Přehraj všechny doprovody na jiném zařízení. U každého ověř, že slyšíš první tón.'],
   ['Najdi v Kartotéce Andrewa Lloyda Webbera a Karla Svobodu. Řekni název jednoho muzikálu od každého.',
@@ -2545,8 +2498,7 @@ const days=[
  ['Poslední opravy','Vyber dvě chyby, které se opakují, a oprav je.',3,
   ['Z každého ze tří monologů řekni první a poslední větu. Pak jednu větu zopakuj podle pokynu „Teď to řekni mnohem klidněji“.',
    'Dej k sobě motivační dopis, životopis a potvrzení uvedená v pozvánce.'],
-  ['Přečti nahlas slova, u kterých váháš. Zazpívej jen první řádek písní, kde se špatně trefuješ do začátku.',
-   'Sepiš obě dvojice písní pro MKP. Kromě Holubičky se žádná píseň nesmí opakovat.'],
+  'Kontrola seznamu písní pro MKP',
   ['Pusť začátky doprovodů v pořadí, ve kterém je použiješ. Zopakuj dva přechody mezi pohyby, kde váháš.',
    'Připrav si oblečení, taneční obuv, telefon a sluchátka.'],
   ['Otevři seznam skladatelů. Začni od posledního. U každého řekni dílo a teprve pak rozbal odpověď.',
@@ -2761,29 +2713,32 @@ const duration=e=>e.lens.reduce((a,b)=>a+b,0)
 const schoolKit=[
  'Pražská • Ověř v pozvánce, která etapa tě čeká. Připrav dvě české básně, dva rozdílné monology česky zpaměti a úryvek písně bez doprovodu. Pro další etapu i třetí monolog, pomalou a rychlou českou lidovou, umělou píseň, noty, USB s hudbou k minutové etudě a úbor.',
  'MKP • Zkontroluj pozvánku, motivační dopis se stručným životopisem, potvrzení od lékaře a foniatrii podle pokynů školy. Vezmi vlastní USB s doprovody MP3 a hudbou k dvouminutové etudě, úbor, taneční obuv bez tenisek, telefon a sluchátka. Vyletěla holubička a dvě písně pro každou část, ve druhé jiná dvojice.']
+function songReminder(minutes,what){
+ return ['Písně mimo aplikaci',minutes,[what],null,null,'reminder']
+}
 function agenda(d){
  const [,,r,act,sing,move,talk]=days[d],kit=schoolKit[+(d>10)]
  if(!d)return [
- ['Co mám připravené?',8,['S rodičem otevři Repertoár. Dole rozbal Požadavky obou škol. U každé položky vyber, co už zvládneš.','Zkontrolujte termíny lékaře a foniatrie, dvě navštívené inscenace, délky textů, noty a doprovody. Co chybí, napište na papír i s tím, kdo to zařídí.'],'rep'],
+ ['Co mám připravené?',8,['S rodičem otevři Repertoár. Dole rozbal Přednes, pohyb a pohovor. U každé položky vyber, co už zvládneš.','Zkontrolujte termíny lékaře a foniatrie, dvě navštívené inscenace, délky textů, noty a doprovody. Co chybí, napište na papír i s tím, kdo to zařídí.'],'rep'],
  ['Tři tóny, čtyři akordy',10,['Pusť příběh. Po každé části odpověz na otázku pod přehrávačem. Tlačítkem Zahrát tóny si můžeš příklad poslechnout.','Řekni si „c, e, g“ a pak „c, es, g“. Který tón se změnil při přechodu z C dur do c moll?'],'pod:0'],
  ['Ampulka a robot',7,['Pusť si scénu. Řekni větu pod přehrávačem dvakrát podle návodu.','Rozbal příběh, přečti ho a zase ho zavři. Odpověz na tři otázky pod ním zpaměti.'],'story'],
- ['První výstup',10,['Bez čtení přednes první sloku básně a první dvě věty monologu. Pak zazpívej začátek písně bez hudby.','Kde ses zastavil? Najdi to místo v textu a začni o větu dřív. Na zítra si připrav obě básně.'],'rep']]
- if(d===4)return [['Monolog C',25,act,'rep'],['Začátky písní',15,sing,'rep'],['Divadlo a druhá inscenace',20,talk,'study']]
+ ['První výstup',10,['Bez čtení přednes první sloku básně a první dvě věty monologu.','Kde ses zastavil? Najdi to místo v textu a začni o větu dřív. Na zítra si připrav obě básně.'],'rep']]
+ if(d===4)return [['Monolog C',25,act,'rep'],songReminder(15,sing),['Divadlo a druhá inscenace',20,talk,'study']]
  if(d===9||d===10)return []
  if(d===17)return [['Před odchodem',5,['Polož vedle tašky pozvánku a projdi seznam.',kit]],['Připrav si začátek',5,['Představ si, komu budeš říkat první větu. Jednou ji řekni.','Zkontroluj čas a místnost na pozvánce. Dnes už žádný test.']]]
  if(d===16)return [
  ['První věty',12,['Řekni první dvě věty každého monologu a první dva verše básně bez čtení.','V duchu si projdi pořadí vystoupení. Čím začneš?'],'rep'],
- ['Začátky písní',8,['Přehraj začátek každého doprovodu. Ukaž prstem okamžik, kdy začneš zpívat.','Zazpívej první řádek každé písně v pohodlné výšce.'],'rep'],
+ songReminder(8,'Písně na zítřek'),
  ['Zkouška techniky',15,[kit,'Přehraj všechny doprovody z USB i na druhém zařízení. Začínají tam, kde čekáš?']],
  ['Zítra v klidu',5,['Nachystej oblečení. Z pozvánky si opiš adresu a čas.','Naplánuj si cestu a nastav budík. Zbytek dne máš volno.']]]
  const mkp=d>10
  return [
  ['Jeviště',35,act,'rep'],
- ['Zpěv',20,sing,'rep'],
+ songReminder(20,sing),
  ['Pohyb a etuda',25,[...move,'Akrobacii zkoušej jen s trenérem. Sám si pouze napiš pořadí čtyř prvků, které už umíš.']],
  [radio[r].title,Math.ceil(duration(radio[r])/60)+7,['Otevři podcast a spusť přehrávání. Po každé části řekni jednu věc, kterou sis zapamatoval.','Klepni na Kvíz a odpověz na všech 12 otázek. Na konci zkus dvě odpovědi říct bez nabízených možností.'],'air:'+r],
  ['Rozhovor s komisí',mkp?15:25,[...talk,'Vrať se sem a otevři Ústní pohovor. U každé otázky nejdřív odpověz nahlas. Pak vyplň všechna políčka a klepni na Zkontrolovat.'],'study','lesson:4'],
- ['Sluch a rytmus',15,['Otevři Rytmus a zpěv. Pusť si vzor a teprve po poslechu zapni nahrávání. Počkej na zelenou výzvu.','Nejdřív vytleskej rytmus. U dalších úloh zpívej jen tóny, o které si aplikace říká. Po odpovědi klepni na Tóny zvlášť a porovnej je s tím, co jsi zpíval.','Projdi všechny úlohy včetně těch, kde jen vybíráš odpověď. Měření mikrofonem je orientační.'],'lesson:3'],
+ ['Sluch a rytmus',15,['Otevři Rytmus a sluch. Pusť si vzor. Až dohraje, zapni nahrávání a počkej na zelenou výzvu.','Vytleskej rytmus. Pak na „lá“ zopakuj jen zadané tóny nebo krátkou melodii. Tlačítkem Tóny zvlášť si odpověď ověř.','Projdi všechny úlohy včetně těch, kde jen vybíráš odpověď. Měření mikrofonem je orientační.'],'lesson:3'],
  mkp?['Písemka nanečisto',50,['Připrav tužku a notový papír. Po otevření písemky začne běžet čas.','Napiš pět úloh, potom si pusť diktát a zapiš ho. Až dopíšeš, zobraz řešení a na papíře označ chyby.','Diktát můžeš navíc přepsat do aplikace ke kontrole.'],'paper']:
  ['Hudební diktát',15,['Otevři Hudební diktát. Úvodní ťukání jen odpočítej. V první úloze zadej délky a čáru mezi takty. Ve druhé zapiš jen výšky tónů.','Ve třetí spoj výšky a délky. Ve čtvrté uslyšíš novou melodii. Zapiš ji celou i s čárou mezi takty.'],'lesson:1'],
  ['Akordy a intervaly',mkp?20:25,['Otevři Akordy a obraty. U každého akordu si nejdřív řekni, který tón je nejníž. Projdi všechny otázky.','Vrať se sem a otevři Stupnice a intervaly. Zapiš stupnici a vyřeš i zbývající úlohy.','U jedné chyby si zakryj řešení a zkus znovu vysvětlit, jak jsi na odpověď přišel.'],'lesson:0','lesson:2'],
@@ -2878,6 +2833,7 @@ function autoCredit(d,i){
 function creditHint(i){
  const d=progress.day,tasks=blockTasks(d,i)
  if(checked(d,i))return '<p class="jobFinish">✓ Blok je hotový. Další pokus už jeho stav nezmění.</p>'
+ if(agenda(d)[i][5]==='reminder')return '<p class="jobFinish">Stačí odškrtnout připomínku. Nic se nenahrává ani nehodnotí.</p>'
  if(!tasks)return '<p class="jobFinish">Až projdeš všechny kroky, klepni tady na Mám hotovo.'+(agenda(d)[i][3]?' Z další obrazovky se sem vrátíš tlačítkem Zpět do bloku.':'')+'</p>'
  return '<p class="jobFinish">Odevzdáno '+tasks.count+' z '+tasks.n+'. '+(i===7?'Počítají se obě sady dohromady. ':'')+'Po poslední odpovědi se blok započítá sám. '+(i===3?'':'Samotné zobrazení řešení nestačí. ')+'Pokud jsi cvičil mimo aplikaci, použij Mám hotovo.</p>'
 }
@@ -2969,7 +2925,7 @@ function dayHead(){
  const finished=checked(d,i)
  return (jobs.length>5&&i%3===0?'<h3>'+['Dopoledne','Odpoledne','Podvečer'][i/3]+'</h3>':d===4&&i===0?'<h3>Dopoledne</h3>':'')+
  '<button class="slot '+(finished?'complete':i===next?'current':'')+'" data-action="job:'+i+'"><span>'+(finished?'✓':String(i+1).padStart(2,'0'))+'</span><strong>'+esc(name)+'</strong><small>'+time+' min ›</small></button>'
- }).join('')+'</div><p class="minor">Časy jsou orientační. Po každém bloku si dej pauzu. '+(raceDays.includes(d)&&d!==4?'Po odevzdání všech úloh se příslušný blok uzavře sám. Ostatní trénink':'Každý hotový blok')+' potvrď tlačítkem Mám hotovo.</p>'
+ }).join('')+'</div><p class="minor">Časy jsou orientační. Po každém bloku si dej pauzu. '+(raceDays.includes(d)&&d!==4?'Po odevzdání všech úloh se příslušný blok uzavře sám. Ostatní trénink':'Každý hotový blok')+' potvrď tlačítkem Mám hotovo. U písní stačí odškrtnout připomínku.</p>'
 }
 function sheet(title,body,place='desk',stay=false){
  show('<div class="center lesson"><section class="panel exam q">'+label(dateLabel(progress.day)+' • Fermata')+'<h2>'+esc(title)+'</h2>'+body+row(btn('course','Zpět na plán','secondary'))+'</section></div>',place,stay)
@@ -2977,9 +2933,10 @@ function sheet(title,body,place='desk',stay=false){
 let activeJob=-1,reviewOrigin=null
 function jobOpen(i,stay=false){
  activeJob=i
- const [title,time,script,a,b]=agenda(progress.day)[i]
- const plan='<ol class="jobPlan">'+script.map(step=>'<li>'+esc(step)+'</li>').join('')+'</ol>'
- sheet(title,'<p>Asi '+time+' min</p>'+plan+row(activityBtn(a),activityBtn(b))+creditHint(i)+row(btn('doneJob:'+i+':'+Number(!checked(progress.day,i)),checked(progress.day,i)?'Vrátit mezi rozpracované':'Mám hotovo ✓','secondary')),'job',stay)
+ const [title,time,script,a,b,kind]=agenda(progress.day)[i]
+ const reminder=kind==='reminder'
+ const plan=reminder?'<h3>'+esc(script[0])+'</h3>':'<ol class="jobPlan">'+script.map(step=>'<li>'+esc(step)+'</li>').join('')+'</ol>'
+ sheet(title,'<p>'+(reminder?'Připomínka · ':'Asi ')+time+' min</p>'+plan+(reminder?'':row(activityBtn(a),activityBtn(b)))+creditHint(i)+row(btn('doneJob:'+i+':'+Number(!checked(progress.day,i)),checked(progress.day,i)?'Vrátit mezi rozpracované':reminder?'Odškrtnout připomínku ✓':'Mám hotovo ✓','secondary')),'job',stay)
 }
 function studyBook(){
  const groups=[['České divadlo',authors.filter((_,i)=>i%2===0)],['Světové divadlo',authors.filter((_,i)=>i%2)],['Skladatelé',composers],['Hudební řeč',dictionary],['Paralelní tóniny',keysMajor.map((n,i)=>[n+' dur',keysMinor[i]+' moll',signText(i)])]]
@@ -3152,7 +3109,7 @@ const episodes=[
  {name:'Dur / moll',title:'Stačí posunout jediný tón',text:'C dur má dole velkou tercii a nahoře malou. V c moll se jejich pořadí otočí. Rozhodují vzdálenosti mezi tóny. Nálada je jen vodítko.',cues:[[0,[0,4,7],'C dur','4 + 3 půltóny'],[13.8,[0,3,7],'c moll','3 + 4 půltóny · e kleslo na es']],q:'Z c – e – g vzniklo c – es – g. Jak se změnil akord?',answers:['Na mollový','Na zvětšený','Je to obrat'],right:0,why:'Krajní tóny zůstaly na místě. Dole je teď malá tercie a nahoře velká.',sound:[0,3,7]},
  {name:'Krajnosti',title:'Co když jsou tercie stejné?',text:'Dvě velké tercie tvoří zvětšený kvintakord. Dvě malé tvoří zmenšený. Od c zahraj buď c – e – gis, nebo c – es – ges.',cues:[[0,[0,4,8],'Zvětšený','4 + 4 půltóny'],[10.4,[0,3,6],'Zmenšený','3 + 3 půltóny']],q:'Co vznikne ze dvou malých tercií?',answers:['Dur','Zvětšený','Zmenšený'],right:2,why:'Od c je to c – es – ges. Dohromady šest půltónů.',sound:[0,3,6]},
  {name:'Obraty',title:'Kdo je teď dole?',text:'Přesuň vždy nejnižší tón o oktávu nahoru. C dur zůstane C dur. Když je dole e, je to sextakord. Když je dole g, je to kvartsextakord.',cues:[[0,[0,4,7],'Základní tvar','Oranžová označuje nejnižší tón.'],[9,[4,7,12],'První obrat','Sextakord · dole je e'],[13,[7,12,16],'Druhý obrat','Kvartsextakord · dole je g'],[18,[0,4,7],'Základní tvar','c – e – g'],[20.3,[4,7,12],'Sextakord','e – g – c'],[22.8,[7,12,16],'Kvartsextakord','g – c – e'],[27,[4,7,12],'Sextakord','Od e do c je sexta.'],[31.3,[7,12,16],'Kvartsextakord','Od g k c je kvarta, od g k e sexta.']],q:'Korepetitor hraje g – c – e zdola nahoru. Co slyšíš?',answers:['Základní tvar','První obrat','Druhý obrat'],right:2,why:'Dole je kvinta původního akordu. Jde o druhý obrat, kvartsextakord.',sound:[7,12,16]},
- {name:'Konkurz',title:'Najdi svůj nástup',text:'Na zkoušce můžeš dostat akord a máš zazpívat jen jeden jeho tón. Poslechni si akord, podrž si v hlavě prostřední tón a zazpívej ho. Pak ho ověř na klaviatuře.',cues:[[0,[0,4,7],'Tvůj nástup','Zkus si vybavit prostřední tón C dur.']],q:'Teď jiný akord. Který tón je uprostřed d – f – a?',answers:['d','f','a'],right:1,why:'Uprostřed je f. V lekci Rytmus a zpěv si můžeš zkusit zpěv s mikrofonem.',sound:[2,5,9]}
+ {name:'Konkurz',title:'Najdi svůj nástup',text:'Na zkoušce můžeš dostat akord a máš zazpívat jen jeden jeho tón. Poslechni si akord, podrž si v hlavě prostřední tón a zazpívej ho. Pak ho ověř na klaviatuře.',cues:[[0,[0,4,7],'Tvůj nástup','Zkus si vybavit prostřední tón C dur.']],q:'Teď jiný akord. Který tón je uprostřed d – f – a?',answers:['d','f','a'],right:1,why:'Uprostřed je f. V lekci Rytmus a sluch můžeš zopakovat jednotlivé tóny do mikrofonu.',sound:[2,5,9]}
 ]
 let podIndex=0,player=null,cueNo=-1,podChoice=-1
 function slot(){return (progress.pod??={})[podIndex]??={at:0,stamp:0}}
@@ -3491,7 +3448,6 @@ function mergeState(data){
  if(page==='rep')inventory(true)
  if(page==='stage'){
   $('stageHistory').innerHTML=stageHistory(stageIndex)
-  if(stageIndex&&!busy)$('targetTone').value=String(readWork('tone.'+stageIndex)||'')
  }
  if(modal.open&&modal.querySelector?.('.prizeRow'))prizeDialog()
 }
@@ -3568,7 +3524,7 @@ function pairDialog(ticket=''){
  joining?'<p>Propojit toto zařízení se společným plánem? Místní výsledky se sloučí s druhým zařízením. Potvrď jen odkaz, který znáš.</p>'+row(btn('join:'+ticket,'Sloučit pokrok'),btn('close','Zrušit','secondary')):
  '<p><b>Začni na počítači.</b> Pokud jsi trénoval v souboru, nejdřív načti jeho zálohu. Potom vytvoř spojení a telefonem naskenuj QR kód.</p>'+row(btn('connect','Vytvořit spojení'))+
  '<details><summary>Už mám odkaz z jiného zařízení</summary><input class="savelink" id="linkInput" type="password" autocomplete="off" spellcheck="false" aria-label="Vložit soukromý odkaz" placeholder="Vlož soukromý odkaz">'+row(btn('checkLink','Připojit tímto odkazem','secondary'))+'</details>'
- pop('<h2>Mobil a počítač</h2>'+panel+'<p id="syncMsg" role="status">'+esc(syncInfo)+'</p><p class="minor">Přenášejí se výsledky, bloky, balíčky, stav repertoáru, první tóny, sebehodnocení s poznámkami a pozice podcastů. Web posílá pokrok zašifrovaně. Synchronizace nepřenáší zvuk ani podrobné odpovědi. Odeslání ukázky AI kouči se potvrzuje zvlášť. Odpojení zařízení neruší platnost odkazu.</p><hr><p>Záloha je čitelný soubor. Ulož ji jen pro sebe. Při načtení se pokrok sloučí.</p>'+row(btn('backup','Stáhnout zálohu','secondary'),btn('importBackup','Načíst zálohu','secondary'))+'<input hidden type="file" id="pickBackup" accept=".json,application/json">')
+ pop('<h2>Mobil a počítač</h2>'+panel+'<p id="syncMsg" role="status">'+esc(syncInfo)+'</p><p class="minor">Přenášejí se výsledky, bloky, balíčky, stav repertoáru, sebehodnocení s poznámkami a pozice podcastů. Web posílá pokrok zašifrovaně. Synchronizace nepřenáší zvuk ani podrobné odpovědi. Odeslání ukázky AI kouči se potvrzuje zvlášť. Odpojení zařízení neruší platnost odkazu.</p><hr><p>Záloha je čitelný soubor. Ulož ji jen pro sebe. Při načtení se pokrok sloučí.</p>'+row(btn('backup','Stáhnout zálohu','secondary'),btn('importBackup','Načíst zálohu','secondary'))+'<input hidden type="file" id="pickBackup" accept=".json,application/json">')
  $('pickBackup').onchange=async e=>{
   const f=e.target.files[0];if(!f)return
   try{if(f.size>400000)throw Error();mergeState(JSON.parse(await f.text()));laterSync();message('Pokrok načten','Původní výsledky zkoušky zůstávají zachované.')}catch{statusSync('Zálohu se nepodařilo přečíst.')}
