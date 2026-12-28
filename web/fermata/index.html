@@ -612,6 +612,30 @@ OTHER DEALINGS IN THE FONT SOFTWARE. */
  .packs svg{width:28px;height:36px}.raceBottom,.race .raceBottom button,.deviceBar,.deviceBar button{font-size:12px}
  .deviceBar{margin:0 0 6px;gap:3px}.prizeRow{font-size:14px;padding:8px;gap:7px}
 }
+.rehearsals{background:white;color:var(--ink);overflow-wrap:anywhere}
+.rehearsals .row{margin:14px 0;gap:10px}
+.rehearsals h2,.rehearsals h3,.rehearsals details{margin:22px 0 12px}
+.stageCards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin:24px 0}
+.stageCard{display:grid;grid-template-columns:28% 1fr;text-align:left;background:#f6f4fb;overflow:hidden;padding:0;gap:0;align-items:stretch;border-radius:20px}
+.stageCard:hover{box-shadow:0 0 0 2px var(--purple)}
+.stageCover{display:grid;place-items:center;background:var(--cover)}
+.stageCover svg{width:93%;height:auto}
+.stageInfo{padding:16px;display:grid;align-content:center}
+.stageInfo strong{font-size:21px;line-height:1.13;margin:5px 0;font-weight:950}
+.stageInfo .track{display:block}
+.stageHero,.stageBooth{background:var(--cover,#f3efff);padding:clamp(16px,4vw,25px);border-radius:20px;margin:14px 0}
+.stageHero .label{color:#2c2445}
+.stageHero h1{margin-top:7px}
+.stageGoal,.stageTone{display:flex;align-items:center;gap:12px;margin:12px 0;background:#f6f4fb;padding:12px;border-radius:12px}
+.stageTone{flex-wrap:wrap;background:none;padding:0}
+.stageGoal input{width:22px;height:22px;accent-color:#593ac5;flex:none}
+.stageTake{margin:16px 0;border-top:1px solid #d5cdec}
+.stageTake svg:not(button svg){width:100%;max-height:52px}
+#stageNote,.stageTone select{display:block;width:100%;border-radius:12px;margin-top:6px;border:1px solid #c2b9db;font:inherit;background:white;color:var(--ink);padding:10px}
+.rehearsals #live{font-size:16px;font-weight:800;color:#5237a0;margin-top:12px}
+.rehearsals #live button{display:flex;margin:8px auto}
+#stageHistory{padding:12px 0}
+#stageHistory p{margin-top:8px}
 </style>
 </head>
 <body>
@@ -1067,7 +1091,7 @@ async function record(i){
   failMic(e.name==='NotAllowedError'?'Chrome nemá povolený mikrofon. U adresy stránky zkontroluj oprávnění mikrofonu a případně oprávnění Chromu v nastavení soukromí počítače.':e.name==='NotFoundError'?'Nenašel jsem připojený mikrofon.':'Mikrofon se nepodařilo otevřít. Zavři ostatní aplikace, které ho používají.')
  }
 }
-window.addEventListener('pagehide',halt)
+window.addEventListener('pagehide',()=>{halt();if(page==='stage'){clearTakes();stageReady()}})
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&busy){halt();refresh()}})
 
 
@@ -1098,19 +1122,20 @@ const icon='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 4Q5 2 7 3L2
 const mic='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="8" y="2" width="8" height="13" rx="4"/><path d="M5 11a7 7 0 1 0 14 0m-7 7v4m-4 0h8"/></svg>'
 function show(html,name,stay=false){
  staffObserver?.disconnect();staffObserver=null
+ if(page==='stage')clearTakes()
  if(page==='radio')leaveAir()
  if(page==='paper')clearInterval(paperTimer)
  if(name==='home')activeJob=-1
  if(page==='podcast'&&name!=='podcast')leaveAudio()
  halt();page=name
  $('nav').innerHTML=btn('help','Nápověda','plain')+(name==='home'?btn('results','Výsledky','secondary'):btn('home','Přehled','secondary'))
- if(['guide','lesson','summary','course','podcast','desk','radio','radioQuiz','job','paper','rep'].includes(name)){
+ if(['guide','lesson','summary','course','podcast','desk','radio','radioQuiz','job','paper','rep','stage'].includes(name)){
   $('nav').innerHTML=btn('home','Zkouška','plain')+(name==='course'?btn('summary','Pokrok','secondary'):btn('course','Trénink','secondary'))
   if(!courseLocal)html=box('Trénink se v tomto prohlížeči neukládá. Stáhni si souhrn, než zavřeš stránku.','warn')+html
  }else if(name==='home'||name==='results')$('nav').innerHTML=btn('course','Trénink','plain')+btn(name==='home'?'results':'home',name==='home'?'Výsledky':'Přehled','secondary')
  if(name==='course')$('nav').innerHTML=btn('pair','Zařízení','plain')+btn('summary','Pokrok','secondary')
  if(name==='podcast')$('nav').innerHTML=btn('course','Trénink','secondary')
- if(activeJob>=0&&['desk','rep','lesson','radio','guide','paper','radioQuiz','podcast'].includes(name))$('nav').innerHTML=btn('job:'+activeJob,'Zpět do bloku','secondary')+btn('course','Plán','plain')
+ if(activeJob>=0&&['desk','rep','stage','lesson','radio','guide','paper','radioQuiz','podcast'].includes(name))$('nav').innerHTML=btn('job:'+activeJob,'Zpět do bloku','secondary')+btn('course','Plán','plain')
  root.innerHTML=html+(local?'':box('Tento prohlížeč neukládá výsledky. Nezavírej okno, dokud si nezkopíruješ souhrn.','warn'))
  if(!stay){root.focus({preventScroll:true});window.scrollTo(0,0)}
 }
@@ -1314,6 +1339,7 @@ function start(i,practice=false){
 }
 let practiceCount=0
 function refresh(){
+ if(page==='stage')return stageReady()
  if(page==='paper'){
   $('live').innerHTML=''
   root.querySelectorAll('button').forEach(el=>{el.disabled=false})
@@ -1364,7 +1390,7 @@ function focus(){
  return a.slice(0,2).map((r,j)=>(j?'Dalších 10 min • ':'Prvních 15 min • ')+r.t+'. '+r.tip).join(' ')+' Na závěr dej 5 minut novému příkladu bez pomoci.'
 }
 function reportText(){
- return ['Fermata – samostatná vstupní zkouška, první pokusy. Hodnoceno '+idx.filter(done).length+' z 41.',...stats().map(r=>r.t+' '+(r.count?r.mean+' %':'bez měření')+' ('+r.count+'/'+r.list.length+'), odloženo '+r.skip),focus(),'Podrobnosti',...idx.filter(i=>s.scores[i]).map(i=>(i+1)+'. '+Q[i].name+(Q[i].step!=null?' – '+Q[i].a:'')+' • '+(done(i)?s.scores[i].score+' % • '+s.scores[i].detail+(Q[i].seq?' • poslechů '+s.scores[i].plays:''):'odloženo')),'Zpěv a rytmus jsou orientační. U pohovoru se ověřují zadaná fakta.','Dobrovolný soupis repertoáru',...rep.map(([t],i)=>t+' – '+states[s.rep[i]||0])].join('\n')
+ return ['Fermata – samostatná vstupní zkouška, první pokusy. Hodnoceno '+idx.filter(done).length+' z 41.',...stats().map(r=>r.t+' '+(r.count?r.mean+' %':'bez měření')+' ('+r.count+'/'+r.list.length+'), odloženo '+r.skip),focus(),'Podrobnosti',...idx.filter(i=>s.scores[i]).map(i=>(i+1)+'. '+Q[i].name+(Q[i].step!=null?' – '+Q[i].a:'')+' • '+(done(i)?s.scores[i].score+' % • '+s.scores[i].detail+(Q[i].seq?' • poslechů '+s.scores[i].plays:''):'odloženo')),'Zpěv a rytmus jsou orientační. U pohovoru se ověřují zadaná fakta.','Dobrovolný soupis repertoáru',...rep.map(([t],i)=>t+' – '+states[s.rep[i]||0]),'Repertoár · poslední sebehodnocení',...program.map(([title],i)=>title+' – '+(attemptsFor(i).length?stageScore(i)+'/4':'zatím bez pokusu'))].join('\n')
 }
 function results(){
  let rs=stats(),n=idx.filter(done).length,mean=n?Math.round(idx.filter(done).reduce((a,k)=>a+s.scores[k].score,0)/n):0
@@ -1377,12 +1403,208 @@ async function copy(){
  try{await navigator.clipboard.writeText(value);$('msg').textContent='Zkopírováno. Souhrn můžeš vložit do chatu.'}
  catch{pop('<h2>Výsledky</h2><p>Zkopíruj označený text pomocí ⌘C nebo Ctrl+C.</p><textarea id="out" readonly></textarea>');$('out').value=value;$('out').select()}
 }
-function inventory(){
- show('<div class="report panel">'+label('Nepovinný soupis • bez bodů')+'<h1>Co už předvedeš?</h1><p>U každého výstupu si poznamenej, kam jsi došel. „Samostatně“ zvol až po celém provedení bez pomoci. Položky slouží jen k plánování, nevstupují do výsledku zkoušky.</p><p class="minor">Písně pro 1. a 2. část MKP se kromě Holubičky musí lišit.</p>'+rep.map(([t,h],i)=>'<label class="rep"><span><b>'+t+'</b><br><small>'+h+'</small></span><select data-slot="'+i+'">'+states.map((z,j)=>'<option value="'+j+'" '+((s.rep[i]||0)===j?'selected':'')+'>'+z+'</option>').join('')+'</select></label>').join('')+row(btn('results','Výsledky'),btn('home','Přehled','secondary'))+'</div>','rep')
+// Fixed IDs keep history independent of the order of the school requirements.
+const program=[
+ ['Polednice','Karel Jaromír Erben','Drama','#c3a9ff',
+  ['Tři hlasy','Vypravěč vidí místnost. Matka chce dítě utišit. Polednice si jde pro dítě. Řekni za každého jednu větu a měň směr pohledu, ne jen výšku hlasu.'],
+  ['Za dveřmi','A · Zahraj rozzlobenou matku, která dítě jen straší.','B · Stejný úsek. U dveří něco zaslechneš a dojde ti, že hrozba byla skutečná. Nech před reakcí ticho.','Ve kterém okamžiku je jasné, že se matka sama bojí?'],
+  ['Poslední obraz','Nejdřív dej otci naději, že je vše v pořádku. Před posledním zjištěním nech krátkou pauzu. Zkus konec tiše a bez pláče. Které slovo už nepotřebuje žádné gesto?']],
+ ['Náš auťák','Pomáda · muzikál','Komedie','#ff9b7a',
+  ['Prodej mi ten vrak','Ukaž rukou jeden mizerný detail na autě. Tvař se, že je to jeho nejlepší vlastnost. Komu to potřebuješ prodat?'],
+  ['Načasování pointy','A · Odříkej jednu frázi jako rychlý výčet předností.','B · Nadechni se jako vítěz a před největší chloubou se na okamžik zaraz. Při zpěvu drž původní rytmus a zkus totéž pohledem.','Kde tě překvapení rozesmálo, i když se postava vůbec nesměje?'],
+  ['Rytmus a souhlásky','Vytleskej puls, text řekni jen v rytmu a potom vrať melodii. Poslechni si poslední slabiku každé fráze. Je ještě srozumitelná?']],
+ ['Být stále mlád','Karel Gott','Vyprávění','#a7dafa',
+  ['Komu to říkáš?','Vyber člověka, kterému chceš vysvětlit, co bys chtěl zachovat, až budeš starší. Jednu frázi mu nejdřív řekni.'],
+  ['Přání nebo prosba','A · Zazpívej začátek jako důvěrné přání pro sebe.','B · Teď požádej někoho, kdo odchází, aby zůstal. Neměň tóninu ani tempo.','Poznáš změnu adresáta i se zavřenýma očima?'],
+  ['Držený tón','Vyber dlouhou slabiku. Podrž ji na jedné samohlásce a teprve na konci přidej souhlásku. Porovnej s klavírem, kam se výška na konci posunula.']],
+ ['Lemon Tree','Fools Garden','Ironie','#d5fb63',
+  ['Čekání','Urči si, na koho marně čekáš. Zkus stejnou krátkou frázi říct nejdřív znuděně a pak s předstíraným nadšením.'],
+  ['Vážně legrační','A · Zazpívej frázi lehce, jako by byl skvělý den.','B · Nech stejný rytmus, ale představ si, že ti už potřetí nepřijel autobus. Žádné grimasy.','Je slyšet rozpor mezi lehkostí melodie a tím, jak se postava cítí?'],
+  ['Angličtina do rytmu','Řekni text do pulsu. Opři se o přízvučné slabiky, jiné nech lehčí. Přidej melodii a ověř, že se slova nezpožďují.']],
+ ['Can You Feel the Love Tonight','Elton John','Lyrika','#fab3ce',
+  ['Jeden posluchač','Představ si někoho konkrétního v poslední řadě. Co se mu bojíš říct nahlas? Zkus mu to říct bez melodie.'],
+  ['Blízko a daleko','A · Zpívej krátkou frázi jako tajemství.','B · Zopakuj ji jako otevřené vyznání. Spoj samohlásky do jednoho oblouku a nech vyniknout jediné slovo.','Slyšíš vrchol fráze, i když nezvýšíš hlasitost?'],
+  ['Legato','Zkus frázi na „ú“, pak s textem. Při skoku si cílový tón nejdřív v duchu zazpívej. Porovnej, jestli se oblouk na slovech netrhá.']],
+ ['Vyletěla holubička','Česká lidová · MKP','Bez doprovodu','#ffe497',
+  ['Tři sloky','Každé sloce dej jeden obrázek. Řekni si začátky v pořadí 2, 3, 1 a potom zazpívej všechny sloky bez pomoci.'],
+  ['Stejná melodie, jiný příběh','A · Zazpívej první frázi jako zprávu pro kamaráda.','B · Stejnou frázi zazpívej jako vzpomínku. Zachovej tempo i tóninu.','Je slyšet nový význam bez změny melodie?'],
+  ['Nástup bez doprovodu','Zahraj si první tón podle svých not. Zazpívej sloku bez doprovodu a pak porovnej začátek další sloky se stejným tónem.']]
+]
+const stageGoals=i=>i===0?['Text zpaměti','Rozliším postavy','Je slyšet zlom','Celá báseň bez zastavení']:['Text zpaměti','Jistý nástup a intonace','Výraz odpovídá příběhu','Celá píseň bez zastavení']
+const stageCount=mask=>[1,2,4,8].filter(n=>mask&n).length
+const attemptsFor=i=>progress.rehearsals?.[i]||[]
+const stageScore=i=>stageCount(attemptsFor(i)[0]?.mask||0)
+const stageTotal=()=>program.filter((_,i)=>stageScore(i)===4).length
+const stageDate=stamp=>new Date(stamp).toLocaleString('cs-CZ',{timeZone:'Europe/Prague',day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'})
+// Append-only attempts, bounded per work. Never serialize microphone samples.
+function mergeRehearsals(incoming){
+ program.forEach((_,i)=>{
+  if(!Array.isArray(incoming?.[i]))return
+  const byId=new Map()
+  for(const a of [...attemptsFor(i),...incoming[i]]){
+   if(!a||!Number.isSafeInteger(a.at)||a.at<=0||a.at>=8640000000000000||!Number.isInteger(a.mask)||a.mask<0||a.mask>15||
+      typeof a.id!=='string'||!/^[a-f0-9]{16}$/.test(a.id)||typeof a.note!=='string'||a.note.length>160)continue
+   byId.set(a.id,{id:a.id,at:a.at,mask:a.mask,note:a.note})
+  }
+  if(byId.size)(progress.rehearsals??={})[i]=[...byId.values()].sort((a,b)=>b.at-a.at||a.id.localeCompare(b.id)).slice(0,12)
+ })
+}
+function stageCards(){
+ return '<div class="stageCards">'+program.map(([title,by,tag,color],i)=>{
+  const last=attemptsFor(i)[0],score=stageScore(i)
+  return '<button class="stageCard" style="--cover:'+color+'" data-action="piece:'+i+'"><span class="stageCover">'+poster([4,3,1,0,3,1][i])+'</span><span class="stageInfo"><small>'+tag+' · '+(last?score+'/4':'Začít')+'</small><strong>'+esc(title)+'</strong><small>'+esc(by)+'</small><span class="track"><i style="width:'+score*25+'%"></i></span></span></button>'
+ }).join('')+'</div>'
+}
+function inventory(stay=false){
+ const open=stay&&$('schoolList')?.open
+ show('<div class="report panel rehearsals">'+label('Všechna čtyři kritéria · '+stageTotal()+' / '+program.length+' vystoupení')+
+ '<h1>Repertoár</h1><p>Vyber si ukázku, zkus dvě verze a zapiš, co ti jde. Proužek ukazuje poslední sebehodnocení.</p>'+stageCards()+
+ '<p class="minor">Po tréninku potvrď celý blok Jeviště nebo Zpěv v denním plánu. Za jednotlivé pokusy se body k balíčkům nepřičítají.</p>'+
+ '<details id="schoolList"'+(open?' open':'')+'><summary>Požadavky obou škol · '+rep.filter((_,i)=>s.rep[i]===4).length+' / '+rep.length+' samostatně</summary><p>Výběr pro konkrétní kolo si zkontroluj zvlášť. Písně pro 1. a 2. část MKP se kromě Holubičky musí lišit.</p>'+
+ rep.map(([t,h],i)=>'<label class="rep"><span><b>'+t+'</b><br><small>'+h+'</small></span><select data-slot="'+i+'">'+states.map((z,j)=>'<option value="'+j+'" '+((s.rep[i]||0)===j?'selected':'')+'>'+z+'</option>').join('')+'</select></label>').join('')+'</details>'+row(btn('course','Zpět na plán'),btn('results','Výsledky','secondary'))+'</div>','rep',stay)
+}
+let stageIndex=0,stageTakes=[],stageStop=null
+function stageHistory(i){
+ const list=attemptsFor(i),last=list[0]
+ if(!last)return '<p>Zatím bez záznamu. Po prvním pokusu tu uvidíš, co zkusit příště.</p>'
+ const next=stageGoals(i).find((_,j)=>!(last.mask&(1<<j)))
+ return '<b>Poslední pokus · '+stageScore(i)+'/4</b>'+bar(stageScore(i)*25)+'<p>'+(next?'Další cíl · '+next:'Zkus celý výstup před posluchačem.')+'</p>'+
+ (last.note?'<p>Moje poznámka · '+esc(last.note)+'</p>':'')+'<details><summary>Historie · posledních '+list.length+'</summary>'+
+ list.map(a=>'<p><b>'+stageDate(a.at)+' · '+stageCount(a.mask)+'/4</b><br>'+stageGoals(i).filter((_,j)=>a.mask&(1<<j)).join(' • ')+(a.note?'<br>'+esc(a.note):'')+'</p>').join('')+'</details>'
+}
+function stageView(i){
+ stageIndex=i
+ const [title,by,tag,color,warm,scene,end]=program[i]
+ show('<section class="center panel rehearsals">'+btn('rep','‹ Repertoár','plain')+
+ '<div class="stageHero" style="--cover:'+color+'">'+label(tag+' · '+by)+'<h1>'+title+'</h1><b>'+warm[0]+'</b><p>'+warm[1]+'</p></div>'+
+ '<div id="stageHistory" aria-live="polite">'+stageHistory(i)+'</div><h2>'+scene[0]+'</h2><p>'+scene[1]+'</p><p>'+scene[2]+'</p>'+
+ '<div class="stageBooth"><b>Dvě verze · až 25 s každá</b><p class="minor">Zkus stejný úryvek dvakrát. Zvuk zůstane jen v paměti tohoto zařízení do odchodu z karty. Můžeš cvičit i bez mikrofonu.</p>'+
+ (i?'<div class="stageTone"><label>První tón podle tvých not <select id="targetTone"><option value="">Bez měření výšky</option>'+Array.from({length:37},(_,j)=>'<option value="'+(j+43)+'">'+named(j+43)+'</option>').join('')+'</select></label>'+btn('stageTone',icon+' Tón','choice')+'</div><small>Pro kontrolu podrž první tón aspoň půl sekundy. Zpívej bez doprovodu. Měříme jen nástup, ne celou melodii.</small>':'')+
+ '<div id="live" role="status"></div><div id="takeList"></div><p><b>'+scene[3]+'</b></p></div>'+
+ '<h3>'+end[0]+'</h3><p>'+end[1]+'</p><hr><h2>Jak šel celý výstup?</h2><p>Zaškrtni, co se ti tentokrát povedlo. Počítá se i trénink bez nahrávky.</p>'+
+ stageGoals(i).map((text,j)=>'<label class="stageGoal"><input id="goal'+j+'" type="checkbox">'+text+'</label>').join('')+
+ '<label>Co zkusíš příště?<input id="stageNote" maxlength="160" placeholder="Jedna konkrétní věc (nepovinné)"></label>'+
+ row(btn('stageSave','Uložit pokus'),btn('rep','Zpět na repertoár','secondary'))+'</section>','stage')
+ if(i)$('targetTone').value=String(readWork('tone.'+i)||'')
+ drawTakes()
+}
+function saveStage(){
+ const mask=stageGoals(stageIndex).reduce((v,_,j)=>v|(+$('goal'+j).checked<<j),0)
+ const attempt={id:hexBytes(crypto.getRandomValues(new Uint8Array(8))),at:Date.now(),mask,note:$('stageNote').value.trim().slice(0,160)}
+ mergeRehearsals({[stageIndex]:[attempt]});keepCourse()
+ $('stageHistory').innerHTML=stageHistory(stageIndex)
+ pop('<h2>Pokus zapsán · '+stageCount(mask)+'/4</h2><p>'+program[stageIndex][0]+'</p>'+row(btn('stageAgain','Další pokus'),btn('stageList','Zpět na repertoár','secondary')))
+}
+function takeAnalysis(raw,sr,target){
+ const n=Math.round(sr*.025),levels=[]
+ for(let p=0;p+n<=raw.length;p+=n)levels.push(rms(raw,p,n))
+ const peak=Math.max(0,...levels),cut=Math.max(.006,peak*.08)
+ const start=levels.findIndex(v=>v>cut),end=levels.findLastIndex(v=>v>cut)
+ if(start<0||end-start<7)return null
+ let gap=0,longest=0
+ for(let k=start;k<=end;k++){
+  gap=levels[k]<=cut?gap+1:0
+  longest=Math.max(gap,longest)
+ }
+ const bars=Array.from({length:64},(_,i)=>{
+  const width=levels.length/64
+  return Math.round(32*Math.sqrt(Math.max(0,...levels.slice(Math.floor(i*width),Math.ceil((i+1)*width)))/peak))
+ })
+ let tip='Nejdelší vnitřní pauza · '+(longest*.025).toFixed(2).replace('.',',')+' s'
+ if(target){
+  const first=sung(raw.subarray(start*n,start*n+Math.round(sr*1.6)),sr,0).find(g=>g.end-g.start>=.24)
+  tip='Nástup nezachycen. Zkus podržet první samohlásku déle.'
+  if(first&&first.start<.45){
+   const cents=Math.round((first.m-target)*100)
+   tip='Cíl '+named(target)+' · slyším '+named(first.m)+' · '+(cents>0?'+':'')+cents+' centů. '+
+    (Math.abs(cents)<=35?'Blízko cíle.':cents>0?'Zkus začít níž.':'Zkus začít výš.')
+  }
+ }
+ return {tip,bars}
+}
+function drawTakes(){
+ $('takeList').innerHTML=['A','B'].map((name,i)=>{
+  const t=stageTakes[i]
+  return '<div class="stageTake">'+row(btn('stageRecord:'+i,mic+(t?' Přepsat ':' Nahrát ')+name),
+   t?btn('stagePlay:'+i,icon+' '+name+' · '+(t.raw.length/t.sr).toFixed(1)+' s','choice')+btn('stageDelete:'+i,'Smazat '+name,'plain'):'')+
+   (t?'<svg viewBox="0 0 320 36" aria-hidden="true">'+t.bars.map((h,k)=>'<rect x="'+(k*5)+'" y="'+(18-h/2)+'" width="3" height="'+Math.max(1,h)+'" rx="1.5" fill="#6042ba"/>').join('')+'</svg><small>'+t.tip+'</small>':'')+'</div>'
+ }).join('')+'<small>Orientační měření. Pauzy může zakrýt okolní hluk.</small>'
+}
+function clearTakes(){
+ stageStop=null
+ for(const t of stageTakes)if(t)t.raw.fill(0)
+ stageTakes=[]
+}
+function stageReady(msg=''){
+ stageStop=null
+ $('live').textContent=msg
+ root.querySelectorAll('button,input,select').forEach(el=>{el.disabled=false})
+ drawTakes()
+}
+function stageEnd(msg){
+ halt();stageReady(msg)
+}
+async function stageSound(action,i){
+ if(busy)return
+ const target=stageIndex?Number($('targetTone').value):0
+ if(action==='stageTone'){
+  if(!target){$('live').textContent='Nejdřív vyber první tón.';return}
+  return play([[target,1.3]],1,0,stageReady)
+ }
+ halt();const token=job
+ busyState(action==='stagePlay'?'Poslouchej…':'Čekám na mikrofon…')
+ try{
+  const c=await context()
+  if(token!==job)return
+  if(action==='stagePlay'){
+   const t=stageTakes[i],node=c.createBufferSource()
+   node.buffer=c.createBuffer(1,t.raw.length,t.sr);node.buffer.copyToChannel(t.raw,0)
+   node.connect(c.destination);playingNodes.push(node)
+   node.onended=()=>{if(token===job)stageEnd('')}
+   node.start();return
+  }
+  const input=await navigator.mediaDevices.getUserMedia({video:false,audio:{channelCount:1,autoGainControl:false,noiseSuppression:false,echoCancellation:false}})
+  if(token!==job){input.getTracks().forEach(t=>t.stop());return}
+  stream=input
+  if(c.state!=='running')await c.resume()
+  if(token!==job)return
+  const sr=c.sampleRate
+  let pos=0
+  buffer=new Float32Array(sr*25)
+  const finish=()=>{
+   if(token!==job)return
+   const raw=buffer.slice(0,pos)
+   halt()
+   const info=takeAnalysis(raw,sr,target)
+   if(!info)return stageReady('Málo zvuku. Zkus delší úryvek blíž k mikrofonu.')
+   stageTakes[i]?.raw.fill(0)
+   stageTakes[i]={raw,sr,...info}
+   stageReady('Verze '+(i?'B':'A')+' je připravená k poslechu.')
+  }
+  const node=await makeProcessor(c,chunk=>{
+   if(token!==job)return
+   const n=Math.min(chunk.length,buffer.length-pos)
+   buffer.set(chunk.subarray(0,n),pos);pos+=n
+   $('seconds').textContent='Zbývá '+Math.ceil(25-pos/sr)+' s'
+   $('level').style.width=Math.min(100,Math.sqrt(rms(chunk))*235)+'%'
+   if(pos>=buffer.length)finish()
+  })
+  if(token!==job){node.disconnect();return}
+  processor=node;source=c.createMediaStreamSource(stream);muted=c.createGain();muted.gain.value=0
+  source.connect(processor);processor.connect(muted);muted.connect(c.destination)
+  stageStop=finish
+  stream.getTracks()[0].onended=()=>{if(token===job)stageEnd('Mikrofon byl odpojen. Zkus to znovu.')}
+  $('signal').textContent='Nahrávám '+(i?'B':'A')+'…'
+  $('live').querySelector('button').textContent='Dokončit nahrávku'
+  guard=setTimeout(finish,28000)
+ }catch{if(token===job)stageEnd(action==='stagePlay'?'Zvuk se nepodařilo přehrát.':'Mikrofon není dostupný. Zkontroluj oprávnění nebo pokračuj bez nahrávky.')}
 }
 function fieldInput(e){
  let el=e.target
- if(el.dataset.slot!=null&&s.rep[el.dataset.slot]!==+el.value){s.rep[el.dataset.slot]=+el.value;putWork('rep.'+el.dataset.slot,+el.value);save()}
+ if(el.id==='targetTone'&&page==='stage'&&+el.value!==readWork('tone.'+stageIndex))putWork('tone.'+stageIndex,+el.value)
+ if(el.dataset.slot!=null&&s.rep[el.dataset.slot]!==+el.value){s.rep[el.dataset.slot]=+el.value;putWork('rep.'+el.dataset.slot,+el.value);save()
+  const summary=$('schoolList')?.querySelector('summary')
+  if(summary)summary.textContent='Požadavky obou škol · '+rep.filter((_,i)=>s.rep[i]===4).length+' / '+rep.length+' samostatně'}
  if(el.dataset.field!=null){
   draft.fields[+el.dataset.field]=el.tagName==='SELECT'?(el.value===''?null:+el.value):el.value
   if(page==='lesson')root.querySelector('[data-action=evaluate]').disabled=!canCheck(card())
@@ -1394,7 +1616,7 @@ document.addEventListener('input',fieldInput)
 document.addEventListener('click',e=>{
  const b=e.target.closest('button[data-action]');if(!b||b.disabled)return
  let [a,j,k]=b.dataset.action.split(':'),x=Q[current]
- if(a==='cancel'){halt();return refresh()}
+ if(a==='cancel'){if(page==='stage'&&stageStop)return stageStop();halt();return refresh()}
  if(['prizes','raceDay','handover','received'].includes(a))return prizeAction(a,j)
  if(['pair','pairCopy','checkLink','connect','join','detach','now','importBackup','backup'].includes(a))return deviceAction(a,j)
  if(['pod','pkey','speak','rewind','answerPod','demoPod'].includes(a))return podAction(a,j)
@@ -1405,6 +1627,12 @@ document.addEventListener('click',e=>{
  if(['backToCard','guide','example','course','day','lesson','summary','exportDay','model','baseAudio','correctAudio','mine','hint','reveal','evaluate','drum','repeat','skipLesson','forward'].includes(a))return courseAction(a,j,k)
  if(a==='help')return help()
  if(a==='rep')return inventory()
+ if(a==='piece')return stageView(+j)
+ if(a==='stageSave')return saveStage()
+ if(a==='stageAgain'){modal.close();return stageView(stageIndex)}
+ if(a==='stageList'){modal.close();return inventory()}
+ if(a==='stageDelete'){stageTakes[j]?.raw.fill(0);stageTakes[j]=null;$('live').textContent='';return drawTakes()}
+ if(['stageTone','stagePlay','stageRecord'].includes(a))return stageSound(a,+j)
  if(a==='results')return results()
  if(a==='copy')return copy()
  if(a==='save'){
@@ -2213,13 +2441,13 @@ function agenda(d){
  ['Co mám připravené?',8,'Projdi soupis s rodičem. U každé položky vyber skutečný stav. Ověřte hned termíny lékaře a foniatrie, dvě navštívené inscenace, rozsah textů, noty a doprovody pro obě školy. U každé mezery si napiš první krok.','rep'],
  ['Tři tóny, čtyři akordy',10,'Poslechni si Beu a Ondru. Po každé scéně přijde výzva. Zahraj C dur, změň jedinou klávesu na c moll a vysvětli, co se stalo.','pod:0'],
  ['Ampulka a robot',7,'Poslechni si scénu, odehraj ji dvakrát a zkus tři otázky bez textu. Zítra si vybav stejná fakta bez pomůcky.','story'],
- ['První výstup',10,'Začni jednu báseň, monolog a úryvek písně bez doprovodu. Bez zastavení. Zapiš si první místo výpadku. Připrav na zítřek oba texty básní.']]
+ ['První výstup',10,'Začni jednu báseň, monolog a úryvek písně bez doprovodu. Bez zastavení. Zapiš si první místo výpadku. Připrav na zítřek oba texty básní.','rep']]
  if([10,17].includes(d))return [['Před odchodem',5,kit],['Připrav si nástup',5,'V klidu si vybav, ke komu mluvíš. Jednou řekni úvodní větu a zkontroluj čas a místnost. Dnes žádný další test.']]
- if([9,16].includes(d))return [['První věty',12,'Připomeň si z paměti začátky připravených textů. Jednou si tiše projdi pořadí programu.'],['Nástupy písní',8,'V pohodlné poloze zkus začátek každé písně. Přehraj začátky doprovodů.'],['Zkouška techniky',15,kit+' Zkus USB i na druhém zařízení.'],['Zítra v klidu',5,'Nachystej oblečení, cestu a čas odchodu. Zbytek dne volno.']]
+ if([9,16].includes(d))return [['První věty',12,'Připomeň si z paměti začátky připravených textů. Jednou si tiše projdi pořadí programu.','rep'],['Nástupy písní',8,'V pohodlné poloze zkus začátek každé písně. Přehraj začátky doprovodů.','rep'],['Zkouška techniky',15,kit+' Zkus USB i na druhém zařízení.'],['Zítra v klidu',5,'Nachystej oblečení, cestu a čas odchodu. Zbytek dne volno.']]
  const mkp=d>10
  return [
  ['Jeviště',35,act,'rep'],
- ['Zpěv',20,sing],
+ ['Zpěv',20,sing,'rep'],
  ['Pohyb a etuda',25,move+' Akrobacii jen se zkušeným trenérem, pouze bezpečně zvládnuté prvky. Bez trenéra si projdi pořadí na papíře.'],
  [radio[r].title,Math.ceil(duration(radio[r])/60)+7,'Po poslechu zkus všech 12 otázek. Vybav si dvě odpovědi nahlas bez možností.','air:'+r],
  ['Rozhovor s komisí',mkp?15:25,talk+' Nejdřív odpověz nahlas. Srovnej fakta v kartách, pak odpověz bez výběru možností.','study','lesson:4'],
@@ -2327,7 +2555,7 @@ function dayHead(){
  return '<div class="calendar">'+btn('day:'+Math.max(0,d-1),'‹','choice',!d)+'<b>'+dateLabel(d)+' · '+(d<=10?'Pražská 6. 1.':'MKP 13. 1.')+'</b>'+btn('day:'+Math.min(17,d+1),'›','choice',d===17)+'<details><summary>Všechny dny</summary><div class="dates">'+dates+'</div></details></div>'+
  '<section class="album"><div><div class="eyebrow">'+dateLabel(d)+' &nbsp; / &nbsp; '+jobs.reduce((a,x)=>a+x[1],0)+' min</div><h1>'+title+'</h1><p>'+sub+'</p>'+
  row(next<0?btn('summary','Jak mi to šlo?'):btn('job:'+next,icon+(count?'Pokračovat':'Začít')+' · '+jobs[next][1]+' min'),'<span class="small">'+count+' / '+jobs.length+' bloků</span>')+'</div><div class="artwork">'+vinyl()+'</div></section>'+
- '<div class="studio strip">'+row(btn('library','Podcasty','secondary'),btn('study','Kartotéka','secondary'),btn('review','Moje chyby','secondary'),btn('rep','Repertoár','secondary'),btn('kit','Obě školy','secondary'))+'</div>'+
+ '<div class="studio strip">'+row(btn('library','Podcasty','secondary'),btn('study','Kartotéka','secondary'),btn('review','Moje chyby','secondary'),btn('rep','Repertoár · '+stageTotal()+'/'+program.length,'secondary'),btn('kit','Obě školy','secondary'))+'</div>'+
  '<div class="agenda">'+jobs.map(([name,time],i)=>{
  const finished=checked(d,i)
  return (jobs.length>5&&i%3===0?'<h3>'+['Dopoledne','Odpoledne','Podvečer'][i/3]+'</h3>':'')+
@@ -2685,7 +2913,7 @@ function summaryView(stay=false){
  show(racePanel()+'<section class="panel report lesson"><div class="label">Trénink • '+dateLabel(progress.day)+'</div><h1>Co už jde bez pomoci?</h1><details><summary>Kalendář hotových bloků</summary>'+days.map((day,d)=>{const a=agenda(d);return '<p>'+dateLabel(d)+' · '+esc(day[0])+' • '+a.filter((_,i)=>checked(d,i)).length+' / '+a.length+'</p>'}).join('')+'</details><table><thead><tr><th>Lekce</th><th>Vyřešeno</th><th>První pokus</th><th>Bez pomoci</th></tr></thead><tbody>'+
  list.map(({i,count,n,first,solo})=>'<tr><td>'+modules[i][0]+'</td><td>'+count+' / '+n+'</td><td>'+(first==null?'—':first+' %')+'</td><td>'+solo+' / '+n+'</td></tr>').join('')+'</tbody></table>'+
  '<p class="minor">První pokus je průměr bodů z první odpovědi včetně nápovědy. Poslední sloupec počítá pouze celé správné odpovědi bez pomoci, i po opakování. Přeskočená úloha se nehodnotí.</p>'+
- row(left?btn('lesson:'+left.i,'Pokračovat • '+modules[left.i][0]):'',btn('course','Zpět na plán','secondary'),btn('exportDay','Stáhnout souhrn','secondary'))+
+ row(btn('rep','Repertoár · '+stageTotal()+'/'+program.length+' zvládnuto','secondary'),left?btn('lesson:'+left.i,'Pokračovat • '+modules[left.i][0]):'',btn('course','Zpět na plán','secondary'),btn('exportDay','Stáhnout souhrn','secondary'))+
  list.map(({i,n,count})=>'<details><summary>'+modules[i][0]+' · '+count+'/'+n+'</summary><div>'+lesson[i].map((x,k)=>{
  let r=historyAt(i,k);return '<div class="review"><b>'+x.q+'</b><p>'+(r?'První pokus '+r.first+' %'+(r.firstHelp?' s pomocí':'')+' • naposledy '+r.last+' % • '+(r.best===100?'zvládnuto':'zopakuj'):'Zatím nevyřešeno')+'</p>'+btn('lesson:'+i+':'+k,'Procvičit','plain')+'</div>'
  }).join('')+'</div></details>').join('')+'</section>','summary',stay)
@@ -2776,7 +3004,7 @@ async function cryptState(secret,input,reading=false){
  return {verze:1,fermata:1,iv:byteText(iv),data:byteText(new Uint8Array(result))}
 }
 function snapshot(){
- return {format:'fermata-1',packs:race().packs,handed:progress.handed||0,day:progress.day,chosen:progress.chosen||0,log:progress.log,pod:progress.pod||{},work:progress.work||{},
+ return {format:'fermata-1',rehearsals:progress.rehearsals||{},packs:race().packs,handed:progress.handed||0,day:progress.day,chosen:progress.chosen||0,log:progress.log,pod:progress.pod||{},work:progress.work||{},
   scores:idx.map(i=>done(i)?s.scores[i].score:null)}
 }
 // Compare content independently of the order in which the devices completed tasks.
@@ -2800,10 +3028,13 @@ function mergeState(data){
   progress.pod[i]={at:latest.at,stamp:Number(latest.stamp)||0,passed:!!(old?.passed||p.passed),heard:!!(old?.heard||p.heard)}
  }
  for(const [k,v] of Object.entries(data.work||{})){
-  if(!/^(?:done|quiz|pos|rep)\.\d{1,2}(?:\.\d{1,2})?$/.test(k)||!v||!inRange(v.val,7200)||!Number.isSafeInteger(v.stamp))continue
+  if(/^tone\.[1-5]$/.test(k)){
+   if(!v||!inRange(v.val,79)||(v.val!==0&&v.val<43)||!Number.isSafeInteger(v.stamp))continue
+  }else if(!/^(?:done|quiz|pos|rep)\.\d{1,2}(?:\.\d{1,2})?$/.test(k)||!v||!inRange(v.val,7200)||!Number.isSafeInteger(v.stamp))continue
   const w=progress.work??={},old=w[k]
   if(!old||(k.startsWith('quiz.')?v.stamp<old.stamp:v.stamp>old.stamp)||(v.stamp===old.stamp&&v.val>old.val))w[k]={val:v.val,stamp:v.stamp}
  }
+ mergeRehearsals(data.rehearsals)
  if(inRange(data.packs,4))progress.packs=Math.max(progress.packs||0,data.packs)
  if(inRange(data.handed,15)&&inRange(data.packs,4))progress.handed=(progress.handed||0)|(data.handed&((1<<data.packs)-1))
  for(let i=0;i<rep.length;i++){
@@ -2828,7 +3059,11 @@ function mergeState(data){
  if(page==='course'&&!modal.open)courseHome(true)
  if(page==='summary'&&!modal.open)summaryView(true)
  if(page==='job'&&activeJob>=0&&!modal.open)jobOpen(activeJob,true)
- if(page==='rep')root.querySelectorAll('select[data-slot]').forEach(el=>{el.value=String(s.rep[el.dataset.slot]||0)})
+ if(page==='rep')inventory(true)
+ if(page==='stage'){
+  $('stageHistory').innerHTML=stageHistory(stageIndex)
+  if(stageIndex&&!busy)$('targetTone').value=String(readWork('tone.'+stageIndex)||'')
+ }
  if(modal.open&&modal.querySelector?.('.prizeRow'))prizeDialog()
 }
 async function requestState(path,method='GET',body){
@@ -2904,7 +3139,7 @@ function pairDialog(ticket=''){
  joining?'<p>Propojit toto zařízení se společným plánem? Místní výsledky se sloučí s druhým zařízením. Potvrď jen odkaz, který znáš.</p>'+row(btn('join:'+ticket,'Sloučit pokrok'),btn('close','Zrušit','secondary')):
  '<p><b>Začni na počítači.</b> Pokud jsi trénoval v souboru, nejdřív načti jeho zálohu. Potom vytvoř spojení a telefonem naskenuj QR kód.</p>'+row(btn('connect','Vytvořit spojení'))+
  '<details><summary>Už mám odkaz z jiného zařízení</summary><input class="savelink" id="linkInput" type="password" autocomplete="off" spellcheck="false" aria-label="Vložit soukromý odkaz" placeholder="Vlož soukromý odkaz">'+row(btn('checkLink','Připojit tímto odkazem','secondary'))+'</details>'
- pop('<h2>Mobil a počítač</h2>'+panel+'<p id="syncMsg" role="status">'+esc(syncInfo)+'</p><p class="minor">Přenášejí se výsledky, bloky, balíčky, stav repertoáru a pozice podcastů. Web posílá pokrok zašifrovaně. Podrobné odpovědi a zvuk z mikrofonu se nepřenášejí. Odpojení zařízení neruší platnost odkazu.</p><hr><p>Záloha je čitelný soubor. Ulož ji jen pro sebe. Při načtení se pokrok sloučí.</p>'+row(btn('backup','Stáhnout zálohu','secondary'),btn('importBackup','Načíst zálohu','secondary'))+'<input hidden type="file" id="pickBackup" accept=".json,application/json">')
+ pop('<h2>Mobil a počítač</h2>'+panel+'<p id="syncMsg" role="status">'+esc(syncInfo)+'</p><p class="minor">Přenášejí se výsledky, bloky, balíčky, stav repertoáru, první tóny, sebehodnocení s poznámkami a pozice podcastů. Web posílá pokrok zašifrovaně. Podrobné odpovědi a zvuk z mikrofonu se nepřenášejí. Odpojení zařízení neruší platnost odkazu.</p><hr><p>Záloha je čitelný soubor. Ulož ji jen pro sebe. Při načtení se pokrok sloučí.</p>'+row(btn('backup','Stáhnout zálohu','secondary'),btn('importBackup','Načíst zálohu','secondary'))+'<input hidden type="file" id="pickBackup" accept=".json,application/json">')
  $('pickBackup').onchange=async e=>{
   const f=e.target.files[0];if(!f)return
   try{if(f.size>400000)throw Error();mergeState(JSON.parse(await f.text()));laterSync();message('Pokrok načten','Původní výsledky zkoušky zůstávají zachované.')}catch{statusSync('Zálohu se nepodařilo přečíst.')}

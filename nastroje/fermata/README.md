@@ -12,6 +12,12 @@ Od 28. 12. do 6. 1. se počítá 78 bloků. Uznané bloky se počítají jednou 
 
 Úplná sada odevzdaných úloh nebo kvíz uzavře příslušný tréninkový blok. Pouhé zobrazení řešení se jako odevzdání nepočítá. Ostatní práci lze potvrdit ručně. Úspěšnost odpovědí zůstává samostatnou metrikou. Při výpadku zůstávají změny v zařízení a po návratu sítě se sloučí.
 
+## Repertoár
+
+Karty skladeb a básně jsou přístupné z plánu, pokroku a bloků Jeviště a Zpěv. Sada je společná pro obě školy. Původní soupis podle požadavků zůstává samostatný. Pořadí položek v `program` je trvalé kvůli identifikátorům historie. Každý pokus ukládá čtyři vlastní kritéria a krátkou poznámku. Zařízení slučují posledních 12 pokusů u každého díla podle ID. Záloha i šifrovaná synchronizace zahrnují také zvolený nástupní tón. Samotné pokusy nepřidávají body k odměnám.
+
+Mikrofon je volitelný. Dvě verze po 25 sekundách zůstávají v paměti stránky do odchodu z karty. U písně lze podle vlastní tóniny vybrat a přehrát první tón. Analýza porovnává první stabilní tón s vybraným cílem, orientační tolerance je 35 centů. Bez cíle ukazuje délku nejdelší vnitřní pauzy pod prahem hlasitosti. Kvalitu herectví posuzuje posluchač. Aplikace nepoužívá externí AI ani neodesílá zvuk.
+
 ## Ověření z kořene repozitáře
 
 ```sh
