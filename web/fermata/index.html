@@ -577,12 +577,49 @@ OTHER DEALINGS IN THE FONT SOFTWARE. */
 .editor .letterKeys{border:0;background:transparent;padding:0;margin:10px auto 0}
 .editor .letterKeys summary{display:list-item;cursor:pointer;font-size:14px;font-weight:800;color:#5436a4;padding:6px}
 @media(pointer:coarse){.staffPad .highStaff{height:280px}.staffPad .lowStaff{height:245px}}
+.race{border-radius:20px;margin:0 0 16px;padding:17px 22px 10px;background:linear-gradient(112deg,#30264f,#211d35);border:1px solid #594d7d;color:white;text-align:left;line-height:1.25}
+.raceTop,.raceBottom,.prizeRow,.raceDay,.deviceBar{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.raceTop b{font-size:clamp(29px,4vw,40px);font-weight:1000;color:#d5fb63;letter-spacing:-.04em}
+.raceTop strong{font-size:20px;font-weight:950}
+.race small{display:block;color:#ddd5fa;margin-top:3px;font-size:13px;font-weight:750}
+.raceMeter{height:12px;border-radius:20px;overflow:hidden;position:relative;background:#574e70;margin:14px 0 10px}
+.raceMeter i{display:block;background:linear-gradient(90deg,#83e7cb,#d5fb63);height:100%}
+.raceMeter:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent calc(100% - 3px),#241e3c 0) 0 0 /25% 100%}
+.race .packs{display:grid;width:100%;padding:0;grid-template-columns:repeat(4,1fr);background:transparent;color:inherit;border:0;gap:6px;min-height:0;box-shadow:none}
+.packs>span{display:flex;justify-content:center;align-items:center;gap:9px;font-weight:950;border-radius:12px;background:#ffffff0b;padding:6px 0}
+.packs:hover>span{background:#ffffff17}
+.packs svg,.prizeRow svg,#prizeAlert svg{width:37px;height:47px;flex-shrink:0;transform:rotate(-6deg)}
+.packs .won{background:#d5fb6322;color:#dbff7b}
+.packs .won small{color:#dbff7b}
+.raceBottom{font-size:14px;font-weight:800;margin-top:3px}
+.race .raceBottom button,.deviceBar button{color:#d5fb63;font-size:14px;white-space:nowrap;min-height:36px}
+.deviceBar{color:#d9d4ea;font-size:14px;margin:-10px 0 11px;flex-wrap:wrap}
+.prizeRow,.raceDay{width:100%;border-radius:12px;border:0;color:#30264f;background:#f4f2fb;padding:8px 12px;margin:7px auto;line-height:1.2}
+.prizeRow span{flex:1}
+.prizeRow button{font-size:14px;padding:9px}
+.raceDay .track{flex:1;margin:0;max-width:48%}
+.raceDay span{min-width:100px;text-align:left}
+.raceDay:hover{background:#e8e1ff}
+#prizeAlert:not([hidden]){display:flex;align-items:center;gap:14px;position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#d5fb63;color:#211935;box-shadow:0 4px 38px #14102860;border-radius:18px;padding:15px 19px;z-index:110;width:min(92%,405px);pointer-events:none}
+.credit{padding:10px 14px;border-radius:14px;background:#eeeaff;color:#42268b;font-weight:750;font-size:15px}
+.pairQR{margin:12px auto;width:min(245px,82%);background:white;line-height:0}
+.pairQR svg{display:block;width:100%;height:auto}
+@media(max-width:620px){
+ .race{padding:12px 10px 5px;margin-bottom:9px}
+ .raceTop strong{font-size:18px}.raceMeter{margin:10px 0 7px;height:10px}
+ .race small{font-size:11px}.race .packs{gap:4px}
+ .race .packs>span{flex-direction:column;gap:3px;font-size:14px}
+ .packs svg{width:28px;height:36px}.raceBottom,.race .raceBottom button,.deviceBar,.deviceBar button{font-size:12px}
+ .deviceBar{margin:0 0 6px;gap:3px}.prizeRow{font-size:14px;padding:8px;gap:7px}
+}
 </style>
 </head>
 <body>
 <header><button class="logo plain" data-action="course" aria-label="Fermata, trénink"><svg width="41" height="35" viewBox="0 0 42 36" aria-hidden="true"><path d="M4 23a17 17 0 0 1 34 0" fill="none" stroke="#6747db" stroke-width="6.5" stroke-linecap="round"/><circle cx="21" cy="22" r="6.6" fill="#6747db"/></svg>Fermata</button><nav id="nav"></nav></header>
 <main id="main" tabindex="-1"></main>
 <dialog id="modal"></dialog>
+<div id="prizeAlert" role="status" hidden></div>
+<script src="./qrcode.js"></script>
 <template id="hero"><svg viewBox="0 0 550 426" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="#231d39" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
 <defs>
 <pattern id="grid" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#2b2140" stroke="none"/></pattern>
@@ -1345,7 +1382,7 @@ function inventory(){
 }
 function fieldInput(e){
  let el=e.target
- if(el.dataset.slot!=null){s.rep[el.dataset.slot]=+el.value;save()}
+ if(el.dataset.slot!=null&&s.rep[el.dataset.slot]!==+el.value){s.rep[el.dataset.slot]=+el.value;putWork('rep.'+el.dataset.slot,+el.value);save()}
  if(el.dataset.field!=null){
   draft.fields[+el.dataset.field]=el.tagName==='SELECT'?(el.value===''?null:+el.value):el.value
   if(page==='lesson')root.querySelector('[data-action=evaluate]').disabled=!canCheck(card())
@@ -1358,10 +1395,11 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('button[data-action]');if(!b||b.disabled)return
  let [a,j,k]=b.dataset.action.split(':'),x=Q[current]
  if(a==='cancel'){halt();return refresh()}
- if(['pair','pairCopy','connect','join','detach','now','importBackup','backup'].includes(a))return deviceAction(a,j)
+ if(['prizes','raceDay','handover','received'].includes(a))return prizeAction(a,j)
+ if(['pair','pairCopy','checkLink','connect','join','detach','now','importBackup','backup'].includes(a))return deviceAction(a,j)
  if(['pod','pkey','speak','rewind','answerPod','demoPod'].includes(a))return podAction(a,j)
  if(a==='home'){halt();return home()}
- if(a==='close'){modal.close();if(page==='course')courseHome();return}
+ if(a==='close'){modal.close();if(page==='course')courseHome(true);if(page==='summary')summaryView(true);return}
  if(busy)return
  if(['job','doneJob','kit','study','story','review','fix','paper','paperKey','paperPlay','library','air','prevAir','nextAir','askAir','pickAir','nextQuiz','cacheAir'].includes(a))return planAction(a,j,k)
  if(['backToCard','guide','example','course','day','lesson','summary','exportDay','model','baseAudio','correctAudio','mine','hint','reveal','evaluate','drum','repeat','skipLesson','forward'].includes(a))return courseAction(a,j,k)
@@ -1427,7 +1465,7 @@ if(todayIndex!==null&&progress.lastOpened!==todayIndex){
  progress.day=todayIndex;progress.lastOpened=todayIndex
  if(todayIndex!==0)progress.chosen=Date.now()
 }
-function keepCourse(){laterSync();try{localStorage.setItem(courseKey,JSON.stringify(progress))}catch{courseLocal=false}}
+function keepCourse(){recordPrizes(true);laterSync();try{localStorage.setItem(courseKey,JSON.stringify(progress))}catch{courseLocal=false}}
 const modules=[
  ['Akordy a obraty','Stavba z tercií, bas a dominantní septakord',12,5],
  ['Hudební diktát','Nejdřív délky, potom výšky a celé dva takty',15,6],
@@ -2196,6 +2234,93 @@ function activityBtn(a){
  const [key,id]=a.split(':')
  return btn(a,key==='lesson'?modules[id][0]:actionTitles[key])
 }
+// Earn one credit per distinct agenda block. The warm-up and second school have separate goals.
+const raceDays=Array.from({length:10},(_,i)=>i+1)
+const racePlan=raceDays.map(d=>({d,jobs:agenda(d)}))
+const raceTotal=racePlan.reduce((n,r)=>n+r.jobs.length,0)
+const prizes=[25,50,75,100].map(p=>Math.ceil(raceTotal*p/100))
+function race(){
+ const counts=racePlan.map(({d,jobs})=>jobs.reduce((n,_,i)=>n+Number(checked(d,i)),0))
+ const total=counts.reduce((a,b)=>a+b,0)
+ const pct=Math.floor(100*total/raceTotal)
+ const packs=Math.max(progress.packs||0,prizes.filter(n=>total>=n).length)
+ return {counts,total,pct,packs,remaining:packs<4?prizes[packs]-total:0}
+}
+const blockLabel=n=>n===1?'blok':n>=2&&n<=4?'bloky':'bloků'
+const delivered=i=>!!((progress.handed||0)&(1<<i))
+const packColors=['#78e0fa','#f89abd','#a996ff','#ffdb62']
+function packArt(i,earned){
+ const color=packColors[i]
+ return '<svg viewBox="0 0 52 66" aria-hidden="true"><rect x="4" y="2" width="44" height="62" rx="3" fill="'+color+'"/><path d="M4 29L48 7v15L4 44zm0 20L48 27v7L4 56" fill="white" opacity=".34"/><path d="M5 10h42M5 56h42" stroke="#18162c" stroke-opacity=".4" stroke-width="2"/><path d="M9 6h35M9 60h35" stroke="#211934" stroke-width="4" stroke-dasharray="1 3" opacity=".45"/><circle cx="26" cy="33" r="15" fill="#211935" stroke="#fff" stroke-width="2"/>'+
+ (earned?'<path d="M17 33l6 6 12-13" stroke="'+color+'" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>':'<path d="M28 20L16 35h8l-1 11 13-16h-9z" fill="'+color+'"/>')+'</svg>'
+}
+function racePanel(){
+ const {total,pct,packs,remaining}=race()
+ const next=packs===4?'Všechny čtyři balíčky jsou tvoje!':'Další balíček za '+remaining+' '+blockLabel(remaining)+'.'
+ return '<section class="race" aria-label="Odměny za přípravu"><div class="raceTop"><div><strong>Pokémon · '+packs+'/4</strong><small>28. 12. – 6. 1. · '+total+' z '+raceTotal+' bloků</small></div><b>'+pct+' %</b></div>'+
+ '<div class="raceMeter" role="progressbar" aria-label="Splněný plán do 6. ledna" aria-valuenow="'+pct+'" aria-valuemin="0" aria-valuemax="100"><i style="width:'+100*total/raceTotal+'%"></i></div>'+
+ '<button class="packs" data-action="prizes" aria-label="Odměny, předání balíčků a plán po dnech">'+prizes.map((n,i)=>'<span class="'+(packs>i?'won':'')+'">'+packArt(i,packs>i)+'<span>'+(i+1)*25+' %<small>'+(delivered(i)?'Předáno':packs>i?'Máš ho!':n+' bloků')+'</small></span></span>').join('')+'</button>'+
+ '<div class="raceBottom"><span>'+next+'</span>'+btn('prizes','Podrobnosti ›','plain')+'</div></section>'
+}
+function recordPrizes(announce=false){
+ const {packs}=race(),previous=progress.packs||0
+ progress.packs=packs
+ if(announce&&packs>previous){
+  const alert=$('prizeAlert')
+  if(!alert)return
+  alert.innerHTML=packArt(packs-1,true)+'<span><b>'+packs*25+' % · Balíček č. '+packs+' je tvůj!</b><br>Domluv se doma na předání.</span>'
+  alert.hidden=false
+  clearTimeout(alertTimer)
+  alertTimer=setTimeout(()=>{alert.hidden=true},5500)
+ }
+}
+let alertTimer
+function prizeDialog(){
+ const {total,pct,packs,counts}=race()
+ const today=calendarToday()
+ const target=raceDays.includes(today)?racePlan.slice(0,today).reduce((n,r)=>n+r.jobs.length,0):0
+ const pace=target?'<p><b>Do dnešního večera</b> je v plánu celkem '+target+' z '+raceTotal+' bloků. '+(total>=target?'Dnešní cíl máš splněný!':'Dnes dokončeno '+counts[today-1]+' z '+racePlan[today-1].jobs.length+'.')+'</p>':''
+ pop('<h2>Balíčky Pokémon</h2><p><b>'+pct+' % · '+total+' z '+raceTotal+' bloků</b> od 28. prosince do 6. ledna. Každý blok se počítá jednou na všech zařízeních dohromady. Vstupní test a druhá škola se nepočítají.</p>'+
+ prizes.map((n,i)=>'<div class="prizeRow">'+packArt(i,i<packs)+'<span><b>'+25*(i+1)+' % · '+n+' bloků</b><br>'+(delivered(i)?'Předáno ✓':i<packs?'Čeká na předání':'Zbývá '+(n-total)+' '+blockLabel(n-total))+'</span>'+(i<packs&&!delivered(i)?btn('handover:'+i,'Předat','secondary'):'')+'</div>').join('')+
+ '<p class="minor">Předání potvrďte s rodičem, až budeš mít karty v ruce. Odemčené balíčky ti zůstanou i při opravě zápisu.</p><h3>Jak jsi na tom po dnech</h3>'+pace+
+ racePlan.map(({d,jobs},i)=>'<button class="raceDay" data-action="raceDay:'+d+'"><span>'+dateLabel(d)+(today===d?' · dnes':'')+'</span>'+bar(100*counts[i]/jobs.length)+'<b>'+counts[i]+'/'+jobs.length+' ›</b></button>').join('')+row(btn('close','Zavřít','secondary')))
+}
+function prizeAction(a,j){
+ const i=Number(j)
+ if(a==='prizes')return prizeDialog()
+ if(a==='raceDay'&&raceDays.includes(i)){modal.close();return courseAction('day',i)}
+ if(!Number.isInteger(i)||i<0||i>=race().packs||delivered(i))return prizeDialog()
+ if(a==='handover')return pop('<h2>Balíček č. '+(i+1)+'</h2><p>Předal už rodič balíček za '+25*(i+1)+' %? Potvrzení se uloží na všech připojených zařízeních.</p>'+row(btn('received:'+i,'Ano, předáno'),btn('prizes','Ještě ne','secondary')))
+ if(a==='received'){progress.handed=(progress.handed||0)|(1<<i);keepCourse();prizeDialog()}
+}
+// One agenda block can be completed in the app or away from the screen.
+function blockTasks(d,i){
+ if(d<1||d>8)return null
+ if(i===3){
+  const id=days[d][2],questions=radio[id].quiz
+  return {n:questions.length,count:questions.filter((_,k)=>readWork('quiz.'+id+'.'+k)>0).length}
+ }
+ const sections=({4:[4],5:[3],6:[1],7:[0,2]})[i]
+ if(!sections)return null
+ const set=d===progress.day?lesson:createLesson(d)
+ const rows=sections.flatMap(m=>set[m].map((_,k)=>progress.log[[d,m,k].join('.')]))
+ return {n:rows.length,count:rows.filter(r=>r&&(r.submitted||r.best>0||r.first>0||r.last>0)).length}
+}
+function autoCredit(d,i){
+ const tasks=blockTasks(d,i)
+ if(tasks&&tasks.count===tasks.n&&!checked(d,i))putWork('done.'+d+'.'+i,1)
+}
+function creditHint(i){
+ const d=progress.day
+ if(!raceDays.includes(d))return ''
+ const tasks=blockTasks(d,i)
+ if(checked(d,i))return '<p class="credit">✓ Tento blok už se počítá.</p>'
+ return '<p class="credit">'+(tasks?'Odevzdáno '+tasks.count+' / '+tasks.n+'. Po poslední odpovědi se blok započítá sám. Pokud trénuješ mimo aplikaci, potvrď ho ručně.':'Po tréninku potvrď hotový blok. Přiblíží tě k dalšímu balíčku.')+'</p>'
+}
+function pairLabel(){return connection?'Moje zařízení ›':onlineMode?'Propojit mobil ›':'Přenést na web ›'}
+function deviceBar(){
+ return '<div class="deviceBar"><span id="cloudState" role="status">'+esc(syncInfo)+'</span><button id="pairLabel" data-action="pair" class="plain">'+pairLabel()+'</button></div>'
+}
 function dayHead(){
  const d=progress.day,[title,sub]=days[d],jobs=agenda(d),next=jobs.findIndex((_,i)=>!checked(d,i)),count=jobs.filter((_,i)=>checked(d,i)).length
  const dates=days.map((_,i)=>btn('day:'+i,dateLabel(i),'choice'+(d===i?' chosen':'')+([10,17].includes(i)?' deadline':''))).join('')
@@ -2207,16 +2332,16 @@ function dayHead(){
  const finished=checked(d,i)
  return (jobs.length>5&&i%3===0?'<h3>'+['Dopoledne','Odpoledne','Podvečer'][i/3]+'</h3>':'')+
  '<button class="slot '+(finished?'complete':i===next?'current':'')+'" data-action="job:'+i+'"><span>'+(finished?'✓':String(i+1).padStart(2,'0'))+'</span><strong>'+esc(name)+'</strong><small>'+time+' min ›</small></button>'
- }).join('')+'</div><p class="minor">Časy jsou orientační. Po každém bloku si dej pauzu, mezi částmi dne delší volno. Hotové bloky potvrzuješ sám. Výsledky úloh se ukládají zvlášť.</p>'
+ }).join('')+'</div><p class="minor">Časy jsou orientační. Po každém bloku si dej pauzu, mezi částmi dne delší volno. Po všech odevzdaných úlohách se příslušný blok do 6. ledna uzavře sám. Ostatní trénink potvrď tlačítkem Mám hotovo.</p>'
 }
-function sheet(title,body,place='desk'){
- show('<div class="center lesson"><section class="panel exam q">'+label(dateLabel(progress.day)+' • Fermata')+'<h2>'+esc(title)+'</h2>'+body+row(btn('course','Zpět na plán','secondary'))+'</section></div>',place)
+function sheet(title,body,place='desk',stay=false){
+ show('<div class="center lesson"><section class="panel exam q">'+label(dateLabel(progress.day)+' • Fermata')+'<h2>'+esc(title)+'</h2>'+body+row(btn('course','Zpět na plán','secondary'))+'</section></div>',place,stay)
 }
 let activeJob=-1
-function jobOpen(i){
+function jobOpen(i,stay=false){
  activeJob=i
  const [title,time,script,a,b]=agenda(progress.day)[i]
- sheet(title,'<p>'+time+' min • samostatný blok</p><p>'+esc(script)+'</p>'+row(activityBtn(a),activityBtn(b))+'<hr><p>Co se povedlo? Řekni jednu konkrétní věc, kterou chceš příště zlepšit.</p>'+row(btn('doneJob:'+i,checked(progress.day,i)?'Vrátit mezi rozpracované':'Mám hotovo ✓','secondary')),'job')
+ sheet(title,'<p>'+time+' min • samostatný blok</p><p>'+esc(script)+'</p>'+row(activityBtn(a),activityBtn(b))+creditHint(i)+'<hr><p>Co se povedlo? Řekni jednu konkrétní věc, kterou chceš příště zlepšit.</p>'+row(btn('doneJob:'+i+':'+Number(!checked(progress.day,i)),checked(progress.day,i)?'Vrátit mezi rozpracované':'Mám hotovo ✓','secondary')),'job',stay)
 }
 function studyBook(){
  const groups=[['České divadlo',authors.filter((_,i)=>i%2===0)],['Světové divadlo',authors.filter((_,i)=>i%2)],['Skladatelé',composers],['Hudební řeč',dictionary],['Paralelní tóniny',keysMajor.map((n,i)=>[n+' dur',keysMinor[i]+' moll',signText(i)])]]
@@ -2327,13 +2452,20 @@ function quizAir(i,k,choice){
  quizStep=k;airIndex=i
  if(k>=e.quiz.length)return sheet('Kvíz hotový','<p>Na první pokus správně '+quizResult(i)+' z '+e.quiz.length+'. Zkus vysvětlit dvě odpovědi vlastními slovy.</p>'+row(btn('askAir:'+i,'Zopakovat'),btn('library','Další díl','secondary')))
  const [q,opts,right]=e.quiz[k],answered=choice!==undefined,key='quiz.'+i+'.'+k
- if(answered&&!readWork(key))putWork(key,choice===right?2:1)
+ if(answered&&!readWork(key)){
+  putWork(key,choice===right?2:1)
+  if(days[progress.day][2]===i)autoCredit(progress.day,3)
+ }
  sheet(e.title,bar(100*(k+Number(answered))/e.quiz.length)+'<p>'+(k+1)+' / '+e.quiz.length+'</p><h3>'+esc(q)+'</h3><div class="answers">'+opts.map((t,n)=>btn('pickAir:'+n,esc(t),'choice'+(answered&&n===right?' chosen':''),answered)).join('')+'</div>'+(answered?'<p role="status">'+(choice===right?'Správně!':'Tvoje volba byla „'+esc(opts[choice])+'“. Správně je „'+esc(opts[right])+'“.')+'</p>'+row(btn('nextQuiz',k===e.quiz.length-1?'Výsledek':'Dál')):'')+row(btn('air:'+i,'Zpět na poslech','secondary')),'radioQuiz')
 }
 function planAction(a,j,k){
  switch(a){
  case 'job':return jobOpen(+j)
- case 'doneJob':putWork('done.'+progress.day+'.'+j,+!checked(progress.day,+j));activeJob=-1;return courseHome()
+ case 'doneJob':{
+  const value=k==='0'?0:1
+  if(value!==Number(checked(progress.day,+j)))putWork('done.'+progress.day+'.'+j,value)
+  activeJob=-1;return courseHome()
+ }
  case 'kit':return sheet('Před odchodem',schoolKit.map(x=>'<p>'+esc(x)+'</p>').join('')+'<p>MKP • pro první část jedna báseň, monolog aspoň na 1 A4. Pro druhou dva odlišné monology, každý nejméně půl A4. Řiď se přesnou pozvánkou.</p>'+row(btn('rep','Repertoár')))
  case 'study':return studyBook()
  case 'story':return storyCard()
@@ -2352,14 +2484,14 @@ function planAction(a,j,k){
  case 'cacheAir':return cacheAir(+j)
  }
 }
-function courseHome(){
+function courseHome(stay=false){
  activeJob=-1
  const list=courseOrder(),total=list.reduce((t,v)=>t+v.n,0),count=list.reduce((t,v)=>t+v.count,0),solo=list.reduce((t,v)=>t+v.solo,0)
- show('<div class="course">'+dayHead()+
+ show('<div class="course">'+racePanel()+deviceBar()+dayHead()+
  '<div class="stageTitle"><h2>Cvičebna</h2><small>'+count+'/'+total+' hotovo · '+solo+' bez pomoci</small></div><div class="stageGrid">'+list.map(({i,n,count,solo,next,base})=>{
  const [title,desc,mins]=modules[i]
  return '<article style="--promo:'+['#ff9b7a','#a7dafa','#d5fb63','#c3a9ff','#fab3ce'][i]+'"><div class="poster">'+poster(i)+'<b>'+mins+' min</b></div><div class="inside"><h3>'+title+'</h3><p>'+desc+'</p>'+bar(100*solo/n)+'<div class="phase"><span>'+solo+'/'+n+' bez pomoci</span><span>'+(base===null?'':(i===4?'Pohovor':'Zkouška')+' '+base+' %')+'</span></div>'+row(btn('lesson:'+i,next<0?'Zopakovat':count===n?'Opravit':count?'Pokračovat':'Trénovat'),btn('guide:'+i,'Ukázka','plain'))+'</div></article>'
- }).join('')+'</div><div class="footbar">'+btn('home','Zkouška · '+idx.filter(done).length+'/41','plain')+btn('rep','Repertoár','plain')+btn('pair','Moje zařízení','plain')+'<span class="minor" id="cloudState">'+esc(syncInfo)+'</span></div></div>','course')
+ }).join('')+'</div><div class="footbar">'+btn('home','Zkouška · '+idx.filter(done).length+'/41','plain')+btn('rep','Repertoár','plain')+btn('pair','Moje zařízení','plain')+'</div></div>','course',stay)
 }
 const episodes=[
  {name:'Stavba',title:'Jak vzniká kvintakord?',text:'Zahraj tři tóny. Od spodního ke každému dalšímu postupuj po terciích. U C dur jsou to c, e a g. Krajní tóny tvoří kvintu.',cues:[[0,[0,4,7],'Základní tvar','Dvě tercie nad sebou'],[9.5,[0],'Spodní tón','c¹'],[10.4,[0,4],'První tercie','c¹ → e¹'],[11.1,[0,4,7],'Kvintakord','c¹ → e¹ → g¹'],[15,[0,7],'Krajní tóny','c¹ a g¹ tvoří čistou kvintu.']],q:'Který tón doplní c a g do C dur?',answers:['d','e','f'],right:1,why:'Mezi c a e jsou čtyři půltóny, mezi e a g tři.',sound:[0,4,7]},
@@ -2540,25 +2672,26 @@ function evaluateLesson(x,d){
  const correct=goal.filter((n,i)=>got[i]===n).length
  return {score:Math.round(100*correct/Math.max(goal.length,got.length)),detail:correct===goal.length&&got.length===goal.length?'Délky i čára souhlasí.':'Porovnej délky i čáru od položky '+(1+(goal.findIndex((n,i)=>got[i]!==n)===-1?goal.length:goal.findIndex((n,i)=>got[i]!==n)))+'.'}
 }
-function finishLesson(r){
+function finishLesson(r,submitted=true){
  const old=historyAt(section,task)
  attempt=r
- progress.log[cardKey(section,task)]={first:old?.first??r.score,firstHelp:old?.firstHelp??helped,best:Math.max(old?.best??0,helped?0:r.score),last:r.score,tries:(old?.tries||0)+1,stamp:Date.now(),since:old?.since||Date.now()}
+ progress.log[cardKey(section,task)]={submitted:!!(old?.submitted||submitted),first:old?.first??r.score,firstHelp:old?.firstHelp??helped,best:Math.max(old?.best??0,helped?0:r.score),last:r.score,tries:(old?.tries||0)+1,stamp:Date.now(),since:old?.since||Date.now()}
+ autoCredit(progress.day,[7,6,7,5,4][section])
  keepCourse();lessonView()
 }
-function summaryView(){
+function summaryView(stay=false){
  const list=courseOrder()
  const left=list.find(m=>m.count<m.n)||list.find(m=>m.next>=0)
- show('<section class="panel report lesson"><div class="label">Trénink • '+dateLabel(progress.day)+'</div><h1>Co už jde bez pomoci?</h1><details><summary>Kalendář hotových bloků</summary>'+days.map((day,d)=>{const a=agenda(d);return '<p>'+dateLabel(d)+' · '+esc(day[0])+' • '+a.filter((_,i)=>checked(d,i)).length+' / '+a.length+'</p>'}).join('')+'</details><table><thead><tr><th>Lekce</th><th>Vyřešeno</th><th>První pokus</th><th>Bez pomoci</th></tr></thead><tbody>'+
+ show(racePanel()+'<section class="panel report lesson"><div class="label">Trénink • '+dateLabel(progress.day)+'</div><h1>Co už jde bez pomoci?</h1><details><summary>Kalendář hotových bloků</summary>'+days.map((day,d)=>{const a=agenda(d);return '<p>'+dateLabel(d)+' · '+esc(day[0])+' • '+a.filter((_,i)=>checked(d,i)).length+' / '+a.length+'</p>'}).join('')+'</details><table><thead><tr><th>Lekce</th><th>Vyřešeno</th><th>První pokus</th><th>Bez pomoci</th></tr></thead><tbody>'+
  list.map(({i,count,n,first,solo})=>'<tr><td>'+modules[i][0]+'</td><td>'+count+' / '+n+'</td><td>'+(first==null?'—':first+' %')+'</td><td>'+solo+' / '+n+'</td></tr>').join('')+'</tbody></table>'+
  '<p class="minor">První pokus je průměr bodů z první odpovědi včetně nápovědy. Poslední sloupec počítá pouze celé správné odpovědi bez pomoci, i po opakování. Přeskočená úloha se nehodnotí.</p>'+
  row(left?btn('lesson:'+left.i,'Pokračovat • '+modules[left.i][0]):'',btn('course','Zpět na plán','secondary'),btn('exportDay','Stáhnout souhrn','secondary'))+
  list.map(({i,n,count})=>'<details><summary>'+modules[i][0]+' · '+count+'/'+n+'</summary><div>'+lesson[i].map((x,k)=>{
  let r=historyAt(i,k);return '<div class="review"><b>'+x.q+'</b><p>'+(r?'První pokus '+r.first+' %'+(r.firstHelp?' s pomocí':'')+' • naposledy '+r.last+' % • '+(r.best===100?'zvládnuto':'zopakuj'):'Zatím nevyřešeno')+'</p>'+btn('lesson:'+i+':'+k,'Procvičit','plain')+'</div>'
- }).join('')+'</div></details>').join('')+'</section>','summary')
+ }).join('')+'</div></details>').join('')+'</section>','summary',stay)
 }
 function saveDay(){
- const lines=['Fermata • '+dateLabel(progress.day),...agenda(progress.day).map(([name],i)=>(checked(progress.day,i)?'✓ ':'○ ')+name),...radio.map((e,i)=>e.title+' • správně napoprvé '+quizResult(i)+'/'+e.quiz.length)]
+ const lines=['Fermata • '+dateLabel(progress.day),'Plán do 6. ledna • '+race().pct+' % • '+race().total+'/'+raceTotal+' bloků • balíčky '+race().packs+'/4',...agenda(progress.day).map(([name],i)=>(checked(progress.day,i)?'✓ ':'○ ')+name),...radio.map((e,i)=>e.title+' • správně napoprvé '+quizResult(i)+'/'+e.quiz.length)]
  for(const {i,count,n,solo} of courseOrder()){
   lines.push(modules[i][0]+' • řešeno '+count+'/'+n+' • zvládnuto bez pomoci '+solo+'/'+n)
   lesson[i].forEach((x,j)=>{let r=historyAt(i,j);lines.push(x.q+' — '+(r?'první '+r.first+' %'+(r.firstHelp?' s pomocí':'')+', poslední '+r.last+' %, pokusů '+r.tries+(r.best===100?', zvládnuto':''):'čeká'))})
@@ -2600,7 +2733,7 @@ function courseAction(a,j,k){
  case 'correctAudio':return x.check?play(x.check):play(x.seq,x.beat,x.count)
  case 'mine':return play(playNotes(draft.notes),x.beat||.62)
  case 'hint':helped=true;return lessonView(true)
- case 'reveal':return finishLesson({score:0,detail:'Prohlédni si řešení. Pak ho zkus vybavit bez nápovědy.'})
+ case 'reveal':return finishLesson({score:0,detail:'Prohlédni si řešení. Pak ho zkus vybavit bez nápovědy.'},false)
  case 'evaluate':if(canCheck(x))return x.clap||x.target?record(-3):finishLesson(evaluateLesson(x,draft));return
  case 'drum':if(draft.notes.length<24)draft.notes.push({len:+j,note:'c1'});return lessonView(true)
  case 'repeat':return lessonStart(section,task)
@@ -2615,10 +2748,18 @@ function courseAction(a,j,k){
 const browserMode=typeof location!=='undefined'
 const onlineMode=browserMode&&['https:','http:'].includes(location.protocol)
 const pairKey='fermata-device-v1'
-let connection='',syncInfo='Uloženo v zařízení',syncTimer,writing=false,queued=false
+let connection='',syncInfo='Jen v tomto zařízení',syncTimer,writing=false,queued=false
 const validTicket=v=>/^[ABCDEFHJKMNPRSTUVXYZ2345678]{8}\.[a-f0-9]{64}$/.test(v)
-function statusSync(t){syncInfo=t;for(const id of ['cloudState','syncMsg']){const el=$(id);if(el)el.textContent=t}}
-function laterSync(){if(!connection)return;clearTimeout(syncTimer);syncTimer=setTimeout(()=>syncNow(),900)}
+function statusSync(t){
+ syncInfo=t
+ for(const id of ['cloudState','syncMsg']){const el=$(id);if(el&&el.textContent!==t)el.textContent=t}
+ const action=$('pairLabel');if(action)action.textContent=pairLabel()
+}
+function laterSync(){
+ if(!connection)return
+ statusSync('Uloženo tady · čeká na přenos')
+ clearTimeout(syncTimer);syncTimer=setTimeout(()=>syncNow(),400)
+}
 const byteText=bytes=>btoa(Array.from(bytes,c=>String.fromCharCode(c)).join(''))
 const byteArray=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0))
 const hexBytes=bytes=>Array.from(bytes,v=>v.toString(16).padStart(2,'0')).join('')
@@ -2635,17 +2776,23 @@ async function cryptState(secret,input,reading=false){
  return {verze:1,fermata:1,iv:byteText(iv),data:byteText(new Uint8Array(result))}
 }
 function snapshot(){
- return {format:'fermata-1',day:progress.day,chosen:progress.chosen||0,log:progress.log,pod:progress.pod||{},work:progress.work||{},
+ return {format:'fermata-1',packs:race().packs,handed:progress.handed||0,day:progress.day,chosen:progress.chosen||0,log:progress.log,pod:progress.pod||{},work:progress.work||{},
   scores:idx.map(i=>done(i)?s.scores[i].score:null)}
+}
+// Compare content independently of the order in which the devices completed tasks.
+function comparable(state){
+ return JSON.stringify(state,(_,v)=>v&&typeof v==='object'&&!Array.isArray(v)
+  ?Object.fromEntries(Object.keys(v).sort().map(k=>[k,v[k]])):v)
 }
 function mergeState(data){
  if(data?.format!=='fermata-1'||!Array.isArray(data.scores)||!data.log||!data.pod)throw Error('Neplatný soubor')
+ const before=JSON.stringify(snapshot())
  const inRange=(v,n=100)=>Number.isInteger(v)&&v>=0&&v<=n
  for(const [k,v] of Object.entries(data.log)){
   if(!/^(?:[0-9]|1[0-7])\.[0-4]\.\d{1,2}$/.test(k)||!v||!['best','last','first'].every(j=>inRange(v[j]))||!inRange(v.tries,999999))continue
   const old=progress.log[k],fresh=(v.stamp||0)>(old?.stamp||0)||!old?v:old
   const earliest=old&&(old.since||0)<=(v.since||0)?old:v
-  progress.log[k]={first:earliest.first,firstHelp:!!earliest.firstHelp,best:Math.max(old?.best||0,v.best),last:fresh.last,tries:Math.max(old?.tries||0,v.tries),stamp:Number(fresh.stamp)||0,since:Number(earliest.since)||0}
+  progress.log[k]={submitted:!!(old?.submitted||v.submitted===true),first:earliest.first,firstHelp:!!earliest.firstHelp,best:Math.max(old?.best||0,v.best),last:fresh.last,tries:Math.max(old?.tries||0,v.tries),stamp:Number(fresh.stamp)||0,since:Number(earliest.since)||0}
  }
  for(let i=0;i<episodes.length;i++){
   const p=data.pod[i];if(!p||!Number.isFinite(p.at)||p.at<0||p.at>60)continue
@@ -2653,17 +2800,36 @@ function mergeState(data){
   progress.pod[i]={at:latest.at,stamp:Number(latest.stamp)||0,passed:!!(old?.passed||p.passed),heard:!!(old?.heard||p.heard)}
  }
  for(const [k,v] of Object.entries(data.work||{})){
-  if(!/^(?:done|quiz|pos)\.\d{1,2}(?:\.\d{1,2})?$/.test(k)||!v||!inRange(v.val,7200)||!Number.isSafeInteger(v.stamp))continue
+  if(!/^(?:done|quiz|pos|rep)\.\d{1,2}(?:\.\d{1,2})?$/.test(k)||!v||!inRange(v.val,7200)||!Number.isSafeInteger(v.stamp))continue
   const w=progress.work??={},old=w[k]
   if(!old||(k.startsWith('quiz.')?v.stamp<old.stamp:v.stamp>old.stamp)||(v.stamp===old.stamp&&v.val>old.val))w[k]={val:v.val,stamp:v.stamp}
+ }
+ if(inRange(data.packs,4))progress.packs=Math.max(progress.packs||0,data.packs)
+ if(inRange(data.handed,15)&&inRange(data.packs,4))progress.handed=(progress.handed||0)|(data.handed&((1<<data.packs)-1))
+ for(let i=0;i<rep.length;i++){
+  const item=progress.work?.['rep.'+i]
+  if(item&&inRange(item.val,states.length-1))s.rep[i]=item.val
  }
  if(inRange(data.day,17)&&Number.isSafeInteger(data.chosen)&&data.chosen>(progress.chosen||0)&&['course','summary'].includes(page)){
   progress.day=data.day;progress.chosen=data.chosen;lesson=createLesson(progress.day)
  }
  idx.forEach(i=>{if(inRange(data.scores[i])&&!done(i)&&!(page==='task'&&i===current))s.scores[i]={score:data.scores[i],detail:'Přeneseno z jiného zařízení.',plays:0}})
+ if(before===JSON.stringify(snapshot()))return
+ // A split session can finish its last tasks on two different devices.
+ for(let d=1;d<=8;d++){
+  for(const i of [3,4,5,6,7]){
+   if(progress.work?.['done.'+d+'.'+i])continue
+   const t=blockTasks(d,i)
+   if(t&&t.count===t.n)(progress.work??={})['done.'+d+'.'+i]={val:1,stamp:Date.now()}
+  }
+ }
+ recordPrizes()
  try{localStorage.setItem(courseKey,JSON.stringify(progress));localStorage.setItem(key,JSON.stringify(s))}catch{courseLocal=false;local=false}
- if(page==='course'&&!modal.open)courseHome()
- if(page==='summary'&&!modal.open)summaryView()
+ if(page==='course'&&!modal.open)courseHome(true)
+ if(page==='summary'&&!modal.open)summaryView(true)
+ if(page==='job'&&activeJob>=0&&!modal.open)jobOpen(activeJob,true)
+ if(page==='rep')root.querySelectorAll('select[data-slot]').forEach(el=>{el.value=String(s.rep[el.dataset.slot]||0)})
+ if(modal.open&&modal.querySelector?.('.prizeRow'))prizeDialog()
 }
 async function requestState(path,method='GET',body){
  const r=await fetch('/api/muzikal/'+path,{method,headers:body?{'Content-Type':'application/json'}:{},cache:'no-store',signal:AbortSignal.timeout(10000),body:body?JSON.stringify(body):undefined})
@@ -2676,15 +2842,21 @@ async function syncNow(ticket=connection,joining=false){
  writing=true
  const [kod,secret]=ticket.split('.')
  try{
-  statusSync('Spojuji zařízení…')
+  if(joining||!syncInfo.startsWith('Synchronizováno'))statusSync('Spojuji zařízení…')
   let remote=await requestState('stav?kod='+kod)
   for(let n=0;n<4;n++){
    const data=await cryptState(secret,remote.stav,true)
    if(!joining&&connection!==ticket)return
-   if(joining){localStorage.setItem(pairKey,ticket);connection=ticket;joining=false}
    mergeState(data)
-   if(JSON.stringify(data)===JSON.stringify(snapshot())){statusSync('Synchronizováno');return}
-   const stav=await cryptState(secret,snapshot())
+   if(joining){localStorage.setItem(pairKey,ticket);connection=ticket;joining=false}
+   const combined=snapshot()
+   // Do not publish an older day or overwrite existing scores while an exercise is active.
+   if(Number.isSafeInteger(data.chosen)&&data.chosen>combined.chosen&&Number.isInteger(data.day)&&data.day>=0&&data.day<days.length){
+    combined.chosen=data.chosen;combined.day=data.day
+   }
+   combined.scores=combined.scores.map((value,i)=>Number.isInteger(data.scores[i])&&data.scores[i]>=0&&data.scores[i]<=100?data.scores[i]:value)
+   if(comparable(data)===comparable(combined)){statusSync('Synchronizováno');return}
+   const stav=await cryptState(secret,combined)
    if(connection!==ticket)return
    remote=await requestState('stav','PUT',{kod,verze:remote.verze,stav})
    if(!remote.conflict){statusSync('Synchronizováno');return}
@@ -2707,14 +2879,32 @@ async function newPair(){
  }catch{statusSync('Server teď není dostupný. Použij přenos souborem.')}
  finally{writing=false}
 }
+function ticketFromLink(value){
+ const t=String(value||'').trim()
+ if(validTicket(t))return t
+ try{
+  const url=new URL(t)
+  if(url.origin===location.origin&&url.hash.startsWith('#spojit=')&&validTicket(url.hash.slice(8)))return url.hash.slice(8)
+ }catch{}
+ return ''
+}
+function pairCode(link){
+ if(typeof qrcode!=='function')return ''
+ try{
+  const qr=qrcode(0,'M')
+  qr.addData(link);qr.make()
+  return '<div class="pairQR">'+qr.createSvgTag({scalable:true,alt:'Soukromý QR kód pro propojení zařízení'})+'</div>'
+ }catch{return ''}
+}
 function pairDialog(ticket=''){
  const joining=validTicket(ticket)&&!connection
  const link=connection?location.origin+location.pathname+'#spojit='+connection:''
- const panel=!onlineMode?'<p>U místního souboru použij zálohu. Na webu otevři Moje zařízení a vyber Načíst zálohu. Automatické párování vyžaduje webovou verzi se serverem.</p>':
- connection?'<p>Soukromý odkaz otevři na druhém zařízení. Kdo ho získá, může číst i měnit společný pokrok. Odpojení z tohoto zařízení odkaz nezruší.</p><input class="savelink" id="linkValue" readonly aria-label="Soukromý odkaz" value="'+esc(link)+'">'+row(btn('pairCopy','Kopírovat odkaz'),btn('now','Obnovit','secondary'),btn('detach','Odpojit tady','plain minor')):
- joining?'<p>Přidat místní výsledky ke společnému profilu? Odkaz použij jen od někoho, komu důvěřuješ.</p>'+row(btn('join:'+ticket,'Sloučit pokrok'),btn('close','Zrušit','secondary')):
- '<p>Na prvním zařízení vytvoř soukromý odkaz. Otevři ho na druhém zařízení a potvrď sloučení. Data odejdou zašifrovaná na stejný server jako Cesta na jeviště.</p>'+row(btn('connect','Vytvořit spojení'))
- pop('<h2>Moje zařízení</h2><p>Přenášejí se body ze zkoušky, průběh lekcí a pozice podcastu. Podrobné odpovědi a repertoár zůstávají tady. Zvuk z mikrofonu se neukládá.</p>'+panel+'<p id="syncMsg" role="status">'+esc(syncInfo)+'</p><hr><p>Záloha je čitelný soubor. Ulož ji jen pro sebe. Při načtení se pokrok sloučí.</p>'+row(btn('backup','Stáhnout zálohu','secondary'),btn('importBackup','Načíst zálohu','secondary'))+'<input hidden type="file" id="pickBackup" accept=".json,application/json">')
+ const panel=!onlineMode?'<p>Automatická synchronizace funguje na webu. Stáhni zálohu, otevři <a href="https://vr.medvecky.net/fermata/" target="_blank" rel="noopener">webovou Fermatu</a> a v nabídce Zařízení ji načti.</p>':
+ connection?'<p>Na druhém zařízení naskenuj soukromý QR kód nebo otevři zkopírovaný odkaz. Pak zvol <b>Sloučit pokrok</b>.</p>'+pairCode(link)+'<p class="minor">Odkaz i QR kód umožňují číst a měnit pokrok. Ukaž je pouze doma.</p><input class="savelink" id="linkValue" readonly aria-label="Soukromý odkaz" value="'+esc(link)+'">'+row(btn('pairCopy','Kopírovat odkaz'),btn('now','Obnovit','secondary'),btn('detach','Odpojit tady','plain minor')):
+ joining?'<p>Propojit toto zařízení se společným plánem? Místní výsledky se sloučí s druhým zařízením. Potvrď jen odkaz, který znáš.</p>'+row(btn('join:'+ticket,'Sloučit pokrok'),btn('close','Zrušit','secondary')):
+ '<p><b>Začni na počítači.</b> Pokud jsi trénoval v souboru, nejdřív načti jeho zálohu. Potom vytvoř spojení a telefonem naskenuj QR kód.</p>'+row(btn('connect','Vytvořit spojení'))+
+ '<details><summary>Už mám odkaz z jiného zařízení</summary><input class="savelink" id="linkInput" type="password" autocomplete="off" spellcheck="false" aria-label="Vložit soukromý odkaz" placeholder="Vlož soukromý odkaz">'+row(btn('checkLink','Připojit tímto odkazem','secondary'))+'</details>'
+ pop('<h2>Mobil a počítač</h2>'+panel+'<p id="syncMsg" role="status">'+esc(syncInfo)+'</p><p class="minor">Přenášejí se výsledky, bloky, balíčky, stav repertoáru a pozice podcastů. Web posílá pokrok zašifrovaně. Podrobné odpovědi a zvuk z mikrofonu se nepřenášejí. Odpojení zařízení neruší platnost odkazu.</p><hr><p>Záloha je čitelný soubor. Ulož ji jen pro sebe. Při načtení se pokrok sloučí.</p>'+row(btn('backup','Stáhnout zálohu','secondary'),btn('importBackup','Načíst zálohu','secondary'))+'<input hidden type="file" id="pickBackup" accept=".json,application/json">')
  $('pickBackup').onchange=async e=>{
   const f=e.target.files[0];if(!f)return
   try{if(f.size>400000)throw Error();mergeState(JSON.parse(await f.text()));laterSync();message('Pokrok načten','Původní výsledky zkoušky zůstávají zachované.')}catch{statusSync('Zálohu se nepodařilo přečíst.')}
@@ -2722,14 +2912,22 @@ function pairDialog(ticket=''){
 }
 async function deviceAction(a,j){
  if(a==='pair')return pairDialog()
+ if(a==='checkLink'){
+  const t=ticketFromLink($('linkInput').value)
+  if(!t){$('syncMsg').textContent='Odkaz není úplný. Zkopíruj ho znovu z Fermaty.';return}
+  return pairDialog(t)
+ }
  if(a==='connect')return newPair()
- if(a==='join'){await syncNow(j,true);if(connection)pairDialog()}
+ if(a==='join'){
+  await syncNow(j,true)
+  if(connection)message('Zařízení propojena','Pokrok a odměny se budou sdílet automaticky. Stav spojení najdeš pod balíčky.')
+ }
  if(a==='now')return syncNow()
  if(a==='pairCopy'){
   const el=$('linkValue');el.select()
   try{await navigator.clipboard.writeText(el.value);$('syncMsg').textContent='Odkaz zkopírován.'}catch{$('syncMsg').textContent='Zkopíruj označený odkaz.'}
  }
- if(a==='detach'){connection='';localStorage.removeItem(pairKey);statusSync('Uloženo v zařízení');pairDialog()}
+ if(a==='detach'){connection='';localStorage.removeItem(pairKey);statusSync('Jen v tomto zařízení');pairDialog()}
  if(a==='importBackup')$('pickBackup').click()
  if(a==='backup'){
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(snapshot())],{type:'application/json'}));a.download='Fermata-pokrok.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
@@ -2737,6 +2935,10 @@ async function deviceAction(a,j){
 }
 function connectApp(){
  if(!browserMode)return
+ modal.addEventListener?.('cancel',()=>{
+  if(page==='course')courseHome(true)
+  if(page==='summary')summaryView(true)
+ })
  window.addEventListener('pagehide',()=>{if(player&&!player.paused)storeAudio()})
  if(!onlineMode)return
  if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{})
@@ -2752,9 +2954,13 @@ function connectApp(){
  arrive()
  window.addEventListener('hashchange',arrive)
  window.addEventListener('online',()=>syncNow())
+ window.addEventListener('offline',()=>{if(connection)statusSync('Bez sítě · postup je uložený tady')})
  window.addEventListener('focus',()=>syncNow())
- document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncNow()})
- setInterval(()=>{if(!document.hidden&&!player&&!airPlayer&&!busy)syncNow()},45000)
+ document.addEventListener('visibilitychange',()=>{
+  if(!document.hidden)syncNow()
+  else if(connection){clearTimeout(syncTimer);syncNow()}
+ })
+ setInterval(()=>{if(!document.hidden&&!player&&!airPlayer&&!busy)syncNow()},15000)
  syncNow()
 }
 
@@ -2766,6 +2972,10 @@ document.addEventListener('visibilitychange',()=>{
   progress.lastOpened=d;courseAction('day',d)
  }
 })
+for(const [i,val] of Object.entries(s.rep)){
+ if(Number.isInteger(val)&&val>0&&val<states.length&&!progress.work?.['rep.'+i])(progress.work??={})['rep.'+i]={val,stamp:1}
+}
+recordPrizes()
 courseHome()
 connectApp()
 

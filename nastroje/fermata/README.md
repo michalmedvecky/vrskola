@@ -2,7 +2,15 @@
 
 Aplikaci na `/fermata/` obsluhuje stejný nginx jako `/muzikal/`. Statický web v `web/fermata/` nepotřebuje build. Dvě ConfigMapy tvoří jediný svazek. Při aktualizaci souborů zvyš verzi cache v `sw.js` a uprav test offline režimu. Při změnách podcastů zkontroluj katalog, délky a kvízy. Obrazové scény a přibalené písmo s licencí obnoví `node nastroje/fermata/scenes.mjs` ze zdrojů v `web/muzikal/`.
 
-Aplikace má plán od 27. prosince 2026 do 13. ledna 2027, dny jsou přístupné i mimo tento rozsah. Odpovědi se ukládají do prohlížeče. Při přechodu z místního HTML použij **Zařízení → Stáhnout zálohu** a na webu **Zařízení → Načíst zálohu**. Podrobnosti odpovědí a soupis repertoáru se nepřenášejí. Synchronizace je volitelná a používá vlastní šifrovaný záznam v API `/api/muzikal/`. Soukromý párovací odkaz nezveřejňuj.
+Aplikace má plán od 27. prosince 2026 do 13. ledna 2027, dny jsou přístupné i mimo tento rozsah. Odpovědi se ukládají do prohlížeče. Při přechodu z místního HTML použij **Zařízení → Stáhnout zálohu** a na webu **Zařízení → Načíst zálohu**. Přenáší se také stav jednotlivých položek repertoáru. Podrobnosti odpovědí zůstávají na zařízení. Synchronizace je volitelná a používá vlastní šifrovaný záznam v API `/api/muzikal/`. Soukromý párovací odkaz nezveřejňuj.
+
+## Společný postup a čtyři balíčky
+
+Na počítači zvol **Propojit mobil → Vytvořit spojení**. Na telefonu načti QR kód a potvrď **Sloučit pokrok**. V nainstalované PWA můžeš do nabídky Zařízení vložit soukromý odkaz přímo. Neukládej odkazy do veřejných služeb. Kdo odkaz zná, má přístup k pokroku. QR se generuje v prohlížeči knihovnou z `kviz/web/qrcode.js`, kterou Kustomize připojí pod `/fermata/qrcode.js`.
+
+Od 28. 12. do 6. 1. se počítá 78 bloků. Uznané bloky se počítají jednou podle dne a čísla bloku, i když student cvičí na více zařízeních. Každý blok má stejnou váhu. Za 20, 39, 59 a 78 bloků se odemknou balíčky Pokémon. Záznam o předání je společné potvrzení bez rodičovského zámku. Jednou získané balíčky se neodebírají.
+
+Úplná sada odevzdaných úloh nebo kvíz uzavře příslušný tréninkový blok. Pouhé zobrazení řešení se jako odevzdání nepočítá. Ostatní práci lze potvrdit ručně. Úspěšnost odpovědí zůstává samostatnou metrikou. Při výpadku zůstávají změny v zařízení a po návratu sítě se sloučí.
 
 ## Ověření z kořene repozitáře
 

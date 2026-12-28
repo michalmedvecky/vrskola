@@ -1,6 +1,6 @@
-const CACHE='fermata-s1-v3'
+const CACHE='fermata-s1-v4'
 const root=new URL('./',self.location)
-const files=['./','index.html','manifest.webmanifest','icon.svg','icon-192.png','icon-512.png','clips/galen.mp3',...[1,2,3,4,5].map(i=>'clips/'+i+'.mp3')].map(f=>new URL(f,root).href)
+const files=['./','index.html','manifest.webmanifest','icon.svg','icon-192.png','icon-512.png','qrcode.js','clips/galen.mp3',...[1,2,3,4,5].map(i=>'clips/'+i+'.mp3')].map(f=>new URL(f,root).href)
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(async cache=>{await cache.addAll(files);await self.skipWaiting()})))
 self.addEventListener('activate',event=>event.waitUntil((async()=>{
  for(const key of await caches.keys())if(key.startsWith('fermata-s1-')&&key!==CACHE)await caches.delete(key)
