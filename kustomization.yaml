@@ -1583,6 +1583,7 @@ configMapGenerator:
     files:
       - server/server.mjs
       - server/fermata-coach.mjs
+      - server/fermata-dsp.mjs  # měření nahrávky pro hereckého kouče (pauzy, výška, dynamika, artikulace)
       - server/dostihy.mjs     # Dukáty a dostihy spolu: profily, klub, zprávy, dárky, společný dostih
       - server/muzikal.mjs     # Příprava na talentovky: jeden postup na telefonu, PC i v Questu (kód)
       - server/kocky.mjs       # Kockový ostrov: ten istý ostrov na viacerých tabletoch (kód)
