@@ -8,7 +8,7 @@ import { analyze } from './fermata-dsp.mjs';
 const rate = 16000, bytesPerSecond = rate * 2;
 // [title, kind, character hint for contrast, ending hint]
 export const pieces = [
-  ['Polednice', 'text', 'Před replikou matky udělej krátkou pauzu a představ si, že opravdu potřebuješ utišit dítě. Vypravěč může zůstat klidnější.', 'Poslední slova nech doznít, Polednice má po nich viset ve vzduchu.'],
+  ['Polednice', 'text', 'Před replikou matky udělej krátkou pauzu a představ si, že opravdu potřebuješ utišit dítě.', 'Poslední slova nech doznít, Polednice má po nich viset ve vzduchu.'],
   ['Náš auťák', 'song', 'Řekni poslední chloubu o autě naprosto vážně, komika vznikne z kontrastu.', 'Před pointou na okamžik počkej a teprve pak ji dořekni.'],
   ['Být stále mlád', 'song', 'Jednu frázi zazpívej jako přání pro sebe, další jako prosbu někomu, kdo odchází.', 'Dlouhý tón na konci fráze drž stejně silný až do konce.'],
   ['Lemon Tree', 'song', 'Nech melodii lehkou a jednu frázi zazpívej, jako bys čekal už hodinu a pořád se tvářil spokojeně.', 'Anglické koncovky slov vyslov celé, hlavně t a d.'],
@@ -33,7 +33,7 @@ export function assess(a, id, take = 'A') {
       'Řekni první větu šeptem tak, aby ji slyšel někdo na konci místnosti. Pak ji řekni nahlas se stejně ostrými souhláskami. Nahraj stejný úsek znovu.');
     if (longest && longest.len >= 4.5 && a.pauses.length <= Math.max(1, a.seconds / 8)) add(issues, 3 + (longest.len - 4.5),
       longest.from, 'začíná úsek ' + n1(longest.len) + ' s bez jediné pauzy na nádech',
-      'Rozděl ho na myšlenky a za každou se krátce nadechni. ' + (kind === 'text' ? contrast : 'Nech posluchače chvíli čekat.') + ' Nahraj stejný úsek znovu.');
+      'Rozděl ho na myšlenky a za každou se krátce nadechni. Pauza je čas pro posluchače. Nahraj stejný úsek znovu.');
     const short = a.pauses.filter(p => p.len < 0.45).length;
     if (phrases.length >= 4 && short >= 4 && mean(phrases.map(p => p.len)) < 1.3) add(issues, 2.5 + short / 4, a.pauses.find(p => p.len < 0.45).at,
       'se text trhá na krátké kousky, ' + short + ' drobných pauz za sebou',
@@ -55,7 +55,7 @@ export function assess(a, id, take = 'A') {
     const meanWobble = mean(notes.map(n => n.wobble)), meanOnset = mean(notes.map(n => n.onset));
     if (shaky && meanWobble > 0.32) add(issues, 3 + meanWobble * 4, shaky.at,
       'kolísá výška drženého tónu, asi o ' + n1(shaky.wobble) + ' půltónu',
-      'Zazpívej tento tón na „ú“ a drž ho čtyři doby se stejným proudem dechu. Pak se vrať k textu. ' + ending + ' Nahraj stejný úsek znovu.');
+      'Zazpívej tento tón na „ú“ a drž ho čtyři doby se stejným proudem dechu, pak s textem. Nahraj stejný úsek znovu.');
     if (meanOnset > 0.55) { const worst = notes.reduce((m, n) => n.onset > m.onset ? n : m, notes[0]);
       add(issues, 2.5 + meanOnset * 2, worst.at, 'najíždíš na tóny zespodu, nástup je nejistý',
         'Před nástupem si tón v duchu zazpívej a začni rovnou na něm, bez podjezdu. Použij nástupní tón v aplikaci. Nahraj stejný úsek znovu.'); }

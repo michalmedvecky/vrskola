@@ -91,6 +91,11 @@ async function run(){
   assert.equal(res.status,answer.includes('prepis":"')?422:502)
   assert(!JSON.stringify(await res.json()).includes(answer))
  }
+ // every cue must fit the 160-character note field
+ const {assess,pieces}=await import('../../../server/fermata-coach.mjs')
+ const base={seconds:12,noteShare:0,notes:[],pauses:[],phrases:[{from:0,len:6,bright:.1,loud:-20},{from:6,len:6,bright:.1,loud:-20}],bright:.1,pitchSpread:3,loudSpread:0}
+ const sung={...base,noteShare:.9,notes:[0,1,2,3].map(k=>({at:k*2,len:1,wobble:.6,onset:.9})),pauses:[0,1,2].map(k=>({at:k*3+1,len:.3}))}
+ for(const a of [base,sung,{...base,bright:.4,pitchSpread:12,loudSpread:6}])for(const id in pieces)assert(assess(a,+id).exercise.length<=160,'cue too long')
  console.log('Coach OK: explicit selection, cancellation, WAV, Spark via Tailscale, limits, validated feedback, no audio or model output in sync')
 }
 run().catch(e=>{console.error(e);process.exitCode=1})
