@@ -1,4 +1,4 @@
-const CACHE='fermata-s1-v5'
+const CACHE='fermata-s1-v6'
 const root=new URL('./',self.location)
 const files=['./','index.html','manifest.webmanifest','icon.svg','icon-192.png','icon-512.png','qrcode.js','clips/galen.mp3',...[1,2,3,4,5].map(i=>'clips/'+i+'.mp3')].map(f=>new URL(f,root).href)
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(async cache=>{await cache.addAll(files);await self.skipWaiting()})))

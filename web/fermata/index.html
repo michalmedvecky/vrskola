@@ -636,6 +636,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE. */
 .rehearsals #live button{display:flex;margin:8px auto}
 #stageHistory{padding:12px 0}
 #stageHistory p{margin-top:8px}
+.coachResult{margin:14px 0;padding:16px;background:#fff;border-radius:16px;border-left:5px solid #6c43dd}
+.coachResult p,.panel .coachResult p+p{margin:6px 0 12px}
+.coachKey{display:block;margin:16px 0;font-weight:800}
+.coachKey input{display:block;width:100%;margin-top:5px;padding:12px;border:1px solid #9385b8;border-radius:12px;font:inherit}
 </style>
 </head>
 <body>
@@ -1141,7 +1145,7 @@ function show(html,name,stay=false){
 }
 function pop(content){modal.innerHTML='<button data-action="close" class="close" aria-label="Zavřít">×</button>'+content;if(!modal.open)modal.showModal()}
 function message(title,text){pop('<h2>'+title+'</h2><p>'+text+'</p>'+row(btn('close','Rozumím')))}
-function help(){pop('<h2>Jak na to</h2><p><b>Odpovídej samostatně.</b> U not urči i oktávu. H znamená tón h, B je snížené H. Při zápisu zvol délku a případnou posuvku. Klikni do osnovy nebo táhni prstem a pusť ho ve správné výšce. Nota se přidá na konec. Po výběru osnovy klávesou Tab můžeš používat šipky a Enter. U otázek k pohovoru řekni odpověď nahlas a zadej fakta. Mluvený projev se neposuzuje.</p><p><b>Poslech a mikrofon.</b> Nejdřív si poslechni celý vzor. Pak spusť měření a až na zelenou začni zpívat nebo tleskat. Zpívej po jednom tónu, mezi tóny udělej krátkou mezeru. Zvol si pohodlnou oktávu pro celou odpověď. Použij sluchátka, pokud je máš.</p><p><b>Hodnocení.</b> Započítá se první odevzdaná odpověď. „Nevím“ znamená nula bodů, odloženou otázku můžeš dokončit později. Ticho ani technickou chybu nezapočítáváme. Vzor lze přehrát třikrát. Když už se nezdaří další pokus s mikrofonem, k úloze se vrať později. Po vyhodnocení můžeš trénovat bez změny výsledku.</p><p>Zpěv se porovnává v toleranci ±50 centů. U rytmu se hodnotí rozestupy nástupů s tolerancí 145 ms a celkové posunutí do 285 ms od vzoru. Jde o cvičné hranice. Zvuk mikrofonu se zpracuje v počítači, po rozboru se zahodí.</p>'+row(btn('close','Rozumím')))}
+function help(){pop('<h2>Jak na to</h2><p><b>Odpovídej samostatně.</b> U not urči i oktávu. H znamená tón h, B je snížené H. Při zápisu zvol délku a případnou posuvku. Klikni do osnovy nebo táhni prstem a pusť ho ve správné výšce. Nota se přidá na konec. Po výběru osnovy klávesou Tab můžeš používat šipky a Enter. U otázek k pohovoru řekni odpověď nahlas a zadej fakta. Mluvený projev se neposuzuje.</p><p><b>Poslech a mikrofon.</b> Nejdřív si poslechni celý vzor. Pak spusť měření a až na zelenou začni zpívat nebo tleskat. Zpívej po jednom tónu, mezi tóny udělej krátkou mezeru. Zvol si pohodlnou oktávu pro celou odpověď. Použij sluchátka, pokud je máš.</p><p><b>Hodnocení.</b> Započítá se první odevzdaná odpověď. „Nevím“ znamená nula bodů, odloženou otázku můžeš dokončit později. Ticho ani technickou chybu nezapočítáváme. Vzor lze přehrát třikrát. Když už se nezdaří další pokus s mikrofonem, k úloze se vrať později. Po vyhodnocení můžeš trénovat bez změny výsledku.</p><p>Zpěv se porovnává v toleranci ±50 centů. U rytmu se hodnotí rozestupy nástupů s tolerancí 145 ms a celkové posunutí do 285 ms od vzoru. Jde o cvičné hranice. Ve zkoušce se zvuk zpracuje v zařízení a po rozboru se zahodí. V repertoáru můžeš samostatně poslat jednu ukázku domácímu AI kouči.</p>'+row(btn('close','Rozumím')))}
 function home(){
  let n=idx.filter(done).length
  show('<section class="hero"><div class="intro">'+label('Vstupní zkouška  /  Samostatně')+'<h1>Co už umíš<br>k přijímačkám?</h1><p>Poznej noty, zazpívej melodii a vytleskej rytmus. Fermata ti každou odpověď hned vyhodnotí.</p>'+row(btn(n===Q.length?'results':'continue',icon+(n===Q.length?'Moje výsledky':n?'Pokračovat':'Začít zkoušku')),btn('setup',mic+'Zkusit mikrofon','secondary'),btn('help','Nápověda','plain'))+'<div class="time">41 úloh • asi 35–45 minut • můžeš dělat pauzy</div></div><div class="art">'+$('hero').innerHTML+'</div></section>'+
@@ -1339,7 +1343,7 @@ function start(i,practice=false){
 }
 let practiceCount=0
 function refresh(){
- if(page==='stage')return stageReady()
+ if(page==='stage'){coachAbort();return stageReady()}
  if(page==='paper'){
   $('live').innerHTML=''
   root.querySelectorAll('button').forEach(el=>{el.disabled=false})
@@ -1478,7 +1482,7 @@ function stageView(i){
  show('<section class="center panel rehearsals">'+btn('rep','‹ Repertoár','plain')+
  '<div class="stageHero" style="--cover:'+color+'">'+label(tag+' · '+by)+'<h1>'+title+'</h1><b>'+warm[0]+'</b><p>'+warm[1]+'</p></div>'+
  '<div id="stageHistory" aria-live="polite">'+stageHistory(i)+'</div><h2>'+scene[0]+'</h2><p>'+scene[1]+'</p><p>'+scene[2]+'</p>'+
- '<div class="stageBooth"><b>Dvě verze · až 25 s každá</b><p class="minor">Zkus stejný úryvek dvakrát. Zvuk zůstane jen v paměti tohoto zařízení do odchodu z karty. Můžeš cvičit i bez mikrofonu.</p>'+
+ '<div class="stageBooth"><b>Dvě verze · až 25 s každá</b><p class="minor">Zkus stejný úryvek dvakrát. Obě verze zmizí po odchodu z karty. Jen pokud potvrdíš odeslání AI kouči, dostane vybraný úryvek i server. Můžeš cvičit i bez mikrofonu.</p>'+
  (i?'<div class="stageTone"><label>První tón podle tvých not <select id="targetTone"><option value="">Bez měření výšky</option>'+Array.from({length:37},(_,j)=>'<option value="'+(j+43)+'">'+named(j+43)+'</option>').join('')+'</select></label>'+btn('stageTone',icon+' Tón','choice')+'</div><small>Pro kontrolu podrž první tón aspoň půl sekundy. Zpívej bez doprovodu. Měříme jen nástup, ne celou melodii.</small>':'')+
  '<div id="live" role="status"></div><div id="takeList"></div><p><b>'+scene[3]+'</b></p></div>'+
  '<h3>'+end[0]+'</h3><p>'+end[1]+'</p><hr><h2>Jak šel celý výstup?</h2><p>Zaškrtni, co se ti tentokrát povedlo. Počítá se i trénink bez nahrávky.</p>'+
@@ -1522,15 +1526,121 @@ function takeAnalysis(raw,sr,target){
  }
  return {tip,bars}
 }
+// The server accepts a single explicitly selected take, never the saved rehearsal notes.
+function localCoachVoice(){
+ return window.speechSynthesis?.getVoices().find(v=>v.localService&&/^cs(-|$)/i.test(v.lang))
+}
+let coachSpeech=null
+function stopCoachSpeech(){
+ if(coachSpeech){window.speechSynthesis.cancel();coachSpeech=null}
+}
+function speakCoach(i){
+ const voice=localCoachVoice(),a=stageTakes[i]?.coaching
+ if(!voice||!a)return
+ stopCoachSpeech()
+ const speech=coachSpeech=new SpeechSynthesisUtterance('Co se daří. '+a.good+'. Přibližně v čase '+a.at+' sekund '+a.focus+'. '+a.exercise)
+ speech.voice=voice;speech.lang='cs-CZ'
+ speech.onend=speech.onerror=()=>{if(speech===coachSpeech)coachSpeech=null}
+ window.speechSynthesis.speak(speech)
+}
+const coachPath='/api/fermata/kouc'
+let coachCode='',coachRequest=null,coachDestination=''
+function coachPCM(t){
+ const ratio=t.sr/16000
+ const audio=new DataView(new ArrayBuffer(2*Math.floor(t.raw.length/ratio)))
+ for(let i=0;i<audio.byteLength/2;i++){
+  const start=Math.floor(i*ratio),end=Math.min(t.raw.length,Math.max(start+1,Math.floor((i+1)*ratio)))
+  let sum=0
+  for(let k=start;k<end;k++)sum+=t.raw[k]
+  audio.setInt16(2*i,Math.round(32767*clamp(sum/(end-start),-1,1)),true)
+ }
+ return audio.buffer
+}
+function coachPanel(i,t){
+ const a=t.coaching,name=i?'B':'A'
+ if(a)return '<section class="coachResult" role="status"><b>AI kouč · verze '+name+'</b>'+
+  '<p>Co se daří · '+esc(a.good)+'.</p><p>Přibližně v čase '+clockText(a.at)+' '+esc(a.focus)+'.</p>'+
+  '<b>Další pokus</b><p>'+esc(a.exercise)+'</p>'+row(btn('stageMoment:'+i,icon+' Přehrát místo','choice'),localCoachVoice()?btn('coachRead:'+i,'Přečíst radu','choice'):'',btn('coachNote:'+i,'Do poznámky','plain'))+
+  '<small>AI se může splést. Poslechni si úsek a zvaž, jestli rada sedí.</small></section>'
+ if(t.raw.length<2*t.sr)return '<p class="minor">Pro AI kouče nahraj aspoň dvě sekundy.</p>'
+ return row(btn('coachAsk:'+i,'AI kouč · rozebrat '+name,'choice'))+'<small>Nejdřív si vybereš, zda ukázku odešleš.</small>'
+}
+function coachAbort(){
+ coachRequest?.abort()
+ coachRequest=null
+ coachDestination=''
+}
+async function coachAsk(i){
+ if(!onlineMode||location.protocol!=='https:')return message('AI kouč je na webu','Otevři Fermatu přes HTTPS. Tady můžeš obě verze porovnat sám.')
+ const t=stageTakes[i]
+ if(!t||busy)return
+ coachAbort()
+ const ctrl=coachRequest=new AbortController()
+ const timeout=setTimeout(()=>ctrl.abort(),7000)
+ $('live').textContent='Ověřuji dostupnost kouče. Zvuk zůstává tady.'
+ let info
+ try{
+  const res=await fetch(coachPath,{cache:'no-store',redirect:'error',signal:ctrl.signal})
+  if(res.ok)info=await res.json()
+ }catch{}finally{clearTimeout(timeout)}
+ if(ctrl!==coachRequest||page!=='stage'||stageTakes[i]!==t||busy||modal.open)return
+ coachRequest=null
+ $('live').textContent=''
+ if(info?.provider!=='local')return message('AI kouč není dostupný',info?'Na serveru zatím chybí nastavení kouče. Nahrávka zůstala tady.':'Nepodařilo se spojit se serverem. Nic se neodeslalo.')
+ coachDestination=info.provider
+ pop('<h2>Poslat verzi '+(i?'B':'A')+' AI kouči?</h2><p>'+esc(program[stageIndex][0])+' · '+(t.raw.length/t.sr).toFixed(1)+' s</p>'+
+  '<p>Pošleš jen tuto ukázku a označení díla a pokusu na domácí NVIDIA Spark. Hlas zpracuje AI. Fermata zvuk neukládá na disk.</p>'+
+  '<p>Se souhlasem rodiče posílej jen vlastní přednes nebo zpěv, bez jmen a hlasů jiných lidí. Radu si ověř poslechem.</p>'+
+  (coachCode?'':'<label class="coachKey">Rodinný kód ke kouči<input id="coachKey" type="password" maxlength="80" autocomplete="off"><small id="coachError" role="alert"></small></label>')+
+  '<p class="minor">Kód si pamatuji jen do zavření nebo obnovení stránky. Nikdy sem nevkládej API klíč.</p>'+
+  row(btn('coachSend:'+i,'Odeslat ukázku'),btn('close','Neodesílat','secondary')))
+}
+async function coachSend(i){
+ const t=stageTakes[i],provider=coachDestination
+ if(!t||!provider||!modal.open||busy||!onlineMode||location.protocol!=='https:')return
+ const code=coachCode||$('coachKey')?.value?.trim()||''
+ if(!/^[A-Za-z0-9_-]{12,80}$/.test(code)||code.startsWith('sk-')){
+  $('coachError').textContent='Použij rodinný kód, alespoň 12 znaků.';$('coachKey')?.focus();return
+ }
+ modal.close();modal.innerHTML=''
+ coachAbort();halt()
+ const ctrl=coachRequest=new AbortController()
+ const timeout=setTimeout(()=>ctrl.abort(),50000)
+ busyState('Kouč poslouchá verzi '+(i?'B':'A')+'…')
+ $('live').querySelector('button').textContent='Přestat čekat'
+ let msg='Kouč teď neodpovídá. Zkus to později.'
+ try{
+  const res=await fetch(coachPath,{method:'POST',cache:'no-store',redirect:'error',signal:ctrl.signal,
+   headers:{'Content-Type':'application/octet-stream','Authorization':'Bearer '+code,'X-Coach-Provider':provider,'X-Coach-Piece':String(stageIndex),'X-Coach-Take':i?'B':'A'},
+   body:coachPCM(t)})
+  const result=await res.json()
+  if(ctrl!==coachRequest||t!==stageTakes[i])return
+  if(res.ok&&Number.isInteger(result.at)&&result.at>=0&&result.at<t.raw.length/t.sr&&[result.focus,result.good,result.exercise].every(v=>typeof v==='string'&&v.length<350)){
+   coachCode=code
+   t.coaching=result
+   msg='Rada je pod nahrávkou '+(i?'B':'A')+'.'
+  }else if(res.status===403){coachCode='';msg='Kód nesouhlasí. Zkus ho zadat znovu.'}
+  else if(res.status===429)msg='Kouč je obsazený nebo už vyčerpal denní limit. Zkus to později.'
+  else if(res.status===422||result.error==='invalid')msg='Kouč nedokázal ukázku spolehlivě posoudit. Zkus delší část bez doprovodu a okolního hluku.'
+  else if(res.status===503)msg='Nastavení kouče se změnilo. Zkontroluj, kam nahrávka půjde.'
+ }catch{}finally{
+  clearTimeout(timeout)
+  if(ctrl===coachRequest){
+   coachAbort();stageEnd(msg)
+   root.querySelector('.coachResult')?.scrollIntoView?.({block:'nearest'})
+  }
+ }
+}
 function drawTakes(){
  $('takeList').innerHTML=['A','B'].map((name,i)=>{
   const t=stageTakes[i]
   return '<div class="stageTake">'+row(btn('stageRecord:'+i,mic+(t?' Přepsat ':' Nahrát ')+name),
    t?btn('stagePlay:'+i,icon+' '+name+' · '+(t.raw.length/t.sr).toFixed(1)+' s','choice')+btn('stageDelete:'+i,'Smazat '+name,'plain'):'')+
-   (t?'<svg viewBox="0 0 320 36" aria-hidden="true">'+t.bars.map((h,k)=>'<rect x="'+(k*5)+'" y="'+(18-h/2)+'" width="3" height="'+Math.max(1,h)+'" rx="1.5" fill="#6042ba"/>').join('')+'</svg><small>'+t.tip+'</small>':'')+'</div>'
+   (t?'<svg viewBox="0 0 320 36" aria-hidden="true">'+t.bars.map((h,k)=>'<rect x="'+(k*5)+'" y="'+(18-h/2)+'" width="3" height="'+Math.max(1,h)+'" rx="1.5" fill="#6042ba"/>').join('')+'</svg><small>'+t.tip+'</small>'+coachPanel(i,t):'')+'</div>'
  }).join('')+'<small>Orientační měření. Pauzy může zakrýt okolní hluk.</small>'
 }
 function clearTakes(){
+ stopCoachSpeech();coachAbort()
  stageStop=null
  for(const t of stageTakes)if(t)t.raw.fill(0)
  stageTakes=[]
@@ -1546,22 +1656,25 @@ function stageEnd(msg){
 }
 async function stageSound(action,i){
  if(busy)return
+ stopCoachSpeech()
  const target=stageIndex?Number($('targetTone').value):0
  if(action==='stageTone'){
   if(!target){$('live').textContent='Nejdřív vyber první tón.';return}
   return play([[target,1.3]],1,0,stageReady)
  }
  halt();const token=job
- busyState(action==='stagePlay'?'Poslouchej…':'Čekám na mikrofon…')
+ busyState(action!=='stageRecord'?'Poslouchej…':'Čekám na mikrofon…')
  try{
   const c=await context()
   if(token!==job)return
-  if(action==='stagePlay'){
+  if(action==='stagePlay'||action==='stageMoment'){
    const t=stageTakes[i],node=c.createBufferSource()
    node.buffer=c.createBuffer(1,t.raw.length,t.sr);node.buffer.copyToChannel(t.raw,0)
    node.connect(c.destination);playingNodes.push(node)
    node.onended=()=>{if(token===job)stageEnd('')}
-   node.start();return
+   if(action==='stageMoment')node.start(0,Math.max(0,t.coaching.at-1.5),4)
+   else node.start()
+   return
   }
   const input=await navigator.mediaDevices.getUserMedia({video:false,audio:{channelCount:1,autoGainControl:false,noiseSuppression:false,echoCancellation:false}})
   if(token!==job){input.getTracks().forEach(t=>t.stop());return}
@@ -1597,7 +1710,7 @@ async function stageSound(action,i){
   $('signal').textContent='Nahrávám '+(i?'B':'A')+'…'
   $('live').querySelector('button').textContent='Dokončit nahrávku'
   guard=setTimeout(finish,28000)
- }catch{if(token===job)stageEnd(action==='stagePlay'?'Zvuk se nepodařilo přehrát.':'Mikrofon není dostupný. Zkontroluj oprávnění nebo pokračuj bez nahrávky.')}
+ }catch{if(token===job)stageEnd(action!=='stageRecord'?'Zvuk se nepodařilo přehrát.':'Mikrofon není dostupný. Zkontroluj oprávnění nebo pokračuj bez nahrávky.')}
 }
 function fieldInput(e){
  let el=e.target
@@ -1629,10 +1742,18 @@ document.addEventListener('click',e=>{
  if(a==='rep')return inventory()
  if(a==='piece')return stageView(+j)
  if(a==='stageSave')return saveStage()
+ if(a==='coachRead')return speakCoach(+j)
+ if(a==='coachAsk')return coachAsk(+j)
+ if(a==='coachSend')return coachSend(+j)
+ if(a==='coachNote'){
+  const el=$('stageNote'),a=stageTakes[j].coaching
+  if(el.value.trim())return message('Poznámka už obsahuje text','Nechám ti tvoji poznámku. Pokud ji chceš nahradit radou, nejdřív ji vyprázdni.')
+  el.value=a.exercise.slice(0,160);el.focus();return
+ }
  if(a==='stageAgain'){modal.close();return stageView(stageIndex)}
  if(a==='stageList'){modal.close();return inventory()}
- if(a==='stageDelete'){stageTakes[j]?.raw.fill(0);stageTakes[j]=null;$('live').textContent='';return drawTakes()}
- if(['stageTone','stagePlay','stageRecord'].includes(a))return stageSound(a,+j)
+ if(a==='stageDelete'){stopCoachSpeech();stageTakes[j]?.raw.fill(0);stageTakes[j]=null;$('live').textContent='';return drawTakes()}
+ if(['stageTone','stagePlay','stageRecord','stageMoment'].includes(a))return stageSound(a,+j)
  if(a==='results')return results()
  if(a==='copy')return copy()
  if(a==='save'){
@@ -3139,7 +3260,7 @@ function pairDialog(ticket=''){
  joining?'<p>Propojit toto zařízení se společným plánem? Místní výsledky se sloučí s druhým zařízením. Potvrď jen odkaz, který znáš.</p>'+row(btn('join:'+ticket,'Sloučit pokrok'),btn('close','Zrušit','secondary')):
  '<p><b>Začni na počítači.</b> Pokud jsi trénoval v souboru, nejdřív načti jeho zálohu. Potom vytvoř spojení a telefonem naskenuj QR kód.</p>'+row(btn('connect','Vytvořit spojení'))+
  '<details><summary>Už mám odkaz z jiného zařízení</summary><input class="savelink" id="linkInput" type="password" autocomplete="off" spellcheck="false" aria-label="Vložit soukromý odkaz" placeholder="Vlož soukromý odkaz">'+row(btn('checkLink','Připojit tímto odkazem','secondary'))+'</details>'
- pop('<h2>Mobil a počítač</h2>'+panel+'<p id="syncMsg" role="status">'+esc(syncInfo)+'</p><p class="minor">Přenášejí se výsledky, bloky, balíčky, stav repertoáru, první tóny, sebehodnocení s poznámkami a pozice podcastů. Web posílá pokrok zašifrovaně. Podrobné odpovědi a zvuk z mikrofonu se nepřenášejí. Odpojení zařízení neruší platnost odkazu.</p><hr><p>Záloha je čitelný soubor. Ulož ji jen pro sebe. Při načtení se pokrok sloučí.</p>'+row(btn('backup','Stáhnout zálohu','secondary'),btn('importBackup','Načíst zálohu','secondary'))+'<input hidden type="file" id="pickBackup" accept=".json,application/json">')
+ pop('<h2>Mobil a počítač</h2>'+panel+'<p id="syncMsg" role="status">'+esc(syncInfo)+'</p><p class="minor">Přenášejí se výsledky, bloky, balíčky, stav repertoáru, první tóny, sebehodnocení s poznámkami a pozice podcastů. Web posílá pokrok zašifrovaně. Synchronizace nepřenáší zvuk ani podrobné odpovědi. Odeslání ukázky AI kouči se potvrzuje zvlášť. Odpojení zařízení neruší platnost odkazu.</p><hr><p>Záloha je čitelný soubor. Ulož ji jen pro sebe. Při načtení se pokrok sloučí.</p>'+row(btn('backup','Stáhnout zálohu','secondary'),btn('importBackup','Načíst zálohu','secondary'))+'<input hidden type="file" id="pickBackup" accept=".json,application/json">')
  $('pickBackup').onchange=async e=>{
   const f=e.target.files[0];if(!f)return
   try{if(f.size>400000)throw Error();mergeState(JSON.parse(await f.text()));laterSync();message('Pokrok načten','Původní výsledky zkoušky zůstávají zachované.')}catch{statusSync('Zálohu se nepodařilo přečíst.')}
