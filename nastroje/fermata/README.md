@@ -8,9 +8,11 @@ Aplikace má plán od 27. prosince 2026 do 13. ledna 2027, dny jsou přístupné
 
 Na počítači zvol **Propojit mobil → Vytvořit spojení**. Na telefonu načti QR kód a potvrď **Sloučit pokrok**. V nainstalované PWA můžeš do nabídky Zařízení vložit soukromý odkaz přímo. Neukládej odkazy do veřejných služeb. Kdo odkaz zná, má přístup k pokroku. QR se generuje v prohlížeči knihovnou z `kviz/web/qrcode.js`, kterou Kustomize připojí pod `/fermata/qrcode.js`.
 
-Od 28. 12. do 6. 1. se počítá 78 bloků. Uznané bloky se počítají jednou podle dne a čísla bloku, i když student cvičí na více zařízeních. Každý blok má stejnou váhu. Za 20, 39, 59 a 78 bloků se odemknou balíčky Pokémon. Záznam o předání je společné potvrzení bez rodičovského zámku. Jednou získané balíčky se neodebírají.
+Od 28. 12. do 4. 1. se počítá 66 bloků. Sedm plných dnů má po devíti blocích, Silvestr má tři dopolední bloky na 60 minut. Dne 5. 1. je volno s možností otevřít nedokončené úkoly z minulých dnů. Na 6. 1. připadají jen přijímačky. Uznané bloky se počítají jednou podle dne a čísla bloku, i když student cvičí na více zařízeních. Každý blok má stejnou váhu. Za 17, 33, 50 a 66 bloků se odemknou balíčky Pokémon. Záznam o předání je společné potvrzení bez rodičovského zámku. Jednou získané balíčky se neodebírají.
 
-Úplná sada odevzdaných úloh nebo kvíz uzavře příslušný tréninkový blok. Pouhé zobrazení řešení se jako odevzdání nepočítá. Ostatní práci lze potvrdit ručně. Úspěšnost odpovědí zůstává samostatnou metrikou. Při výpadku zůstávají změny v zařízení a po návratu sítě se sloučí.
+Kalendář na úvodní stránce zobrazuje dva samostatné ukazatele pokroku. Druhá část pro MKP od 7. do 13. 1. má vlastní postup bez odměn. Přes **Všechny úkoly** lze otevřít původní blok nebo vybrat jen nesplněné úkoly včetně filtru do dnešního data podle pražského času. Úvod z 27. 12. je mimo obě počítadla.
+
+V plných dnech první části úplná sada odevzdaných úloh nebo kvíz uzavře příslušný tréninkový blok. Pouhé zobrazení řešení se jako odevzdání nepočítá. Ostatní práci lze potvrdit ručně. Úspěšnost odpovědí zůstává samostatnou metrikou. Při výpadku zůstávají změny v zařízení a po návratu sítě se sloučí.
 
 ## Repertoár
 

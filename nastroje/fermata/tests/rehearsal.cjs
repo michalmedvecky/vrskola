@@ -21,7 +21,7 @@ async function test(){
   assert.match(takeAnalysis(samples(sr),sr,70).tip,/výš/)
  }
  click('piece:3')
- $('targetTone').value='69'
+ $('pitchPractice').open=true;$('targetTone').value='69'
  let stopped=0,played=0
  const stub={connect(){},disconnect(){}}
  ctx={state:'running',sampleRate:16000,createScriptProcessor:()=>({...stub}),createMediaStreamSource:()=>stub,

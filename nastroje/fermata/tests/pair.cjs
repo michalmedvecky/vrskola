@@ -66,7 +66,7 @@ async function exerciseRewards(call,putCount){
  pc.click('day:1');mobile.click('day:1')
  pc.putWork('done.0.0',1);pc.putWork('done.11.0',1)
  assert.equal(pc.race().pct,0)
- assert.deepEqual(pc.prizes,[20,39,59,78])
+ assert.deepEqual(pc.prizes,[17,33,50,66])
  await pc.newPair()
  const link='https://test.invalid/fermata/#spojit='+pc.ticket()
  assert(pc.dialog().includes('<svg')&&pc.dialog().includes(link))
@@ -101,14 +101,14 @@ async function exerciseRewards(call,putCount){
  for(let i=0;i<4;i++)pc.sendAnswer(1,i)
  assert.equal(pc.race().total,5,'four distinct submissions complete one block')
  pc.click('course')
- for(let d=1;d<=10;d++){
-  const length=d===10?2:d===9?4:9
+ for(let d=1;d<=8;d++){
+  const length=d===4?3:9
   for(let i=0;i<length;i++){
    const k='done.'+d+'.'+i
    if(pc.progress.work[k]?.val)continue
    pc.putWork(k,1)
    const {total,pct,packs}=pc.race()
-   assert.equal(pct,Math.floor(total*100/78))
+   assert.equal(pct,Math.floor(total*100/66))
    assert.equal(packs,Math.floor(pct/25))
    if(pc.prizes.includes(total)){
     await pc.syncNow();await mobile.syncNow()
@@ -129,6 +129,6 @@ async function exerciseRewards(call,putCount){
  assert.deepEqual(restored.attemptsFor(0),pc.attemptsFor(0))
  assert.equal(restored.snapshot().handed,15)
  assert.equal(restored.race().remaining,0)
- console.log('Rewards: milestones 20/39/59/78, QR, offline merge, manual and automatic credit, handovers and restore verified.')
+ console.log('Rewards: milestones 17/33/50/66, QR, offline merge, manual and automatic credit, handovers and restore verified.')
 }
 run().catch(e=>{console.error(e);process.exitCode=1})
