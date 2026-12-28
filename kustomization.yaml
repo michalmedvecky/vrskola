@@ -808,6 +808,23 @@ configMapGenerator:
       - web/tomas/data/finance.json
       - web/tomas/data/ukoly.json
       - web/tomas/data/vyzva.json
+  # Fermata využívá dlouhé epizody z /muzikal/podcast/. Vlastní klipy rozdělujeme kvůli limitu ConfigMap.
+  - name: vrskola-fermata
+    files:
+      - web/fermata/index.html
+      - web/fermata/icon.svg
+      - web/fermata/icon-192.png
+      - web/fermata/icon-512.png
+      - web/fermata/manifest.webmanifest
+      - web/fermata/sw.js
+      - web/fermata/clips/galen.mp3
+  - name: vrskola-fermata-clips
+    files:
+      - web/fermata/clips/1.mp3
+      - web/fermata/clips/2.mp3
+      - web/fermata/clips/3.mp3
+      - web/fermata/clips/4.mp3
+      - web/fermata/clips/5.mp3
   - name: vrskola-muzikal   # Cesta na jeviště: příprava na teoretickou část talentovek (muzikálové herectví) na /muzikal/, PC + telefon + VR
     files:
       - web/muzikal/index.html
