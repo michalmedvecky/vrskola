@@ -16,7 +16,7 @@ V plných dnech první části úplná sada odevzdaných úloh nebo kvíz uzavř
 
 ## Repertoár
 
-V Repertoáru je pouze Polednice. Starší záznamy skladeb mají rezervované identifikátory a nevstupují do hodnocení přednesu. V plánu se písně připomínají k přípravě mimo aplikaci. Připomínka se potvrzuje ručně na stejném místě jako dřívější blok. Samotné pokusy na Jevišti nepřidávají body k odměnám.
+V Repertoáru jsou Polednice (ID 0) a [Dědova mísa](https://cs.wikisource.org/wiki/Knihy_ver%C5%A1%C5%AF/D%C4%9Bdova_m%C3%ADsa) od Jana Nerudy (ID 6). Starší záznamy skladeb mají rezervované identifikátory a nevstupují do hodnocení přednesu. V plánu se písně připomínají k přípravě mimo aplikaci. Připomínka se potvrzuje ručně na stejném místě jako dřívější blok. Samotné pokusy na Jevišti nepřidávají body k odměnám.
 
 Ve sluchových úlohách zůstává reprodukce tónů, hlasů akordů a krátkých motivů přes mikrofon. Mikrofon slouží také k tleskání a volitelně k přednesu. Obě verze přednesu po 25 sekundách zůstávají v paměti stránky do odchodu z karty. Analýza ukazuje délku nejdelší vnitřní pauzy. Běžné nahrávání a porovnání A/B je místní. Pouze po potvrzení tlačítkem **Odeslat ukázku** předá web vybranou stopu (2 až 25 sekund), číslo díla a variantu A/B na vlastní server. Bez konfigurace AI funguje trénink dál.
 
@@ -40,7 +40,7 @@ kubectl --context "$KUBE_CONTEXT" -n vrskola exec -i deployment/vrskola-api -- n
 
 Položku `code` předej rodině soukromě přes správce tajemství. Do webu nepatří `key`. Kód je v prohlížeči jen po dobu otevření stránky. Po změně Secretu restartuj API. Pro vypnutí kouče odeber z jeho konfigurace URL a restartuj API. Nespouštěj výpis Secretu ani ladění s výpisem těla požadavků do sdílených logů.
 
-Pro ověření na HTTPS otevři **Repertoár → Polednice**, nahraj hlas dospělého, vyber AI kouče a zkontroluj, že zrušení dialogu neposílá žádný zvuk. Po potvrzení ověř českou radu, přehrání okamžiku a nový pokus. Přečtení rady je dostupné, pokud má zařízení lokální český hlas. Ujisti se, že model reaguje odlišně na dvě odlišná podání. Odmítnutí čistého tónu v automatické kontrole samo o sobě neověří kvalitu rad.
+Pro ověření na HTTPS otevři **Repertoár → Polednice**, nahraj hlas dospělého, vyber AI kouče a zkontroluj, že zrušení dialogu neposílá žádný zvuk. Po potvrzení ověř českou radu, přehrání okamžiku a nový pokus. Přečtení rady je dostupné, pokud má zařízení lokální český hlas. Zopakuj kontrolu s Dědovou mísou a ověř oddělené ukládání obou básní. Odmítnutí čistého tónu v automatické kontrole samo o sobě neověří kvalitu rad.
 
 Web přenáší PCM 16 kHz mono. API nahrávku nejdřív změří v paměti (`server/fermata-dsp.mjs`): hlasitost, pauzy, délku úseků bez nádechu, rozsah výšky hlasu, rozdíly síly mezi větami, zřetelnost souhlásek. Ticho, čistý tón a šum odmítne bez kontaktu se Sparkem. Pak pošle WAV na Spark, kde model nahrávku v paměti přepíše a označí pokyny pro AI. Přepis neopouští funkci, neukládá se a student ho nevidí. Nahrávku s pokyny pro AI kouč odmítne. Radu skládá aplikace z pevných českých vět a naměřených čísel (čas, délka úseku, rozsah v půltónech), model tedy nemůže studentovi poslat vlastní text. Měření výšek ve sluchových úlohách probíhá místně a je oddělené od hereckého kouče. Rada nemění skóre. Přenáší se mezi zařízeními jen tehdy, když student vloží cvičení do poznámky a uloží pokus. Jeden proces API povoluje jeden rozbor současně, nejvýš 80 požadavků za klouzavých 24 hodin (proměnná `FERMATA_COACH_DAILY`) s odstupem 3 sekund. Po restartu se limit obnoví.
 

@@ -10,9 +10,13 @@ const n1 = v => v.toLocaleString('cs-CZ', { maximumFractionDigits: 1, minimumFra
 const sec = v => Math.max(0, Math.floor(v));
 
 // ---- measured strengths and problems ----
-export function assess(a) {
-  const changeTip = 'Zkus „Už dost!“ přísně. Otoč se ke dveřím a další větu řekni potichu.';
-  const endTip = 'Po posledním slově zůstaň dvě vteřiny potichu a dívej se na dveře.';
+export function assess(a, piece = '0') {
+  const changeTip = piece === '6'
+    ? 'Začni klidně jako vypravěč. Před otázkou vzhlédni k tátovi a zeptej se jako zvědavý kluk.'
+    : 'Zkus „Už dost!“ přísně. Otoč se ke dveřím a další větu řekni potichu.';
+  const endTip = piece === '6'
+    ? 'Na slově „Táto“ se podívej vzhůru. Po otázce chvíli počkej na odpověď.'
+    : 'Po posledním slově zůstaň dvě vteřiny potichu a dívej se na dveře.';
   const phrases = a.phrases.filter(p => p.len >= 0.4);
   const longest = phrases.reduce((m, p) => p.len > (m?.len || 0) ? p : m, null);
   const issues = [], goods = [];
@@ -101,7 +105,7 @@ export function fermataCoach({send, env=process.env, request=fetch}) {
     const auth=Buffer.from(req.headers.authorization || ''), expected=Buffer.from('Bearer '+settings.code);
     if (auth.length!==expected.length || !timingSafeEqual(auth,expected)) return fail(403,'code');
     const id=req.headers['x-coach-piece'], take=req.headers['x-coach-take'];
-    if (id !== '0' || !/^[AB]$/.test(take) || req.headers['content-type']!=='application/octet-stream') return fail(400,'format');
+    if (!['0','6'].includes(id) || !/^[AB]$/.test(take) || req.headers['content-type']!=='application/octet-stream') return fail(400,'format');
     const length=Number(req.headers['content-length']);
     if (!Number.isInteger(length) || length%2 || length<bytesPerSecond*2 || length>bytesPerSecond*25) return fail(413,'duration');
     while(requests.length && Date.now()-requests[0]>=86400000) requests.shift();
@@ -146,7 +150,7 @@ export function fermataCoach({send, env=process.env, request=fetch}) {
       // Without recognisable words (singing) the model tends to repeat this prompt; such an echo is not an instruction.
       const echo = /předmětem kontroly|doslovný přepis|Do pole/.test(check.prepis);
       if (check.pokyny || (!echo && instruction.test(check.prepis))) return fail(422,'unclear');
-      return send(res,200,assess(measured));
+      return send(res,200,assess(measured,id));
     } catch {
       if(!res.destroyed&&!res.headersSent) return fail(502,'model');
     } finally {

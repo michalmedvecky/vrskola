@@ -810,7 +810,7 @@ item(7,'Světové divadlo','Jmenuj zahraničního dramatika, jeho dvě hry a str
 item(7,'Čeští skladatelé','Jmenuj po jednom díle Bedřicha Smetany a Antonína Dvořáka. Co je to za druh skladby?','Například Smetana – Má vlast, cyklus symfonických básní. Dvořák – Rusalka, opera. Uznávejte i jiné správné odpovědi.')
 item(7,'Muzikály','Vyber dvě jména a ke každému uveď dílo. Leonard Bernstein, Andrew Lloyd Webber, Karel Svoboda.','Například Bernstein – West Side Story, Lloyd Webber – Fantom opery, Svoboda – Dracula. Stačí dvě správné dvojice.')
 const rep=[
- ['Báseň A','Obě školy'],['Báseň B','Pražská • odlišný charakter'],['Monolog A','Pro MKP v 1. části alespoň 1 A4'],['Monolog B','Odlišný od A'],['Monolog C','Odlišný od B • B a C pro MKP každý alespoň ½ A4'],
+ ['Polednice','Karel Jaromír Erben'],['Dědova mísa','Jan Neruda'],['Monolog A','Pro MKP v 1. části alespoň 1 A4'],['Monolog B','Odlišný od A'],['Monolog C','Odlišný od B • B a C pro MKP každý alespoň ½ A4'],
  ...Array(6).fill(null), // Retired song slots. Do not shift the stored IDs of later items.
  ['Pohybová etuda','Pražská • asi 60 sekund'],['Taneční etuda','MKP • 2 minuty'],['Akrobatická sestava','Pražská • 4 zvládnuté prvky'],['Reflexe inscenace A','Pražská • vlastní názor a konkrétní scéna'],['Reflexe inscenace B','Pražská • vlastní názor a konkrétní scéna']]
 
@@ -1476,7 +1476,7 @@ function focus(){
  return a.slice(0,2).map((r,j)=>(j?'Dalších 10 min • ':'Prvních 15 min • ')+r.t+'. '+r.tip).join(' ')+' Na závěr dej 5 minut novému příkladu bez pomoci.'
 }
 function reportText(){
- return ['Fermata – samostatná vstupní zkouška, první pokusy. Hodnoceno '+idx.filter(done).length+' z 41.',...stats().map(r=>r.t+' '+(r.count?r.mean+' %':'bez měření')+' ('+r.count+'/'+r.list.length+'), odloženo '+r.skip),focus(),'Podrobnosti',...idx.filter(i=>s.scores[i]).map(i=>(i+1)+'. '+Q[i].name+(Q[i].step!=null?' – '+Q[i].a:'')+' • '+(done(i)?s.scores[i].score+' % • '+s.scores[i].detail+(Q[i].seq?' • poslechů '+s.scores[i].plays:''):'odloženo')),'Měření výšek tónů a rytmu je orientační. U pohovoru se ověřují zadaná fakta.','Dobrovolný soupis repertoáru',...stageSlots.map(i=>rep[i][0]+' – '+states[s.rep[i]||0]),'Repertoár · poslední sebehodnocení',...program.map(([title],i)=>title+' – '+(attemptsFor(i).length?stageScore(i)+'/4':'zatím bez pokusu'))].join('\n')
+ return ['Fermata – samostatná vstupní zkouška, první pokusy. Hodnoceno '+idx.filter(done).length+' z 41.',...stats().map(r=>r.t+' '+(r.count?r.mean+' %':'bez měření')+' ('+r.count+'/'+r.list.length+'), odloženo '+r.skip),focus(),'Podrobnosti',...idx.filter(i=>s.scores[i]).map(i=>(i+1)+'. '+Q[i].name+(Q[i].step!=null?' – '+Q[i].a:'')+' • '+(done(i)?s.scores[i].score+' % • '+s.scores[i].detail+(Q[i].seq?' • poslechů '+s.scores[i].plays:''):'odloženo')),'Měření výšek tónů a rytmu je orientační. U pohovoru se ověřují zadaná fakta.','Dobrovolný soupis repertoáru',...stageSlots.map(i=>rep[i][0]+' – '+states[s.rep[i]||0]),'Repertoár · poslední sebehodnocení',...poemIds.map(i=>program[i][0]+' – '+(attemptsFor(i).length?stageScore(i)+'/4':'zatím bez pokusu'))].join('\n')
 }
 function results(){
  let rs=stats(),n=idx.filter(done).length,mean=n?Math.round(idx.filter(done).reduce((a,k)=>a+s.scores[k].score,0)/n):0
@@ -1490,23 +1490,30 @@ async function copy(){
  catch{pop('<h2>Výsledky</h2><p>Zkopíruj označený text pomocí ⌘C nebo Ctrl+C.</p><textarea id="out" readonly></textarea>');$('out').value=value;$('out').select()}
 }
 // Fixed IDs keep history independent of the order of the school requirements.
-const program=[
- ['Polednice','Karel Jaromír Erben','Drama','#c3a9ff',
+// Keys are permanent history and coach IDs. IDs 1–5 belong to archived songs.
+const program={
+ 0:['Polednice','Karel Jaromír Erben','Drama','#c3a9ff',
   ['Kdo je za dveřmi?','Jsi máma. Chceš, aby dítě přestalo křičet. Zkus stejnou větu dvakrát.'],
   ['Kdy se máma lekne?','Podívej se na dítě a řekni obě části přísně. Jsi si jistý, že za dveřmi nikdo není.','Po první části se otoč ke dveřím, jako by někdo zaklepal. Na dvě doby ztichni. Druhou část řekni tišeji.','Zavři oči a pusť si obě verze. Ve které je slyšet, že se máma sama lekla?'],
   ['Teď vytáhni báseň','Najdi místo, kde matka volá Polednici. Přečti dva verše před jejím příchodem a dva po něm. V okamžiku, kdy se objeví, změň hlas stejně jako ve verzi B.'],
   ['Už dost!','Někdo je za dveřmi.','Otoč se a počkej.']],
-]
-const stageGoals=()=>['Text zpaměti','Rozliším postavy','Je slyšet, kdy se máma lekne','Celá báseň bez zastavení']
+ 6:['Dědova mísa','Jan Neruda','Rodinný příběh','#ffc37c',
+  ['Proč se kolo zastavilo?','Táta vyrábí dřevěnou mísu pro dědu. Když mu syn řekne, že jednou udělá totéž pro něj, táta přestane pracovat. Kluk zatím sleduje kolo.'],
+  ['Kdo se teď ptá?','Řekni oba verše stejným klidným hlasem, jako když někomu čteš příběh.','První verš řekni potichu jako vypravěč. Pak vzhlédni k tátovi a zeptej se jako zvědavý kluk, který by rád zase viděl kolo v pohybu.','Zavři oči a poslechni si obě verze. Ve které bezpečně poznáš, kdy se místo vypravěče ozval kluk?'],
+  ['Zkus celou poslední sloku','Začni u kamen. U dědy zpomal, u poskakujícího kluka zrychli. Po poslední otázce chvíli počkej, jako bys opravdu čekal na tátovu odpověď.'],
+  ['kolo mlčí, vnouče kolem skáče —','Táto, proč se kolo nehýbá?','Vzhlédni k tátovi.']]
+}
+const poemIds=Object.keys(program).map(Number)
+const stageGoals=i=>['Text zpaměti',i===6?'Rozliším vypravěče, otce a kluka':'Rozliším postavy',i===6?'Poslední otázka zní zvědavě':'Je slyšet, kdy se máma lekne','Celá báseň bez zastavení']
 const stageCount=mask=>[1,2,4,8].filter(n=>mask&n).length
 const attemptsFor=i=>progress.rehearsals?.[i]||[]
 const stageScore=i=>stageCount(attemptsFor(i)[0]?.mask||0)
-const stageTotal=()=>program.filter((_,i)=>stageScore(i)===4).length
+const stageTotal=()=>poemIds.filter(i=>stageScore(i)===4).length
 const stageDate=stamp=>new Date(stamp).toLocaleString('cs-CZ',{timeZone:'Europe/Prague',day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'})
 // Append-only attempts, bounded per work. Never serialize microphone samples.
 function mergeRehearsals(incoming){
  // Merge legacy song history too, without showing it as a new activity.
- for(let i=0;i<6;i++){
+ for(const i of [...poemIds,1,2,3,4,5]){
   if(!Array.isArray(incoming?.[i]))continue
   const byId=new Map()
   for(const a of [...attemptsFor(i),...incoming[i]]){
@@ -1518,9 +1525,10 @@ function mergeRehearsals(incoming){
  }
 }
 function stageCards(){
- return '<div class="stageCards">'+program.map(([title,by,tag,color],i)=>{
+ return '<div class="stageCards">'+poemIds.map(i=>{
+  const [title,by,tag,color]=program[i]
   const last=attemptsFor(i)[0],score=stageScore(i)
-  return '<button class="stageCard" style="--cover:'+color+'" data-action="piece:'+i+'"><span class="stageCover">'+poster(4)+'</span><span class="stageInfo"><small>'+tag+' · '+(last?score+'/4':'Začít')+'</small><strong>'+esc(title)+'</strong><small>'+esc(by)+'</small><span class="track"><i style="width:'+score*25+'%"></i></span></span></button>'
+  return '<button class="stageCard" style="--cover:'+color+'" data-action="piece:'+i+'"><span class="stageCover">'+(i===6?'<svg viewBox="0 0 210 120" aria-hidden="true"><g fill="#191723"><path d="M25 51Q32 109 105 109T185 51Z"/><ellipse cx="105" cy="50" rx="80" ry="21"/><ellipse cx="105" cy="48" rx="68" ry="12" fill="#ffc37c"/><path d="M108 48L164 10Q177 3 182 14Q185 21 171 26L126 53Z"/></g><path d="M49 73Q83 99 154 82" stroke="#ffc37c" stroke-width="4" fill="none"/></svg>':poster(4))+'</span><span class="stageInfo"><small>'+tag+' · '+(last?score+'/4':'Začít')+'</small><strong>'+esc(title)+'</strong><small>'+esc(by)+'</small><span class="track"><i style="width:'+score*25+'%"></i></span></span></button>'
  }).join('')+'</div>'
 }
 // The old song checklist occupied slots 5–10. Keep later slots stable on both devices.
@@ -1529,7 +1537,7 @@ const checklistTitle=()=> 'Přednes, pohyb a pohovor · '+stageSlots.filter(i=>s
 function inventory(stay=false){
  const open=stay&&$('schoolList')?.open
  show('<div class="report panel rehearsals">'+label('Jeviště · přednes')+
- '<h1>Repertoár</h1><p>Otevři Polednici a zkus dvě verze stejné scény. Nahrávání je dobrovolné. Proužek ukazuje, kolik ze čtyř bodů jsi zvládl při posledním přednesu celé básně.</p>'+stageCards()+
+ '<h1>Repertoár</h1><p>Vyber báseň a zkus dvě verze stejné scény. Nahrávání je dobrovolné. Proužek ukazuje, kolik ze čtyř bodů jsi zvládl při posledním přednesu celé básně.</p>'+stageCards()+
  '<p class="minor">Po tréninku potvrď celý blok Jeviště v denním plánu. Za jednotlivé pokusy se body k balíčkům nepřičítají.</p>'+
  '<details id="schoolList"'+(open?' open':'')+'><summary>'+checklistTitle()+'</summary><p>U každé položky vyber, co už zvládneš. Přesné požadavky si ověř v pozvánce.</p>'+
  stageSlots.map(i=>'<label class="rep"><span><b>'+rep[i][0]+'</b><br><small>'+rep[i][1]+'</small></span><select data-slot="'+i+'">'+states.map((z,j)=>'<option value="'+j+'" '+((s.rep[i]||0)===j?'selected':'')+'>'+z+'</option>').join('')+'</select></label>').join('')+'</details>'+row(btn('course','Zpět na plán'),btn('results','Výsledky','secondary'))+'</div>','rep',stay)
@@ -1555,7 +1563,7 @@ function stageView(i){
  show('<section class="center panel rehearsals">'+btn('rep','‹ Repertoár','plain')+
  '<div class="stageHero" style="--cover:'+color+'">'+label(tag+' · '+by)+'<h1>'+title+'</h1><b>'+warm[0]+'</b><p>'+warm[1]+'</p></div>'+
  '<h2>'+scene[0]+'</h2>'+
- (line?'<p>Tohle je vymyšlený příklad pro trénink. Řekni jen velká slova v uvozovkách. Pokyn mezi nimi splň potichu.</p>':'')+
+ (line?'<p>'+(i===6?'Zkus poslední dva verše básně.':'Tohle je vymyšlený příklad pro trénink.')+' Řekni jen velká slova v uvozovkách. Pokyn mezi nimi splň potichu.</p>':'')+
  '<div class="stageBooth"><b>Nejdřív A, potom B</b><p class="minor">Můžeš cvičit i bez mikrofonu. Pokud nahráváš, po posledním slově klepni na „Dokončit nahrávku“. Máš až 25 sekund na každou verzi.</p>'+
  '<div id="live" role="status"></div><div id="takeList"></div><h3>Poslechni si rozdíl</h3><p>'+scene[3]+'</p><p class="minor">Po odchodu z karty se nahrávky smažou. Na domácí server odejde jen ukázka, kterou sám potvrdíš pro AI kouče.</p></div>'+
  '<h3>'+end[0]+'</h3><p>'+end[1]+'</p><hr><h2>Jak šel celý výstup?</h2><p>Krátké cvičení máš za sebou. Tyhle čtyři body vyplň až po celé básni. Zaškrtni jen to, co se ti povedlo.</p>'+
@@ -2391,9 +2399,9 @@ const radio=[{"title":"Jak muzikál dobyl svět","intro":"Dva moderátoři proje
 const days=[
  ['První večer','Zkus si jeden akord, krátkou scénu a připrav si texty na zítra.',-1],
  ['Komu to říkáš?','U každé básně si vyber, kdo tě poslouchá. Pak zkus začít bez čtení.',2,
-  ['Připrav si Polednici a druhou českou báseň. Pokud druhou ještě nemáš, vezmi zatím dvě sloky Polednice.',
+  ['Připrav si Polednici od Karla Jaromíra Erbena a Dědovu mísu od Jana Nerudy.',
    'U každé řekni, kdo mluví a ke komu. Třeba „Jsem máma a chci, aby dítě ztichlo.“ Podtrhni slovo, u kterého se něco změní.',
-   'V Repertoáru zkus obě verze Polednice. Pak odlož text a přednes začátek každé básně. Kde ses musel podívat?'],
+   'V Repertoáru zkus obě verze u každé básně. Pak odlož text a přednes začátek každé básně. Kde ses musel podívat?'],
   'Vyletěla holubička',
   ['Etuda je krátký příběh zahraný tělem. Představ si, že jdeš do kina, ale u vchodu nemáš lístek.',
    'Beze slov ukaž příchod, hledání v kapsách a rozhodnutí, co uděláš dál. Zkus to celé asi za minutu.',
@@ -2412,7 +2420,7 @@ const days=[
  ['Udrž rytmus','Při počítání „raz, dva a, tři“ tleskni na každou slabiku.',4,
   ['Vezmi druhý monolog (B). Vyber první tři věty. Řekni je tak, aby posluchač neodhalil tvoje tajemství.',
    'Stejnými slovy ho teď přesvědč, že mluvíš pravdu. Vyber verzi, která lépe sedí k příběhu, a zahraj celý monolog.',
-   'Bez nahlédnutí do textu přejdi rovnou k prvnímu verši Polednice.'],
+   'Bez nahlédnutí do textu přejdi rovnou k prvnímu verši Polednice. Pak začni stejně zpaměti Dědovu mísu.'],
   'Vyletěla holubička',
   ['Zopakuj poskočný krok, polku a valčík, pokud je znáš. Pak pusť hudbu k minutové scénce.',
    'Když zjistíš, že lístek chybí, na dvě doby znehybni. Pak se rozhodni a scénku dokonči. Zkontroluj čas.'],
@@ -2447,7 +2455,8 @@ const days=[
    'O každé ze dvou navštívených inscenací mluv minutu. Uveď důvod návštěvy, konkrétní scénu, klad, výhradu a hlavní myšlenku.']],
  ['Co ještě vypadává','Vrať se k jednomu místu, kde ses při generálce zarazil.',8,
   ['Začni nejtěžší větou třetího monologu. Když ji zvládneš, přidej jednu větu před ní a jednu po ní.',
-   'V Polednici zkus stejnou sloku s krátkou a delší pauzou. Poslechni si obě verze a řekni, kdy nejlíp slyšíš změnu nálady.'],
+   'V Polednici zkus stejnou sloku s krátkou a delší pauzou. Kdy nejlíp slyšíš, že se máma lekla?',
+   'V Dědově míse přednes poslední sloku. Pozná posluchač podle hlasu, že se ptá zvědavý kluk?'],
   'Písně pro první část MKP',
   ['Pusť obě hudební nahrávky z USB na jiném zařízení. Víš, která patří k minutové a která ke dvouminutové etudě?',
    'Zkus oba příběhy s hudbou. Pohlídej, že na poslední tón už stojíš v závěrečné pozici.'],
@@ -2464,7 +2473,7 @@ const days=[
  ['Čas pro sebe','Dnes nemáš žádný úkol. Dej si volno a nalaď se na zítřek.',-1],
  ['Pražská konzervatoř','Dnes žádné cvičení. Řiď se pozvánkou a užij si jeviště. Držíme palce!',-1],
  ['Přepínáme na MKP','Vyzkoušej písemku nanečisto. Po kontrole si označ dvě chyby na zítřek.',0,
-  ['Přednes první báseň a hned poté zahraj první monolog. Zkontroluj, že máš aspoň jednu stranu A4 monologu.',
+  ['Vyber si pro MKP jednu ze svých básní. Přednes ji a hned poté zahraj první monolog. Zkontroluj, že máš aspoň jednu stranu A4 monologu.',
    'Řekni dvěma větami, proč tě láká právě tahle škola. Najdi stejný důvod v motivačním dopise. Připrav i krátký životopis.'],
   'Vyletěla holubička a písně pro první část MKP',
   ['Pusť svou taneční hudbu a stopky. Zatanči celou sestavu od první do poslední pozice.',
@@ -2480,7 +2489,7 @@ const days=[
   ['V Kartotéce najdi Bacha, Mozarta a Beethovena. Ke každému řekni jedno dílo.',
    'Představ si dva koncerty. Kde čekáš zpívající postavy na scéně a kde samotný orchestr? Vysvětli rozdíl mezi operou a symfonií.']],
  ['Přesný zápis','Nejdřív vytleskej rytmus, potom zapiš tóny.',5,
-  ['Přednes první báseň a první monolog. Potom si představ, že se komise ptá, proč chceš na muzikál.',
+  ['Přednes báseň vybranou pro MKP a první monolog. Potom si představ, že se komise ptá, proč chceš na muzikál.',
    'Odpověz třemi větami. Co tě baví? Co už jsi zkusil? Co se chceš naučit?'],
   'Písně s doprovodem',
   ['Zkus první a poslední pohyb sestavy. Až hudba dohraje, vydrž dvě sekundy stát.',
@@ -2920,7 +2929,7 @@ function dayHead(){
  const head='<section id="planFocus" tabindex="-1" class="album"><div><div class="eyebrow">'+eyebrow+'</div><h1>'+esc(title)+'</h1><p>'+esc(sub)+'</p>'+options+'</div><div class="artwork">'+vinyl()+'</div></section>'
  if(!total)return head
  return head+
- '<div class="studio strip">'+row(btn('library','Podcasty','secondary'),btn('study','Kartotéka','secondary'),btn('review','Moje chyby','secondary'),btn('rep','Repertoár · '+stageTotal()+'/'+program.length,'secondary'),btn('kit','Obě školy','secondary'))+'</div>'+
+ '<div class="studio strip">'+row(btn('library','Podcasty','secondary'),btn('study','Kartotéka','secondary'),btn('review','Moje chyby','secondary'),btn('rep','Repertoár · '+stageTotal()+'/'+poemIds.length,'secondary'),btn('kit','Obě školy','secondary'))+'</div>'+
  '<div class="agenda">'+jobs.map(([name,time],i)=>{
  const finished=checked(d,i)
  return (jobs.length>5&&i%3===0?'<h3>'+['Dopoledne','Odpoledne','Podvečer'][i/3]+'</h3>':d===4&&i===0?'<h3>Dopoledne</h3>':'')+
@@ -3297,7 +3306,7 @@ function summaryView(stay=false){
  show(racePanel()+'<section class="panel report lesson"><div class="label">Trénink • '+dateLabel(progress.day)+'</div><h1>Co už jde bez pomoci?</h1><details><summary>Kalendář hotových bloků</summary>'+days.map((day,d)=>{const a=agenda(d);return '<p>'+dateLabel(d)+' · '+esc(day[0])+' • '+(a.length?a.filter((_,i)=>checked(d,i)).length+' / '+a.length:'Bez úkolů')+'</p>'}).join('')+'</details><table><thead><tr><th>Lekce</th><th>Vyřešeno</th><th>První pokus</th><th>Bez pomoci</th></tr></thead><tbody>'+
  list.map(({i,count,n,first,solo})=>'<tr><td>'+modules[i][0]+'</td><td>'+count+' / '+n+'</td><td>'+(first==null?'—':first+' %')+'</td><td>'+solo+' / '+n+'</td></tr>').join('')+'</tbody></table>'+
  '<p class="minor">První pokus je průměr z odevzdaných úloh včetně nápovědy. Pokud si nejdřív zobrazíš řešení, po odevzdání zůstane první pokus za 0 %. Poslední sloupec počítá pouze celé správné odpovědi bez pomoci, i po opakování. Přeskočená úloha se nehodnotí.</p>'+
- row(btn('rep','Repertoár · '+stageTotal()+'/'+program.length+' zvládnuto','secondary'),left?btn('lesson:'+left.i,'Pokračovat • '+modules[left.i][0]):'',btn('course','Zpět na plán','secondary'),btn('exportDay','Stáhnout souhrn','secondary'))+
+ row(btn('rep','Repertoár · '+stageTotal()+'/'+poemIds.length+' zvládnuto','secondary'),left?btn('lesson:'+left.i,'Pokračovat • '+modules[left.i][0]):'',btn('course','Zpět na plán','secondary'),btn('exportDay','Stáhnout souhrn','secondary'))+
  list.map(({i,n,count})=>'<details><summary>'+modules[i][0]+' · '+count+'/'+n+'</summary><div>'+lesson[i].map((x,k)=>{
  let r=historyAt(i,k);return '<div class="review"><b>'+x.q+'</b><p>'+(r?'První pokus '+r.first+' %'+(r.firstHelp?' s pomocí':'')+' • naposledy '+r.last+' % • '+(r.best===100?'zvládnuto':'zopakuj'):'Zatím nevyřešeno')+'</p>'+btn('lesson:'+i+':'+k,'Procvičit','plain')+'</div>'
  }).join('')+'</div></details>').join('')+'</section>','summary',stay)
