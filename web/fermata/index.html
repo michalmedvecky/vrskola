@@ -209,9 +209,6 @@ fieldset input,fieldset select{width:min(360px,100%);text-align:center}
 .course .intro{padding:30px 0}
 .course .intro h1{font-size:clamp(38px,4.7vw,65px);margin:14px 0}
 .course .hero .track{background:#fff9;max-width:380px}
-.calendar{display:flex;align-items:center;gap:18px;margin:6px 0 20px;flex-wrap:wrap}
-.calendar .choice{padding:4px;min-height:36px;min-width:36px;border-radius:50%}
-.calendar .picks{gap:7px}
 .lessonList{display:grid;gap:10px;margin-bottom:12px}
 .lessonRow{width:100%;text-align:left;background:white;border:1px solid var(--line);border-radius:20px;display:grid;grid-template-columns:50px 1fr 132px 25px;align-items:center;gap:20px;padding:17px 22px}
 .lessonRow:hover{border-color:var(--purple);transform:translateY(-1px)}
@@ -234,8 +231,6 @@ fieldset input,fieldset select{width:min(360px,100%);text-align:center}
 @media(max-width:720px){
 .course .hero{display:block;min-height:0;padding:24px}
 .course .hero .art{display:none}.course .intro{padding:0}
-.calendar{gap:8px}.calendar .picks{gap:4px;width:100%;justify-content:space-between}
-.calendar .choice{min-width:29px;min-height:32px}
 .lessonRow{grid-template-columns:35px 1fr 78px;padding:14px 10px;gap:9px}
 .lessonRow .num{height:36px;font-size:14px;border-radius:10px}
 .lessonRow b{font-size:17px}.lessonRow small,.lessonRow .status{font-size:13px}
@@ -263,10 +258,6 @@ main>.center>.panel,.course .box,main .hero:not(.album),main>.box,dialog,.course
 .panel{border:none}.panel .primary{background:#392770}
 .panel .choice.chosen{background:#5135ab}
 .panel .primary:hover{background:#7047e2}
-.course .calendar{margin:0 0 17px;justify-content:space-between}
-.course .calendar b{font-size:15px}
-.calendar .choice{background:#282638;color:#c6c1d8;border:1px solid #474259;min-height:40px;min-width:40px}
-.calendar .choice.chosen,.calendar .choice:hover{background:var(--green);border-color:var(--green);color:var(--ink)}
 .album{isolation:isolate;position:relative;display:grid;grid-template-columns:55% 45%;overflow:hidden;background:var(--lilac);border-radius:26px;color:#19142a}
 .album>div:first-child{padding:clamp(24px,3.8vw,48px);padding-right:0;z-index:1;align-self:center}
 .album h1{font-size:clamp(42px,5vw,71px);letter-spacing:-.06em;line-height:.98;font-weight:1000;margin:20px 0 15px}
@@ -340,8 +331,7 @@ main>.center>.panel,.course .box,main .hero:not(.album),main>.box,dialog,.course
 @media(max-width:720px){
 header{padding:13px 0}nav{gap:10px}nav button,nav button:last-child{font-size:13px;padding:9px 12px}
 header .logo{font-size:24px;gap:3px}header .logo svg{width:31px}
-.course .calendar b{display:none}.calendar .choice{min-width:0;min-height:38px;flex:1;border-radius:12px}
-.course .calendar{margin-bottom:12px}.album{display:block;border-radius:20px}
+.album{display:block;border-radius:20px}
 .album>div:first-child{padding:21px;position:relative}
 .album .artwork{position:absolute;top:5px;right:-24px;width:44%;min-height:0;height:150px;z-index:0}
 .album h1{font-size:clamp(33px,8.7vw,50px);margin:17px 0 23px}.album p{font-size:16px;max-width:98%}
@@ -362,13 +352,6 @@ header .logo{font-size:24px;gap:3px}header .logo svg{width:31px}
 .studio .checkIn .row button{flex:auto}
 }
 @media(max-width:365px){.album .artwork{width:40%;top:1px}.album>div:first-child{padding:16px}.album .small{font-size:12px}.sceneTabs button{font-size:11px}.stageGrid>article{grid-template-columns:65px 1fr}.stageGrid .poster b{left:3px;padding:5px 7px}}
-.course .calendar{justify-content:flex-start;gap:12px}
-.course .calendar b{display:block;flex:1}
-.calendar details{margin:0;border:0;padding:0;color:white;max-width:100%}
-.calendar details[open]{width:100%}
-.calendar .dates{display:grid;grid-template-columns:repeat(9,1fr);gap:6px;margin-top:12px}
-.calendar .dates .choice{border-radius:11px;font-size:14px}
-.calendar .deadline{box-shadow:0 0 0 2px #ff9b7a}
 .strip{max-width:none;margin:16px 0}
 .agenda{display:grid;gap:7px}
 .agenda h3{margin:18px 0 5px}
@@ -386,9 +369,6 @@ header .logo{font-size:24px;gap:3px}header .logo svg{width:31px}
 .nowPlaying svg{background:transparent}
 .answers{display:grid;gap:10px}
 @media(max-width:720px){
-.calendar .dates{grid-template-columns:repeat(5,1fr)}
-.course .calendar .choice{flex:none;min-width:36px}
-.course .calendar{gap:7px}.course .calendar b{font-size:13px}
 .course .album h1{max-width:72%;overflow-wrap:break-word}
 .course .album .artwork{top:29px;width:39%}
 .agenda .slot{font-size:15px;grid-template-columns:35px 1fr auto;gap:9px;padding:10px}
@@ -640,6 +620,76 @@ OTHER DEALINGS IN THE FONT SOFTWARE. */
 .coachResult p,.panel .coachResult p+p{margin:6px 0 12px}
 .coachKey{display:block;margin:16px 0;font-weight:800}
 .coachKey input{display:block;width:100%;margin-top:5px;padding:12px;border:1px solid #9385b8;border-radius:12px;font:inherit}
+.planTop{display:grid;grid-template-columns:1.24fr 1fr;gap:14px;margin-bottom:16px}
+.planBoard,.planTop .race{border-radius:22px;border:1px solid #49425f;padding:17px 19px;margin:0;min-width:0}
+.planBoard{background:#242133;color:#faf9ff}
+.boardHead,.schoolProgress>div{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px}
+.boardHead h2{font-size:23px}
+.boardHead .plain{color:var(--green);font-size:14px;padding:3px;min-height:32px}
+.planGrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:7px 0 14px;text-align:center;font-variant-numeric:tabular-nums}
+.planGrid>span{font-size:12px;color:#c0b9dc;font-weight:800}
+.planGrid button{border-radius:12px;min-width:0;min-height:53px;line-height:1.1;padding:5px 0}
+.planDate{display:flex;flex-direction:column;gap:3px;font-size:15px;font-weight:850;background:#38334e;color:#fff;position:relative}
+.planDate span{font-size:12px;font-weight:700}
+.planDate>i,.planDate>i i{display:block;width:68%;height:4px;border-radius:4px;background:#ffffff33}
+.planDate>i i{background:var(--green)}
+.planDate[aria-current]{box-shadow:inset 0 0 0 2px var(--green)}
+.planDate.shortDay{background:#574580}
+.planDate.freeDay{background:#234f51;color:#b1fae8}
+.planDate.examDay{background:#ffb48e;color:#311d21}
+.planDate.examDay>i,.planDate[aria-pressed=true]>i{background:#19172338}
+.planDate.examDay>i i,.planDate[aria-pressed=true]>i i{background:#372571}
+.planDate.allDone{background:#355538;color:#ddff9a}
+.planDate[aria-pressed=true]{background:var(--green);color:var(--ink)}
+.planGrid button:hover,.planGrid button:focus-visible{outline:2px solid #fff;outline-offset:1px}
+.planGrid .openPlan{grid-column:span 4;background:#c3a9ff;color:#241a3e;font-weight:950;gap:9px;font-size:15px}
+.openPlan span{font-size:21px}
+.schoolProgress{display:grid;grid-template-columns:1fr 1fr;gap:15px;font-size:13px;font-weight:800}
+.schoolProgress span{color:#d5cdec}
+.schoolProgress .track{width:100%;margin:1px 0;height:6px;background:#49425f}
+.schoolProgress .track i{background:#a7dafa}
+.schoolProgress>div:first-child i{background:var(--green)}
+.planTop .race{display:flex;flex-direction:column;justify-content:space-between}
+.planTop .packs>span{flex-direction:column;font-size:15px}
+.planTop .packs svg{width:43px;height:53px}
+.planTop .packs small{font-size:12px}
+.planAll{color:var(--ink)}
+.planAll .row{margin-top:16px;gap:8px}
+.planDay{margin-top:22px}
+.planDay>div{display:flex;align-items:baseline;gap:6px 12px;flex-wrap:wrap;border-radius:12px;padding:12px;background:#ece6ff}
+.planDay b{color:#5232a0}
+.planDay strong{flex:1 1 190px}
+.planDay>div span,.planTask small{font-size:14px}
+.planTask{display:grid;grid-template-columns:22px 1fr auto;width:100%;gap:8px;text-align:left;padding:11px 8px;border-bottom:1px solid #e6e1ef;border-radius:0;font-size:16px}
+.planTask:hover{background:#f8f6ff}
+.planTask.taskDone{color:#227050}
+#planFocus{scroll-margin:12px}
+@media(max-width:900px){
+ .planTop{grid-template-columns:1fr;gap:9px}
+ .planTop .race{padding:10px 14px 5px}
+ .planTop .packs>span{flex-direction:row}
+ .planTop .packs svg{width:30px;height:38px}
+}
+@media(max-width:560px){
+ .planTop{margin-bottom:8px}
+ .planTop .race,.planBoard{padding:9px 10px 7px;border-radius:16px}
+ .boardHead h2{font-size:20px}
+ .planGrid{gap:4px;margin:4px 0 10px}
+ .planGrid button{min-height:48px;border-radius:9px}
+ .planDate{font-size:clamp(11px,3.4vw,15px)}
+ .planDate span{font-size:11px}
+ .planGrid .openPlan{font-size:14px}
+ .schoolProgress{gap:10px;font-size:12px}
+ .schoolProgress>div{display:grid;gap:2px}
+ .schoolProgress span{font-size:11px}
+ .planTop .packs svg{width:21px;height:29px}
+ .planTop .packs>span{font-size:12px;gap:3px}
+ .planTop .packs small{font-size:10px}
+ .planTop .raceTop b{font-size:26px}
+ .planTop .raceMeter{margin:6px 0;height:8px}
+ .planTop .raceBottom{margin-top:0}
+ .planTask{font-size:14px;padding:12px 0;gap:5px}
+}
 </style>
 </head>
 <body>
@@ -1133,7 +1183,7 @@ function show(html,name,stay=false){
  if(page==='podcast'&&name!=='podcast')leaveAudio()
  halt();page=name
  $('nav').innerHTML=btn('help','Nápověda','plain')+(name==='home'?btn('results','Výsledky','secondary'):btn('home','Přehled','secondary'))
- if(['guide','lesson','summary','course','podcast','desk','radio','radioQuiz','job','paper','rep','stage'].includes(name)){
+ if(['guide','lesson','summary','course','allJobs','podcast','desk','radio','radioQuiz','job','paper','rep','stage'].includes(name)){
   $('nav').innerHTML=btn('home','Zkouška','plain')+(name==='course'?btn('summary','Pokrok','secondary'):btn('course','Trénink','secondary'))
   if(!courseLocal)html=box('Trénink se v tomto prohlížeči neukládá. Stáhni si souhrn, než zavřeš stránku.','warn')+html
  }else if(name==='home'||name==='results')$('nav').innerHTML=btn('course','Trénink','plain')+btn(name==='home'?'results':'home',name==='home'?'Výsledky':'Přehled','secondary')
@@ -1736,7 +1786,7 @@ document.addEventListener('click',e=>{
  if(a==='home'){halt();return home()}
  if(a==='close'){modal.close();if(page==='course')courseHome(true);if(page==='summary')summaryView(true);return}
  if(busy)return
- if(['job','doneJob','kit','study','story','review','fix','paper','paperKey','paperPlay','library','air','prevAir','nextAir','askAir','pickAir','nextQuiz','cacheAir'].includes(a))return planAction(a,j,k)
+ if(['allJobs','openJob','pickDay','job','doneJob','kit','study','story','review','fix','paper','paperKey','paperPlay','library','air','prevAir','nextAir','askAir','pickAir','nextQuiz','cacheAir'].includes(a))return planAction(a,j,k)
  if(['backToCard','guide','example','course','day','lesson','summary','exportDay','model','baseAudio','correctAudio','mine','hint','reveal','evaluate','drum','repeat','skipLesson','forward'].includes(a))return courseAction(a,j,k)
  if(a==='help')return help()
  if(a==='rep')return inventory()
@@ -2333,13 +2383,13 @@ const days=[
  ['Text má adresáta','Rozliš dvě básně a vyzkoušej nástupy bez nápovědy.',2,'U obou básní řekni jednou větou, ke komu mluvíš. Vyznač místa změny nálady. Předveď je z paměti ve dvou odlišných tempech.','Zazpívej krátký úryvek bez doprovodu. Pak projdi slova všech tří slok Holubičky a označ místo, kde se liší.','V prostoru vyznač začátek a konec minutové etudy. Předveď situaci „zapomněl jsem lístek“ beze slov.','Čapek a Shakespeare. U každého dvě hry, u jedné postava a její cíl.','C dur, dur proti moll. Zkus zapsat základ a oba obraty bez klavíru.'],
  ['Dva různí lidé','Stejná věta může prosit i rozkazovat. Vyzkoušej obojí.',3,'Rozděl monolog A na tři jednání. Co chceš od druhého? Odehraj ho, změň taktiku v polovině a začni znovu od libovolného místa.','Porovnej rychlou a pomalou českou lidovou. Označ nádechy. Zkontroluj, zda máš noty k oběma a k umělé písni.','Zopakuj známé kroky polky a valčíku. Střídej dvoudobý a třídobý puls. Natoč si etudu jen pro sebe a sleduj čitelnost konce.','Tyl a Molière. Řekni, co hlavní postava ztratí, pokud neuspěje.','Obrat poznáš podle basu. Napiš e – g – c, g – c – e a oba příklady zazpívej v pohodlné poloze.'],
  ['Udrž puls','Dvě osminy patří do jedné čtvrťové doby.',4,'Monolog B zahraj jednou se snahou něco zatajit a podruhé se snahou přesvědčit. Vyber jednání, které odpovídá textu. Přednes báseň A bez rozjezdu.','Začni lidovou od dvou různých pohodlných tónů. Odděl zpívaný rytmus od doprovodu a vytleskej první frázi.','Poskočný krok, polka a valčík. V minutové etudě jednou zastav čas a zakonči jasným rozhodnutím.','Havel a Ibsen. K první viděné inscenaci najdi konkrétní scénu pro svůj názor.','Počítej nahlas takty 3/4 a 4/4. V diktátu zapiš první pokus jen jako rytmus.'],
- ['Změna na jevišti','Dnes spoj paměť textu s tím, co postava dělá.',5,'Připrav třetí monolog. Rozliš ho od B postojem a cílem. Při výpadku navazuj od smyslu věty. V závěru zopakuj začátky A a B.','Zazpívej jen nástupy do čtyř různých písní pro MKP. Přiřaď soubory v odpovídající tónině. Zbytek textu projdi v duchu.','Projdi známou jazzovou kombinaci a začátek dvouminutové etudy. Vymysli etudu „něco tu chybí“ bez rekvizity.','Goldoni a Stroupežnický. U druhé navštívené inscenace odděl režijní volbu a vlastní dojem.','G dur a e moll mají fis. Vysvětli rozdíl mezi paralelními stupnicemi a zapiš obě.'],
+ ['Hodina a padla','Tři krátké bloky dopoledne. Odpoledne už máš volno.',-1,'Připrav třetí monolog. Rozliš ho od B postojem a cílem. Při výpadku navazuj od smyslu věty. V závěru zopakuj začátky A a B.','Zazpívej jen nástupy do čtyř různých písní pro MKP. Přiřaď soubory v odpovídající tónině. Zbytek textu projdi v duchu.','Projdi známou jazzovou kombinaci a začátek dvouminutové etudy. Vymysli etudu „něco tu chybí“ bez rekvizity.','Goldoni a Stroupežnický. U druhé navštívené inscenace odděl režijní volbu a vlastní dojem.','G dur a e moll mají fis. Vysvětli rozdíl mezi paralelními stupnicemi a zapiš obě.'],
  ['Slyš jednotlivé hlasy','Zazpívej tón, který si vybereš ze souzvuku.',6,'Obě básně a oba monology v náhodném pořadí. Před každým výkonem pojmenuj místo, partnera a první záměr. Jednou zopakuj výstup s jiným zadáním.','Lidová píseň bez doprovodu, potom nástup umělé písně. Ve sluchovém bloku odděl tóny krátkou mezerou.','Změň rytmus chůze bez změny cíle. Přehraj minutovou etudu do hudby. Sepiš již zvládnuté akrobatické prvky s pedagogem.','Vrchlický a Čechov. Zkus každou hru přiřadit zpět k autorovi.','Malá tercie, kvinta, velká sexta. Zapiš je od c a ověř sluchem od jiného tónu.'],
  ['První generálka','Projdi vstup, výkon a reakci na změnu zadání.',9,'Vstup, představení, obě básně, monology A a B, úryvek bez doprovodu. Nezastavuj při chybě. Po pauze zopakuj jen dva přechody, které nevyšly.','Projdi lidové v opačném pořadí. Umělou píseň si představ s doprovodem a zkontroluj tóninu s notami.','Jednou na čas odehraj etudu. Při druhém pokusu změň jen způsob, jak zjistíš, že jsi něco ztratil.','Pět českých a pět světových autorů bez nápovědy. Ke každému dvě hry. Dvě reflexe do jedné minuty každá.','Střídej označení tempa, dynamiky a přednesu. Vysvětli je nahlas na jediné větě.'],
  ['Co ještě vypadává','Zaměř se na první nepovedený pokus z generálky.',8,'Začni nejtěžší pasáží monologu C. Pak zkus krátit pauzy v jedné básni. Vrať se k původním pauzám a rozhodni, co pomáhá významu.','Projdi Holubičku od druhé a třetí sloky. Nastup uprostřed rychlé i pomalé písně A a B.','Projdi minutovou i dvouminutovou etudu. Ověř začátky MP3 z USB na jiném zařízení. Známou akrobacii jen pod dohledem.','Odpověz na námitku komise k oběma inscenacím. Podlož názor konkrétní scénou.','Uzavři dvě nejčastější chyby. Zkus nový diktát bez nápovědy a jeden septakord.'],
- ['Druhá generálka','Zahraj připravený program a pak ho nech být.',7,'Spusť generálku Pražské. Zahraj bez restartu a bez textu. Na závěr vyber kontrastní interpretaci jedné repliky. Neuč se nový kus.','Jen vybrané části lidových a umělé písně. Připrav si popsané noty ve správném pořadí.','Zopakuj kroky a etudu s hudbou. Představ si přesun před komisí. Zabal USB a vhodné oblečení.','Vylosuj tři autory. Odpověz bez výčtu naučených vět. Připrav názvy obou inscenací, divadlo a konkrétní klad i výhradu.','Přednost mají ústní odpovědi, rychlé čtení not, rytmus a sluch.'],
- ['Klid před zkouškou','Jednou si připomeň začátky, zkontroluj tašku a skonči.',-1],
- ['Pražská konzervatoř','Dnes se řiď pozvánkou. Výběr etap vždy určuje škola.',-1],
+ ['Druhá generálka','Zahraj připravený program a nachystej si vše na středu. Zítra máš volno.',7,'Spusť generálku Pražské. Zahraj bez restartu a bez textu. Na závěr vyber kontrastní interpretaci jedné repliky. Neuč se nový kus.','Jen vybrané části lidových a umělé písně. Připrav si popsané noty ve správném pořadí.','Zopakuj kroky a etudu s hudbou. Představ si přesun před komisí. Zabal USB a vhodné oblečení.','Vylosuj tři autory. Odpověz bez výčtu naučených vět. Připrav názvy obou inscenací, divadlo a konkrétní klad i výhradu.','Přednost mají ústní odpovědi, rychlé čtení not, rytmus a sluch.'],
+ ['Čas pro sebe','Dnes nemáš žádný úkol. Dej si volno a nalaď se na zítřek.',-1],
+ ['Pražská konzervatoř','Dnes žádné cvičení. Řiď se pozvánkou a užij si jeviště. Držíme palce!',-1],
  ['Přepínáme na MKP','Vyzkoušej písemnou část nanečisto a vyber dvě chyby pro zítřek.',0,'Báseň A a monolog A v jednom sledu. Zkontroluj rozsah monologu, motivační dopis, krátký životopis a důvod volby školy.','Holubička se všemi třemi slokami, rychlá a pomalá A a B. Ověř nástup s vlastními podklady.','Změř celou taneční etudu na dvě minuty. Zkontroluj začátek a konec nahrávky.','Dvořák, Smetana a Janáček. Každý skladatel, jedno dílo, druh skladby a vlastní detail.','Vyřeš první písemku. Zakroužkuj dvě chyby, které už nechceš opakovat.'],
  ['Bas rozhoduje','Obrat akordu poslouchej odspodu.',6,'Porovnej monology B a C. Předveď oba se změnou partnera. U obou ověř rozsah podle požadavků MKP.','Vyzkoušej nástupy jiné dvojice písní C a D. Holubičku začni každou slokou zvlášť.','Projdi druhou polovinu taneční etudy, potom celek na hudbu. Připrav obuv.','Bach, Mozart a Beethoven. Jedno dílo ke každému. Porovnej operu a symfonii.','V G dur zapiš dominantní septakord a jeho obraty. U každého označ bas.'],
  ['Přesný zápis','Nech nejdřív zaznít rytmus a teprve pak doplň noty.',5,'Předveď báseň a monolog A. Odpověz ve třech větách, proč chceš na muzikál a co už jsi zkusil.','Vyzkoušej jednu sloku bez vedení a nástup po delší předehře. Zkontroluj, že písně pro obě části nejsou stejné.','Nacvič nástup, zakončení a klid po doznění hudby. Etudu jednou projdi bez hudby v duchu.','Verdi, Gershwin a Bernstein. Kdo napsal hudbu k West Side Story a co příběh spojuje se Shakespearem?','Zkus diktát jednou na papíře a jednou v editoru. Porovnej posuvky, délky a čáry.'],
@@ -2563,8 +2613,13 @@ function agenda(d){
  ['Tři tóny, čtyři akordy',10,'Poslechni si Beu a Ondru. Po každé scéně přijde výzva. Zahraj C dur, změň jedinou klávesu na c moll a vysvětli, co se stalo.','pod:0'],
  ['Ampulka a robot',7,'Poslechni si scénu, odehraj ji dvakrát a zkus tři otázky bez textu. Zítra si vybav stejná fakta bez pomůcky.','story'],
  ['První výstup',10,'Začni jednu báseň, monolog a úryvek písně bez doprovodu. Bez zastavení. Zapiš si první místo výpadku. Připrav na zítřek oba texty básní.','rep']]
- if([10,17].includes(d))return [['Před odchodem',5,kit],['Připrav si nástup',5,'V klidu si vybav, ke komu mluvíš. Jednou řekni úvodní větu a zkontroluj čas a místnost. Dnes žádný další test.']]
- if([9,16].includes(d))return [['První věty',12,'Připomeň si z paměti začátky připravených textů. Jednou si tiše projdi pořadí programu.','rep'],['Nástupy písní',8,'V pohodlné poloze zkus začátek každé písně. Přehraj začátky doprovodů.','rep'],['Zkouška techniky',15,kit+' Zkus USB i na druhém zařízení.'],['Zítra v klidu',5,'Nachystej oblečení, cestu a čas odchodu. Zbytek dne volno.']]
+ if(d===4)return [
+  ['Monolog C',25,act,'rep'],
+  ['Nástupy písní',15,sing+' Jeden nástup si nahraj a porovnej se vzorem.','rep'],
+  ['Divadlo a druhá inscenace',20,talk+' Ke každému z obou autorů přidej dvě hry. Pak minutu mluv bez nápovědy.','study']]
+ if(d===9||d===10)return []
+ if(d===17)return [['Před odchodem',5,kit],['Připrav si nástup',5,'V klidu si vybav, ke komu mluvíš. Jednou řekni úvodní větu a zkontroluj čas a místnost. Dnes žádný další test.']]
+ if(d===16)return [['První věty',12,'Připomeň si z paměti začátky připravených textů. Jednou si tiše projdi pořadí programu.','rep'],['Nástupy písní',8,'V pohodlné poloze zkus začátek každé písně. Přehraj začátky doprovodů.','rep'],['Zkouška techniky',15,kit+' Zkus USB i na druhém zařízení.'],['Zítra v klidu',5,'Nachystej oblečení, cestu a čas odchodu. Zbytek dne volno.']]
  const mkp=d>10
  return [
  ['Jeviště',35,act,'rep'],
@@ -2575,16 +2630,16 @@ function agenda(d){
  ['Sluch a rytmus',15,'Začni tleskáním. Zkus dvojzvuk i krátkou melodii. Poslechni si po odpovědi jednotlivé tóny. Měření mikrofonem je orientační.','lesson:3'],
  [mkp?'Písemka nanečisto':'Dva takty na papír',mkp?50:15,paper+(mkp?' Na stůl jen tužku a notový papír. Vzor otevři po dopsání.':' Pražská zkouší teorii ústně. Zápis je průběžná příprava na MKP.'),mkp?'paper':'lesson:1',mkp?'lesson:1':''],
  ['Akordy a intervaly',mkp?20:25,'Postav trojzvuk, jeho obraty a septakord. Pak zazpívej spodní tón a procvič stupnice. U každé chyby si vysvětli proč.','lesson:0','lesson:2'],
- ['Dvě opravy',10,'Otevři slabé odpovědi. Oprav dvě bez nápovědy a řekni pravidlo. Pokud jsou všechny správně, polož si dvě otázky opačně.','review']]
+ d===8?['Sbalit na přijímačky',10,kit+' Zkontroluj také čas a místo z pozvánky, cestu a oblečení.','kit']:['Dvě opravy',10,'Otevři slabé odpovědi. Oprav dvě bez nápovědy a řekni pravidlo. Pokud jsou všechny správně, polož si dvě otázky opačně.','review']]
 }
-const actionTitles={rep:'Repertoár',pod:'Pustit příběh',story:'Zahrát scénu',air:'Otevřít podcast',study:'Kartotéka',paper:'Začít písemku',review:'Moje chyby'}
+const actionTitles={kit:'Seznam na cestu',rep:'Repertoár',pod:'Pustit příběh',story:'Zahrát scénu',air:'Otevřít podcast',study:'Kartotéka',paper:'Začít písemku',review:'Moje chyby'}
 function activityBtn(a){
  if(!a)return ''
  const [key,id]=a.split(':')
  return btn(a,key==='lesson'?modules[id][0]:actionTitles[key])
 }
 // Earn one credit per distinct agenda block. The warm-up and second school have separate goals.
-const raceDays=Array.from({length:10},(_,i)=>i+1)
+const raceDays=Array.from({length:8},(_,i)=>i+1)
 const racePlan=raceDays.map(d=>({d,jobs:agenda(d)}))
 const raceTotal=racePlan.reduce((n,r)=>n+r.jobs.length,0)
 const prizes=[25,50,75,100].map(p=>Math.ceil(raceTotal*p/100))
@@ -2606,8 +2661,8 @@ function packArt(i,earned){
 function racePanel(){
  const {total,pct,packs,remaining}=race()
  const next=packs===4?'Všechny čtyři balíčky jsou tvoje!':'Další balíček za '+remaining+' '+blockLabel(remaining)+'.'
- return '<section class="race" aria-label="Odměny za přípravu"><div class="raceTop"><div><strong>Pokémon · '+packs+'/4</strong><small>28. 12. – 6. 1. · '+total+' z '+raceTotal+' bloků</small></div><b>'+pct+' %</b></div>'+
- '<div class="raceMeter" role="progressbar" aria-label="Splněný plán do 6. ledna" aria-valuenow="'+pct+'" aria-valuemin="0" aria-valuemax="100"><i style="width:'+100*total/raceTotal+'%"></i></div>'+
+ return '<section class="race" aria-label="Odměny za přípravu"><div class="raceTop"><div><strong>Pokémon · '+packs+'/4</strong><small>28. 12. – 4. 1. · '+total+' z '+raceTotal+' bloků</small></div><b>'+pct+' %</b></div>'+
+ '<div class="raceMeter" role="progressbar" aria-label="Splněný plán do 4. ledna" aria-valuenow="'+pct+'" aria-valuemin="0" aria-valuemax="100"><i style="width:'+100*total/raceTotal+'%"></i></div>'+
  '<button class="packs" data-action="prizes" aria-label="Odměny, předání balíčků a plán po dnech">'+prizes.map((n,i)=>'<span class="'+(packs>i?'won':'')+'">'+packArt(i,packs>i)+'<span>'+(i+1)*25+' %<small>'+(delivered(i)?'Předáno':packs>i?'Máš ho!':n+' bloků')+'</small></span></span>').join('')+'</button>'+
  '<div class="raceBottom"><span>'+next+'</span>'+btn('prizes','Podrobnosti ›','plain')+'</div></section>'
 }
@@ -2628,8 +2683,8 @@ function prizeDialog(){
  const {total,pct,packs,counts}=race()
  const today=calendarToday()
  const target=raceDays.includes(today)?racePlan.slice(0,today).reduce((n,r)=>n+r.jobs.length,0):0
- const pace=target?'<p><b>Do dnešního večera</b> je v plánu celkem '+target+' z '+raceTotal+' bloků. '+(total>=target?'Dnešní cíl máš splněný!':'Dnes dokončeno '+counts[today-1]+' z '+racePlan[today-1].jobs.length+'.')+'</p>':''
- pop('<h2>Balíčky Pokémon</h2><p><b>'+pct+' % · '+total+' z '+raceTotal+' bloků</b> od 28. prosince do 6. ledna. Každý blok se počítá jednou na všech zařízeních dohromady. Vstupní test a druhá škola se nepočítají.</p>'+
+ const pace=target?'<p><b>Do dnešního večera</b> je v plánu celkem '+target+' z '+raceTotal+' bloků. '+(counts.slice(0,today).reduce((a,b)=>a+b,0)===target?'Dnešní cíl máš splněný!':'Dnes dokončeno '+counts[today-1]+' z '+racePlan[today-1].jobs.length+'.')+'</p>':''
+ pop('<h2>Balíčky Pokémon</h2><p><b>'+pct+' % · '+total+' z '+raceTotal+' bloků</b> od 28. prosince do 4. ledna. Každý blok se počítá jednou na všech zařízeních dohromady. Vstupní test a druhá škola se nepočítají.</p>'+
  prizes.map((n,i)=>'<div class="prizeRow">'+packArt(i,i<packs)+'<span><b>'+25*(i+1)+' % · '+n+' bloků</b><br>'+(delivered(i)?'Předáno ✓':i<packs?'Čeká na předání':'Zbývá '+(n-total)+' '+blockLabel(n-total))+'</span>'+(i<packs&&!delivered(i)?btn('handover:'+i,'Předat','secondary'):'')+'</div>').join('')+
  '<p class="minor">Předání potvrďte s rodičem, až budeš mít karty v ruce. Odemčené balíčky ti zůstanou i při opravě zápisu.</p><h3>Jak jsi na tom po dnech</h3>'+pace+
  racePlan.map(({d,jobs},i)=>'<button class="raceDay" data-action="raceDay:'+d+'"><span>'+dateLabel(d)+(today===d?' · dnes':'')+'</span>'+bar(100*counts[i]/jobs.length)+'<b>'+counts[i]+'/'+jobs.length+' ›</b></button>').join('')+row(btn('close','Zavřít','secondary')))
@@ -2644,7 +2699,7 @@ function prizeAction(a,j){
 }
 // One agenda block can be completed in the app or away from the screen.
 function blockTasks(d,i){
- if(d<1||d>8)return null
+ if(!raceDays.includes(d)||d===4)return null
  if(i===3){
   const id=days[d][2],questions=radio[id].quiz
   return {n:questions.length,count:questions.filter((_,k)=>readWork('quiz.'+id+'.'+k)>0).length}
@@ -2670,18 +2725,91 @@ function pairLabel(){return connection?'Moje zařízení ›':onlineMode?'Propoj
 function deviceBar(){
  return '<div class="deviceBar"><span id="cloudState" role="status">'+esc(syncInfo)+'</span><button id="pairLabel" data-action="pair" class="plain">'+pairLabel()+'</button></div>'
 }
+// Plan dates are indexed from 27 December. The Monday grid starts on the 28th.
+const weekdays=['Po','Út','St','Čt','Pá','So','Ne']
+const plannedDays=days.map((_,d)=>d).slice(1)
+const schoolDays=[raceDays,plannedDays.filter(d=>d>10)]
+const specialDay=d=>({4:'Silvestr',9:'Volno',10:'Přijímačky',17:'Přijímačky'})[d]
+const planMinutes=n=>n<60?n+' min':Math.floor(n/60)+' h'+(n%60?' '+n%60+' min':'')
+function dayStatus(d){
+ const jobs=agenda(d)
+ const left=jobs.filter((_,i)=>!checked(d,i))
+ const minutes=list=>list.reduce((sum,x)=>sum+x[1],0)
+ return {d,jobs,total:jobs.length,done:jobs.length-left.length,minutes:minutes(jobs),remaining:minutes(left)}
+}
+function periodStatus(group){
+ const stats=group.map(dayStatus)
+ const sum=key=>stats.reduce((n,x)=>n+x[key],0)
+ const done=sum('done'),total=sum('total')
+ return {done,total,remaining:sum('remaining'),pct:total?Math.floor(100*done/total):0}
+}
+function schoolProgress(){
+ return '<div class="schoolProgress">'+schoolDays.map((group,i)=>{
+  const {done,total,pct}=periodStatus(group)
+  return '<div><b>'+(i?'MKP · 13. 1.':'Pražská · 6. 1.')+'</b><span>'+done+'/'+total+' · '+pct+' %</span>'+bar(pct)+'</div>'
+ }).join('')+'</div>'
+}
+function calendarPanel(){
+ const today=calendarToday()
+ const cells=plannedDays.map(d=>{
+  const {total,done,minutes}=dayStatus(d),full=total&&done===total
+  const tag=specialDay(d),selected=progress.day===d
+  const date=dateLabel(d).replace(' ','')
+  const description=[dateLabel(d),d===today?'dnes':'',tag,days[d][0],total?planMinutes(minutes)+', hotovo '+done+' z '+total:'Bez úkolů'].filter(Boolean).join(' · ')
+  const caption=d===10?'Praha':d===17?'MKP':d===9?'Volno':full?'✓':d===4&&!done?'1 h':done+'/'+total
+  return '<button data-action="pickDay:'+d+'" class="planDate'+(d===4?' shortDay':d===9?' freeDay':d===10||d===17?' examDay':'')+(full?' allDone':'')+'" aria-pressed="'+selected+'"'+(today===d?' aria-current="date"':'')+' aria-label="'+esc(description)+'" title="'+esc(description)+'">'+
+   '<b>'+date+'</b><span>'+caption+'</span>'+(total?'<i><i style="width:'+100*done/total+'%"></i></i>':'')+'</button>'
+ }).join('')
+ return '<section class="planBoard" aria-label="Kalendář přípravy"><div class="boardHead"><h2>Kalendář</h2>'+
+ (today>0?btn('pickDay:'+today,'Dnes · '+dateLabel(today),'plain'):'')+'</div>'+
+ '<div class="planGrid">'+weekdays.map(w=>'<span>'+w+'</span>').join('')+cells+
+ '<button class="openPlan" data-action="allJobs:all">Všechny úkoly <span>›</span></button></div>'+schoolProgress()+'</section>'
+}
+let planFilter='all'
+function allJobs(filter='all',stay=false){
+ planFilter=filter
+ const today=calendarToday()
+ const range=filter==='reserve'?raceDays:filter==='due'?plannedDays.filter(d=>d<=today):plannedDays
+ const list=range.map(d=>{
+  const {jobs,minutes,remaining,done,total}=dayStatus(d)
+  if(filter!=='all'&&done===total)return ''
+  const special=specialDay(d)
+  const timing=total?(filter==='all'?planMinutes(minutes):'Zbývá '+planMinutes(remaining))+' · '+done+'/'+total:'Bez úkolů'
+  return '<section class="planDay"><div><b>'+weekdays[(d-1)%7]+' '+dateLabel(d)+(today===d?' · dnes':'')+'</b><strong>'+esc((special?special+' · ':'')+days[d][0])+'</strong><span>'+timing+'</span></div>'+
+   jobs.map(([name,time],i)=>{
+    const done=checked(d,i)
+    if(filter!=='all'&&done)return ''
+    return '<button class="planTask'+(done?' taskDone':'')+'" data-action="openJob:'+d+':'+i+'"><span>'+(done?'✓':'○')+'</span><span>'+esc(name)+'</span><small>'+time+' min ›</small></button>'
+   }).join('')+'</section>'
+ }).join('')
+ const group=periodStatus(range)
+ show('<section class="panel report planAll">'+label('28. 12. – '+dateLabel(range.at(-1)||1))+
+  '<h1>'+(filter==='reserve'?'Dobrovolné dohánění':'Co je v plánu')+'</h1>'+
+  '<p>'+group.done+' z '+group.total+' bloků hotovo · zbývá přibližně '+planMinutes(group.remaining)+'</p>'+
+  (filter==='reserve'?'<p>Dnes máš volno. Pokud chceš, vyber si jeden dřívější blok.</p>':
+    row(btn('allJobs:all','Všechny úkoly','choice'+(filter==='all'?' chosen':'')),btn('allJobs:left','Jen nesplněné','choice'+(filter==='left'?' chosen':'')),today>0?btn('allJobs:due','Zbývá do dneška','choice'+(filter==='due'?' chosen':'')):''))+
+  (list||(filter==='due'?'<p>Do dneška máš splněno!</p>':'<p>Všechno máš hotové!</p>'))+row(btn('course','Zpět na kalendář','secondary'),btn('day:0','Úvodní večer · 27. 12.','plain'))+'</section>','allJobs',stay)
+}
+function selectPlanDay(d){
+ progress.day=d;progress.chosen=Date.now();lesson=createLesson(d);keepCourse()
+}
 function dayHead(){
- const d=progress.day,[title,sub]=days[d],jobs=agenda(d),next=jobs.findIndex((_,i)=>!checked(d,i)),count=jobs.filter((_,i)=>checked(d,i)).length
- const dates=days.map((_,i)=>btn('day:'+i,dateLabel(i),'choice'+(d===i?' chosen':'')+([10,17].includes(i)?' deadline':''))).join('')
- return '<div class="calendar">'+btn('day:'+Math.max(0,d-1),'‹','choice',!d)+'<b>'+dateLabel(d)+' · '+(d<=10?'Pražská 6. 1.':'MKP 13. 1.')+'</b>'+btn('day:'+Math.min(17,d+1),'›','choice',d===17)+'<details><summary>Všechny dny</summary><div class="dates">'+dates+'</div></details></div>'+
- '<section class="album"><div><div class="eyebrow">'+dateLabel(d)+' &nbsp; / &nbsp; '+jobs.reduce((a,x)=>a+x[1],0)+' min</div><h1>'+title+'</h1><p>'+sub+'</p>'+
- row(next<0?btn('summary','Jak mi to šlo?'):btn('job:'+next,icon+(count?'Pokračovat':'Začít')+' · '+jobs[next][1]+' min'),'<span class="small">'+count+' / '+jobs.length+' bloků</span>')+'</div><div class="artwork">'+vinyl()+'</div></section>'+
+ const d=progress.day,[title,sub]=days[d],{jobs,minutes,remaining,done,total}=dayStatus(d)
+ const next=jobs.findIndex((_,i)=>!checked(d,i))
+ const tag=specialDay(d)
+ const time=total?' · '+planMinutes(minutes)+(done>0&&remaining?' · zbývá '+planMinutes(remaining):''):' · bez úkolů'
+ const eyebrow=(d===calendarToday()?'Dnes · ':'')+dateLabel(d)+(tag?' · '+tag:'')+time
+ const options=total?row(next<0?btn('summary','Jak mi to šlo?'):btn('job:'+next,icon+(done?'Pokračovat':'Začít')+' · '+jobs[next][1]+' min'),'<span class="small">'+done+' / '+total+' bloků</span>'):
+  d===9&&race().total<raceTotal?row(btn('allJobs:reserve','Dobrovolně dohnat resty','secondary')):''
+ const head='<section id="planFocus" tabindex="-1" class="album"><div><div class="eyebrow">'+eyebrow+'</div><h1>'+esc(title)+'</h1><p>'+esc(sub)+'</p>'+options+'</div><div class="artwork">'+vinyl()+'</div></section>'
+ if(!total)return head
+ return head+
  '<div class="studio strip">'+row(btn('library','Podcasty','secondary'),btn('study','Kartotéka','secondary'),btn('review','Moje chyby','secondary'),btn('rep','Repertoár · '+stageTotal()+'/'+program.length,'secondary'),btn('kit','Obě školy','secondary'))+'</div>'+
  '<div class="agenda">'+jobs.map(([name,time],i)=>{
  const finished=checked(d,i)
- return (jobs.length>5&&i%3===0?'<h3>'+['Dopoledne','Odpoledne','Podvečer'][i/3]+'</h3>':'')+
+ return (jobs.length>5&&i%3===0?'<h3>'+['Dopoledne','Odpoledne','Podvečer'][i/3]+'</h3>':d===4&&i===0?'<h3>Dopoledne</h3>':'')+
  '<button class="slot '+(finished?'complete':i===next?'current':'')+'" data-action="job:'+i+'"><span>'+(finished?'✓':String(i+1).padStart(2,'0'))+'</span><strong>'+esc(name)+'</strong><small>'+time+' min ›</small></button>'
- }).join('')+'</div><p class="minor">Časy jsou orientační. Po každém bloku si dej pauzu, mezi částmi dne delší volno. Po všech odevzdaných úlohách se příslušný blok do 6. ledna uzavře sám. Ostatní trénink potvrď tlačítkem Mám hotovo.</p>'
+ }).join('')+'</div><p class="minor">Časy jsou orientační. Po každém bloku si dej pauzu. '+(raceDays.includes(d)&&d!==4?'Po odevzdání všech úloh se příslušný blok uzavře sám. Ostatní trénink':'Každý hotový blok')+' potvrď tlačítkem Mám hotovo.</p>'
 }
 function sheet(title,body,place='desk',stay=false){
  show('<div class="center lesson"><section class="panel exam q">'+label(dateLabel(progress.day)+' • Fermata')+'<h2>'+esc(title)+'</h2>'+body+row(btn('course','Zpět na plán','secondary'))+'</section></div>',place,stay)
@@ -2809,8 +2937,16 @@ function quizAir(i,k,choice){
 }
 function planAction(a,j,k){
  switch(a){
- case 'job':return jobOpen(+j)
+ case 'allJobs':return allJobs(j)
+ case 'openJob':
+  if(!agenda(+j)[+k])return
+  selectPlanDay(+j);return jobOpen(+k)
+ case 'pickDay':
+  selectPlanDay(+j);courseHome(true)
+  $('planFocus').focus({preventScroll:true});$('planFocus').scrollIntoView?.({block:'nearest'});return
+ case 'job':if(agenda(progress.day)[+j])return jobOpen(+j);return
  case 'doneJob':{
+  if(!agenda(progress.day)[+j])return
   const value=k==='0'?0:1
   if(value!==Number(checked(progress.day,+j)))putWork('done.'+progress.day+'.'+j,value)
   activeJob=-1;return courseHome()
@@ -2836,7 +2972,9 @@ function planAction(a,j,k){
 function courseHome(stay=false){
  activeJob=-1
  const list=courseOrder(),total=list.reduce((t,v)=>t+v.n,0),count=list.reduce((t,v)=>t+v.count,0),solo=list.reduce((t,v)=>t+v.solo,0)
- show('<div class="course">'+racePanel()+deviceBar()+dayHead()+
+ const header='<div class="course"><div class="planTop">'+calendarPanel()+racePanel()+'</div>'+deviceBar()+dayHead()
+ if(agenda(progress.day).length<5&&progress.day!==0)return show(header+'</div>','course',stay)
+ show(header+
  '<div class="stageTitle"><h2>Cvičebna</h2><small>'+count+'/'+total+' hotovo · '+solo+' bez pomoci</small></div><div class="stageGrid">'+list.map(({i,n,count,solo,next,base})=>{
  const [title,desc,mins]=modules[i]
  return '<article style="--promo:'+['#ff9b7a','#a7dafa','#d5fb63','#c3a9ff','#fab3ce'][i]+'"><div class="poster">'+poster(i)+'<b>'+mins+' min</b></div><div class="inside"><h3>'+title+'</h3><p>'+desc+'</p>'+bar(100*solo/n)+'<div class="phase"><span>'+solo+'/'+n+' bez pomoci</span><span>'+(base===null?'':(i===4?'Pohovor':'Zkouška')+' '+base+' %')+'</span></div>'+row(btn('lesson:'+i,next<0?'Zopakovat':count===n?'Opravit':count?'Pokračovat':'Trénovat'),btn('guide:'+i,'Ukázka','plain'))+'</div></article>'
@@ -3029,9 +3167,11 @@ function finishLesson(r,submitted=true){
  keepCourse();lessonView()
 }
 function summaryView(stay=false){
+ const d=progress.day
+ if(d===4||!agenda(d).length)return show(racePanel()+'<section class="panel report">'+label(dateLabel(d))+'<h1>'+esc(days[d][0])+'</h1><p>'+esc(days[d][1])+'</p>'+(d===4?'<p>Hotovo '+dayStatus(d).done+' / 3 bloků</p>':'')+row(btn('course','Kalendář'),btn('allJobs:all','Všechny úkoly','secondary'))+'</section>','summary',stay)
  const list=courseOrder()
  const left=list.find(m=>m.count<m.n)||list.find(m=>m.next>=0)
- show(racePanel()+'<section class="panel report lesson"><div class="label">Trénink • '+dateLabel(progress.day)+'</div><h1>Co už jde bez pomoci?</h1><details><summary>Kalendář hotových bloků</summary>'+days.map((day,d)=>{const a=agenda(d);return '<p>'+dateLabel(d)+' · '+esc(day[0])+' • '+a.filter((_,i)=>checked(d,i)).length+' / '+a.length+'</p>'}).join('')+'</details><table><thead><tr><th>Lekce</th><th>Vyřešeno</th><th>První pokus</th><th>Bez pomoci</th></tr></thead><tbody>'+
+ show(racePanel()+'<section class="panel report lesson"><div class="label">Trénink • '+dateLabel(progress.day)+'</div><h1>Co už jde bez pomoci?</h1><details><summary>Kalendář hotových bloků</summary>'+days.map((day,d)=>{const a=agenda(d);return '<p>'+dateLabel(d)+' · '+esc(day[0])+' • '+(a.length?a.filter((_,i)=>checked(d,i)).length+' / '+a.length:'Bez úkolů')+'</p>'}).join('')+'</details><table><thead><tr><th>Lekce</th><th>Vyřešeno</th><th>První pokus</th><th>Bez pomoci</th></tr></thead><tbody>'+
  list.map(({i,count,n,first,solo})=>'<tr><td>'+modules[i][0]+'</td><td>'+count+' / '+n+'</td><td>'+(first==null?'—':first+' %')+'</td><td>'+solo+' / '+n+'</td></tr>').join('')+'</tbody></table>'+
  '<p class="minor">První pokus je průměr bodů z první odpovědi včetně nápovědy. Poslední sloupec počítá pouze celé správné odpovědi bez pomoci, i po opakování. Přeskočená úloha se nehodnotí.</p>'+
  row(btn('rep','Repertoár · '+stageTotal()+'/'+program.length+' zvládnuto','secondary'),left?btn('lesson:'+left.i,'Pokračovat • '+modules[left.i][0]):'',btn('course','Zpět na plán','secondary'),btn('exportDay','Stáhnout souhrn','secondary'))+
@@ -3040,7 +3180,7 @@ function summaryView(stay=false){
  }).join('')+'</div></details>').join('')+'</section>','summary',stay)
 }
 function saveDay(){
- const lines=['Fermata • '+dateLabel(progress.day),'Plán do 6. ledna • '+race().pct+' % • '+race().total+'/'+raceTotal+' bloků • balíčky '+race().packs+'/4',...agenda(progress.day).map(([name],i)=>(checked(progress.day,i)?'✓ ':'○ ')+name),...radio.map((e,i)=>e.title+' • správně napoprvé '+quizResult(i)+'/'+e.quiz.length)]
+ const lines=['Fermata • '+dateLabel(progress.day),'Plán do 4. ledna • '+race().pct+' % • '+race().total+'/'+raceTotal+' bloků • balíčky '+race().packs+'/4',...agenda(progress.day).map(([name],i)=>(checked(progress.day,i)?'✓ ':'○ ')+name),...radio.map((e,i)=>e.title+' • správně napoprvé '+quizResult(i)+'/'+e.quiz.length)]
  for(const {i,count,n,solo} of courseOrder()){
   lines.push(modules[i][0]+' • řešeno '+count+'/'+n+' • zvládnuto bez pomoci '+solo+'/'+n)
   lesson[i].forEach((x,j)=>{let r=historyAt(i,j);lines.push(x.q+' — '+(r?'první '+r.first+' %'+(r.firstHelp?' s pomocí':'')+', poslední '+r.last+' %, pokusů '+r.tries+(r.best===100?', zvládnuto':''):'čeká'))})
@@ -3073,7 +3213,7 @@ function courseAction(a,j,k){
  case 'guide':return showGuide(+j)
  case 'example':return playExample(+j)
  case 'course':return courseHome()
- case 'day':progress.day=+j;progress.chosen=Date.now();lesson=createLesson(+j);keepCourse();return courseHome()
+ case 'day':selectPlanDay(+j);return courseHome()
  case 'lesson':return lessonStart(+j,k===undefined?undefined:+k)
  case 'summary':return summaryView()
  case 'exportDay':return saveDay()
@@ -3168,7 +3308,7 @@ function mergeState(data){
  idx.forEach(i=>{if(inRange(data.scores[i])&&!done(i)&&!(page==='task'&&i===current))s.scores[i]={score:data.scores[i],detail:'Přeneseno z jiného zařízení.',plays:0}})
  if(before===JSON.stringify(snapshot()))return
  // A split session can finish its last tasks on two different devices.
- for(let d=1;d<=8;d++){
+ for(const d of raceDays){
   for(const i of [3,4,5,6,7]){
    if(progress.work?.['done.'+d+'.'+i])continue
    const t=blockTasks(d,i)
@@ -3179,6 +3319,7 @@ function mergeState(data){
  try{localStorage.setItem(courseKey,JSON.stringify(progress));localStorage.setItem(key,JSON.stringify(s))}catch{courseLocal=false;local=false}
  if(page==='course'&&!modal.open)courseHome(true)
  if(page==='summary'&&!modal.open)summaryView(true)
+ if(page==='allJobs')allJobs(planFilter,true)
  if(page==='job'&&activeJob>=0&&!modal.open)jobOpen(activeJob,true)
  if(page==='rep')inventory(true)
  if(page==='stage'){
