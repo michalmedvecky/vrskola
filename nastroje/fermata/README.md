@@ -1,8 +1,22 @@
 # Fermata
 
-Aplikaci na `/fermata/` obsluhuje stejný nginx jako `/muzikal/`. Statický web v `web/fermata/` nepotřebuje build. Tři ConfigMapy tvoří jediný svazek. Při aktualizaci souborů zvyš verzi cache v `sw.js` a uprav test offline režimu. Při změnách podcastů zkontroluj katalog, délky a kvízy. Obrazové scény a přibalené písmo s licencí obnoví `node nastroje/fermata/scenes.mjs` ze zdrojů v `web/muzikal/`.
+Aplikaci na `/fermata/` obsluhuje stejný nginx jako `/muzikal/`. Statický web v `web/fermata/` nepotřebuje build. ConfigMapy se stránkami, zvuky a ilustracemi tvoří jediný svazek. Každý obrazový arch má vlastní ConfigMap kvůli limitu velikosti. Při aktualizaci souborů zvyš verzi cache v `sw.js` a uprav test offline režimu. Při změnách podcastů zkontroluj katalog, délky a kvízy. Obrazové scény a přibalené písmo s licencí obnoví `node nastroje/fermata/scenes.mjs` ze zdrojů v `web/muzikal/`.
 
 Aplikace má plán od 27. prosince 2026 do 13. ledna 2027, dny jsou přístupné i mimo tento rozsah. Odpovědi se ukládají do prohlížeče. Při přechodu z místního HTML použij **Zařízení → Stáhnout zálohu** a na webu **Zařízení → Načíst zálohu**. Přenáší se také stav jednotlivých položek repertoáru. Podrobnosti odpovědí zůstávají na zařízení. Synchronizace je volitelná a používá vlastní šifrovaný záznam v API `/api/muzikal/`. Soukromý párovací odkaz nezveřejňuj.
+
+## Legendy jeviště
+
+Série 01 obsahuje 18 karet. V souboji se každá získá dvěma správnými tahy ke stejné kartě. Chybné tahy se opravují na konci. Při vyčerpání HP stačí pauza. Vyhranou kartu lze vybavit jako parťáka. Dvě další odpovědi bez nabídky možností přidají postupně 20 a 40 HP oproti základu. První čtyři karty lze získat i za 10, 40, 65 a 90 % plánu. Žádná herní akce nepřidává procenta ani balíčky. Delší bloky mají pomocné zaškrtávací kroky. Volné dny zůstávají volné.
+
+Pořadí v `web/fermata/legends.js` odpovídá číslům v PDF, řádkům obrázkových archů a klíčům v záloze. Po vydání čísla neměň. První tři soubory atlas obsahují autorské ilustrace legend, čtvrtý soupeře. V každém jsou dvě ilustrace vedle sebe ve třech řadách. U tahů je první odpověď správná. Další uznávané zápisy jsou oddělené lomítkem. Pokrok karty se slučuje nejvyšším dosaženým stupněm, předání fyzické karty a vítězství logickým sjednocením. Styl trenéra a zvukové efekty se volí v Kariéře na daném zařízení. Čtení rad využívá dostupné místní české hlasy. Stávající Spark zpracovává jen výslovně vybraný přednes.
+
+### Proti tátovi
+
+Tomáš založí hru, druhý hráč opíše šest číslic a Tomáš spustí kolo. Každá z deseti otázek má společné okno 20 sekund. Oba musí potvrdit pokračování. Hráč po obnovení stránky otevře Proti tátovi a zvolí návrat do hry ve stejné kartě prohlížeče. Přístup ke hře není přístupem k tréninku.
+
+Nasazuj web i API. Uzel `POST /api/fermata/duel` používá stejnou sadu otázek jako web. Místnosti žijí v paměti stávající jediné repliky API po 30 minut od založení. Restart je ukončí. Při škálování na více replik musí být stav místností sdílený. Kód hry i přístupové náhodné klíče se přenášejí v těle požadavku. Kvíz neodesílá jméno, zálohu, nahrávky ani tajemství pro párování.
+
+Po nasazení zkontroluj na mobilu obrázky a zvuk souboje, zisk karty, její vývoj a předání na druhém spárovaném zařízení. Ve dvou oknech vyzkoušej rodinný kvíz, vypršení limitu a návrat po obnovení stránky. Ověř, že web i API nasadily stejnou verzi a service worker používá v12.
 
 ## Zákulisí
 
