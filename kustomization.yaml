@@ -819,6 +819,12 @@ configMapGenerator:
       - web/fermata/sw.js
       - kviz/web/qrcode.js
       - web/fermata/clips/galen.mp3
+  - name: vrskola-fermata-zakulisi
+    files:
+      - web/fermata/zakulisi.html
+      - web/fermata/zakulisi.css
+      - web/fermata/zakulisi.js
+      - web/fermata/karty.js
   - name: vrskola-fermata-clips
     files:
       - web/fermata/clips/1.mp3

@@ -703,6 +703,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE. */
 .jobFinish{background:#ddf7e9;color:#134533;font-size:16px;text-align:left;border-radius:16px;padding:13px 15px;margin-top:18px}
 .jobPlan+.row{justify-content:flex-start}
 .actionHelp{text-align:left;padding:11px 15px;border-radius:14px;background:#f1edfc;color:#413463;font-size:15px;line-height:1.45;margin:12px 0}
+.wallLinks{display:flex;align-items:center;gap:14px;background:#282335;border:1px solid #49425f;border-radius:20px;margin:0 0 15px;padding:10px 14px;line-height:1.15}
+.wallLinks a{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:950;text-decoration:none;color:white;min-height:44px}
+.wallLinks a:first-child{flex:1}
+.wallLinks svg{flex-shrink:0;width:43px;height:43px}
+.wallLinks small{display:block;color:#cdc5e3;font-size:13px;font-weight:750;margin-top:3px}
+.wallLinks a:last-child{padding:10px 20px;color:#191723;background:var(--green);border-radius:24px}
+.wallLinks a:hover{filter:brightness(1.13)}
+@media(max-width:580px){.wallLinks{padding:7px 10px;gap:5px;border-radius:15px;margin-bottom:9px}.wallLinks svg{width:33px;height:33px}.wallLinks a{font-size:15px;gap:7px}.wallLinks small{font-size:12px}.wallLinks a:last-child{padding:10px 13px}.wallLinks .wide{display:none}}
 </style>
 </head>
 <body>
@@ -3102,10 +3110,13 @@ function planAction(a,j,k){
  case 'cacheAir':return cacheAir(+j)
  }
 }
+function wallLinks(){
+ return '<div class="wallLinks"><a href="./zakulisi.html"><svg viewBox="0 0 46 46" aria-hidden="true"><rect x="3" y="5" width="31" height="36" rx="8" fill="#fd9481" transform="rotate(-9 18 23)"/><rect x="10" y="4" width="32" height="36" rx="8" fill="#c6abff" stroke="#282335" stroke-width="2" transform="rotate(8 26 22)"/><path d="M27 8Q28 21 40 22Q27 23 25 36Q24 23 13 21Q26 20 27 8" fill="#221d2e"/></svg><span>Zákulisí ↗<small><span class="wide">Muzikály, poezie a divadlo · </span>Zeď bez hodnocení</small></span></a><a href="./zakulisi.html#kviz">ϟ Kvíz<span class="wide">na 10 otázek</span></a></div>'
+}
 function courseHome(stay=false){
  activeJob=-1
  const list=courseOrder(),total=list.reduce((t,v)=>t+v.n,0),count=list.reduce((t,v)=>t+v.count,0),solo=list.reduce((t,v)=>t+v.solo,0)
- const header='<div class="course"><div class="planTop">'+calendarPanel()+racePanel()+'</div>'+deviceBar()+dayHead()
+ const header='<div class="course">'+wallLinks()+'<div class="planTop">'+calendarPanel()+racePanel()+'</div>'+deviceBar()+dayHead()
  if(agenda(progress.day).length<5&&progress.day!==0)return show(header+'</div>','course',stay)
  show(header+
  '<p class="minor">Chceš si něco zopakovat? Tady můžeš otevřít úlohy přímo. Hotové úlohy z plánu nemusíš dělat podruhé.</p><div class="stageTitle"><h2>Cvičebna</h2><small>'+count+'/'+total+' odevzdáno · '+solo+' bez pomoci</small></div><div class="stageGrid">'+list.map(({i,n,count,solo,next,base})=>{

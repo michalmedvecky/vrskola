@@ -5,7 +5,7 @@ const events={}
 const self={location:'https://test.invalid/fermata/sw.js',addEventListener:(type,f)=>events[type]=f}
 const media=fs.readFileSync(path.join(__dirname,'../../../web/fermata/clips/galen.mp3'))
 const caches={open:async key=>({match:async req=>{
- assert.equal(key,req.url.includes('/muzikal/')?'fermata-radio':'fermata-s1-v10')
+ assert.equal(key,req.url.includes('/muzikal/')?'fermata-radio':'fermata-s1-v11')
  return new Response(media,{headers:{'Content-Type':'audio/mpeg'}})
 }})}
 new Function('self','caches','fetch',fs.readFileSync(path.join(__dirname,'../../../web/fermata/sw.js'),'utf8'))(self,caches,()=>assert.fail('network requested'))
@@ -15,6 +15,10 @@ function request(file,range){
  return result
 }
 async function run(){
+ for(const file of ['zakulisi.html','zakulisi.css','zakulisi.js','karty.js']){
+  const cached=await request(file)
+  assert.equal(cached.status,200,file)
+ }
  for(const file of ['clips/galen.mp3','clips/1.mp3','/muzikal/podcast/test-01.mp3']){
   const r=await request(file,'bytes=0-1')
   assert.equal(r.status,206);assert.equal(r.headers.get('Content-Range'),'bytes 0-1/'+media.length)
