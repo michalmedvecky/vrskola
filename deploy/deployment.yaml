@@ -445,6 +445,28 @@ spec:
                     - {key: zakulisi.js, path: zakulisi.js}
                     - {key: karty.js, path: karty.js}
               - configMap:
+                  name: vrskola-fermata-arena-0
+                  items:
+                    - {key: arena.css, path: arena.css}
+                    - {key: legends.js, path: legends.js}
+                    - {key: arena.js, path: arena.js}
+              - configMap:
+                  name: vrskola-fermata-arena-1
+                  items:
+                    - {key: atlas1.webp, path: atlas1.webp}
+              - configMap:
+                  name: vrskola-fermata-arena-2
+                  items:
+                    - {key: atlas2.webp, path: atlas2.webp}
+              - configMap:
+                  name: vrskola-fermata-arena-3
+                  items:
+                    - {key: atlas3.webp, path: atlas3.webp}
+              - configMap:
+                  name: vrskola-fermata-arena-4
+                  items:
+                    - {key: atlas4.webp, path: atlas4.webp}
+              - configMap:
                   name: vrskola-fermata-clips
                   items:
                     - {key: 1.mp3, path: clips/1.mp3}

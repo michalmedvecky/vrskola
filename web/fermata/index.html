@@ -712,6 +712,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE. */
 .wallLinks a:hover{filter:brightness(1.13)}
 @media(max-width:580px){.wallLinks{padding:7px 10px;gap:5px;border-radius:15px;margin-bottom:9px}.wallLinks svg{width:33px;height:33px}.wallLinks a{font-size:15px;gap:7px}.wallLinks small{font-size:12px}.wallLinks a:last-child{padding:10px 13px}.wallLinks .wide{display:none}}
 </style>
+<link rel="stylesheet" href="./arena.css">
 </head>
 <body>
 <header><button class="logo plain" data-action="course" aria-label="Fermata, trénink"><svg width="41" height="35" viewBox="0 0 42 36" aria-hidden="true"><path d="M4 23a17 17 0 0 1 34 0" fill="none" stroke="#6747db" stroke-width="6.5" stroke-linecap="round"/><circle cx="21" cy="22" r="6.6" fill="#6747db"/></svg>Fermata</button><nav id="nav"></nav></header>
@@ -719,6 +720,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE. */
 <dialog id="modal"></dialog>
 <div id="prizeAlert" role="status" hidden></div>
 <script src="./qrcode.js"></script>
+<script src="./legends.js"></script>
+<script src="./arena.js"></script>
 <template id="hero"><svg viewBox="0 0 550 426" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="#231d39" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
 <defs>
 <pattern id="grid" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#2b2140" stroke="none"/></pattern>
@@ -1195,6 +1198,7 @@ const idx=Q.map((q,i)=>i),ids=p=>idx.filter(i=>Q[i].p===p),done=i=>s.scores[i]?.
 const icon='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 4Q5 2 7 3L21 11Q22 12 21 13L7 21Q5 22 5 20Z"/></svg>'
 const mic='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="8" y="2" width="8" height="13" rx="4"/><path d="M5 11a7 7 0 1 0 14 0m-7 7v4m-4 0h8"/></svg>'
 function show(html,name,stay=false){
+ if(page==='arena'&&name!=='arena'&&typeof Arena!=='undefined'){Arena.stopRoom();stopCoachSpeech()}
  staffObserver?.disconnect();staffObserver=null
  if(page==='stage')clearTakes()
  if(page==='radio')leaveAir()
@@ -1203,7 +1207,7 @@ function show(html,name,stay=false){
  if(page==='podcast'&&name!=='podcast')leaveAudio()
  halt();page=name
  $('nav').innerHTML=btn('help','Nápověda','plain')+(name==='home'?btn('results','Výsledky','secondary'):btn('home','Přehled','secondary'))
- if(['guide','lesson','summary','course','allJobs','podcast','desk','radio','radioQuiz','job','paper','rep','stage'].includes(name)){
+ if(['arena','guide','lesson','summary','course','allJobs','podcast','desk','radio','radioQuiz','job','paper','rep','stage'].includes(name)){
   $('nav').innerHTML=btn('home','Zkouška','plain')+(name==='course'?btn('summary','Pokrok','secondary'):btn('course','Trénink','secondary'))
   if(!courseLocal)html=box('Trénink se v tomto prohlížeči neukládá. Stáhni si souhrn, než zavřeš stránku.','warn')+html
  }else if(name==='home'||name==='results')$('nav').innerHTML=btn('course','Trénink','plain')+btn(name==='home'?'results':'home',name==='home'?'Výsledky':'Přehled','secondary')
@@ -1615,6 +1619,7 @@ function stopCoachSpeech(){
 }
 function speakCoach(i){
  const voice=localCoachVoice(),a=stageTakes[i]?.coaching
+ if(a&&typeof Arena!=='undefined')return Arena.read(Arena.coached(a).join(' '))
  if(!voice||!a)return
  stopCoachSpeech()
  const speech=coachSpeech=new SpeechSynthesisUtterance('Co se daří. '+a.good+'. Přibližně v čase '+a.at+' sekund '+a.focus+'. '+a.exercise)
@@ -1637,9 +1642,9 @@ function coachPCM(t){
 }
 function coachPanel(i,t){
  const a=t.coaching,name=i?'B':'A'
+ const lines=a&&typeof Arena!=='undefined'?Arena.coached(a):null
  if(a)return '<section class="coachResult" role="status"><b>AI kouč · verze '+name+'</b>'+
-  '<p>Co se daří · '+esc(a.good)+'.</p><p>Přibližně v čase '+clockText(a.at)+' '+esc(a.focus)+'.</p>'+
-  '<b>Další pokus</b><p>'+esc(a.exercise)+'</p>'+row(btn('stageMoment:'+i,icon+' Přehrát místo','choice'),localCoachVoice()?btn('coachRead:'+i,'Přečíst radu','choice'):'',btn('coachNote:'+i,'Do poznámky','plain'))+
+  (lines?lines.map(x=>'<p>'+esc(x)+'</p>').join(''):'<p>Co se daří · '+esc(a.good)+'.</p><p>Přibližně v čase '+clockText(a.at)+' '+esc(a.focus)+'.</p><b>Další pokus</b><p>'+esc(a.exercise)+'</p>')+row(btn('stageMoment:'+i,icon+' Přehrát místo','choice'),localCoachVoice()?btn('coachRead:'+i,'Přečíst radu','choice'):'',btn('coachNote:'+i,'Do poznámky','plain'))+
   '<small>AI se může splést. Poslechni si úsek a zvaž, jestli rada sedí.</small></section>'
  if(t.raw.length<2*t.sr)return '<p class="minor">Pro AI kouče nahraj aspoň dvě sekundy.</p>'
  return row(btn('coachAsk:'+i,'AI kouč · rozebrat '+name,'choice'))+'<small>Nejdřív si vybereš, zda ukázku odešleš.</small>'
@@ -1805,6 +1810,7 @@ document.addEventListener('input',fieldInput)
 document.addEventListener('click',e=>{
  const b=e.target.closest('button[data-action]');if(!b||b.disabled)return
  let [a,j,k]=b.dataset.action.split(':'),x=Q[current]
+ if(a==='arena'&&typeof Arena!=='undefined')return Arena.dispatch(j,k)
  if(a==='cancel'){if(page==='stage'&&stageStop)return stageStop();halt();return refresh()}
  if(['prizes','raceDay','handover','received'].includes(a))return prizeAction(a,j)
  if(['pair','pairCopy','checkLink','connect','join','detach','now','importBackup','backup'].includes(a))return deviceAction(a,j)
@@ -2796,6 +2802,7 @@ function racePanel(){
  '<div class="raceBottom"><span>'+next+'</span>'+btn('prizes','Podrobnosti ›','plain')+'</div></section>'
 }
 function recordPrizes(announce=false){
+ if(typeof Arena!=='undefined')Arena.milestones()
  const {packs}=race(),previous=progress.packs||0
  progress.packs=packs
  if(announce&&packs>previous){
@@ -2936,7 +2943,7 @@ function dayHead(){
   d===9&&race().total<raceTotal?row(btn('allJobs:reserve','Dobrovolně dohnat resty','secondary')):''
  const head='<section id="planFocus" tabindex="-1" class="album"><div><div class="eyebrow">'+eyebrow+'</div><h1>'+esc(title)+'</h1><p>'+esc(sub)+'</p>'+options+'</div><div class="artwork">'+vinyl()+'</div></section>'
  if(!total)return head
- return head+
+ return head+(typeof Arena==='undefined'?'':Arena.missions())+
  '<div class="studio strip">'+row(btn('library','Podcasty','secondary'),btn('study','Kartotéka','secondary'),btn('review','Moje chyby','secondary'),btn('rep','Repertoár · '+stageTotal()+'/'+poemIds.length,'secondary'),btn('kit','Obě školy','secondary'))+'</div>'+
  '<div class="agenda">'+jobs.map(([name,time],i)=>{
  const finished=checked(d,i)
@@ -2953,7 +2960,7 @@ function jobOpen(i,stay=false){
  const [title,time,script,a,b,kind]=agenda(progress.day)[i]
  const reminder=kind==='reminder'
  const plan=reminder?'<h3>'+esc(script[0])+'</h3>':'<ol class="jobPlan">'+script.map(step=>'<li>'+esc(step)+'</li>').join('')+'</ol>'
- sheet(title,'<p>'+(reminder?'Připomínka · ':'Asi ')+time+' min</p>'+plan+(reminder?'':row(activityBtn(a),activityBtn(b)))+creditHint(i)+row(btn('doneJob:'+i+':'+Number(!checked(progress.day,i)),checked(progress.day,i)?'Vrátit mezi rozpracované':reminder?'Odškrtnout připomínku ✓':'Mám hotovo ✓','secondary')),'job',stay)
+ sheet(title,'<p>'+(reminder?'Připomínka · ':'Asi ')+time+' min</p>'+plan+(typeof Arena!=='undefined'&&!reminder&&a!=='paper'&&!a?.startsWith('air:')?Arena.steps(i,time,script):'')+(reminder?'':row(activityBtn(a),activityBtn(b)))+creditHint(i)+row(btn('doneJob:'+i+':'+Number(!checked(progress.day,i)),checked(progress.day,i)?'Vrátit mezi rozpracované':reminder?'Odškrtnout připomínku ✓':'Mám hotovo ✓','secondary')),'job',stay)
 }
 function studyBook(){
  const groups=[['České divadlo',authors.filter((_,i)=>i%2===0)],['Světové divadlo',authors.filter((_,i)=>i%2)],['Skladatelé',composers],['Hudební řeč',dictionary],['Paralelní tóniny',keysMajor.map((n,i)=>[n+' dur',keysMinor[i]+' moll',signText(i)])]]
@@ -3116,7 +3123,7 @@ function wallLinks(){
 function courseHome(stay=false){
  activeJob=-1
  const list=courseOrder(),total=list.reduce((t,v)=>t+v.n,0),count=list.reduce((t,v)=>t+v.count,0),solo=list.reduce((t,v)=>t+v.solo,0)
- const header='<div class="course">'+wallLinks()+'<div class="planTop">'+calendarPanel()+racePanel()+'</div>'+deviceBar()+dayHead()
+ const header='<div class="course">'+(typeof Arena==='undefined'?'':Arena.banner())+wallLinks()+'<div class="planTop">'+calendarPanel()+racePanel()+'</div>'+deviceBar()+dayHead()
  if(agenda(progress.day).length<5&&progress.day!==0)return show(header+'</div>','course',stay)
  show(header+
  '<p class="minor">Chceš si něco zopakovat? Tady můžeš otevřít úlohy přímo. Hotové úlohy z plánu nemusíš dělat podruhé.</p><div class="stageTitle"><h2>Cvičebna</h2><small>'+count+'/'+total+' odevzdáno · '+solo+' bez pomoci</small></div><div class="stageGrid">'+list.map(({i,n,count,solo,next,base})=>{
@@ -3409,7 +3416,7 @@ async function cryptState(secret,input,reading=false){
  return {verze:1,fermata:1,iv:byteText(iv),data:byteText(new Uint8Array(result))}
 }
 function snapshot(){
- return {format:'fermata-1',rehearsals:progress.rehearsals||{},packs:race().packs,handed:progress.handed||0,day:progress.day,chosen:progress.chosen||0,log:progress.log,pod:progress.pod||{},work:progress.work||{},
+ return {format:'fermata-1',legends:progress.legends||{},victories:progress.victories||0,legendRank:progress.legendRank||0,rehearsals:progress.rehearsals||{},packs:race().packs,handed:progress.handed||0,day:progress.day,chosen:progress.chosen||0,log:progress.log,pod:progress.pod||{},work:progress.work||{},
   scores:idx.map(i=>done(i)?s.scores[i].score:null)}
 }
 // Compare content independently of the order in which the devices completed tasks.
@@ -3433,11 +3440,18 @@ function mergeState(data){
   progress.pod[i]={at:latest.at,stamp:Number(latest.stamp)||0,passed:!!(old?.passed||p.passed),heard:!!(old?.heard||p.heard)}
  }
  for(const [k,v] of Object.entries(data.work||{})){
-  if(/^tone\.[1-5]$/.test(k)){
+  if(/^mission\.\d{1,2}\.\d\.\d$/.test(k)){
+   if(!v||!inRange(v.val,1)||!Number.isSafeInteger(v.stamp))continue
+  }else if(/^tone\.[1-5]$/.test(k)){
    if(!v||!inRange(v.val,79)||(v.val!==0&&v.val<43)||!Number.isSafeInteger(v.stamp))continue
   }else if(!/^(?:done|quiz|pos|rep)\.\d{1,2}(?:\.\d{1,2})?$/.test(k)||!v||!inRange(v.val,7200)||!Number.isSafeInteger(v.stamp))continue
   const w=progress.work??={},old=w[k]
   if(!old||(k.startsWith('quiz.')?v.stamp<old.stamp:v.stamp>old.stamp)||(v.stamp===old.stamp&&v.val>old.val))w[k]={val:v.val,stamp:v.stamp}
+ }
+ if(typeof Arena!=='undefined'){
+  Arena.merge(data.legends)
+  if(inRange(data.victories,63))progress.victories=(progress.victories||0)|data.victories
+  if(inRange(data.legendRank,8))progress.legendRank=Math.max(progress.legendRank||0,data.legendRank)
  }
  mergeRehearsals(data.rehearsals)
  if(inRange(data.packs,4))progress.packs=Math.max(progress.packs||0,data.packs)
@@ -3604,6 +3618,10 @@ function connectApp(){
  syncNow()
 }
 
+document.addEventListener('keydown',e=>{
+ if(page!=='arena'||e.key!=='Enter'||e.repeat)return
+ if(['lg-answer','lg-pin'].includes(e.target.id))e.target.nextElementSibling?.click()
+})
 window.addEventListener('pagehide',airSave)
 document.addEventListener('visibilitychange',()=>{
  if(document.hidden){airSave();return}

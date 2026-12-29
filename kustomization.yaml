@@ -825,6 +825,23 @@ configMapGenerator:
       - web/fermata/zakulisi.css
       - web/fermata/zakulisi.js
       - web/fermata/karty.js
+  - name: vrskola-fermata-arena-0
+    files:
+      - web/fermata/arena.css
+      - web/fermata/legends.js
+      - web/fermata/arena.js
+  - name: vrskola-fermata-arena-1
+    files:
+      - web/fermata/atlas1.webp
+  - name: vrskola-fermata-arena-2
+    files:
+      - web/fermata/atlas2.webp
+  - name: vrskola-fermata-arena-3
+    files:
+      - web/fermata/atlas3.webp
+  - name: vrskola-fermata-arena-4
+    files:
+      - web/fermata/atlas4.webp
   - name: vrskola-fermata-clips
     files:
       - web/fermata/clips/1.mp3
@@ -1589,6 +1606,8 @@ configMapGenerator:
     files:
       - server/server.mjs
       - server/fermata-coach.mjs
+      - server/fermata-duel.mjs
+      - web/fermata/legends.js
       - server/fermata-dsp.mjs  # měření nahrávky pro hereckého kouče (pauzy, výška, dynamika, artikulace)
       - server/dostihy.mjs     # Dukáty a dostihy spolu: profily, klub, zprávy, dárky, společný dostih
       - server/muzikal.mjs     # Příprava na talentovky: jeden postup na telefonu, PC i v Questu (kód)
