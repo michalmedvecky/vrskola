@@ -864,10 +864,10 @@ const GENERALKA = {
 };
 // Zkušební test (Tomáš si řekl 30. 12.): nauka, rytmus/sluch/diktát, dějiny a svět muzikálu, po oddílech, bez zpětné vazby během.
 const ZKUSEBNI = [
-  { id: 'nauka', nazev: '🎼 Nauka', ulohy: [['ton', 'pojmy'], ['ton', 'oktava'], ['ton', 'enharm'], ['nazvoslovi', 'tempo'], ['nazvoslovi', 'poradi'], ['nazvoslovi', 'dynamika'], ['nazvoslovi', 'zpusob'], ['nazvoslovi', 'prednes'], ['hlasy', 'poradi'], ['hlasy', 'rozsah'], ['hlasy', 'soubory']] },
-  { id: 'sluch', nazev: '👂 Rytmus, sluch a diktát', ulohy: [['rytmus', 'poznej'], ['rytmus', 'opakuj'], ['rytmus', 'rytmizace'], ['sluch', 'vyssi'], ['sluch', 'pocet'], ['sluch', 'tonorod'], ['sluch', 'intervaly'], ['diktat', 'smer'], ['rytmus', 'list'], ['diktat', 'kratky']] },
-  { id: 'dejiny', nazev: '🎩 Dějiny a kultura', ulohy: [['skladatele', 'dilo'], ['skladatele', 'autor'], ['skladatele', 'epocha'], ['skladatele', 'fakta'], ['kultura', 'divadlo'], ['kultura', 'nastroje'], ['kultura', 'prehled']] },
-  { id: 'svet', nazev: '🌟 Svět muzikálu', ulohy: [['muzikaly', 'svet'], ['muzikaly', 'cesky'], ['muzikaly', 'pojmy'], ['sceny', 'svet'], ['sceny', 'cr'], ['sceny', 'provoz'], ['herci', 'svet'], ['herci', 'ceny']] },
+  { id: 'nauka', nazev: '🎼 Nauka', ulohy: [['ton', 'pojmy'], ['ton', 'oktava'], ['ton', 'enharm'], ['nazvoslovi', 'tempo'], ['nazvoslovi', 'poradi'], ['nazvoslovi', 'dynamika'], ['nazvoslovi', 'zpusob'], ['nazvoslovi', 'prednes'], ['nazvoslovi', 'tempo'], ['hlasy', 'poradi'], ['hlasy', 'rozsah'], ['hlasy', 'soubory'], ['hlasy', 'soubory']] },
+  { id: 'sluch', nazev: '👂 Rytmus, sluch a diktát', ulohy: [['rytmus', 'poznej'], ['rytmus', 'opakuj'], ['rytmus', 'rytmizace'], ['sluch', 'vyssi'], ['sluch', 'pocet'], ['sluch', 'tonorod'], ['sluch', 'intervaly'], ['sluch', 'intervaly'], ['diktat', 'smer'], ['diktat', 'rytmus'], ['rytmus', 'list'], ['diktat', 'kratky']] },
+  { id: 'dejiny', nazev: '🎩 Dějiny a kultura', ulohy: [['skladatele', 'dilo'], ['skladatele', 'autor'], ['skladatele', 'epocha'], ['skladatele', 'fakta'], ['skladatele', 'dilo'], ['kultura', 'divadlo'], ['kultura', 'nastroje'], ['kultura', 'prehled'], ['kultura', 'prehled']] },
+  { id: 'svet', nazev: '🌟 Svět muzikálu', ulohy: [['muzikaly', 'svet'], ['muzikaly', 'cesky'], ['muzikaly', 'pojmy'], ['sceny', 'svet'], ['sceny', 'cr'], ['sceny', 'provoz'], ['herci', 'svet'], ['herci', 'cesky'], ['herci', 'ceny'], ['muzikaly', 'svet']] },
 ];
 const pocetZkusebni = ZKUSEBNI.reduce((a, x) => a + x.ulohy.length, 0);
 function zkusebniUvod() {
@@ -876,7 +876,7 @@ function zkusebniUvod() {
   h(`<div class="horni"><button class="zpet" data-akce="domu">← Domů</button></div>
   <section class="oznameni">${porotaHTML('Zkušební test. Klid, tohle je jen trénink.', 2)}
     <h1>📝 Zkušební test</h1>
-    <p>${pocetZkusebni} úloh ve čtyřech částech: ${ZKUSEBNI.map((x) => `<b>${esc(x.nazev)}</b> (${x.ulohy.length})`).join(', ')}. Úlohy se pokaždé vylosují nové. Během testu se nedozvíš, jestli je odpověď správně – výsledek po částech a rozbor chyb dostaneš na konci. Zabere asi 25 minut, pusť si zvuk (sluch a diktát).</p>
+    <p>${pocetZkusebni} úloh ve čtyřech částech: ${ZKUSEBNI.map((x) => `<b>${esc(x.nazev)}</b> (${x.ulohy.length})`).join(', ')}. Úlohy se pokaždé vylosují nové. Během testu se nedozvíš, jestli je odpověď správně – výsledek po částech a rozbor chyb dostaneš na konci. Zabere asi 30 minut, pusť si zvuk (sluch a diktát).</p>
     ${posl.length ? `<p class="mala">Předchozí zkušební testy: ${posl.map((g) => `${datum(g.kdy)} <b>${g.skore} %</b>`).join(' · ')}</p>` : ''}
     <div class="dole stred"><button class="tl hlavni" data-akce="start">Začít test ▶</button></div></section>`);
   na('[data-akce]', (e) => (e.currentTarget.dataset.akce === 'start' ? generalka('zkusebni') : domu()));
@@ -901,7 +901,10 @@ function generalka(druh = 'generalka') {
   let i = 0;
   const dalsi = () => {
     if (i >= plan.length) return konec();
-    const [tid, did, cast] = plan[i], t = kurz.tema(tid), u = vytvorUlohu(t, t.dovednosti.find((d) => d.id === did), data);
+    const [tid, did, cast] = plan[i], t = kurz.tema(tid), dov = t.dovednosti.find((d) => d.id === did);
+    // stejná dovednost může být v plánu víckrát – otázka se ale nesmí opakovat
+    let u = vytvorUlohu(t, dov, data);
+    for (let pokus = 0; pokus < 20 && vysl.some((v) => v.u.zadani === u.zadani && (v.u.klic ?? 1) === (u.klic ?? 1)); pokus++) u = vytvorUlohu(t, dov, data);
     const min = Math.floor((Date.now() - t0) / 60000);
     uloha(u, {
       rezim: 'test', dalsiText: 'Další ▶',
