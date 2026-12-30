@@ -236,5 +236,12 @@ ma((await f('GET', '/stav?kod=../../x')).status === 404, 'špatný kód → 404'
 ma((await f('PUT', '/stav', { kod: n.data.kod, verze: 2, stav: { verze: 7 } })).status === 400, 'neplatný stav → 400');
 srv.close(); rmSync(dir, { recursive: true, force: true });
 
+// generálka a zkušební test: každá dvojice [téma, dovednost] v hra.js musí existovat
+const hraJs = readFileSync(new URL('../web/muzikal/hra.js', import.meta.url), 'utf8');
+for (const blok of [/const GENERALKA = \{[\s\S]*?\n\};/, /const ZKUSEBNI = \[[\s\S]*?\n\];/]) {
+  const txt = hraJs.match(blok)?.[0] || ''; ma(txt, 'nenalezen plán testu', blok);
+  for (const [, tid, did] of txt.matchAll(/\['(\w+)', '([\w-]+)'\]/g)) ma(mapa[tid]?.dovednosti.some((d) => d.id === did), 'neznámá úloha v testu', tid, did);
+}
+
 console.log(chyb ? `\n${chyb} chyb` : `✔ vše v pořádku (${uloh} úloh, ${k.temata.length} témat)`);
 process.exit(chyb ? 1 : 0);
