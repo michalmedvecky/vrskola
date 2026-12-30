@@ -192,8 +192,9 @@ export function zkontrolujOdznaky(st, kurz, udalost = {}) {
   if (r >= 21) dej('rada21');
   if (r >= 36) dej('rada36');
   if (Object.values(st.temata).reduce((a, x) => a + x.uloh, 0) >= 100) dej('sto');
-  if (st.generalky.length) dej('generalka');
-  if (st.generalky.some((g) => g.skore >= 80)) dej('generalka80');
+  const gen = st.generalky.filter((g) => g.druh !== 'zkusebni');
+  if (gen.length) dej('generalka');
+  if (gen.some((g) => g.skore >= 80)) dej('generalka80');
   if (kurz.temata.filter((t) => t.oddil === 'test').every((t) => porozumeni(st, t) >= ZVLADNUTO)) dej('test');
   return nove;
 }

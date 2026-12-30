@@ -232,6 +232,7 @@ function domu() {
     ${o.id === 'dejiny' ? zakulisiBanner() : ''}${o.id === 'svet' ? tvBanner() : ''}
     <div class="temata">${kurz.temata.filter((t) => t.oddil === o.id).map(kartaTematu).join('')}</div></section>`).join('')}
   <footer class="paticka">
+    <button class="tl" data-akce="zkusebni">📝 Zkušební test</button>
     <button class="tl" data-akce="generalka">🎬 Generálka</button>
     <button class="tl" data-akce="plakaty">🎭 Plakáty (${Object.keys(st.plakaty).length}/${kurz.temata.length})</button>
     <button class="tl" data-akce="odznaky">🏅 Odznaky (${Object.keys(st.odznaky).length}/${Object.keys(J.ODZNAKY).length})</button>
@@ -245,6 +246,7 @@ function domu() {
     if (a === 'trenink') { const t = kurz.tema(tid); if (!st.temata[tid]?.lekce) lekce(t); else trenink(t); }
     else if (a === 'rozcvicka') rozcvicka();
     else if (a === 'generalka') generalkaUvod();
+    else if (a === 'zkusebni') zkusebniUvod();
     else if (a === 'plakaty') plakaty();
     else if (a === 'odznaky') odznaky();
     else if (a === 'rodice') rodice();
@@ -860,6 +862,25 @@ const GENERALKA = {
   pisemna: [['noty', 'g-urci'], ['noty', 'f-zapis'], ['noty', 'posuvky'], ['stupnice', 'zapis'], ['stupnice', 'predz'], ['intervaly', 'zapis'], ['intervaly', 'sluch'], ['kvintakordy', 'zapis'], ['kvintakordy', 'sluch'], ['septakord', 'zapis'], ['septakord', 'tonina'], ['takt', 'carky'], ['takt', 'urci'], ['diktat', 'kratky']],
   ustni: [['ton', 'pojmy'], ['nazvoslovi', 'tempo'], ['nazvoslovi', 'dynamika'], ['rytmus', 'opakuj'], ['sluch', 'tonorod'], ['sluch', 'intervaly'], ['sluch', 'pocet'], ['hlasy', 'poradi'], ['skladatele', 'dilo'], ['skladatele', 'autor'], ['kultura', 'divadlo'], ['kultura', 'prehled']],
 };
+// Zkušební test (Tomáš si řekl 30. 12.): nauka, rytmus/sluch/diktát, dějiny a svět muzikálu, po oddílech, bez zpětné vazby během.
+const ZKUSEBNI = [
+  { id: 'nauka', nazev: '🎼 Nauka', ulohy: [['ton', 'pojmy'], ['ton', 'oktava'], ['ton', 'enharm'], ['nazvoslovi', 'tempo'], ['nazvoslovi', 'poradi'], ['nazvoslovi', 'dynamika'], ['nazvoslovi', 'zpusob'], ['nazvoslovi', 'prednes'], ['hlasy', 'poradi'], ['hlasy', 'rozsah'], ['hlasy', 'soubory']] },
+  { id: 'sluch', nazev: '👂 Rytmus, sluch a diktát', ulohy: [['rytmus', 'poznej'], ['rytmus', 'opakuj'], ['rytmus', 'rytmizace'], ['sluch', 'vyssi'], ['sluch', 'pocet'], ['sluch', 'tonorod'], ['sluch', 'intervaly'], ['diktat', 'smer'], ['rytmus', 'list'], ['diktat', 'kratky']] },
+  { id: 'dejiny', nazev: '🎩 Dějiny a kultura', ulohy: [['skladatele', 'dilo'], ['skladatele', 'autor'], ['skladatele', 'epocha'], ['skladatele', 'fakta'], ['kultura', 'divadlo'], ['kultura', 'nastroje'], ['kultura', 'prehled']] },
+  { id: 'svet', nazev: '🌟 Svět muzikálu', ulohy: [['muzikaly', 'svet'], ['muzikaly', 'cesky'], ['muzikaly', 'pojmy'], ['sceny', 'svet'], ['sceny', 'cr'], ['sceny', 'provoz'], ['herci', 'svet'], ['herci', 'ceny']] },
+];
+const pocetZkusebni = ZKUSEBNI.reduce((a, x) => a + x.ulohy.length, 0);
+function zkusebniUvod() {
+  aktivniTema = null;
+  const posl = st.generalky.filter((g) => g.druh === 'zkusebni').slice(0, 5);
+  h(`<div class="horni"><button class="zpet" data-akce="domu">← Domů</button></div>
+  <section class="oznameni">${porotaHTML('Zkušební test. Klid, tohle je jen trénink.', 2)}
+    <h1>📝 Zkušební test</h1>
+    <p>${pocetZkusebni} úloh ve čtyřech částech: ${ZKUSEBNI.map((x) => `<b>${esc(x.nazev)}</b> (${x.ulohy.length})`).join(', ')}. Úlohy se pokaždé vylosují nové. Během testu se nedozvíš, jestli je odpověď správně – výsledek po částech a rozbor chyb dostaneš na konci. Zabere asi 25 minut, pusť si zvuk (sluch a diktát).</p>
+    ${posl.length ? `<p class="mala">Předchozí zkušební testy: ${posl.map((g) => `${datum(g.kdy)} <b>${g.skore} %</b>`).join(' · ')}</p>` : ''}
+    <div class="dole stred"><button class="tl hlavni" data-akce="start">Začít test ▶</button></div></section>`);
+  na('[data-akce]', (e) => (e.currentTarget.dataset.akce === 'start' ? generalka('zkusebni') : domu()));
+}
 function generalkaUvod() {
   aktivniTema = null;
   const posl = st.generalky.slice(0, 5);
@@ -871,9 +892,11 @@ function generalkaUvod() {
     <div class="dole stred"><button class="tl hlavni" data-akce="start">Začít generálku ▶</button></div></section>`);
   na('[data-akce]', (e) => (e.currentTarget.dataset.akce === 'start' ? generalka() : domu()));
 }
-function generalka() {
+function generalka(druh = 'generalka') {
   aktivniTema = 'generalka';
-  const plan = [...GENERALKA.pisemna.map((x) => [...x, 'pisemna']), ...GENERALKA.ustni.map((x) => [...x, 'ustni'])];
+  const zk = druh === 'zkusebni', nazevCasti = (c) => (zk ? ZKUSEBNI.find((x) => x.id === c).nazev : c === 'pisemna' ? '📝 Písemný test' : '🗣️ Ústní část');
+  const plan = zk ? ZKUSEBNI.flatMap((x) => x.ulohy.map((u) => [...u, x.id]))
+    : [...GENERALKA.pisemna.map((x) => [...x, 'pisemna']), ...GENERALKA.ustni.map((x) => [...x, 'ustni'])];
   const t0 = Date.now(), vysl = [];
   let i = 0;
   const dalsi = () => {
@@ -882,15 +905,16 @@ function generalka() {
     const min = Math.floor((Date.now() - t0) / 60000);
     uloha(u, {
       rezim: 'test', dalsiText: 'Další ▶',
-      horni: `<button class="zpet" data-zpet>← přerušit</button><div class="mala">${cast === 'pisemna' ? '📝 Písemný test' : '🗣️ Ústní část'} · ${i + 1}/${plan.length} · ⏱ ${min} min</div>`,
+      horni: `<button class="zpet" data-zpet>← přerušit</button><div class="mala">${esc(nazevCasti(cast))} · ${i + 1}/${plan.length} · ⏱ ${min} min</div>`,
       hotovo: (vysledek, info) => { zapisVysledek(u, vysledek, info); vysl.push({ u, cast, ok: vysledek === 'ok', info }); i++; uloz(); dalsi(); },
     });
-    na('[data-zpet]', () => { if (confirm('Opravdu přerušit generálku? Výsledek se nezapočítá.')) domu(); });
+    na('[data-zpet]', () => { if (confirm(`Opravdu přerušit ${zk ? 'test' : 'generálku'}? Výsledek se nezapočítá.`)) domu(); });
   };
   const konec = () => {
     aktivniTema = null;
     const proc = (c) => { const x = vysl.filter((v) => !c || v.cast === c); return x.length ? Math.round(100 * x.filter((v) => v.ok).length / x.length) : 0; };
-    const g = { t: Date.now(), kdy: J.dnes(), skore: proc(), pisemna: proc('pisemna'), ustni: proc('ustni'), cas: Date.now() - t0 };
+    const g = zk ? { t: Date.now(), kdy: J.dnes(), druh, skore: proc(), casti: Object.fromEntries(ZKUSEBNI.map((x) => [x.id, proc(x.id)])), cas: Date.now() - t0 }
+      : { t: Date.now(), kdy: J.dnes(), skore: proc(), pisemna: proc('pisemna'), ustni: proc('ustni'), cas: Date.now() - t0 };
     st.generalky.unshift(g);
     J.pridejXP(st, 60 + Math.round(g.skore / 2));
     const nove = J.zkontrolujOdznaky(st, kurz);
@@ -898,8 +922,8 @@ function generalka() {
     if (g.skore >= 80) konfety(60);
     const chyby = vysl.filter((v) => !v.ok);
     h(`<section class="oznameni">${porotaHTML(g.skore >= 80 ? 'Výborně, s tímhle bychom vás přijali!' : g.skore >= 60 ? 'Slušné, ale ještě je co dohánět.' : 'Na přijímačky to zatím nestačí. Pokračujte v tréninku.', g.skore >= 80 ? 0 : 1)}
-      <h1>Generálka: ${g.skore} %</h1>
-      <div class="cisla" style="max-width:420px;margin:0 auto"><div class="cislo"><b>${g.pisemna} %</b><small>písemný test</small></div><div class="cislo"><b>${g.ustni} %</b><small>ústní část</small></div><div class="cislo"><b>${J.minuty(g.cas)}</b><small>čas</small></div><div class="cislo zlate"><b>+${60 + Math.round(g.skore / 2)}</b><small>⭐</small></div></div>
+      <h1>${zk ? 'Zkušební test' : 'Generálka'}: ${g.skore} %</h1>
+      <div class="cisla" style="max-width:${zk ? 640 : 420}px;margin:0 auto">${zk ? ZKUSEBNI.map((x) => `<div class="cislo"><b>${g.casti[x.id]} %</b><small>${esc(x.nazev)}</small></div>`).join('') : `<div class="cislo"><b>${g.pisemna} %</b><small>písemný test</small></div><div class="cislo"><b>${g.ustni} %</b><small>ústní část</small></div>`}<div class="cislo"><b>${J.minuty(g.cas)}</b><small>čas</small></div><div class="cislo zlate"><b>+${60 + Math.round(g.skore / 2)}</b><small>⭐</small></div></div>
       ${odznakyOznam(nove)}</section>
       ${chyby.length ? `<section class="uloha" style="margin-top:12px"><h2>Rozbor chyb (${chyby.length})</h2>${chyby.map((v) => `<div class="vysledek ne" style="margin-top:8px"><b>${esc(kurz.tema(v.u.tid).nazev)}:</b> ${cistyText(v.u.zadani)}${v.info.odpoved ? `<br>Tvoje odpověď: ${esc(v.info.odpoved)}` : ''}${v.info.spravne ? ` · správně: <b>${esc(v.info.spravne)}</b>` : ''}${v.u.kroky?.length ? `<ul>${v.u.kroky.map((k) => `<li>${k}</li>`).join('')}</ul>` : ''}</div>`).join('')}</section>` : ''}
       <div class="dole stred"><button class="tl hlavni" data-akce="domu">Domů ▶</button></div>`);
@@ -982,7 +1006,7 @@ function rodice(kotva) {
   <section><h2>Doporučení</h2><ul>${s.doporuceni.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></section>
   ${s.oddily.map((o) => `<section><h2>${esc(o.nazev)} – ${o.p} %</h2><table><tr><th>Oblast</th><th>Porozumění</th><th>Úlohy</th><th>Čas</th><th>Naposledy</th></tr>
     ${o.temata.map((t) => `<tr><td>${t.ikona} ${esc(t.nazev)}${t.porota ? ' ★' : ''}</td><td>${t.p} %</td><td>${t.uloh}${t.uloh ? ` (${t.uspesnost} %)` : ''}</td><td>${J.minuty(t.cas)}</td><td>${t.posledni ? datum(t.posledni) : '–'}</td></tr>`).join('')}</table></section>`).join('')}
-  ${s.generalky.length ? `<section><h2>Generálky</h2><table><tr><th>Datum</th><th>Celkem</th><th>Písemná</th><th>Ústní</th><th>Čas</th></tr>${s.generalky.map((g) => `<tr><td>${datum(g.kdy)}</td><td><b>${g.skore} %</b></td><td>${g.pisemna} %</td><td>${g.ustni} %</td><td>${J.minuty(g.cas)}</td></tr>`).join('')}</table></section>` : ''}
+  ${s.generalky.length ? `<section><h2>Generálky a zkušební testy</h2><table><tr><th>Datum</th><th>Druh</th><th>Celkem</th><th>Po částech</th><th>Čas</th></tr>${s.generalky.map((g) => `<tr><td>${datum(g.kdy)}</td><td>${g.druh === 'zkusebni' ? '📝 zkušební test' : '🎬 generálka'}</td><td><b>${g.skore} %</b></td><td>${g.druh === 'zkusebni' ? ZKUSEBNI.map((x) => `${esc(x.nazev.split(' ').slice(1).join(' '))} ${g.casti?.[x.id] ?? '–'} %`).join(' · ') : `písemná ${g.pisemna} % · ústní ${g.ustni} %`}</td><td>${J.minuty(g.cas)}</td></tr>`).join('')}</table></section>` : ''}
   ${souhrnPodcastu(st, esc)}
   ${s.slabe.length ? `<section><h2>Kde chybuje</h2><ul>${s.slabe.map((x) => `<li>${esc(x.dovednost)} (${esc(x.tema)}): ${x.uspesnost} % správně z ${x.n}</li>`).join('')}</ul></section>` : ''}
   ${s.chyby.length ? `<section><h2>Posledních ${s.chyby.length} chyb</h2><table><tr><th>Zadání</th><th>Odpověď</th><th>Správně</th></tr>${s.chyby.map((c) => `<tr><td>${esc(c.zadani)}</td><td>${esc(c.odpoved)}</td><td>${esc(c.spravne)}</td></tr>`).join('')}</table></section>` : ''}
@@ -1028,7 +1052,7 @@ async function start() {
   document.getElementById('nacitani')?.remove();
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {}); // offline appka + stažené podcasty (sw.js)
   nactiEpizody();
-  window.__muzikal = { get st() { return st; }, kurz, data, cil, J, S, domu, obrazovkaTematu, trenink, porota, rozcvicka, generalka, rodice, uloha, otevriTV, otevriZakulisi, otevriPodcasty };
+  window.__muzikal = { get st() { return st; }, kurz, data, cil, J, S, domu, obrazovkaTematu, trenink, porota, rozcvicka, generalka, zkusebniUvod, rodice, uloha, otevriTV, otevriZakulisi, otevriPodcasty };
   try { await document.fonts.load('40px Noty'); } catch { /* nic */ }
   hlidejRadu();
   domu();
