@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="cs"><head><link rel="icon" href="ikona.svg" type="image/svg+xml"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Garnataurus • Záchrana v údolí</title><style>
+*{box-sizing:border-box} :root{--ink:#0a2328;--gold:#ffcb50;--mint:#79edc0;--panel:#0a2027ed;--stroke:#ecfffa35}
+body{margin:0;overflow:hidden;font:600 16px/1.35 "Avenir Next","Trebuchet MS",Arial,sans-serif;color:#fffdf0;background:#0a2027;user-select:none;-webkit-user-select:none;touch-action:none}
+#view,#screen,#hud,#veil,#load,#sceneText{position:fixed;inset:0;width:100%;height:100%}#view{cursor:grab}#view:active{cursor:grabbing}#hud,#veil,#sceneText{pointer-events:none}
+[hidden]{display:none!important}svg{width:1.28em;height:1.28em;flex:none;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+button{color:inherit;font:inherit;border:0;cursor:pointer;background:none;padding:0;display:inline-flex;align-items:center;justify-content:center;gap:12px;transition:filter .2s,transform .15s,background .2s;touch-action:none}
+button:hover{filter:brightness(1.14);transform:translateY(-2px)}button:active{transform:translateY(1px)}button:focus-visible{outline:3px solid white;outline-offset:3px}
+#screen{background:#03161dc9;display:grid;place-items:center;backdrop-filter:blur(7px);overflow:auto;padding:20px;touch-action:pan-y}
+#screen.cover{display:flex;padding:5.8vw;background:linear-gradient(90deg,rgba(4,23,26,.90),rgba(8,28,30,.67) 29%,transparent 64%),linear-gradient(0deg,#02141795,transparent 28%,transparent 76%,#071f2b38);backdrop-filter:none}
+#utils{position:fixed;top:3.7vh;right:3.5vw;display:flex;gap:10px}
+.round,.tool,#radar,.panel,#mission,#btm,#prompt,.tip,#pack{background:var(--panel);border:1px solid var(--stroke);box-shadow:0 6px 24px #0002}
+.round{height:46px;width:46px;border-radius:50%;font-size:17px}
+#brand{display:flex;align-items:center;gap:15px;position:fixed;left:5.8vw;top:5vh;font-size:clamp(17px,1.58vw,32px);font-weight:900;letter-spacing:1.5px}
+#brand svg{color:var(--gold);width:2.27em;height:2.27em}
+.title{padding-top:5vh;animation:open .6s both}
+@keyframes open{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.kicker{font-size:12px;font-weight:800;letter-spacing:2.3px;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:12px}
+.title .kicker:before{content:"";width:38px;height:3px;background:var(--gold)}
+h1,h2,h3,p{margin:0}
+h1,h2{font-family:Impact,"Avenir Next Condensed","Arial Black",sans-serif;font-weight:1000;text-transform:uppercase;letter-spacing:-.018em;line-height:1.04}
+h1{font-size:min(8.15vw,13.2vh);margin:.14em 0 .24em;line-height:.99;transform:skew(-5deg) rotate(-2.1deg);transform-origin:left center;color:#fff9dd;text-shadow:0 .044em 0 #526459,0 .081em 0 #173335,0 .08em .23em #00141477;letter-spacing:.002em}
+h1 strong{display:block;color:var(--gold);font-size:1.15em;text-shadow:0 .045em 0 #ac5a20,0 .08em 0 #372615,0 .09em .2em #110e0677;position:relative}
+h1 svg{width:.82em;height:.82em;transform:rotate(21deg);margin:0 0 .07em .12em;filter:drop-shadow(0 4px #a9581e)}
+.title p{font-size:clamp(15px,1.37vw,24px);color:#fffde8;line-height:1.52;margin-bottom:3.7vh;max-width:28em;text-shadow:0 2px 6px #0008}
+.actions{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.cta,.minor{padding:16px 27px;border-radius:14px;font-weight:800;font-size:17px;min-height:56px}
+.cta{color:#10262b;background:linear-gradient(#ffdc63,#ffb830);box-shadow:0 4px 0 #b5641a,0 6px 20px #0003}
+.minor{background:#122c31cf;border:1px solid #fff5}
+.foot{position:fixed;bottom:4.7vh;left:5.8vw;display:flex;gap:11px;font-size:13px;letter-spacing:1px;align-items:center;color:#fff8dfda}
+.foot svg{color:var(--gold)}.foot i{width:4px;height:4px;background:currentColor;border-radius:50%}
+.panel{padding:clamp(19px,4vw,40px);width:min(535px,95vw);border-radius:24px;animation:open .23s both;overflow:auto;max-height:92dvh;touch-action:pan-y}
+.panel h2{font-size:clamp(30px,5.6vh,60px);margin:13px 0;color:#fffbdf}.panel p{font-weight:500;line-height:1.56;margin:12px 0 22px;color:#e5f3ed}
+.panel .actions{gap:10px}.panel button{padding:13px 19px;font-size:15px;min-height:46px}
+.panel small{display:block;color:#a7c7c1;margin-top:18px}.panel .row{display:flex;gap:10px;justify-content:space-between;font-size:14px;padding:7px 0;align-items:center;border-bottom:1px solid #fff2}
+.row:last-of-type{margin-bottom:20px}kbd{background:#fff1;border:1px solid #fff4;box-shadow:0 2px #0003;border-radius:6px;min-width:24px;font:bold 12px/22px Arial;text-align:center;padding:0 6px;display:inline-block;color:white}
+.panel #map{width:100%;border-radius:13px;margin:12px 0}.mapPane{width:min(635px,88vh,96vw);padding:21px}
+#hud{background:radial-gradient(ellipse at center,transparent 48%,#010e1b4a)}
+#hud button{pointer-events:auto}
+#mission{position:absolute;top:25px;left:26px;border-radius:18px;max-width:min(400px,45vw);padding:16px 19px;display:flex;gap:15px;align-items:center}
+#mission b{display:block;font-size:18px;line-height:1.19;margin:5px 0 2px}
+#chapter{color:var(--gold);font-size:11px;letter-spacing:1.56px;text-transform:uppercase;font-weight:800}
+#hint{font-size:13px;color:#d9ebe5;font-weight:500;line-height:1.3}
+#mini{position:absolute;right:26px;top:22px;display:flex;gap:11px;align-items:start}
+#radar{width:156px;height:156px;border-radius:50%;overflow:hidden;position:relative;display:block}
+#radar canvas{width:100%;height:100%}#mini>div{display:grid;gap:8px}#mini .round{height:39px;width:39px}
+#btm{position:absolute;bottom:25px;left:26px;display:grid;gap:7px;padding:14px 18px;border-radius:17px;width:215px}
+.stat{display:flex;align-items:center;gap:9px;font-size:12px}.stat i{flex:1;background:#e6fff223;height:7px;border-radius:10px;overflow:hidden}.stat em{background:currentColor;display:block;height:100%;border-radius:10px}
+.stat label{color:#f7fff5;width:65px}.stat svg{font-size:14px}
+#tools{position:absolute;bottom:25px;left:50%;transform:translateX(-50%);display:flex;gap:7px}
+.tool{position:relative;border-radius:15px;width:58px;height:59px;font-size:22px}
+.tool kbd{position:absolute;left:0;top:-8px;line-height:17px;font-size:11px;min-width:17px;padding:0 4px;background:#1a3b3d}
+.tool small{position:absolute;top:-9px;right:-5px;color:var(--gold);font-size:13px}
+.tool.on{border-color:var(--gold);color:var(--gold);background:#4b4128eb}.tool.wait svg{opacity:.42}
+#pack{position:absolute;bottom:25px;right:26px;display:flex;gap:9px;align-items:center;border-radius:14px;padding:11px 15px;font-size:14px}
+#pack svg{color:var(--gold);font-size:19px}
+#prompt,.tip,#notice,#guide{position:absolute;left:50%;transform:translateX(-50%);text-align:center;border-radius:13px}
+#prompt{bottom:116px;padding:11px 17px;font-weight:700;min-width:130px;max-width:70vw}
+#prompt kbd{background:var(--gold);color:var(--ink);border:0}
+#notice{top:26%;background:#10242ae6;color:#ffefbd;padding:9px 16px;font-size:14px}
+.tip{bottom:181px;max-width:min(510px,72vw);width:max-content;padding:14px 19px;line-height:1.38;text-align:left;font-size:15px;animation:fade .26s}
+.tip b{display:block;color:var(--mint);letter-spacing:1.45px;text-transform:uppercase;font-size:11px;margin-bottom:5px}
+#guide{display:grid;justify-items:center;gap:4px;filter:drop-shadow(0 2px 4px #0008);transform:translate(-50%,-50%);font-size:12px}
+#guide span{background:var(--gold);color:#183136;height:32px;width:32px;border:2px solid #fff2b7;border-radius:50% 50% 4px;display:grid;place-items:center;transform:rotate(45deg);font-size:15px}
+#guide svg{transform:rotate(-45deg)}#guide b{background:#0b2028db;padding:3px 8px;border-radius:9px;white-space:nowrap;margin-top:2px}
+#guide i{color:var(--gold);font-size:22px;position:absolute;top:5px}
+#cross{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:100%;background:#fffd;box-shadow:0 0 3px #000}
+#veil{box-shadow:inset 0 0 10vw #ff331399;opacity:0}
+#sceneText{display:flex;align-items:end;justify-content:center;background:linear-gradient(#06171b 7%,transparent 7.1%,transparent 76%,#06171bd1 93%,#06171b 93.1%);padding-bottom:10vh;text-align:center;font-size:clamp(17px,2.1vw,30px);text-shadow:0 2px 7px black}
+#load{display:grid;place-content:center;text-align:center;gap:12px;color:#ffc64a;font-size:19px;background:radial-gradient(ellipse at center,#164540,#061a21)}
+#load svg{width:60px;height:60px;margin:auto;animation:fade .8s alternate infinite}
+@keyframes fade{from{opacity:.4}to{opacity:1}}
+#touch{display:none}.puzzle{display:flex;justify-content:space-around;gap:10px;margin:20px auto}.panel .puzzle button{display:grid;justify-items:center;gap:8px;background:#1b3d41;border:2px solid #fff3;border-radius:15px;padding:16px 9px;width:32%}.puzzle button svg{font-size:30px;color:var(--gold)}.panel .puzzle button.lit{background:#317363;border-color:var(--mint)}#drone{position:absolute;left:50%;top:15%;transform:translateX(-50%);background:var(--panel);padding:6px 12px;border-radius:12px;color:var(--mint)}
+@media(max-width:950px),(max-height:620px){
+#mission{top:12px;left:12px;padding:10px 12px}#mission b{font-size:15px}#hint{font-size:12px}#chapter{font-size:10px}
+#mini{right:12px;top:12px}#radar{width:115px;height:115px}#btm{left:10px;bottom:10px;width:160px;padding:9px;gap:3px}.stat label{width:50px;font-size:10px}.stat{gap:4px}#pack{right:10px;bottom:10px;padding:8px}
+#tools{bottom:10px}.tool{width:43px;height:42px;font-size:17px}#prompt{bottom:80px;font-size:13px}.tip{bottom:131px;font-size:13px}
+.title p{max-width:46vw;font-size:14px}.title .cta,.title .minor{min-height:42px;padding:11px 17px;font-size:14px}
+}
+@media(pointer:coarse){
+#touch{display:block}#pad{position:absolute;left:23px;bottom:68px;width:105px;height:105px;border:2px solid #fff8;background:#08192663;border-radius:50%;display:grid;place-content:center;pointer-events:auto}#pad i{background:#fffd;width:43px;height:43px;border-radius:50%}
+#touch>div+div{position:absolute;right:17px;bottom:68px;display:flex;gap:7px;align-items:center}#touch .round{width:53px;height:53px}
+#btm{bottom:auto;top:117px;gap:1px;width:112px;padding:5px 9px}
+.stat label,.tool kbd{display:none}#tools{bottom:10px}.tip{bottom:130px;max-width:50vw}#prompt{bottom:75px}#pack{bottom:11px}
+}
+@media(max-aspect-ratio:91/100){
+#screen.cover{align-items:flex-end;padding:0 6vw 10vh;background:linear-gradient(0deg,#061e24 3%,#061e24cf 33%,transparent 67%,#051f2290)}
+.title p{max-width:86vw}.title h1{font-size:min(15.7vw,9vh)}#brand{top:3vh;font-size:14px;gap:6px}.foot{bottom:3vh;font-size:11px}
+#utils{top:2.5vh}.round{width:37px;height:37px}.kicker{font-size:10px}#mission{max-width:54vw}#mini{gap:4px}#mini .round{width:32px;height:32px}#radar{width:89px;height:89px}#tools{gap:4px;left:9px;transform:none}#btm{top:153px}
+#touch>div+div{flex-direction:column}#prompt{bottom:188px;max-width:58vw}.tip{bottom:253px;max-width:89vw}#notice{top:35%;width:84%}
+}
+@media(max-height:520px){.foot,.title .kicker,#hint{display:none}#btm{top:76px}#brand{font-size:14px}.title{padding-top:11vh}.title p{margin-bottom:10px;font-size:13px}#mini #radar{width:80px;height:80px}.tip{bottom:65px;max-width:47vw;padding:8px;font-size:12px}#prompt{bottom:124px;padding:6px}.title h1{font-size:14vh}}
+</style></head>
+<body>
+<canvas id="view"></canvas>
+<div id="veil"></div>
+<div id="hud" hidden>
+<div id="mission"><div><div id="chapter"></div><b id="task"></b><div id="hint"></div></div></div>
+<div id="mini"><div><button id="pause" class="round" title="Pauza (Esc)" data-icon="pause"></button><button id="mapKey" class="round" title="Mapa (M)" data-icon="map"></button></div><button id="radar" title="Mapa areálu"><canvas width="360" height="360" id="rad"></canvas></button></div>
+<div id="btm"></div><div id="tools"></div><button id="pack"></button>
+<div id="cross"></div><div id="guide"></div><div id="drone" hidden></div>
+<div id="notice" hidden></div><div id="talk" class="tip" hidden></div><button id="prompt" hidden></button>
+<div id="touch"><div id="pad"><i></i></div><div><button id="run" class="round" data-icon="run"></button><button id="use" class="round" data-icon="hand" style="background:#ffc54b;color:#152f31"></button></div></div>
+</div>
+<div id="sceneText" hidden></div><div id="screen" hidden></div>
+<div id="utils"><button id="sound" class="round" title="Zvuk" data-icon="sound"></button><button id="full" class="round" title="Celá obrazovka" data-icon="full"></button></div>
+<div id="load">Připravuji Slunečné údolí…</div>
+<script>const DATA={}
+;(async function loadCamp(){
+ const parts={"aerial_grass_rock":[["aerial_grass_rock.jpg?v=57b8041bfe0d0f",666655]],"brown_mud_leaves_01":[["brown_mud_leaves_01-0.bin?v=eabd208513f561",603476],["brown_mud_leaves_01-1.bin?v=ab3465f8785630",603477]],"day":[["day-0.bin?v=8741db1c1b7d57",489849],["day-1.bin?v=dd0101fff6f5c9",489850]],"grass_path_2":[["grass_path_2.jpg?v=7f30b163739435",716010]],"leafy_grass":[["leafy_grass-0.bin?v=ee79739a993f62",597697],["leafy_grass-1.bin?v=5a79781c36db0d",597697]],"relief":[["relief.bin?v=cf3f3cc24172e6",342016]],"rough_wood":[["rough_wood.jpg?v=abc46d8e3163d9",567074]]}
+ const status=document.getElementById('load')
+ const total=Object.values(parts).flat().reduce((n,[,size])=>n+size,0)
+ let loaded=0
+ async function part([name,size]){
+  const res=await fetch(name)
+  if(!res.ok)throw Error(name+' / HTTP '+res.status)
+  const bytes=await res.arrayBuffer()
+  if(bytes.byteLength!==size)throw Error('Neúplný soubor '+name)
+  loaded+=size
+  status.textContent='Načítám Slunečné údolí · '+Math.round(loaded/total*100)+' %'
+  return bytes
+ }
+ try{
+  await Promise.all(Object.entries(parts).map(async([key,files])=>{
+   const blob=new Blob(await Promise.all(files.map(part)))
+   DATA[key]=await new Promise((ok,fail)=>{
+    const r=new FileReader()
+    r.onload=()=>ok(r.result.split(',')[1])
+    r.onerror=()=>fail(r.error)
+    r.readAsDataURL(blob)
+   })
+  }))
+  const js=document.createElement('script')
+  js.src='hra.js?v=fee61c35598bbf'
+  js.onerror=()=>{status.textContent='Hru se nepodařilo načíst. Obnov stránku.'}
+  document.body.appendChild(js)
+ }catch(e){
+  console.error(e)
+  status.textContent='Načítání se přerušilo. Zkontroluj připojení a obnov stránku.'
+ }
+})()
+</script></body></html>

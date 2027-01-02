@@ -13,6 +13,10 @@ jedna z nich, `web/sady/vyjmenovana.json`; dál slovenská vybrané slová a dev
 viz [`web/sady/README.md`](web/sady/README.md). Sada určuje i texty v menu a portréty na zdech Bludiště.
 Přesunuto z repa `smartoped` (`web/vr/`), stav včetně pauzy a tlačítka Opustit VR.
 
+## Garnataurus – Záchrana v údolí
+
+Na **/garnataurus/** čeká šest kapitol 3D hry pro jednoho hráče na počítači nebo tabletu. Hráč stopuje mládě, ošetří ho, odláká raptory a doprovodí Garnataura k řece. [Ovládání, podklady a sestavení](nastroje/garnataurus/README.md).
+
 ## Závršský mlýn v Čejově
 
 Na **`/mlyn/`** je 3D prohlídka mlýna a pilnice pro počítač, tablet i WebXR. Tlačítko **Výklad** nebo klávesa **V** spustí českou komentovanou prohlídku. V brýlích použijte pravý úchop, poté A a B. [Příprava výuky, zdroje, offline verze a sestavení](nastroje/mlyn/README.md).
