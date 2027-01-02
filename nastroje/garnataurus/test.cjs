@@ -23,6 +23,8 @@ const www = path.resolve('../../web')
     await page.goto('http://skola.test/')
     await page.locator('a[href="/garnataurus/"]').first().click()
     await page.click('#start')
+    await page.waitForSelector('#prompt kbd')
+    assert.equal(await page.locator('#toolC kbd').innerText(), 'C')
     await page.keyboard.press('e')
     await page.waitForFunction(() => document.querySelector('#task').textContent.includes('stopu'))
     await page.keyboard.press('m')
@@ -148,8 +150,134 @@ const www = path.resolve('../../web')
       return { legs, meters: Math.round(distance), chapters: 6 }
     })
     console.log(results)
+    await page.close()
+    await checkTouch(browser, errors)
     assert.deepEqual(errors, [])
   } finally {
     await browser.close()
   }
 })()
+
+async function checkTouch(browser, errors) {
+  const page = await browser.newPage({
+    viewport: { width: 360, height: 740 },
+    isMobile: true,
+    hasTouch: true,
+  })
+  page.on('pageerror', (e) => errors.push(e.message))
+  async function checkInstructions() {
+    assert.equal(await page.locator('kbd:visible').count(), 0)
+    assert.doesNotMatch(
+      await page.locator('body').innerText(),
+      /kláves|pomocí C|Písknutím X|R pro vodu|pod M\.|\([QRCXFM]\)|G pro návrat|Shift|Esc/i,
+    )
+  }
+  async function checkLayout() {
+    await page.waitForSelector('#hint')
+    const covered = await page.evaluate(() =>
+      Array.from(document.querySelectorAll('#hud button, #pad'))
+        .filter((el) => {
+          const r = el.getBoundingClientRect()
+          return (
+            r.width &&
+            (r.left < 0 ||
+              r.right > innerWidth ||
+              r.top < 0 ||
+              r.bottom > innerHeight ||
+              !el.contains(document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2)))
+          )
+        })
+        .map((el) => el.id),
+    )
+    assert.deepEqual(covered, [])
+    await checkInstructions()
+  }
+  await page.goto(pathToFileURL(path.resolve('hra-test.html')).href)
+  await page.tap('#help')
+  await page.waitForSelector('.row .cue')
+  await checkInstructions()
+  await page.tap('#back')
+  await page.tap('#start')
+  await page.waitForSelector('#prompt svg')
+  await checkLayout()
+  await page.tap('#pack')
+  assert.equal(await page.locator('.row.item svg').count(), 6)
+  await checkInstructions()
+  await page.tap('#back')
+  await page.tap('#use')
+  await page.waitForSelector('#task:text("Prozkoumej stopu")')
+  await page.evaluate(() => qa.teleport(qa.game.data.goal.q))
+  await page.tap('#use')
+  assert.equal(await page.locator('#talk .cue').count(), 2)
+  await checkInstructions()
+  await page.setViewportSize({ width: 844, height: 390 })
+  await page.evaluate(() => {
+    for (let i = 0; i < 2; i++) {
+      qa.teleport(qa.game.data.goal.q)
+      qa.game.use()
+    }
+  })
+  await page.waitForSelector('#task:text("0/3")')
+  await page.waitForSelector('#talk .cue')
+  await checkLayout()
+  await page.tap('#mapKey')
+  await page.waitForSelector('#map')
+  await page.tap('#back')
+  await page.evaluate(() => qa.start({ ...qa.read(), step: 6, player: qa.read().garn }))
+  await page.waitForSelector('#toolC.suggested')
+  await page.tap('#use')
+  await page.waitForSelector('#notice:text("skrčenou")')
+  await checkLayout()
+  await page.tap('#pause')
+  await page.waitForSelector('.panel p .cue')
+  await checkInstructions()
+  await page.tap('#resume')
+  await page.tap('#prompt:text("Přikrčit se")')
+  await page.waitForSelector('#toolC.on')
+  await page.tap('#toolC')
+  await page.waitForSelector('#toolC.suggested')
+  await page.tap('#toolC')
+  await page.waitForSelector('#hint:text("Pohlaď")')
+  await page.tap('#use')
+  assert.equal(await page.evaluate(() => qa.game.s.step), 7)
+  await page.setViewportSize({ width: 1024, height: 768 })
+  await page.evaluate(() => qa.start({ ...qa.read(), step: 9, player: qa.read().garn }))
+  await page.waitForSelector('#toolX.suggested')
+  await checkLayout()
+  await page.tap('#toolX')
+  assert.equal(await page.evaluate(() => qa.game.s.step), 10)
+  await page.tap('#toolG')
+  await page.waitForSelector('#drone')
+  await checkLayout()
+  await page.tap('#drone')
+  await page.waitForSelector('#drone', { state: 'hidden' })
+  await page.tap('#toolX')
+  await page.waitForSelector('#hint:text("Přivolej ho")')
+  await checkInstructions()
+  await page.waitForSelector('#toolX.suggested')
+  await page.tap('#toolX')
+  await page.evaluate(() => {
+    const g = qa.game
+    qa.teleport(g.stops[0])
+    g.friend.p.copy(g.stops[0])
+    if (g.data.flash) g.gear('F')
+    g.use()
+  })
+  await page.waitForSelector('#toolF.suggested')
+  await checkInstructions()
+  await page.tap('#toolF')
+  await page.waitForSelector('#toolF.on')
+  // Simulace pronásledování během ochranné lhůty po načtení.
+  await page.evaluate(() => {
+    const enemy = qa.game.pack[2]
+    enemy.alert = 3
+    enemy.last = qa.pos.clone()
+  })
+  await page.waitForSelector('#notice:text("kapku")')
+  await page.waitForSelector('#toolR.suggested')
+  await checkInstructions()
+  await page.tap('#toolR')
+  await page.waitForSelector('#toolR.wait')
+  await page.close()
+  console.log('Dotykové pokyny a ovládání na telefonu i tabletu fungují.')
+}

@@ -6,7 +6,7 @@ import { pos, level, teleport } from './engine.js'
 import { field, range as d } from './cesty.js'
 import { dinosaur, node, oval, bake } from './zvirata.js'
 import { prop, sanctuary } from './veci.js'
-import { sfx, tone } from './ui.js'
+import { sfx, tone, touch, cue } from './ui.js'
 
 export const chapters = [
   'Záhadné stopy',
@@ -62,7 +62,7 @@ export function story(ui) {
       'radio',
       'Vysílačka',
       'Vezmi vysílačku ze stolu',
-      'Srub 54  ·  společná místnost',
+      touch ? `Srub 54 · Klepni na žlutou ruku ${cue('hand')}.` : 'Srub 54  ·  společná místnost',
       loc(rooms[7], 1.34, -2.015, 0.807),
       loc(rooms[7], 1.34, -0.864),
       rooms[7],
@@ -392,7 +392,13 @@ export function story(ui) {
           o(
             friend.p,
             'Získej si jeho důvěru',
-            'Přikrč se klávesou C a jemně ho pohlaď.',
+            crouch
+              ? touch
+                ? `Pohlaď ho klepnutím na ruku ${cue('hand')}.`
+                : 'Pohlaď ho klávesou E.'
+              : touch
+                ? `Přikrč se klepnutím na postavu ${cue('hide')}.`
+                : 'Přikrč se klávesou C a jemně ho pohlaď.',
             'Pohladit Garnataura',
             'pal',
           ),
@@ -417,7 +423,9 @@ export function story(ui) {
           o(
             friend.p,
             'Přivolej Garnataura',
-            'Vrať se k němu a zapískej klávesou X.',
+            touch
+              ? `Přijď k němu a klepni na píšťalku ${cue('whistle')}.`
+              : 'Vrať se k němu a zapískej klávesou X.',
             'Zapískat a vyrazit',
             'pal',
           ),
@@ -430,7 +438,9 @@ export function story(ui) {
             o(
               friend.p,
               'Počkej na Garnataura',
-              'Písknutím X ho přivoláš. Raptory zažeň vodou.',
+              touch
+                ? `Přivolej ho píšťalkou ${cue('whistle')}. Raptory zažeň vodou ${cue('water')}.`
+                : 'Písknutím X ho přivoláš. Raptory zažeň vodou.',
               'Přivolat',
               'wait',
             ),
@@ -439,7 +449,9 @@ export function story(ui) {
           o(
             stops[i],
             i ? 'Doveď ho na břeh' : 'Doprovod k lanovému centru',
-            'Držte se spolu. Raptory zažeň vodou (R).',
+            touch
+              ? `Držte se spolu. Na raptory použij vodu ${cue('water')}.`
+              : 'Držte se spolu. Raptory zažeň vodou (R).',
             'Potvrdit bezpečný průchod',
             'escort',
           ),
@@ -516,13 +528,15 @@ export function story(ui) {
       case 0:
         advance(
           1,
-          'Tady Klára ze záchranné stanice. Otoč se ke dveřím a vyjdi ven. Před srubem 54 jsou obří otisky!',
+          touch
+            ? 'Tady Klára! Tahem prstu se otoč ke dveřím. Páčkou vlevo vyjdi ven. Před srubem 54 jsou obří otisky!'
+            : 'Tady Klára ze záchranné stanice. Otoč se ke dveřím a vyjdi ven. Před srubem 54 jsou obří otisky!',
         )
         break
       case 1:
         advance(
           2,
-          'Tři prsty a ostré drápy. Modří raptoři! Když se přiblíží, odlákáš je kamínkem (Q) nebo zaženeš vodou (R).',
+          `Tři prsty a ostré drápy. Modří raptoři! Odlákáš je kamínkem ${touch ? cue('rock') : '(Q)'} nebo zaženeš vodou ${touch ? cue('water') : '(R)'}.`,
         )
         break
       case 2:
@@ -535,7 +549,8 @@ export function story(ui) {
         trust = 18
         advance(
           4,
-          'Má poraněný ocásek. Obstarej jablka v jídelně, deku ve srubu 44 a lékárničku v budově B. Mapa je pod M.',
+          'Má poraněný ocásek. Obstarej jablka v jídelně, deku ve srubu 44 a lékárničku v budově B. ' +
+            (touch ? `Mapu otevřeš vpravo nahoře ${cue('map')}.` : 'Mapa je pod M.'),
         )
         break
       case 4: {
@@ -555,7 +570,7 @@ export function story(ui) {
         break
       case 6:
         if (!crouch) {
-          ui.note('Nejdřív se přikrč pomocí C.')
+          ui.note(touch ? 'Klepni dole na skrčenou postavu.' : 'Nejdřív se přikrč pomocí C.')
           return
         }
         trust = 100
@@ -603,7 +618,8 @@ export function story(ui) {
         advance(
           step + 1,
           step === 10
-            ? 'Dál k řece! Stopař vycítí Garnataura i ve tmě. Zapni svítilnu klávesou F.'
+            ? 'Dál k řece! Stopař vycítí Garnataura i ve tmě.' +
+                (flash ? '' : touch ? ` Klepni na svítilnu ${cue('light')}.` : ' Zapni svítilnu klávesou F.')
             : 'Tady je vchod do údolí. Rozsviť tři strážce. Zapamatuj si, v jakém pořadí blikají.',
         )
         break
@@ -658,6 +674,7 @@ export function story(ui) {
     if (k === 'X') return whistle()
     if (k === 'C') {
       crouch = !crouch
+      if (S.step === 6) refresh()
       ui.note(crouch ? 'Tichá chůze' : 'Normální chůze')
       return
     }
@@ -835,7 +852,9 @@ export function story(ui) {
             if (alarm <= 0) {
               sfx('roar')
               ui.note(
-                names[i] + (target === friend.p ? ' jde po Garnataurovi!' : ' tě vidí!') + '  ·  R pro vodu',
+                names[i] +
+                  (target === friend.p ? ' jde po Garnataurovi!' : ' tě vidí!') +
+                  (touch ? ' Miř a klepni na kapku!' : '  ·  R pro vodu'),
               )
               alarm = 4.4
             }
@@ -853,7 +872,7 @@ export function story(ui) {
           if (hunt && f < 2.1 && pulse <= 0) {
             health -= 19
             pulse = 3.32
-            ui.note('Chraň kamaráda! Použij vodní pistoli.', 2.5)
+            ui.note(touch ? 'Chraň kamaráda! Klepni na kapku.' : 'Chraň kamaráda! Použij vodní pistoli.', 2.5)
             sfx('bad')
             if (health <= 0) {
               loss('Garnataurus potřebuje odpočinek. Zkus se držet blíž a odehnat raptory vodou.')

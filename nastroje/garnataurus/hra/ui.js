@@ -40,6 +40,13 @@ export function icon(name) {
     '/></svg>'
   )
 }
+// A tablet may report a mouse as its primary pointer even with the touchscreen available.
+export const touch =
+  navigator.maxTouchPoints > 0 || matchMedia('(pointer: coarse), (any-pointer: coarse)').matches
+
+export function cue(name) {
+  return '<span class="cue">' + icon(name) + '</span>'
+}
 export function cartography() {
   const map = document.createElement('canvas'),
     s = (map.width = map.height = 1200),
