@@ -138,7 +138,10 @@ const www = path.resolve('../../web')
       next(170)
       let e = g.pack[2]
       e.p.copy(pos)
-      next(2)
+      e.reaction = null
+      next(20)
+      check(qa.mode === 'game' && e.chase, 'Čas na reakci při překvapení')
+      next(12)
       check(qa.mode === 'loss', 'Chycení')
       document.getElementById('retry').click()
       check(qa.mode === 'game' && g.s.step === 4, 'Návrat k úkolu')
@@ -147,6 +150,47 @@ const www = path.resolve('../../web')
       qa.ui.face(0, 0)
       g.gear('R')
       check(e.stun > 0, 'Zásah vodou')
+      // Na volné louce hráč hledí na sever a raptor se blíží od jihu.
+      qa.start({ ...qa.read(), player: [100, 0], yaw: 0 })
+      const chase = (enemy, z) => {
+        enemy.p.copy(pos)
+        enemy.p.z += z
+        enemy.chase = true
+        enemy.alert = 5
+        enemy.last = pos.clone()
+      }
+      chase(e, 15)
+      g.gear('R')
+      check(g.data.pendingShot && g.data.waterCD <= 0, 'Předčasná obrana nespotřebuje vodu')
+      next(2)
+      check(e.stun <= 0, 'Omezený dosah')
+      next(19)
+      check(e.stun > 0 && !g.data.pendingShot && qa.ui.yaw() === 0, 'Výstřel dozadu bez otočení')
+      chase(g.pack[1], 10)
+      g.gear('R')
+      check(g.data.pendingShot && g.pack[1].stun <= 0, 'Čekání na doplnění')
+      next(41)
+      check(g.pack[1].stun > 0 && !g.data.pendingShot, 'Obrana po doplnění')
+      chase(g.pack[3], 18)
+      g.gear('R')
+      g.pack[3].chase = false
+      g.pack[3].alert = 0
+      next(1)
+      check(!g.data.pendingShot, 'Zrušení po skončení honičky')
+      qa.start(qa.read())
+      chase(g.pack[1], -10)
+      chase(e, 5)
+      g.gear('R')
+      check(e.stun > 0 && g.pack[1].stun <= 0, 'Přednost bližšího raptora, zachovaný kužel vody')
+      // Uvnitř srubu nesmí automatické míření zasáhnout skrz stěnu.
+      qa.start({ ...initial, step: 4 })
+      const blocked = [10, -10].find((z) => !g.path.straight(pos, pos.clone().add({ x: 0, y: 0, z })))
+      check(blocked, 'Testovací poloha u zdi')
+      chase(e, blocked)
+      g.gear('R')
+      check(g.data.pendingShot && e.stun <= 0, 'Stěna zastaví proud')
+      g.gear('G')
+      check(!g.data.pendingShot, 'Zrušení při vzletu')
       return { legs, meters: Math.round(distance), chapters: 6 }
     })
     console.log(results)
@@ -267,17 +311,53 @@ async function checkTouch(browser, errors) {
   await checkInstructions()
   await page.tap('#toolF')
   await page.waitForSelector('#toolF.on')
-  // Simulace pronásledování během ochranné lhůty po načtení.
-  await page.evaluate(() => {
-    const enemy = qa.game.pack[2]
-    enemy.alert = 3
-    enemy.last = qa.pos.clone()
-  })
-  await page.waitForSelector('#notice:text("kapku")')
-  await page.waitForSelector('#toolR.suggested')
-  await checkInstructions()
-  await page.tap('#toolR')
-  await page.waitForSelector('#toolR.wait')
+  // Při skutečném vícedotyku zůstává páčka po celou dobu pod levým palcem.
+  const session = await page.context().newCDPSession(page)
+  const touch = (type, touchPoints) => session.send('Input.dispatchTouchEvent', { type, touchPoints })
+  for (const [width, height] of [
+    [1024, 768],
+    [844, 390],
+    [360, 740],
+  ]) {
+    await page.setViewportSize({ width, height })
+    await page.evaluate(() => {
+      qa.start({ ...qa.read(), step: 4, player: [100, 0], yaw: 0, pitch: 0 })
+      const enemy = qa.game.pack[2]
+      enemy.p.copy(qa.pos)
+      enemy.p.z += 9
+      enemy.alert = 10
+      enemy.last = qa.pos.clone()
+    })
+    await page.waitForSelector('#notice:text("kapku")')
+    await page.waitForSelector('#direction:text("Za tebou")')
+    await page.waitForSelector('#toolR.suggested')
+    await checkLayout()
+    const pad = await page.locator('#pad').boundingBox()
+    const defense = await page.locator('#defend').boundingBox()
+    const left = { x: pad.x + 52, y: pad.y + 17, id: 1 }
+    const right = { x: defense.x + 40, y: defense.y + 26, id: 2 }
+    await touch('touchStart', [left])
+    await page.waitForFunction(() => qa.pos.z < -0.15)
+    if (width === 1024) {
+      await touch('touchStart', [left, right])
+    } else {
+      const run = await page.locator('#run').boundingBox()
+      await touch('touchStart', [left, { x: run.x + 26, y: run.y + 26, id: 2 }])
+      await page.waitForFunction(() => qa.game.data.stamina < 100)
+      await touch('touchMove', [left, right])
+    }
+    await page.waitForFunction(() => qa.game.pack[2].stun > 0, null, { timeout: 3000 })
+    const after = await page.evaluate(() => qa.pos.z)
+    await page.waitForFunction((z) => qa.pos.z < z - 0.1, after)
+    if (width !== 1024) {
+      const stamina = await page.evaluate(() => qa.game.data.stamina)
+      await page.waitForFunction((v) => qa.game.data.stamina < v, stamina, { timeout: 3000 })
+    }
+    await touch('touchEnd', [])
+    assert.equal(await page.evaluate(() => qa.ui.yaw()), 0)
+    await page.waitForSelector('#toolR.wait')
+    await page.waitForSelector('#defend', { state: 'hidden' })
+  }
   await page.close()
   console.log('Dotykové pokyny a ovládání na telefonu i tabletu fungují.')
 }
