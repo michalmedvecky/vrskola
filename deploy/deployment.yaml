@@ -44,6 +44,9 @@ spec:
             capabilities:
               drop: [ALL]
           volumeMounts:
+            - name: garnataurus
+              mountPath: /usr/share/nginx/garnataurus
+              readOnly: true
             - name: mlyn
               mountPath: /usr/share/nginx/mlyn
               readOnly: true
@@ -173,6 +176,31 @@ spec:
             - name: tmp
               mountPath: /tmp
       volumes:
+        - name: garnataurus
+          projected:
+            sources:
+              - configMap:
+                  name: vrskola-garnataurus-0
+              - configMap:
+                  name: vrskola-garnataurus-1
+              - configMap:
+                  name: vrskola-garnataurus-2
+              - configMap:
+                  name: vrskola-garnataurus-3
+              - configMap:
+                  name: vrskola-garnataurus-4
+              - configMap:
+                  name: vrskola-garnataurus-5
+              - configMap:
+                  name: vrskola-garnataurus-6
+              - configMap:
+                  name: vrskola-garnataurus-7
+              - configMap:
+                  name: vrskola-garnataurus-8
+              - configMap:
+                  name: vrskola-garnataurus-9
+              - configMap:
+                  name: vrskola-garnataurus-10
         - name: mlyn
           projected:
             sources:

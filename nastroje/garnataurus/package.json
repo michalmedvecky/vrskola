@@ -1,0 +1,22 @@
+{
+  "name": "vrskola-garnataurus",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "offline": "node build.mjs --offline",
+    "maskot": "node export-maskot.mjs",
+    "test": "node build.mjs --test && node test.cjs"
+  },
+  "dependencies": {
+    "three": "0.169.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "playwright": "1.62.1"
+  }
+}

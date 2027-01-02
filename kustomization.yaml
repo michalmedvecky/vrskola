@@ -1391,6 +1391,42 @@ configMapGenerator:
       - web/semik/hlasy/fe77aae9.mp3
       - web/semik/hlasy/ffa9c8b0.mp3
   # <<< semik-hlasy
+  # Garnataurus na /garnataurus/. Rozdělené textury kvůli limitu velikosti ConfigMap.
+  - name: vrskola-garnataurus-0
+    files:
+      - web/garnataurus/index.html
+      - web/garnataurus/ikona.svg
+      - web/garnataurus/hra.js
+  - name: vrskola-garnataurus-1
+    files:
+      - web/garnataurus/aerial_grass_rock.jpg
+  - name: vrskola-garnataurus-2
+    files:
+      - web/garnataurus/brown_mud_leaves_01-0.bin
+  - name: vrskola-garnataurus-3
+    files:
+      - web/garnataurus/brown_mud_leaves_01-1.bin
+  - name: vrskola-garnataurus-4
+    files:
+      - web/garnataurus/day-0.bin
+  - name: vrskola-garnataurus-5
+    files:
+      - web/garnataurus/day-1.bin
+  - name: vrskola-garnataurus-6
+    files:
+      - web/garnataurus/grass_path_2.jpg
+  - name: vrskola-garnataurus-7
+    files:
+      - web/garnataurus/leafy_grass-0.bin
+  - name: vrskola-garnataurus-8
+    files:
+      - web/garnataurus/leafy_grass-1.bin
+  - name: vrskola-garnataurus-9
+    files:
+      - web/garnataurus/relief.bin
+  - name: vrskola-garnataurus-10
+    files:
+      - web/garnataurus/rough_wood.jpg
   # >>> mlyn
   - name: vrskola-mlyn-0
     files:
