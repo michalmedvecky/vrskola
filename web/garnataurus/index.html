@@ -123,6 +123,13 @@ h1 svg{width:.82em;height:.82em;transform:rotate(21deg);margin:0 0 .07em .12em;f
 .touch #btm{grid-template-columns:repeat(2,1fr);gap:2px 6px;width:150px;padding:4px 7px}
 .touch #prompt{width:max-content;padding:8px 14px}
 }
+#defend{position:absolute;right:17px;bottom:148px;width:113px;min-height:58px;gap:6px;border-radius:20px;border:2px solid #c0faff;background:linear-gradient(150deg,#117fb4,#084377);box-shadow:0 3px 0 #053957,0 5px 16px #011b2c70;font-size:13px;font-weight:800;line-height:1.2}
+#defend svg{font-size:21px;fill:#9eefff;stroke:#e6fcff}
+#defend small{display:block;color:#cefcff;font-size:12px;margin-top:3px}
+#defend.armed{background:linear-gradient(150deg,#136f62,#063d40);border-color:var(--mint)}
+@media(max-width:950px),(max-height:620px){#defend{bottom:132px}}
+@media(max-aspect-ratio:91/100){#defend{right:78px;bottom:81px;width:min(114px,100% - 214px)}}
+@media(max-aspect-ratio:91/100) and (max-width:950px){#defend{bottom:68px}}
 </style></head>
 <body>
 <canvas id="view"></canvas>
@@ -134,7 +141,7 @@ h1 svg{width:.82em;height:.82em;transform:rotate(21deg);margin:0 0 .07em .12em;f
 <div id="tools"></div><button id="pack" aria-label="Batoh"></button>
 <div id="cross"></div><div id="guide"></div>
 <div id="notice" hidden></div><div id="messages"><button id="drone" hidden></button><div id="talk" class="tip" hidden></div><button id="prompt" hidden></button></div>
-<div id="touch"><div id="pad"><i></i></div><div><button id="run" aria-label="Drž pro běh" class="round" data-icon="run"></button><button id="use" aria-label="Vzít nebo použít" class="round" data-icon="hand" style="background:#ffc54b;color:#152f31"></button></div></div>
+<div id="touch"><button id="defend" aria-label="Zahnat raptora vodou" hidden><span data-icon="water"></span><span><b id="direction"></b><small id="distance"></small></span></button><div id="pad"><i></i></div><div><button id="run" aria-label="Drž pro běh" class="round" data-icon="run"></button><button id="use" aria-label="Vzít nebo použít" class="round" data-icon="hand" style="background:#ffc54b;color:#152f31"></button></div></div>
 </div>
 <div id="sceneText" hidden></div><div id="screen" hidden></div>
 <div id="utils"><button id="sound" class="round" title="Zvuk" data-icon="sound"></button><button id="full" class="round" title="Celá obrazovka" data-icon="full"></button></div>
@@ -165,7 +172,7 @@ h1 svg{width:.82em;height:.82em;transform:rotate(21deg);margin:0 0 .07em .12em;f
    })
   }))
   const js=document.createElement('script')
-  js.src='hra.js?v=dc160c26361b81'
+  js.src='hra.js?v=3ff699750f6fcf'
   js.onerror=()=>{status.textContent='Hru se nepodařilo načíst. Obnov stránku.'}
   document.body.appendChild(js)
  }catch(e){

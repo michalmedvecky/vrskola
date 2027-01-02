@@ -192,6 +192,8 @@ function help(cancel) {
         ['Rozhlížení', 'Táhni prstem po scéně'],
         ['Běh', 'Při chůzi drž ' + cue('run')],
         ['Vzít nebo použít', 'Klepni na ' + cue('hand')],
+        ['Zahnat raptora i zezadu', 'Klepni na ' + cue('water')],
+        ['Obrana ve sprintu', 'Přejeď z ' + cue('run') + ' na ' + cue('water')],
         ['Výběr nástroje', 'Klepni na ikonu dole'],
         ['Přikrčit se nebo vstát', cue('hide')],
         ['Přivolat nebo zastavit', cue('whistle')],
@@ -217,7 +219,7 @@ function help(cancel) {
             '<div class="row">' + k + (touch ? '<span>' + a + '</span>' : '<kbd>' + a + '</kbd>') + '</div>',
         )
         .join('') +
-      '<p>Žlutá značka ukazuje cestu. Červené tečky jsou raptoři. Kamínkem je odlákáš, proudem vody dočasně zaženeš. V budovách jsi v bezpečí. Dron ovládáš jako chůzi, má 26 sekund na průzkum.</p><p style="font-size:12px">Upravený terén © <a style="color:var(--mint)" href="https://ags.cuzk.gov.cz/arcgis2/rest/services/dmr5g/ImageServer" target="_blank" rel="noopener">ČÚZK, DMR 5G</a> · <a style="color:var(--mint)" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></p>' +
+      '<p>Žlutá značka ukazuje cestu. Červené tečky jsou raptoři. Kamínkem je odlákáš. Při honičce voda sama zamíří i dozadu. Když je raptor daleko nebo se pistole doplňuje, výstřel počká. V budovách jsi v bezpečí. Dron ovládáš jako chůzi, má 26 sekund na průzkum.</p><p style="font-size:12px">Upravený terén © <a style="color:var(--mint)" href="https://ags.cuzk.gov.cz/arcgis2/rest/services/dmr5g/ImageServer" target="_blank" rel="noopener">ČÚZK, DMR 5G</a> · <a style="color:var(--mint)" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></p>' +
       button('back', 'Zpět', 'cta'),
     cancel,
   )
@@ -240,7 +242,7 @@ function pack(cancel = resume) {
         .join('') +
       '<p>' +
       (touch ? 'Ve hře klepni na ikonu na dolní liště.' : 'Vybavení na opasku máš vždy po ruce.') +
-      ' Vodní pistole má dosah 12 m a po výstřelu se automaticky doplní.</p>' +
+      ' Voda zasáhne raptora do 12 m a doplní se za 2 sekundy. Při honičce míří i za tebe.</p>' +
       button('back', 'Zpět', 'cta'),
     cancel,
   )
@@ -464,7 +466,21 @@ function controls() {
         '<small></small></button>',
     )
     .join('')
-  for (const [k] of tools) click('tool' + k, () => game.gear(k))
+  for (const [k] of tools) if (k !== 'R') click('tool' + k, () => game.gear(k))
+  // Další prst při držení páčky nemusí vyvolat click. Střílíme hned při dotyku.
+  for (const id of ['toolR', 'defend']) {
+    const shoot = () => {
+      if (mode === 'game' && (id !== 'defend' || game.closestThreat())) game.gear('R')
+    }
+    $(id).onpointerdown = (event) => {
+      if (event.button !== 0) return
+      event.preventDefault()
+      shoot()
+    }
+    $(id).onclick = (event) => {
+      if (event.detail === 0) shoot()
+    }
+  }
   click('drone', () => game.gear('G'))
   click('pause', pause)
   click('mapKey', () => chart())
@@ -559,9 +575,18 @@ function controls() {
     joy = [0, 0]
     pad.firstChild.style.transform = ''
   }
+  let overWater = false
   $('run').onpointerdown = (e) => {
+    overWater = false
     e.currentTarget.setPointerCapture(e.pointerId)
     runTouch = true
+  }
+  // Při přejetí na kapku zůstává prst zachycený na běhu až do zvednutí.
+  $('run').onpointermove = (e) => {
+    if (!runTouch || !e.currentTarget.hasPointerCapture(e.pointerId)) return
+    const inside = $('defend').contains(document.elementFromPoint(e.clientX, e.clientY))
+    if (inside && !overWater && game.closestThreat()) game.gear('R')
+    overWater = inside
   }
   $('run').onlostpointercapture = () => (runTouch = false)
 }
@@ -577,6 +602,19 @@ function suggestedTool(s, a) {
   if (needsCrouch(s, a)) return 'C'
   if (s.step === 9 || a.goal.key === 'wait') return 'X'
   if (s.step === 11 && !a.flash) return 'F'
+}
+
+function defenseButton(a) {
+  const threat = game.closestThreat()
+  const button = $('defend')
+  button.hidden = !threat
+  if (!threat) return
+  const { angle, distance } = threat
+  const direction =
+    Math.abs(angle) > 2.35 ? 'Za tebou' : Math.abs(angle) < 0.79 ? 'Vpředu' : angle > 0 ? 'Vpravo' : 'Vlevo'
+  button.classList.toggle('armed', a.pendingShot)
+  $('direction').textContent = a.pendingShot ? 'Zaměřeno' : direction
+  $('distance').textContent = a.waterCD > 0 ? 'Za ' + Math.ceil(a.waterCD) + ' s' : Math.ceil(distance) + ' m'
 }
 
 let hudTick = 0
@@ -627,6 +665,7 @@ function hudFrame(dt) {
       ? icon('hide') + 'Přikrčit se'
       : (touch ? icon('hand') : '<kbd>E</kbd>') + m.act
   }
+  if (touch) defenseButton(a)
   const suggested = suggestedTool(s, a)
   for (let [k, i, l, key] of tools) {
     let b = $('tool' + k),
@@ -680,7 +719,7 @@ function playFrame(dt) {
   if (dronePos) pos.copy(dronePos)
   camera.rotation.set(dronePos ? flyPitch : pitch, angle, 0, 'YXZ')
   lens(zoom ? 25 : innerWidth < 630 ? 83 : 72)
-  blaster.visible = !dronePos && a.waterCD > 1.3
+  blaster.visible = !dronePos && a.waterCD > 1.3 && Math.cos(a.sprayYaw - yaw) > 0.7
   if (blaster.visible) {
     let z = clamp((a.waterCD - 1.3) * 3, 0, 1)
     blaster.position.set(0.19, -0.18 - (1 - z) * 0.47, -0.418 + Math.max(0, a.splash) * 0.12)

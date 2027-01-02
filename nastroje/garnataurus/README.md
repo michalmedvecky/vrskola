@@ -8,6 +8,10 @@ Ve srubu 54 vezmi ze stolu vysílačku. Otoč se a vyjdi ven na louku. Žlutá z
 
 Na telefonu a tabletu se pohybuj páčkou vlevo a rozhlížej se tahem prstu po scéně. Pro běh podrž běžce. Žlutou rukou zvedneš předmět nebo prozkoumáš stopu. V dolní liště najdeš kamínek, kapku vody, píšťalku, svítilnu, skrčenou postavu a dron. Stejné ikony uvidíš v pokynech. Před pohlazením Garnataura klepni na skrčenou postavu a pak na žlutou ruku.
 
+Při pronásledování se vpravo objeví velká kapka se směrem a vzdáleností raptora. Drž páčku a druhým prstem klepni na kapku. Při sprintu můžeš z běžce přejet přímo na kapku a dál držet prst na obrazovce. Voda sama zamíří na nejbližšího pronásledovatele s volným výhledem, i když běží za tebou. Na počítači stejně funguje R. Mimo honičku střílíš před sebe.
+
+Dosah je 12 metrů a doplnění vody trvá 2 sekundy. Při předčasném klepnutí během honičky pistole počká na první možný zásah. Po skončení honičky nebo vzletu dronu se připravený výstřel zruší.
+
 | Akce | Ovládání na počítači |
 | --- | --- |
 | Chůze a běh | WASD nebo šipky, drž Shift pro běh |

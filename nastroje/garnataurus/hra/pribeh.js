@@ -27,6 +27,8 @@ export function down(p) {
 }
 const turns = (p, t) => Math.atan2(t.x - p.x, t.z - p.z)
 const arc = (a) => Math.atan2(Math.sin(a), Math.cos(a))
+const waterRange = 12
+const shotAngle = (target) => turns(pos, target.p) - Math.PI
 const coords = (p) => [p.x, p.z]
 const vector = ([x, z]) => new V(x, 0, z)
 const savekey = 'Garnataurus.udoli.v1'
@@ -211,7 +213,10 @@ export function story(ui) {
     splash,
     rock,
     saved = true
+  const shotOrigin = new V()
   let waterCD,
+    pendingShot,
+    sprayYaw,
     rockCD,
     whistleCD,
     flash,
@@ -242,6 +247,8 @@ export function story(ui) {
     danger = alarm = tick = splash = rock = 0
     prev = null
     exhaust = stay = crouch = drone = false
+    pendingShot = false
+    sprayYaw = 0
     flight = 26
     waterCD = rockCD = whistleCD = 0
     health = Math.max(65, S.hp || 0)
@@ -261,6 +268,7 @@ export function story(ui) {
         bait: 0,
         wait: 0,
         chase: false,
+        reaction: null,
         cycle: 0,
         pace: 0,
         rest: 0,
@@ -536,7 +544,7 @@ export function story(ui) {
       case 1:
         advance(
           2,
-          `Tři prsty a ostré drápy. Modří raptoři! Odlákáš je kamínkem ${touch ? cue('rock') : '(Q)'} nebo zaženeš vodou ${touch ? cue('water') : '(R)'}.`,
+          `Modří raptoři! Odlákej je kamínkem ${touch ? cue('rock') : '(Q)'}. Když tě honí, ${touch ? 'klepni na kapku ' + cue('water') : 'stiskni R'}. Voda míří i za tebe!`,
         )
         break
       case 2:
@@ -667,6 +675,7 @@ export function story(ui) {
         ui.note('Dron se nabíjí.')
         return
       }
+      pendingShot = false
       drone = !drone
       return
     }
@@ -697,29 +706,71 @@ export function story(ui) {
       pebble.to = down(to)
       pebble.visible = true
     }
-    if (k === 'R' && waterCD <= 0) {
-      waterCD = 3.35
-      splash = 0.45
-      sfx('water')
-      spray.visible = true
-      let hit = false
-      for (let e of pack)
-        if (
-          e.visible &&
-          !e.trapped &&
-          d(pos, e.p) < 12 &&
-          Math.abs(arc(turns(pos, e.p) - ui.yaw() - Math.PI)) < 0.78 &&
-          path.straight(pos, e.p)
-        ) {
-          e.stun = 6.7
-          e.alert = 0
-          e.chase = false
-          e.next = 0
-          e.bait = 0
-          hit = true
-        }
-      ui.note(hit ? 'Zásah! Raptor ustupuje.' : 'Miř na raptora ze vzdálenosti do 12 m.', 1.4)
+    if (k === 'R') {
+      const threat = closestThreat()
+      if (threat && (waterCD > 0 || !threat.clear || threat.distance > waterRange)) {
+        pendingShot = true
+        ui.note(
+          waterCD > 0 ? 'Výstřel počká na doplnění vody.' : 'Výstřel počká na volnou cestu do 12 m.',
+          1.5,
+        )
+      } else if (waterCD <= 0) fire(threat?.enemy)
     }
+  }
+
+  // Při honičce má přednost útočník, kterého můžeme opravdu zasáhnout.
+  function closestThreat() {
+    if (drone || level !== 0) return null
+    let best = null
+    for (const enemy of pack) {
+      if (!enemy.chase || !enemy.visible || enemy.trapped || enemy.stun > 0) continue
+      const distance = d(pos, enemy.p)
+      const clear = path.straight(pos, enemy.p)
+      if (!best || (clear && !best.clear) || (clear === best.clear && distance < best.distance)) {
+        best = { enemy, distance, clear, angle: arc(ui.yaw() - shotAngle(enemy)) }
+      }
+    }
+    return best
+  }
+
+  function fire(target) {
+    pendingShot = false
+    waterCD = 2
+    splash = 0.45
+    sfx('water')
+    spray.visible = true
+    shotOrigin.copy(pos)
+    sprayYaw = target ? shotAngle(target) : ui.yaw()
+    let hit = false
+    for (const e of pack) {
+      if (
+        !e.visible ||
+        e.trapped ||
+        level !== 0 ||
+        d(pos, e.p) > waterRange ||
+        Math.abs(arc(shotAngle(e) - sprayYaw)) >= 0.78 ||
+        !path.straight(pos, e.p)
+      )
+        continue
+      e.stun = 6.7
+      e.alert = 0
+      e.chase = false
+      e.reaction = null
+      e.next = 0
+      e.bait = 0
+      hit = true
+    }
+    ui.note(
+      hit ? (target ? names[target.id] + ' ustupuje!' : 'Zásah! Raptor ustupuje.') : 'Dosah vody je 12 m.',
+      1.4,
+    )
+  }
+
+  // Jedno klepnutí odpovídá jednomu výstřelu. Po skončení honičky požadavek zanikne.
+  function tryPendingShot() {
+    const threat = closestThreat()
+    if (!threat) pendingShot = false
+    else if (waterCD <= 0 && threat.clear && threat.distance <= waterRange) fire(threat.enemy)
   }
 
   function move(e, target, speed, t, dt, look = target, mood = 0) {
@@ -854,7 +905,7 @@ export function story(ui) {
               ui.note(
                 names[i] +
                   (target === friend.p ? ' jde po Garnataurovi!' : ' tě vidí!') +
-                  (touch ? ' Miř a klepni na kapku!' : '  ·  R pro vodu'),
+                  (touch ? ' Klepni na kapku i za běhu!' : '  ·  R zamíří i dozadu'),
               )
               alarm = 4.4
             }
@@ -865,7 +916,12 @@ export function story(ui) {
             e.pace = 0
           }
           speed = e.rest > 0 ? 1.41 : [6.5, 4.52, 4.41, 5.1, 5.24][i]
-          if (see && l < 1.62 && immune <= 0 && park.open(pos)) {
+          // Jediný krátký nápřah při prvním přiblížení během pronásledování.
+          if (e.reaction === null && see && l < 4 && immune <= 0) e.reaction = 1.35
+          if (e.reaction > 0) {
+            speed = Math.min(speed, 1.2)
+            e.reaction -= dt
+          } else if (see && l < 1.62 && immune <= 0 && park.open(pos)) {
             loss(names[i] + ' tě dostihl. Příště ho zkus odlákat kamínkem nebo vběhni do budovy.')
             return
           }
@@ -891,6 +947,7 @@ export function story(ui) {
         e.chase = chase
       }
       if (e.stun > 0 || trap || e.bait > 0) e.chase = false
+      if (!e.chase) e.reaction = null
       if (e.stun <= 0)
         danger = Math.max(
           danger,
@@ -938,10 +995,10 @@ export function story(ui) {
     }
     spray.visible = splash > 0
     if (splash > 0) {
-      let a = ui.yaw(),
+      const a = sprayYaw,
         r = 0.61 + (0.45 - splash) * 24
       spray.position
-        .copy(pos)
+        .copy(shotOrigin)
         .add(
           new V(
             -Math.sin(a) * r + 0.19 * Math.cos(a),
@@ -953,6 +1010,7 @@ export function story(ui) {
       spray.scale.set(1 + r * 0.22, 1 + r * 0.083, 1)
     }
     if (tick <= 0) refresh()
+    if (pendingShot) tryPendingShot()
     ai(dt, t, moving, running)
     if (!caught && danger > 0.74 && Math.floor(t * 1.88) !== Math.floor((t - dt) * 1.88))
       tone(114, 41, 0.25, 0.25)
@@ -1044,6 +1102,8 @@ export function story(ui) {
         crouch,
         exhaust,
         waterCD,
+        pendingShot,
+        sprayYaw,
         rockCD,
         whistleCD,
         flash,
@@ -1070,6 +1130,7 @@ export function story(ui) {
     },
     use,
     gear,
+    closestThreat,
     update,
     cover,
     finale,
