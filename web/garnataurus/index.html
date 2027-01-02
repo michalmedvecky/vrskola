@@ -78,12 +78,29 @@ h1 svg{width:.82em;height:.82em;transform:rotate(21deg);margin:0 0 .07em .12em;f
 #tools{bottom:10px}.tool{width:43px;height:42px;font-size:17px}#prompt{bottom:80px;font-size:13px}.tip{bottom:131px;font-size:13px}
 .title p{max-width:46vw;font-size:14px}.title .cta,.title .minor{min-height:42px;padding:11px 17px;font-size:14px}
 }
-@media(pointer:coarse){
-#touch{display:block}#pad{position:absolute;left:23px;bottom:68px;width:105px;height:105px;border:2px solid #fff8;background:#08192663;border-radius:50%;display:grid;place-content:center;pointer-events:auto}#pad i{background:#fffd;width:43px;height:43px;border-radius:50%}
+.cue{color:var(--gold);white-space:nowrap;margin-inline:.12em}
+.panel .item{justify-content:flex-start}.item .cue{font-size:18px}
+.touch .row>span:last-child{text-align:right}
+.tool.suggested{color:var(--gold);outline:2px solid var(--gold);outline-offset:-2px;box-shadow:0 0 12px #ffc54b70}
+#status,#messages{display:contents}
+.touch #touch{display:block}
+#pad{position:absolute;left:23px;bottom:68px;width:105px;height:105px;border:2px solid #fff8;background:#08192663;border-radius:50%;display:grid;place-content:center;pointer-events:auto}
+#pad i{background:#fffd;width:43px;height:43px;border-radius:50%}
 #touch>div+div{position:absolute;right:17px;bottom:68px;display:flex;gap:7px;align-items:center}#touch .round{width:53px;height:53px}
-#btm{bottom:auto;top:117px;gap:1px;width:112px;padding:5px 9px}
-.stat label,.tool kbd{display:none}#tools{bottom:10px}.tip{bottom:130px;max-width:50vw}#prompt{bottom:75px}#pack{bottom:11px}
+.touch #hud{inset:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);height:auto;width:auto}
+.touch #status{position:absolute;top:12px;left:12px;display:grid;gap:7px;justify-items:start}
+.touch #mission,.touch #btm{position:static}
+.touch #btm{gap:1px;width:112px;padding:5px 9px}
+.touch .stat label{display:none}
+.touch #tools{bottom:10px}
+.touch #pad,.touch #touch>div+div{bottom:82px}
+@media(max-width:950px),(max-height:620px){
+.touch #pad,.touch #touch>div+div{bottom:68px}
 }
+.touch #pack{bottom:10px}
+.touch #messages{display:flex;position:absolute;bottom:78px;left:50%;transform:translateX(-50%);flex-direction:column;align-items:center;gap:9px;width:min(510px,52vw)}
+.touch #messages>*{position:static;transform:none;max-width:100%}
+.touch #drone{padding:10px 14px}
 @media(max-aspect-ratio:91/100){
 #screen.cover{align-items:flex-end;padding:0 6vw 10vh;background:linear-gradient(0deg,#061e24 3%,#061e24cf 33%,transparent 67%,#051f2290)}
 .title p{max-width:86vw}.title h1{font-size:min(15.7vw,9vh)}#brand{top:3vh;font-size:14px;gap:6px}.foot{bottom:3vh;font-size:11px}
@@ -91,17 +108,33 @@ h1 svg{width:.82em;height:.82em;transform:rotate(21deg);margin:0 0 .07em .12em;f
 #touch>div+div{flex-direction:column}#prompt{bottom:188px;max-width:58vw}.tip{bottom:253px;max-width:89vw}#notice{top:35%;width:84%}
 }
 @media(max-height:520px){.foot,.title .kicker,#hint{display:none}#btm{top:76px}#brand{font-size:14px}.title{padding-top:11vh}.title p{margin-bottom:10px;font-size:13px}#mini #radar{width:80px;height:80px}.tip{bottom:65px;max-width:47vw;padding:8px;font-size:12px}#prompt{bottom:124px;padding:6px}.title h1{font-size:14vh}}
+@media(max-aspect-ratio:91/100){
+.touch #messages{bottom:188px;width:min(510px,90vw)}
+.touch #tools{width:calc(100% - 104px)}
+.touch .tool{flex:0 1 48px;min-width:0;height:45px}
+.touch #mission{max-width:min(54vw,100vw - 154px)}
+}
+@media(max-height:520px){
+.touch #hint{display:block}
+.touch #mission{max-width:37vw;padding:7px 10px}
+.touch #chapter{letter-spacing:1px}
+.touch #messages{bottom:63px;width:min(460px,100% - 280px);gap:5px}
+.touch #notice{top:12px;left:55%;width:29%;padding:6px;font-size:12px}
+.touch #btm{grid-template-columns:repeat(2,1fr);gap:2px 6px;width:150px;padding:4px 7px}
+.touch #prompt{width:max-content;padding:8px 14px}
+}
 </style></head>
 <body>
 <canvas id="view"></canvas>
 <div id="veil"></div>
 <div id="hud" hidden>
-<div id="mission"><div><div id="chapter"></div><b id="task"></b><div id="hint"></div></div></div>
-<div id="mini"><div><button id="pause" class="round" title="Pauza (Esc)" data-icon="pause"></button><button id="mapKey" class="round" title="Mapa (M)" data-icon="map"></button></div><button id="radar" title="Mapa areálu"><canvas width="360" height="360" id="rad"></canvas></button></div>
-<div id="btm"></div><div id="tools"></div><button id="pack"></button>
-<div id="cross"></div><div id="guide"></div><div id="drone" hidden></div>
-<div id="notice" hidden></div><div id="talk" class="tip" hidden></div><button id="prompt" hidden></button>
-<div id="touch"><div id="pad"><i></i></div><div><button id="run" class="round" data-icon="run"></button><button id="use" class="round" data-icon="hand" style="background:#ffc54b;color:#152f31"></button></div></div>
+<div id="status"><div id="mission"><div><div id="chapter"></div><b id="task"></b><div id="hint"></div></div></div>
+<div id="btm"></div></div>
+<div id="mini"><div><button id="pause" class="round" title="Pauza" data-icon="pause"></button><button id="mapKey" class="round" title="Mapa" data-icon="map"></button></div><button id="radar" title="Mapa areálu"><canvas width="360" height="360" id="rad"></canvas></button></div>
+<div id="tools"></div><button id="pack" aria-label="Batoh"></button>
+<div id="cross"></div><div id="guide"></div>
+<div id="notice" hidden></div><div id="messages"><button id="drone" hidden></button><div id="talk" class="tip" hidden></div><button id="prompt" hidden></button></div>
+<div id="touch"><div id="pad"><i></i></div><div><button id="run" aria-label="Drž pro běh" class="round" data-icon="run"></button><button id="use" aria-label="Vzít nebo použít" class="round" data-icon="hand" style="background:#ffc54b;color:#152f31"></button></div></div>
 </div>
 <div id="sceneText" hidden></div><div id="screen" hidden></div>
 <div id="utils"><button id="sound" class="round" title="Zvuk" data-icon="sound"></button><button id="full" class="round" title="Celá obrazovka" data-icon="full"></button></div>
@@ -132,7 +165,7 @@ h1 svg{width:.82em;height:.82em;transform:rotate(21deg);margin:0 0 .07em .12em;f
    })
   }))
   const js=document.createElement('script')
-  js.src='hra.js?v=fee61c35598bbf'
+  js.src='hra.js?v=dc160c26361b81'
   js.onerror=()=>{status.textContent='Hru se nepodařilo načíst. Obnov stránku.'}
   document.body.appendChild(js)
  }catch(e){

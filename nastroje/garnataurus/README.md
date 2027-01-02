@@ -6,7 +6,9 @@ Příběhová hra pro jednoho hráče kolem 12 let. Na [stránce hry](../../web/
 
 Ve srubu 54 vezmi ze stolu vysílačku. Otoč se a vyjdi ven na louku. Žlutá značka tě vede k nejbližšímu úkolu a mapa ukazuje ostatní cíle. Zásoby můžeš sbírat v libovolném pořadí. Před raptory se schovej v budově, odlákej je kamínkem nebo je zblízka zažeň vodou.
 
-| Akce | Ovládání |
+Na telefonu a tabletu se pohybuj páčkou vlevo a rozhlížej se tahem prstu po scéně. Pro běh podrž běžce. Žlutou rukou zvedneš předmět nebo prozkoumáš stopu. V dolní liště najdeš kamínek, kapku vody, píšťalku, svítilnu, skrčenou postavu a dron. Stejné ikony uvidíš v pokynech. Před pohlazením Garnataura klepni na skrčenou postavu a pak na žlutou ruku.
+
+| Akce | Ovládání na počítači |
 | --- | --- |
 | Chůze a běh | WASD nebo šipky, drž Shift pro běh |
 | Výhled | Tažení myší nebo kliknutí do scény a pohyb myši |
@@ -17,7 +19,7 @@ Ve srubu 54 vezmi ze stolu vysílačku. Otoč se a vyjdi ven na louku. Žlutá z
 | Dron, přiblížení | G, drž Z |
 | Mapa, batoh, pauza | M, B, Esc nebo P |
 
-Na dotykové obrazovce využij levou páčku, tažení po scéně, tlačítko ruky a ikony nástrojů. Hra vyžaduje WebGL 2. Zvuky se vytvářejí ve Web Audio. Postup se po dokončených úkolech ukládá do `localStorage` pod klíčem `Garnataurus.udoli.v1`. Zůstává v konkrétním prohlížeči a po vítězství se uvolní. Pokud prohlížeč místní uložení blokuje, fungují kontrolní body do zavření stránky.
+Hra vyžaduje WebGL 2. Zvuky se vytvářejí ve Web Audio. Postup se po dokončených úkolech ukládá do `localStorage` pod klíčem `Garnataurus.udoli.v1`. Zůstává v konkrétním prohlížeči a po vítězství se uvolní. Pokud prohlížeč místní uložení blokuje, fungují kontrolní body do zavření stránky.
 
 ## Sestavení a kontrola
 
@@ -28,7 +30,7 @@ Pro vývoj použijte Node.js 22.12 nebo novější. V tomto adresáři spusťte 
 - `npm run build` sestaví stránku, ikonu a kód pro `web/garnataurus`. Po změně zdrojů zahrňte do commitu také přegenerovaný web.
 - `npm run offline` sestaví soubor `Zachrana-v-udoli.html` s vloženými daty. Otevře se přímo v prohlížeči.
 - `npm run maskot` vyexportuje a znovu načte `Maskot-Garnataurus.glb` s animacemi Odpočinek, Poskok a Pozdrav.
-- `npx playwright install chromium` a `npm test` spustí kontrolu webového rozcestníku, postupu, kolizí, pastí, doprovodu, hádanek, finále a obnovy kontrolního bodu. Pro již nainstalovaný Chrome stačí `CHROME_CHANNEL=chrome npm test`. Testovací rozhraní je pouze v lokálním souboru `hra-test.html`.
+- `npx playwright install chromium` a `npm test` spustí kontrolu webového rozcestníku, dotykového ovládání, postupu, kolizí, pastí, doprovodu, hádanek, finále a obnovy kontrolního bodu. Pro již nainstalovaný Chrome stačí `CHROME_CHANNEL=chrome npm test`. Testovací rozhraní je pouze v lokálním souboru `hra-test.html`.
 
 V `src/` vzniká terén, vegetace, stavby a průchozí interiéry. V `hra/` je simulace, ovládání, postavy a rozhraní. Soubory textur větší než 760 KiB jsou v `web/garnataurus/` uložené po dvou dílech. Názvy určuje `build.mjs`, spojení v prohlížeči zajišťuje `loader.js`. Při změně počtu souborů upravte také seznam ConfigMap v kořenovém `kustomization.yaml` a v `deploy/deployment.yaml`.
 

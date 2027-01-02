@@ -17,7 +17,7 @@ import {
 import { story, read, erase, chapters, stages } from './pribeh.js'
 import { sparks, waterToy } from './veci.js'
 import { range } from './cesty.js'
-import { $, icon, cartography, tone, sfx, audio } from './ui.js'
+import { $, icon, touch, cue, cartography, tone, sfx, audio } from './ui.js'
 
 let blaster,
   game,
@@ -44,8 +44,7 @@ let blaster,
   flyPitch,
   loadView = false
 const screen = $('screen'),
-  hud = $('hud'),
-  coarse = matchMedia('(pointer:coarse)').matches
+  hud = $('hud')
 const info = [
   ['heart', 'Zdraví', '#ff8271'],
   ['star', 'Důvěra', '#ffcf4f'],
@@ -57,7 +56,7 @@ const tools = [
   ['R', 'water', 'Vodní pistole', 'waterCD'],
   ['X', 'whistle', 'Zapískat', 'whistleCD'],
   ['F', 'light', 'Svítilna', 'flash'],
-  ['C', 'hide', 'Tichá chůze', 'crouch'],
+  ['C', 'hide', 'Přikrčit se nebo vstát', 'crouch'],
   ['G', 'drone', 'Dron', 'drone'],
 ]
 const book = {
@@ -120,7 +119,7 @@ function title() {
     icon('footprint') +
     '</strong></h1><p>Modří raptoři jsou na stopě malému Garnataurovi.<br>Najdi ho a doveď ho zpátky ke stádu.</p><div class="actions">' +
     button('start', icon('play') + (save ? 'Pokračovat' : 'Začít příběh'), 'cta') +
-    button('help', icon('key') + 'Ovládání') +
+    button('help', icon(touch ? 'hand' : 'key') + 'Ovládání') +
     (save ? button('new', 'Nová hra') : '') +
     '</div></div><div class="foot">' +
     icon('map') +
@@ -187,12 +186,17 @@ function pause() {
   click('retry', retry)
 }
 function help(cancel) {
-  const pairs = coarse
+  const pairs = touch
     ? [
-        ['Chůze a pohled', 'Páčka a tah prstem'],
-        ['Interakce', 'Tlačítko ruky'],
-        ['Běh', 'Drž postavičku'],
-        ['Použití nástroje', 'Klepni na ikonu'],
+        ['Chůze', 'Páčka vlevo'],
+        ['Rozhlížení', 'Táhni prstem po scéně'],
+        ['Běh', 'Při chůzi drž ' + cue('run')],
+        ['Vzít nebo použít', 'Klepni na ' + cue('hand')],
+        ['Výběr nástroje', 'Klepni na ikonu dole'],
+        ['Přikrčit se nebo vstát', cue('hide')],
+        ['Přivolat nebo zastavit', cue('whistle')],
+        ['Vzlet a návrat', cue('drone')],
+        ['Mapa, batoh, pauza', cue('map') + cue('bag') + cue('pause')],
       ]
     : [
         ['Pohyb a běh', 'W A S D  +  Shift'],
@@ -207,7 +211,12 @@ function help(cancel) {
   show(
     'help',
     '<div class="kicker">Terénní příručka</div><h2>Ovládání</h2>' +
-      pairs.map(([k, a]) => '<div class="row">' + k + '<kbd>' + a + '</kbd></div>').join('') +
+      pairs
+        .map(
+          ([k, a]) =>
+            '<div class="row">' + k + (touch ? '<span>' + a + '</span>' : '<kbd>' + a + '</kbd>') + '</div>',
+        )
+        .join('') +
       '<p>Žlutá značka ukazuje cestu. Červené tečky jsou raptoři. Kamínkem je odlákáš, proudem vody dočasně zaženeš. V budovách jsi v bezpečí. Dron ovládáš jako chůzi, má 26 sekund na průzkum.</p><p style="font-size:12px">Upravený terén © <a style="color:var(--mint)" href="https://ags.cuzk.gov.cz/arcgis2/rest/services/dmr5g/ImageServer" target="_blank" rel="noopener">ČÚZK, DMR 5G</a> · <a style="color:var(--mint)" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></p>' +
       button('back', 'Zpět', 'cta'),
     cancel,
@@ -223,9 +232,15 @@ function pack(cancel = resume) {
       (game.s.bag.map((k) => book[k]).join(' · ') || 'Najdi vysílačku a začni pátrání.') +
       '</p>' +
       tools
-        .map(([k, i, l]) => '<div class="row">' + icon(i) + ' ' + l + ' <kbd>' + k + '</kbd></div>')
+        .map(([k, i, l]) =>
+          touch
+            ? '<div class="row item">' + cue(i) + l + '</div>'
+            : '<div class="row">' + icon(i) + ' ' + l + ' <kbd>' + k + '</kbd></div>',
+        )
         .join('') +
-      '<p>Vybavení na opasku máš vždy po ruce. Vodní pistole má dosah 12 m a po výstřelu se automaticky doplní.</p>' +
+      '<p>' +
+      (touch ? 'Ve hře klepni na ikonu na dolní liště.' : 'Vybavení na opasku máš vždy po ruce.') +
+      ' Vodní pistole má dosah 12 m a po výstřelu se automaticky doplní.</p>' +
       button('back', 'Zpět', 'cta'),
     cancel,
   )
@@ -407,6 +422,11 @@ const ui = {
   pitch: () => pitch,
 }
 function controls() {
+  document.documentElement.classList.toggle('touch', touch)
+  if (!touch) {
+    $('pause').title += ' (Esc)'
+    $('mapKey').title += ' (M)'
+  }
   for (let b of document.querySelectorAll('[data-icon]')) b.innerHTML = icon(b.dataset.icon)
   $('sound').onclick = () => audio(true)
   $('full').onclick = async () => {
@@ -438,20 +458,20 @@ function controls() {
         l +
         '" id="tool' +
         k +
-        '"><kbd>' +
-        k +
-        '</kbd>' +
+        '">' +
+        (touch ? '' : '<kbd>' + k + '</kbd>') +
         icon(i) +
         '<small></small></button>',
     )
     .join('')
   for (const [k] of tools) click('tool' + k, () => game.gear(k))
+  click('drone', () => game.gear('G'))
   click('pause', pause)
   click('mapKey', () => chart())
   click('radar', () => chart())
   click('pack', () => pack())
   click('use', () => game.use())
-  click('prompt', () => game.use())
+  click('prompt', () => (needsCrouch(game.s, game.data) ? game.gear('C') : game.use()))
   onkeydown = (e) => {
     if (e.metaKey || e.ctrlKey || e.altKey || e.repeat) return
     let k = e.code
@@ -546,6 +566,19 @@ function controls() {
   $('run').onlostpointercapture = () => (runTouch = false)
 }
 
+function needsCrouch(s, a) {
+  return touch && s.step === 6 && !a.crouch
+}
+
+function suggestedTool(s, a) {
+  if (!touch) return
+  if (a.drone) return 'G'
+  if (a.danger >= 0.54) return 'R'
+  if (needsCrouch(s, a)) return 'C'
+  if (s.step === 9 || a.goal.key === 'wait') return 'X'
+  if (s.step === 11 && !a.flash) return 'F'
+}
+
 let hudTick = 0
 function hudFrame(dt) {
   const a = game.data,
@@ -572,7 +605,7 @@ function hudFrame(dt) {
   const qty = { 4: s.bag.length - 1 + '/3', 8: s.nets.length + '/2', 12: s.runes.length + '/3' }[s.step] || ''
   $('chapter').textContent = '0' + (idx + 1) + ' / 06   ·   ' + chapters[idx]
   $('task').textContent = m.title + (qty ? '   ' + qty : '')
-  $('hint').textContent = level
+  $('hint').innerHTML = level
     ? 'Vrať se po schodech do přízemí.'
     : a.action
       ? 'Ustup od sítě a počkej na raptora.'
@@ -589,17 +622,24 @@ function hudFrame(dt) {
     (edge ? '<i style="' + (x < 0 ? 'right' : 'left') + ':100%">' + (x < 0 ? '◀' : '▶') + '</i>' : '')
   const b = $('prompt')
   b.hidden = dronePos || !a.near || (!!a.action && a.action.idx === m.idx)
-  if (!b.hidden) b.innerHTML = (coarse ? icon('hand') : '<kbd>E</kbd>') + m.act
+  if (!b.hidden) {
+    b.innerHTML = needsCrouch(s, a)
+      ? icon('hide') + 'Přikrčit se'
+      : (touch ? icon('hand') : '<kbd>E</kbd>') + m.act
+  }
+  const suggested = suggestedTool(s, a)
   for (let [k, i, l, key] of tools) {
     let b = $('tool' + k),
       cool = typeof a[key] === 'number' && a[key] > 0
+    b.classList.toggle('suggested', !cool && suggested === k)
     b.classList.toggle('on', a[key] === true)
     b.classList.toggle('wait', cool)
     b.lastChild.textContent = cool ? Math.ceil(a[key]) : ''
   }
   $('drone').hidden = !dronePos
   if (dronePos)
-    $('drone').textContent = 'Dron  ·  ' + Math.ceil(a.flight) + ' s' + (coarse ? '' : '  ·  G pro návrat')
+    $('drone').innerHTML =
+      'Dron · ' + Math.ceil(a.flight) + ' s · ' + (touch ? 'Návrat ' + cue('drone') : 'G pro návrat')
   drawMap(false)
 }
 function playFrame(dt) {
